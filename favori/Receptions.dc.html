@@ -579,7 +579,6 @@ class Component extends DCLogic {
         const sec = cv.closest('section') || fig;
         sec.querySelectorAll('[data-metal]').forEach((b) => b.addEventListener('click', () => { const w = b.getAttribute('data-metal') === 'bronze' ? 1 : 0; G.pin = w; sec.querySelectorAll('[data-metal]').forEach((o) => o.setAttribute('aria-pressed', String(o === b))); kick(); }));
         ST.create({ trigger: sec, refreshPriority: -1, start: 'top 80%', end: 'top 20%', onUpdate: (s) => { G.trev = s.progress; G.on = true; kick(); }, onRefresh: (s) => { G.trev = s.progress; } });
-        ST.create({ trigger: sec, refreshPriority: -1, start: 'top top', end: 'bottom 50%', onUpdate: (s) => { G.tw = s.progress; if (G.pin === null) sec.querySelectorAll('[data-metal]').forEach((o) => o.setAttribute('aria-pressed', String((o.getAttribute('data-metal') === 'bronze') === (s.progress > 0.5)))); kick(); } });
         if (window.IntersectionObserver) { const io = new IntersectionObserver((es) => { es.forEach((e) => { G.on = e.isIntersecting; if (G.on) kick(); }); }); io.observe(sec); fx.nodes.push({ remove: () => io.disconnect() }); }
         });
       /* Indicateur Liquid Glass */
@@ -716,11 +715,10 @@ class Component extends DCLogic {
         mk((u) => { let p; if (u < 0.72) { do { p = sph(0, -0.25, 0, 0.62); } while (p[1] > -0.25 + 0.62 * 0.45); } else { const t = R(), y0 = -0.25 + 0.62 * 0.45, y = y0 + t * (1.05 - y0), r = 0.62 * 0.893 * (1 - t), a = R() * TAU; p = [r * Math.cos(a), y, r * Math.sin(a)]; } return [p[0], p[1], p[2], R() < 0.6 ? '#D9786A' : (R() < 0.6 ? '#EBA396' : '#F4C0B2')]; });
         /* IV la fermentation : une cuve, des levures, des bulles */
         mk((u, i) => { const a = R() * TAU; if (u < 0.3) { const y = -0.95 + R() * 1.9; return [0.62 * Math.cos(a), y, 0.62 * Math.sin(a), '#8A7B72']; } if (BUB[i]) { const r = 0.5 * Math.sqrt(R()); return [r * Math.cos(a), -0.9 + R() * 1.8, r * Math.sin(a), '#C9B8AC']; } const r = 0.56 * Math.sqrt(R()); return [r * Math.cos(a), -0.95 + R() * 1.35, r * Math.sin(a), R() < 0.5 ? '#D9786A' : '#E89A8C']; });
-        /* V l'élevage : un fût de chêne debout, cerclé de fer */
-        const fut = (y) => 0.4 + 0.13 * Math.cos(y / 0.8 * Math.PI / 2);
-        mk((u) => { const a = R() * TAU; if (u < 0.86) { const y = (R() < 0.3 ? [-0.68, -0.3, 0.3, 0.68][(R() * 4) | 0] + (R() - 0.5) * 0.08 : R() * 1.6 - 0.8), r = fut(y), sf = a / TAU * 18, st = Math.floor(sf), edge = Math.abs(sf - st - 0.5) > 0.44, hoop = [-0.68, -0.3, 0.3, 0.68].some((h) => Math.abs(y - h) < 0.04);
-            return [r * Math.cos(a), y, r * Math.sin(a), hoop ? '#2A211D' : (edge ? '#4A2C16' : (st % 2 ? '#8C5528' : '#B07A45'))]; }
-          const sg = R() < 0.5 ? -1 : 1, r = 0.4 * Math.sqrt(R()); return [r * Math.cos(a), sg * 0.8, r * Math.sin(a), Math.abs(r - 0.36) < 0.03 ? '#2A211D' : (R() < 0.5 ? '#8C5A30' : '#A36D3D')]; });
+        /* V l'élevage : on devine la cuve, on voit surtout le vin qui se pose sur ses lies */
+        mk((u) => { const a = R() * TAU; if (u < 0.16) { const y = -0.85 + R() * 1.7; return [0.52 * Math.cos(a), y, 0.52 * Math.sin(a), R() < 0.5 ? '#D8D2CD' : '#C9C2BC']; }
+          if (u < 0.3) { const r = 0.48 * Math.sqrt(R()); return [r * Math.cos(a), -0.86 + R() * 0.14, r * Math.sin(a), R() < 0.5 ? '#B89488' : '#C9A99A']; }
+          const r = 0.47 * Math.sqrt(R()); return [r * Math.cos(a), -0.72 + R() * 1.3, r * Math.sin(a), R() < 0.5 ? '#EBB8AA' : '#F3CFC4']; });
         /* VI la bouteille de rosé : verre, vin, capsule */
         const bot = (y) => y < 0.15 ? 0.27 : (y < 0.48 ? 0.07 + 0.2 * Math.pow(Math.cos((y - 0.15) / 0.33 * Math.PI / 2), 1.2) : 0.07);
         mk((u) => { const a = R() * TAU;
@@ -789,13 +787,6 @@ class Component extends DCLogic {
             for (let k = n; k >= 0; k--) { const p = P2[k]; ctx.lineTo(cx0 - p[0] * S, cy0 - p[1] * S * ct2); } ctx.closePath(); ctx.fill();
             ctx.globalAlpha = wgt * 0.9; ctx.strokeStyle = '#FBE3DA'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(cx0, ylp, rl, Math.max(2, rl * 0.16), 0, 0, TAU); ctx.stroke();
             ctx.globalAlpha = wgt * 0.35; ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.ellipse(cx0 - rl * 0.45, cy0 - (y0 + (yl - y0) * 0.55) * S * ct2, Math.max(1.5, rl * 0.07), (yl - y0) * S * 0.32, 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; };
-          /* le fût de chêne dessiné : douelles et cercles */
-          const ww = Math.max(0, 1 - Math.abs(s - 4) * 1.6); if (ww > 0.04) { const ct3 = Math.cos(0.16), Yp = (y) => cy0 - y * S * ct3, n3 = 40;
-            const gw = ctx.createLinearGradient(cx0 - fut(0) * S, 0, cx0 + fut(0) * S, 0); gw.addColorStop(0, '#5A3518'); gw.addColorStop(0.45, '#B7834F'); gw.addColorStop(1, '#5E3A1C');
-            ctx.globalAlpha = ww * 0.78; ctx.fillStyle = gw; ctx.beginPath(); for (let k = 0; k <= n3; k++) { const y = -0.8 + 1.6 * k / n3; const X = cx0 + fut(y) * S; k ? ctx.lineTo(X, Yp(y)) : ctx.moveTo(X, Yp(y)); } for (let k = n3; k >= 0; k--) { const y = -0.8 + 1.6 * k / n3; ctx.lineTo(cx0 - fut(y) * S, Yp(y)); } ctx.closePath(); ctx.fill();
-            ctx.globalAlpha = ww * 0.4; ctx.strokeStyle = '#3A2414'; ctx.lineWidth = 1; const rot = t * 0.3; for (let d = 0; d < 18; d++) { const ang = d / 18 * TAU + rot; if (Math.sin(ang) < 0) continue; ctx.beginPath(); for (let k = 0; k <= n3; k++) { const y = -0.8 + 1.6 * k / n3, X = cx0 + Math.cos(ang) * fut(y) * S; k ? ctx.lineTo(X, Yp(y)) : ctx.moveTo(X, Yp(y)); } ctx.stroke(); }
-            ctx.globalAlpha = ww * 0.95; ctx.strokeStyle = '#2A211D'; ctx.lineWidth = Math.max(3, S * 0.035); [-0.68, -0.3, 0.3, 0.68].forEach((y) => { const r = fut(y) * S * 1.01; ctx.beginPath(); ctx.ellipse(cx0, Yp(y), r, r * 0.16, 0, 0, Math.PI); ctx.stroke(); });
-            ctx.globalAlpha = ww * 0.85; ctx.fillStyle = '#A36D3D'; ctx.strokeStyle = '#2A211D'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx0, Yp(0.8), fut(0.8) * S, fut(0.8) * S * 0.16, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1; }
           liq(Math.max(0, 1 - Math.abs(s - 5) * 1.6), bot, -0.9, 0.3, 1);
           liq(Math.max(0, 1 - Math.abs(s - 6) * 1.6), (y) => bow((y - 0.05) / 0.95), 0.06, 0.55, 1);
           /* molécules de l'étape */
