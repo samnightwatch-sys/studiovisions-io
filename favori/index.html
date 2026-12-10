@@ -1,8 +1,100 @@
 <!doctype html>
 <html lang="fr">
-<head><meta name="robots" content="noindex">
+<head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- favori-pt : passage entre les pages (rideau opaque, préchargement, reprise du retour arrière) -->
+<style id="favori-pt-css">
+:root{--duration-fast:250ms;--duration-slow:400ms;--ease-smooth-out:cubic-bezier(0.22,1,0.36,1);--distance-base:8px;--blur-medium:3px}
+html{background:#1B1614}
+#fpt{position:fixed;inset:0;z-index:2147483000;background:#1B1614;color:#F6EEE4;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
+#fpt .in{display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(var(--distance-base));filter:blur(var(--blur-medium));opacity:0;transition:transform var(--duration-slow) var(--ease-smooth-out),filter var(--duration-slow) var(--ease-smooth-out),opacity var(--duration-slow) var(--ease-smooth-out)}
+#fpt .nm{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(26px,4.4vw,40px);letter-spacing:.01em;line-height:1}
+#fpt .ln{width:64px;height:1px;background:rgba(246,238,228,.16);overflow:hidden}
+#fpt .ln i{display:block;height:100%;background:#D4A27F;transform:scaleX(0);transform-origin:left center}
+#fpt.on{opacity:1;pointer-events:auto}
+#fpt.on .in{transform:none;filter:none;opacity:1}
+#fpt.on .ln i{animation:fptl 1.6s var(--ease-smooth-out) forwards}
+#fpt.out{opacity:0;transition-duration:var(--duration-slow)}
+#fpt.out .in{opacity:0;transform:translateY(calc(var(--distance-base) * -1));transition-duration:var(--duration-fast)}
+@keyframes fptl{from{transform:scaleX(0)}to{transform:scaleX(.85)}}
+@media (prefers-reduced-motion:reduce){#fpt,#fpt .in{transition:none!important}#fpt .ln i{animation:none!important}}
+</style>
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[href$='.dc.html'],a[href*='.dc.html#']"},"eagerness":"moderate"}]}</script>
+<script id="favori-pt-js">
+(function(){
+  var NAMES={'Main':'Accueil','index':'Accueil','Domaine':'Le domaine','Histoire':'Histoire','Vins':'Les vins','Receptions':'Réceptions','Journal':'Journal'};
+  var EN={'Accueil':'Home','Le domaine':'The estate','Histoire':'History','Les vins':'The wines','Réceptions':'Events','Journal':'Journal'};
+  var ES={'Accueil':'Inicio','Le domaine':'La finca','Histoire':'Historia','Les vins':'Los vinos','Réceptions':'Eventos','Journal':'Diario'};
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEY='favori-pt';
+  function lang(){try{var l=localStorage.getItem('favori-lang')||document.documentElement.lang||'fr';return l.slice(0,2);}catch(e){return 'fr';}}
+  function label(href){var m=/([A-Za-z]+)\.(?:dc\.)?html/.exec(href||'')||[];var n=NAMES[m[1]]||'';var l=lang();return l==='en'?(EN[n]||n):l==='es'?(ES[n]||n):n;}
+  var el;
+  function curtain(txt){
+    if(!el){el=document.createElement('div');el.id='fpt';el.setAttribute('aria-hidden','true');el.innerHTML='<div class="in"><span class="nm"></span><span class="ln"><i></i></span></div>';(document.body||document.documentElement).appendChild(el);}
+    if(txt!=null)el.querySelector('.nm').textContent=txt;return el;}
+  /* Arrivée : rideau posé dès la première image si l'on vient d'une autre page du site */
+  var arriving=false;
+  function checkArrive(){
+    try{if(sessionStorage.getItem(KEY)){arriving=true;sessionStorage.removeItem(KEY);}}catch(e){}
+    if(arriving&&!RM&&!document.getElementById('fpt-pre')){var st=document.createElement('style');st.id='fpt-pre';st.textContent='html::after{content:"";position:fixed;inset:0;z-index:2147482999;background:#1B1614}';document.head.appendChild(st);}
+  }
+  function ready(cb){
+    var t0=Date.now(),done=false;function go(){if(done)return;done=true;cb();}
+    setTimeout(go,2400);
+    function poll(){
+      if(done)return;
+      var b=document.body;var ok=b&&b.scrollHeight>innerHeight*1.15;
+      if(!ok){return void setTimeout(poll,40);}
+      var waits=[];
+      if(document.fonts&&document.fonts.ready)waits.push(document.fonts.ready);
+      Array.prototype.slice.call(document.images,0,40).forEach(function(im){var r=im.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.width>0&&!im.complete&&im.decode)waits.push(im.decode().catch(function(){}));});
+      var cap=new Promise(function(r){setTimeout(r,Math.max(250,1200-(Date.now()-t0)));});
+      Promise.race([Promise.all(waits),cap]).then(function(){requestAnimationFrame(function(){requestAnimationFrame(go);});});
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poll);else poll();
+  }
+  function refreshST(){try{if(window.ScrollTrigger)window.ScrollTrigger.refresh();}catch(e){}}
+  function reveal(){
+    var pre=document.getElementById('fpt-pre');
+    if(!arriving||RM){if(pre)pre.remove();refreshST();return;}
+    var c=curtain(label(location.pathname));c.style.transition='none';c.classList.add('on');void c.offsetWidth;c.style.transition='';
+    if(pre)pre.remove();
+    refreshST();
+    c.classList.add('out');c.classList.remove('on');
+    setTimeout(function(){c.classList.remove('out');},460);
+  }
+  if(document.prerendering){ready(function(){});document.addEventListener('prerenderingchange',function(){checkArrive();reveal();},{once:true});}else{checkArrive();ready(reveal);}
+  window.addEventListener('load',function(){setTimeout(refreshST,120);});
+  /* Départ : rideau opaque puis navigation */
+  function internal(a){
+    if(!a||!a.href||a.target&&a.target!=='_self'||a.hasAttribute('download'))return false;
+    var u;try{u=new URL(a.href,location.href);}catch(e){return false;}
+    if(u.origin!==location.origin||!/\.html$/.test(u.pathname)&&!/\/$/.test(u.pathname))return false;
+    if(u.pathname===location.pathname&&u.search===location.search)return false;/* même page : simple ancre */
+    return u;}
+  var pf={};
+  function prefetch(a){var u=internal(a);if(!u||pf[u.pathname])return;pf[u.pathname]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u.pathname;document.head.appendChild(l);}
+  ['pointerenter','touchstart','focusin'].forEach(function(ev){document.addEventListener(ev,function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a)prefetch(a);},{passive:true,capture:true});});
+  var leaving=false;
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target&&e.target.closest&&e.target.closest('a[href]');var u=internal(a);if(!u)return;
+    e.preventDefault();if(leaving)return;leaving=true;
+    try{sessionStorage.setItem(KEY,'1');}catch(err){}
+    var m=document.querySelector('.mnav[open]');
+    if(RM){location.href=u.href;return;}
+    var c=curtain(label(u.pathname));void c.offsetWidth;c.classList.add('on');
+    setTimeout(function(){location.href=u.href;},m?200:260);
+  });
+  /* Retour arrière : la page revient du cache, on retire le rideau */
+  window.addEventListener('pageshow',function(e){if(e.persisted){leaving=false;try{sessionStorage.removeItem(KEY);}catch(err){}if(el){el.classList.remove('on','out');}var m=document.querySelector('.mnav[open]');if(m)m.removeAttribute('open');refreshST();}});
+})();
+</script>
+
+
 <title>Favori Provence – Accueil</title>
 <script src="./support.js"></script>
 <script src="assets/65be482c1a86f62b705e4995286314f4.js"></script>
@@ -60,6 +152,9 @@ input,select,textarea{font-size:16px}
 .btn:hover{opacity:1;background:#F6EEE4;color:#1B1614}.btn.dk:hover{background:#1B1614;color:#F6EEE4}
 .tab{background:none;border:0;border-bottom:1px solid transparent;color:inherit;cursor:pointer;min-height:48px;padding:0 4px;font-family:'Cormorant Garamond',serif;font-size:24px;transition:border-color .4s,opacity .4s;opacity:.55}
 .tab[aria-pressed=true]{border-bottom-color:currentColor;opacity:1}.tab:hover{opacity:1}
+.sarr{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:54px;height:54px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .35s,color .35s,transform .35s}.sarr.l{left:clamp(6px,2vw,28px)}.sarr.r{right:clamp(6px,2vw,28px)}.sarr:hover{transform:translateY(-50%) scale(1.08)}.sarr.lt{color:#F6EEE4}.sarr.lt:hover{background:#F6EEE4;color:#2A211D}.sarr.dk2{color:#7E3A24}.sarr.dk2:hover{background:#7E3A24;color:#F6EEE4}
+.sgl{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.32em;text-transform:uppercase}.sgl i{font-style:normal;display:inline-block;animation:sgll 1.8s ease-in-out infinite}.sgl i.r{animation-name:sglr}@keyframes sgll{50%{transform:translateX(-7px)}}@keyframes sglr{50%{transform:translateX(7px)}}
+.dscroll::-webkit-scrollbar{display:none}.dscroll{cursor:grab}[data-sw]{-webkit-user-select:none;user-select:none}[data-sw] img{-webkit-user-drag:none}
 .qb{width:40px;height:40px;border:1px solid rgba(42,33,29,.25);border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.35));box-shadow:inset 0 1px 1px #fff,0 4px 14px rgba(126,58,36,.15);color:inherit;font-size:18px;cursor:pointer;transition:background .3s,color .3s}.qb:hover{background:#7E3A24;color:#F6EEE4;border-color:#7E3A24}.pcard:hover{box-shadow:0 24px 50px -20px rgba(126,58,36,.35);transform:translateY(-4px)}
 .chip{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgba(42,33,29,.3);border-radius:999px;background:transparent;color:inherit;font-family:Jost,sans-serif;font-size:14px;cursor:pointer;transition:background .4s,color .4s,border-color .4s}.chip:hover{border-color:#7E3A24}.chip[aria-pressed=true]{background:#7E3A24;border-color:#7E3A24;color:#F6EEE4}.chip .ck{width:14px;height:14px;border-radius:50%;border:1px solid currentColor;display:inline-block;transition:background .3s}.chip[aria-pressed=true] .ck{background:#F6EEE4}
 .zm{overflow:hidden;position:relative}.zm img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.zm:hover img{transform:scale(1.06)}
@@ -75,6 +170,7 @@ input,select,textarea{font:inherit;color:inherit;background:transparent;border:0
 @keyframes kb{from{transform:scale(1.15)}to{transform:scale(1)}}@keyframes fd{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes mq{to{transform:translateX(-50%)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}@keyframes rv{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
 @keyframes sc{from{transform:scale(1.18)}to{transform:scale(1)}}@keyframes pa{to{transform:translateY(22%)}}@keyframes wd{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0)}}
+.still .rv,.still .sc{animation:none!important;opacity:1!important}
 @supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 28%}.sc{animation:sc linear both;animation-timeline:view();animation-range:entry 0% exit 0%}.pa{animation:pa linear both;animation-timeline:scroll()}.wd{animation:wd linear both;animation-timeline:view();animation-range:entry 10% cover 45%}}
 .gs .rv,.gs .sc,.gs .wd,.gs .pa{animation:none!important}
 @media (prefers-reduced-motion:reduce){.rv,.sc,.pa,.wd,.hin,.kb,.mq,.fade{animation:none}}
@@ -233,15 +329,14 @@ p,li,h1,h2,h3{overflow-wrap:break-word;word-break:normal}
 </section>
 
 <!-- OUVERTURE : l'emblème en molécules, façon odyssée -->
-<section class="ody" data-src="assets/84acc12c324b8fb92a36194be7e41289.png" aria-label="L'emblème de Favori naît de la poussière d'étoiles" style="position:relative;height:100vh;min-height:640px;max-height:1000px;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#FFFFFF 0%,#FFFFFF 46%,#F7F1EA 100%);color:#2A211D">
+<section class="ody" data-src="assets/84acc12c324b8fb92a36194be7e41289.png" aria-label="L'emblème de Favori naît de la poussière d'étoiles" style="position:relative;height:100vh;min-height:600px;max-height:960px;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#FFFFFF 0%,#FFFFFF 46%,#F7F1EA 100%);color:#2A211D">
 <canvas role="img" aria-label="Des milliers de particules se rassemblent pour former l'emblème du domaine, puis le nom Favori" style="position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab"></canvas>
-<p class="cap" style="position:absolute;top:clamp(96px,12vh,130px);left:0;right:0;margin:0;text-align:center;color:#9E4A2F">Ouverture · Odyssée</p>
-<div style="position:absolute;left:0;right:0;bottom:clamp(40px,8vh,80px);display:grid;justify-items:center;text-align:center;padding:0 24px;pointer-events:none">
-<div class="ocap" style="grid-area:1/1;max-width:560px;transition:opacity .8s,transform .8s"><p class="rom" style="margin:0 0 10px;color:#B4593A;font-size:13px">I</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.15">Au commencement, une poussière d'étoiles</p><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#7A6B62">Tout ce qui fera le vin flotte déjà là, épars, en attendant qu'on lui donne une forme.</p></div>
-<div class="ocap" style="grid-area:1/1;max-width:560px;opacity:0;transition:opacity .8s,transform .8s"><p class="rom" style="margin:0 0 10px;color:#B4593A;font-size:13px">II</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.15">Puis les molécules se souviennent</p><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#7A6B62">Elles dessinent le gardien du domaine, ce visage antique couronné de vigne, et trois orbites qui veillent sur lui.</p></div>
-<div class="ocap" style="grid-area:1/1;max-width:560px;opacity:0;transition:opacity .8s,transform .8s"><p class="rom" style="margin:0 0 10px;color:#B4593A;font-size:13px">III</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.15">Et il resta un nom</p><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#7A6B62">Touchez, glissez : chaque grain répond.</p></div>
-<div aria-hidden="true" style="margin-top:22px;width:min(220px,50vw);height:1px;background:rgba(42,33,29,.12);overflow:hidden;grid-area:2/1"><div class="obar" style="height:100%;background:#B4593A;transform:scaleX(0);transform-origin:left"></div></div>
-</div>
+<p class="cap" style="position:absolute;top:clamp(28px,5vh,48px);left:0;right:0;margin:0;text-align:center;color:#9E4A2F">Ouverture · Odyssée</p>
+<div class="ocw" style="position:absolute;left:0;right:0;top:50%;height:0;display:grid;justify-items:center;align-items:center;text-align:center;padding:0 24px;pointer-events:none">
+<div class="ocap" style="grid-area:1/1;max-width:600px;text-shadow:0 0 18px #FFFFFF,0 0 6px #FFFFFF,0 0 2px #FFFFFF;transition:opacity .8s,transform .8s"><p class="rom" style="margin:0 0 10px;color:#B4593A;font-size:13px">I</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.15">Au commencement, une poussière d'étoiles</p><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#7A6B62">Tout ce qui fera le vin flotte déjà là, épars, en attendant qu'on lui donne une forme.</p></div>
+<div class="ocap" style="grid-area:1/1;max-width:600px;text-shadow:0 0 18px #FFFFFF,0 0 6px #FFFFFF,0 0 2px #FFFFFF;opacity:0;transition:opacity .8s,transform .8s"><p class="rom" style="margin:0 0 10px;color:#B4593A;font-size:13px">II</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.15">Puis les molécules se souviennent</p><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#7A6B62">Elles dessinent le gardien du domaine, ce visage antique couronné de vigne, et trois orbites qui veillent sur lui.</p></div>
+<div class="ocap" style="grid-area:1/1;max-width:600px;text-shadow:0 0 18px #FFFFFF,0 0 6px #FFFFFF,0 0 2px #FFFFFF;opacity:0;transition:opacity .8s,transform .8s"><p class="rom" style="margin:0 0 10px;color:#B4593A;font-size:13px">III</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.15">Et il resta un nom</p><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#7A6B62">Touchez, glissez : chaque grain répond.</p></div>
+</div><div aria-hidden="true" style="position:absolute;left:50%;bottom:clamp(24px,4vh,40px);transform:translateX(-50%);width:min(220px,50vw);height:1px;background:rgba(42,33,29,.12);overflow:hidden"><div class="obar" style="height:100%;background:#B4593A;transform:scaleX(0);transform-origin:left"></div></div>
 </section>
 
 <!-- MARQUEE -->
@@ -257,7 +352,7 @@ p,li,h1,h2,h3{overflow-wrap:break-word;word-break:normal}
 <div style="max-width:900px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center">
 <img class="rv" src="assets/be685fc8747badb4ec3d11d2f57f6965.png" alt="" aria-hidden="true" style="width:100px">
 <p class="cap rv" style="margin:0;color:#9E4A2F">I · Château Favori</p>
-<h2 class="rv" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,4.2vw,58px);line-height:1.15">Le nom « Favori » figure déjà sur les cartes de l'époque napoléonienne. Nous en écrivons aujourd'hui le chapitre le plus responsable.</h2>
+<h2 class="rv" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,4.2vw,58px);line-height:1.42;letter-spacing:.01em;word-spacing:.06em">Le nom « Favori » figure déjà sur les cartes de l'époque napoléonienne. Nous en écrivons aujourd'hui le chapitre le plus responsable.</h2>
 </div>
 <div style="width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
 <a href="Domaine.dc.html" class="zm rv" style="display:block;aspect-ratio:3/4"><img src="assets/945cdb80e6c8503561a7d63021e77685.jpg" alt="Thierry et Sarah au domaine" style="width:100%;height:100%;object-fit:cover;display:block"><div style="position:absolute;inset:auto 0 0 0;padding:28px;background:linear-gradient(0deg,rgba(27,22,20,.8),rgba(27,22,20,0));color:#F6EEE4"><p class="cap" style="margin:0 0 8px;color:#EBCFC3">I · Le domaine</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:32px">Thierry, Sarah et toute l'équipe</p></div></a>
@@ -283,24 +378,25 @@ p,li,h1,h2,h3{overflow-wrap:break-word;word-break:normal}
 </section>
 
 <!-- COLLECTION (bouteilles qui apparaissent) -->
-<section style="background:#EBCFC3;color:#2A211D;padding:clamp(96px,10vw,150px) clamp(20px,4vw,56px);overflow:hidden">
+<section data-sw style="background:linear-gradient(180deg,#F4D9C3 0%,#EDBF9F 100%);color:#2A211D;padding:clamp(96px,10vw,150px) clamp(20px,4vw,56px);overflow:hidden">
 <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
 <div class="rv" style="display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center"><p class="cap" style="margin:0;color:#7E3A24">III · La collection</p><h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,5vw,72px);line-height:1.02">Quatre façons de goûter la Provence</h2></div>
-<div class="mx" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;align-items:end">
-<a href="Vins.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center"><img class="gb" src="assets/6c80b31c02b7640cceda3a5b95f69397.webp" alt="Château Favori rosé, bouteille 75 cl" style="width:auto;height:420px;max-width:100%;object-fit:contain"><p class="cap" style="margin:0;color:#7E3A24">AOP Coteaux Varois</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:30px">Château Favori</p></a>
-<a href="Vins.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center"><img class="gb" src="assets/139d995b2deee774b412dfcdbd181fd1.webp" alt="Favori Méditerranée rosé, bouteille 75 cl" style="width:auto;height:420px;max-width:100%;object-fit:contain"><p class="cap" style="margin:0;color:#7E3A24">IGP Méditerranée</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:30px">Méditerranée</p></a>
-<a href="Vins.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center"><img class="gb" src="assets/6bf15172eb55e4abd29f056fb761f56a.webp" alt="La Favorite, duo de bouteilles" style="width:auto;height:420px;max-width:100%;object-fit:contain"><p class="cap" style="margin:0;color:#7E3A24">Peu de sulfites</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:30px">La Favorite</p></a>
-<a href="Vins.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center"><img class="gb" src="assets/74aab02fcde419cf006694de2d0e6ba0.webp" alt="Canette L'Aventure rosé 187 ml" style="width:auto;height:210px;max-width:100%;object-fit:contain;margin-top:210px"><p class="cap" style="margin:0;color:#7E3A24">Rosé bio · canette</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:30px">L'Aventure</p></a>
-</div>
-<a class="btn dk rv" href="Vins.dc.html" style="align-self:center">Toute la collection</a>
+<div style="position:relative;margin:0 calc(-1 * clamp(20px,4vw,56px))"><div class="colx dscroll" style="display:flex;gap:clamp(20px,3vw,48px);align-items:flex-end;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 calc(50% - clamp(130px,15vw,190px));scrollbar-width:none">
+<a href="Vins.dc.html" draggable="false" style="flex:0 0 clamp(260px,30vw,380px);scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center"><img class="gb" src="assets/6c80b31c02b7640cceda3a5b95f69397.webp" alt="Château Favori rosé, bouteille 75 cl" style="width:auto;height:420px;max-width:100%;object-fit:contain"><p class="cap" style="margin:0;color:#7E3A24">AOP Coteaux Varois</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:30px">Château Favori</p></a>
+<a href="Vins.dc.html" draggable="false" style="flex:0 0 clamp(260px,30vw,380px);scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center"><img class="gb" src="assets/139d995b2deee774b412dfcdbd181fd1.webp" alt="Favori Méditerranée rosé, bouteille 75 cl" style="width:auto;height:420px;max-width:100%;object-fit:contain"><p class="cap" style="margin:0;color:#7E3A24">IGP Méditerranée</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:30px">Méditerranée</p></a>
+<a href="Vins.dc.html" draggable="false" style="flex:0 0 clamp(260px,30vw,380px);scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center"><img class="gb" src="assets/6bf15172eb55e4abd29f056fb761f56a.webp" alt="La Favorite, duo de bouteilles" style="width:auto;height:420px;max-width:100%;object-fit:contain"><p class="cap" style="margin:0;color:#7E3A24">Peu de sulfites</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:30px">La Favorite</p></a>
+<a href="Vins.dc.html" draggable="false" style="flex:0 0 clamp(260px,30vw,380px);scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center"><img class="gb" src="assets/74aab02fcde419cf006694de2d0e6ba0.webp" alt="Canette L'Aventure rosé 187 ml" style="width:auto;height:210px;max-width:100%;object-fit:contain;margin-top:210px"><p class="cap" style="margin:0;color:#7E3A24">Rosé bio · canette</p><p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:30px">L'Aventure</p></a>
+</div><button type="button" class="sarr l dk2" data-prev onClick="{{colPrev}}" aria-label="Cuvée précédente">‹</button><button type="button" class="sarr r dk2" data-next onClick="{{colNext}}" aria-label="Cuvée suivante">›</button></div>
+<p class="sgl" aria-hidden="true" style="margin:-24px 0 0;justify-content:center;color:#7E3A24"><i>←</i>Glissez pour découvrir la collection<i class="r">→</i></p>
+<a class="btn dk rv" href="Vins.dc.html" style="align-self:center;font-size:16px;min-height:64px;padding:0 56px;letter-spacing:.3em">Toute la collection</a>
 </div>
 </section>
 
 <!-- DOMAINE (chiffres) -->
-<section style="background:#F6EEE4;color:#2A211D;padding:clamp(96px,10vw,160px) clamp(20px,4vw,56px)">
-<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,80px);align-items:center">
-<div class="zm wd" style="flex:1 1 520px;aspect-ratio:3/2"><img class="sc" src="assets/a82f81ec89ce6155aacfef09c3d49f7f.jpg" alt="Vignes du domaine face aux collines du Var" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:40px">
+<section style="position:relative;overflow:hidden;background:#2A211D;color:#2A211D;padding:clamp(120px,14vw,220px) clamp(20px,4vw,56px)">
+<img class="sc" src="assets/a82f81ec89ce6155aacfef09c3d49f7f.jpg" alt="Vignes du domaine face aux collines du Var" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+<div style="position:relative;max-width:1280px;margin:0 auto;display:flex;justify-content:flex-end">
+<div style="flex:0 1 560px;background:#F6EEE4;padding:clamp(32px,4vw,56px);display:flex;flex-direction:column;gap:40px">
 <div class="rv" style="display:flex;flex-direction:column;gap:18px;"><p class="cap" style="margin:0;color:#9E4A2F">IV · Le vignoble</p><h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,3.6vw,50px);line-height:1.02">Un amphithéâtre naturel,<br class="cb"> autonome en eau et en énergie</h2></div>
 <div class="rv" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px">
 <div><p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:60px;line-height:1"><span class="gn" data-n="45">45</span></p><p class="cap" style="margin:8px 0 0;color:#5E5049">hectares de vignes</p></div>
@@ -312,14 +408,38 @@ p,li,h1,h2,h3{overflow-wrap:break-word;word-break:normal}
 </div></div>
 </section>
 
+<!-- GARDIEN DE LA VIGNE (relief éclairé) -->
+<section class="gdn" aria-label="Le gardien de la vigne" style="position:relative;overflow:hidden;background:radial-gradient(ellipse at 62% 50%,#FFFFFF 0%,#FFFFFF 42%,#F6EEE4 100%);color:#2A211D;padding:clamp(88px,10vw,160px) clamp(20px,4vw,56px)">
+<style>.gdn .gwrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,88px);align-items:center}
+.gdn .gfig{position:relative;width:min(100%,560px,calc(80vh * .656));aspect-ratio:2238/3411;margin:0 auto;touch-action:pan-y;cursor:crosshair}
+.gdn .gfig img,.gdn .gfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gdn .gfig img{object-fit:contain;transition:opacity .6s}
+.gdn .gfig.glok img{opacity:0}
+.gdn .gmet{display:flex;gap:10px}
+.gdn .gmet button{font:inherit;font-size:11px;letter-spacing:.28em;text-transform:uppercase;padding:12px 22px;min-height:44px;border-radius:999px;border:1px solid #B4593A;background:#FFFFFF;color:#7E3A24;cursor:pointer;transition:background .4s,color .4s}
+.gdn .gmet button[aria-pressed="true"]{background:#9E4A2F;color:#F6EEE4;border-color:#9E4A2F}
+@media (max-width:860px){.gdn .gwrap{grid-template-columns:1fr}.gdn .gfig{width:min(88vw,440px);order:-1}}</style>
+<div class="gwrap">
+<div style="display:flex;flex-direction:column;gap:26px">
+<p class="cap rv" style="margin:0;color:#9E4A2F">V · Genius loci</p>
+<h2 class="rv" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,66px);line-height:1.08">Le gardien de la vigne</h2>
+<p class="rv" style="margin:0;font-size:17px;line-height:1.85;color:#5E5049">Un visage antique né du vignoble : des sarments pour chevelure, des feuilles pour peau, des grappes pour couronne. Il veille sur le domaine depuis que les Romains y ont planté les premiers ceps.</p>
+<p class="rv" style="margin:0;font-size:15px;line-height:1.8;color:#7A6B62">Approchez la lumière : passez la souris ou le doigt sur le relief. En descendant, l'étain se réchauffe en bronze.</p>
+<div class="gmet rv" role="group" aria-label="Matière du relief"><button type="button" data-metal="etain" aria-pressed="true">Étain</button><button type="button" data-metal="bronze" aria-pressed="false">Bronze</button></div>
+<p class="rv rom" style="margin:6px 0 0;font-size:clamp(18px,1.8vw,24px);color:#B4593A">CVSTOS VINEAE</p>
+</div>
+<div class="gfig"><img src="assets/30987b558c72cbe4caa0071feae7c9fb.webp" alt="Le gardien de la vigne : un visage sculpté fait de sarments, de feuilles et de grappes"><canvas class="gard" data-src="assets/30987b558c72cbe4caa0071feae7c9fb.webp" aria-hidden="true"></canvas></div>
+</div>
+</section>
+
 <!-- UNE ANNÉE (horizontal épinglé) -->
 <section class="lab" aria-label="Le laboratoire du vigneron : de la lumière au rosé" style="position:relative;height:100vh;min-height:640px;max-height:1100px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#FFFFFF 0%,#FFFFFF 50%,#F5EFE8 100%);color:#2A211D">
 <canvas aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
 <div class="labui">
 <div class="labhd"><p class="cap" style="margin:0;color:#B4593A">Genesis · le laboratoire du vigneron</p><h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,3.4vw,50px);line-height:1.05">De la lumière au rosé</h2></div>
 <div class="labro" aria-label="Relevés du laboratoire"><div class="lro"><span>Sucre</span><b><i data-ro="brix">0</i> °Bx</b></div><div class="lro"><span>pH</span><b><i data-ro="ph">0</i></b></div><div class="lro"><span>Température</span><b><i data-ro="t">0</i> °C</b></div><div class="lro"><span>Alcool</span><b><i data-ro="alc">0</i> % vol.</b></div><div class="lro"><span>CO₂ dégagé</span><b><i data-ro="co2">0</i> g/L</b></div><p style="margin:6px 0 0;font-size:10px;color:#8A7B72">[valeurs indicatives]</p></div>
-<div class="labcap"><div style="position:relative;min-height:clamp(200px,20vw,250px)"><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">I · Mars à juin</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">La lumière</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Dans la feuille, la lumière casse l'eau et le gaz carbonique pour en faire du sucre. Tout commence par une équation de soleil : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.</p></div><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">II · Juillet, août</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">Le sucre</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Le glucose descend vers les baies. À la véraison, le raisin rougit et le sucre monte, degré après degré, jusqu'à la bonne maturité.</p></div><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">III · Septembre</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">Le pressurage</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Vendange de nuit, au frais. Pressurage direct : le jus ne frôle la peau que quelques heures, juste assez pour prendre sa couleur pâle.</p></div><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">IV · Octobre</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">La fermentation</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Les levures dévorent le sucre et rendent de l'alcool et du gaz. La cuve respire à 16 °C, sous contrôle, jour et nuit.</p></div><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">V · L'hiver</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">Les arômes</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Esters et thiols s'éveillent : pamplemousse, pêche blanche, une pointe de bonbon. Le vin repose sur ses lies fines.</p></div><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">VI · Le printemps</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">Le rosé</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Il est prêt. Un verre pâle, 12,5 % vol., et toute une année de chimie qui tient dans une gorgée.</p></div></div></div>
-<div class="labft"><div class="lsteps"><span class="lstep"><b>I</b>Lumière</span><span class="lstep"><b>II</b>Sucre</span><span class="lstep"><b>III</b>Pressurage</span><span class="lstep"><b>IV</b>Fermentation</span><span class="lstep"><b>V</b>Arômes</span><span class="lstep"><b>VI</b>Rosé</span></div><div aria-hidden="true" style="height:1px;background:rgba(42,33,29,.12);margin-top:12px"><div class="gbar" style="height:1px;background:#B4593A;transform-origin:left center;transform:scaleX(0)"></div></div></div>
+<div class="labcap"><div style="position:relative;min-height:clamp(200px,20vw,250px)"><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">I · Mars à juin</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">La lumière</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Dans la feuille, la lumière casse l'eau et le gaz carbonique pour en faire du sucre. Tout commence par une équation de soleil : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.</p></div><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">II · Juillet, août</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">Le sucre</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Le glucose descend vers les baies. À la véraison, le raisin rougit et le sucre monte, degré après degré, jusqu'à la bonne maturité.</p></div><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">III · Septembre</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">Le pressurage</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Vendange de nuit, au frais. Pressurage direct : le jus ne frôle la peau que quelques heures, juste assez pour prendre sa couleur pâle.</p></div><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">IV · Octobre</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">La fermentation</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Les levures dévorent le sucre et rendent de l'alcool et du gaz. La cuve respire à 16 °C, sous contrôle, jour et nuit.</p></div><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">V · L'hiver</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">L'élevage</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Le vin se pose et s'affine sur ses lies fines. Esters et thiols s'éveillent : pamplemousse, pêche blanche, une pointe de bonbon.</p></div><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">VI · Le printemps</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">La bouteille</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Le rosé est mis en bouteille, la robe pâle derrière le verre. Il attend son heure.</p></div><div class="gcap" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .6s,transform .6s"><p class="cap" style="margin:0;color:#B4593A">VII · L'été</p><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">Le rosé</h3><p style="margin:0;font-size:16px;line-height:1.75;color:#5E5049">Il est prêt. Château Favori 2025 titre 13,5 % vol., Favori Méditerranée 12,5 % vol. Toute une année de chimie tient dans une gorgée.</p></div></div></div></div>
+<div class="labft"><div class="lsteps"><span class="lstep"><b>I</b>Lumière</span><span class="lstep"><b>II</b>Sucre</span><span class="lstep"><b>III</b>Pressurage</span><span class="lstep"><b>IV</b>Fermentation</span><span class="lstep"><b>V</b>Élevage</span><span class="lstep"><b>VI</b>Bouteille</span><span class="lstep"><b>VII</b>Verre</span></div><div aria-hidden="true" style="height:1px;background:rgba(42,33,29,.12);margin-top:12px"><div class="gbar" style="height:1px;background:#B4593A;transform-origin:left center;transform:scaleX(0)"></div></div></div>
 </div></section>
 <section class="ghs" style="background:#1B1614;color:#F6EEE4;padding:clamp(80px,8vw,120px) 0;min-height:600px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:48px">
 <div style="padding:0 clamp(20px,4vw,56px);max-width:1280px;width:100%;margin:0 auto;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px"><div class="rv" style="display:flex;flex-direction:column;gap:18px;"><p class="cap" style="margin:0;color:#D4A27F">V · Au rythme des vignes</p><h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,5vw,72px);line-height:1.02">Une année à Favori</h2></div><p class="rv" style="margin:0;max-width:380px;font-size:16px;line-height:1.8;color:#BDB2A8">De la taille d'hiver aux vendanges, le travail du domaine raconté saison après saison, comme sur notre Instagram.</p></div>
@@ -395,7 +515,7 @@ p,li,h1,h2,h3{overflow-wrap:break-word;word-break:normal}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":11800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":13250}}'>
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { gate: false, entered: false, music: false, playing: false }; this.rootRef = (el) => { this.el = el; }; }
 
@@ -406,8 +526,20 @@ class Component extends DCLogic {
       }
     root.querySelectorAll('.flip').forEach((f) => f.addEventListener('click', () => { if (window.matchMedia('(hover: none)').matches) f.classList.toggle('on'); }));
     root.querySelectorAll('[data-sw]').forEach((el) => { let x0 = null, y0 = 0;
-      el.addEventListener('touchstart', (e) => { const t = e.touches[0]; if (t.target && t.target.closest && t.target.closest('.mx,.mxs,.snap,[role=group]')) { x0 = null; return; } x0 = t.clientX; y0 = t.clientY; }, { passive: true });
-      el.addEventListener('touchend', (e) => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) { const b = el.querySelector(dx < 0 ? '[data-next]' : '[data-prev]'); if (b) b.click(); } }, { passive: true }); });
+      el.addEventListener('touchstart', (e) => { const t = e.touches[0]; if (t.target && t.target.closest && t.target.closest('.mx,.mxs,.snap,.dscroll,[role=group]')) { x0 = null; return; } x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+      el.addEventListener('touchend', (e) => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) { const b = el.querySelector(dx < 0 ? '[data-next]' : '[data-prev]'); if (b) b.click(); } }, { passive: true });
+      /* souris : glisser-déposer gauche / droite comme au doigt */
+      let mx0 = null, my0 = 0; el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button,a,input,select,textarea,.mxs,[role=group]')) { mx0 = null; return; } mx0 = e.clientX; my0 = e.clientY; });
+      el.addEventListener('pointerup', (e) => { if (mx0 === null) return; const dx = e.clientX - mx0, dy = e.clientY - my0; mx0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) { window.__swT = Date.now(); const b = el.querySelector(dx < 0 ? '[data-next]' : '[data-prev]'); if (b) b.click(); } });
+      /* effet de glissement du contenu quand on change */
+      el.addEventListener('click', (e) => { const b = e.target.closest('[data-next],[data-prev]'); if (!b || !window.gsap) return; const d = b.hasAttribute('data-next') ? 1 : -1; requestAnimationFrame(() => { const v = el.querySelectorAll('.swv'); if (v.length) window.gsap.fromTo(v, { x: d * 90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.05, overwrite: true }); }); }); });
+    /* rangées défilantes : glisser à la souris, sans ouvrir le lien après un glissé */
+    root.querySelectorAll('.dscroll').forEach((el) => { let x0 = null, s0 = 0, mv = 0;
+      el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; x0 = e.clientX; s0 = el.scrollLeft; mv = 0; el.style.scrollBehavior = 'auto'; el.style.scrollSnapType = 'none'; });
+      window.addEventListener('pointermove', (e) => { if (x0 === null) return; const d = e.clientX - x0; mv = Math.max(mv, Math.abs(d)); el.scrollLeft = s0 - d; });
+      window.addEventListener('pointerup', () => { if (x0 === null) return; x0 = null; el.style.scrollBehavior = ''; el.style.scrollSnapType = ''; });
+      el.addEventListener('click', (e) => { if (mv > 6) { e.preventDefault(); e.stopPropagation(); mv = 0; } }, true);
+      el.addEventListener('dragstart', (e) => e.preventDefault()); });
     const m = root.querySelector('.mnav'); if (m) { const p = m.querySelector('.mpanel'); let y0 = null;
       p.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; }, { passive: true });
       p.addEventListener('touchmove', (e) => { if (y0 === null) return; const d = e.touches[0].clientY - y0; if (d > 0 && p.scrollTop <= 0) { p.style.transform = 'translateY(' + d * 0.6 + 'px)'; p.style.opacity = String(1 - Math.min(0.6, d / 400)); } }, { passive: true });
@@ -438,6 +570,7 @@ class Component extends DCLogic {
       const loop = () => { fx.raf = 0; let busy = false;
         fx.mols.forEach((m) => { if (!m.ok) return; const pa = m.a, pd = m.d; m.a += (m.ta - m.a) * 0.12; m.d += (m.td - m.d) * 0.12; if (Math.abs(m.ta - m.a) > 0.002 || Math.abs(m.td - m.d) > 0.002) busy = true; if (busy || pa !== m.a || pd !== m.d || !m.drawn) drawMol(m); });
         fx.auras.forEach((a) => { if (a.on) { drawAura(a); busy = true; } });
+        (fx.gards || []).forEach((G) => { if (G.on && G.ok) { G.draw(); busy = true; } });
         if (busy) fx.raf = requestAnimationFrame(loop); };
       const kick = () => { if (!fx.raf) fx.raf = requestAnimationFrame(loop); };
       const sample = (img, w, h, stepMin, maxPts) => { const oc = document.createElement('canvas'); oc.width = w; oc.height = h; const ox = oc.getContext('2d'); ox.drawImage(img, 0, 0, w, h); const d = ox.getImageData(0, 0, w, h).data; const st = Math.max(stepMin, Math.round(Math.sqrt(w * h / maxPts))); const out = [];
@@ -457,27 +590,70 @@ class Component extends DCLogic {
         for (let i = 0; i < P.length - 1; i += 3) { const a = pos[i], b = pos[i + 1], dx = a[0] - b[0], dy = a[1] - b[1]; if (dx * dx + dy * dy < 900) { cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); } } cx.stroke();
         for (let i = 0; i < P.length; i++) { const p = P[i], q = pos[i], s = (m.st * 0.42) * (0.7 + 0.3 * q[2]) * p.z; cx.globalAlpha = 0.25 + 0.75 * Math.min(1, t * 1.6); cx.fillStyle = p.c; cx.beginPath(); cx.arc(q[0], q[1], Math.max(0.6, s), 0, 6.283); cx.fill(); }
         cx.globalAlpha = 1; if (m.d > 0.001 || m.a < 0.999) kick(); };
-      q('.gb').forEach((el) => g.fromTo(el, { y: 90, clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.3, filter: 'blur(10px) brightness(1.25)' }, { y: 0, clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, filter: 'blur(0px) brightness(1)', ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 45%', scrub: 1.2 } }));
+      q('.gb').forEach((el) => g.fromTo(el, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none none' } }));
       /* Aura de l'emblème */
       q('canvas.aura').forEach((cv) => { const a = { cv: cv, on: false, t0: performance.now(), mx: -999, my: -999, f: 0, tf: 0, pts: [], sph: [] }; fx.auras.push(a);
         const size = () => { const r = cv.getBoundingClientRect(); a.W = r.width; a.H = r.height; cv.width = a.W * dpr; cv.height = a.H * dpr; };
-        const im = new Image(); im.onload = () => { size(); const S = Math.min(a.W, a.H) * 0.5, sc = S / Math.max(im.width, im.height); const w = Math.round(im.width * sc), h = Math.round(im.height * sc); let s; try { s = sample(im, w, h, 2, 2600); } catch (e) { return; }
-          const ox = (a.W - w) / 2, oy = (a.H - h) / 2; a.st = s.st; a.pts = s.pts.map((p) => ({ x: p.x + ox, y: p.y + oy, c: p.c, ph: Math.random() * 6.283, sx: a.W / 2 + (Math.random() - 0.5) * a.W, sy: a.H / 2 + (Math.random() - 0.5) * a.H, dl: Math.random() * 0.4 }));
+        const im = new Image(); const build = () => { if (!im.complete || !im.naturalWidth) return; size(); if (a.W < 20 || a.H < 20) return; const S = Math.min(a.W, a.H) * 0.56, sc = S / Math.max(im.width, im.height); const w = Math.round(im.width * sc), h = Math.round(im.height * sc); let s; try { s = sample(im, w, h, 2, 7000); } catch (e) { return; } a.im = im; a.iw = w; a.ih = h;
+          const ox = (a.W - w) / 2, oy = (a.H - h) / 2; a.ox = ox; a.oy = oy; a.st = s.st; a.pts = s.pts.map((p) => { const th = Math.random() * 6.283, rr = Math.min(a.W, a.H) * (0.35 + Math.random() * 0.4); return { x: p.x + ox, y: p.y + oy, c: p.c, ph: Math.random() * 6.283, sx: a.W / 2 + Math.cos(th) * rr, sy: a.H / 2 + Math.sin(th) * rr, sp: (Math.random() < 0.5 ? -1 : 1) * (2.5 + Math.random() * 2.5), dl: Math.random() * 0.4 }; });
           a.sph = Array.from({ length: 900 }, () => ({ th: Math.random() * 6.283, ph: Math.acos(2 * Math.random() - 1), r: 0.9 + Math.random() * 0.22, b: Math.random() })); kick(); };
-        im.src = cv.getAttribute('data-src');
+        im.onload = build; im.src = cv.getAttribute('data-src');
         cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); a.mx = e.clientX - r.left; a.my = e.clientY - r.top; });
         cv.addEventListener('pointerleave', () => { a.mx = -999; a.my = -999; });
-        ST.create({ trigger: cv, start: 'top bottom', end: 'bottom top', onToggle: (s) => { a.on = s.isActive; kick(); } });
-        ST.create({ trigger: cv, start: 'top 85%', end: 'center 55%', onUpdate: (s) => { a.tf = s.progress; }, onRefresh: (s) => { a.tf = s.progress; } }); });
+        ST.create({ trigger: cv, start: 'top bottom', end: 'bottom top', onToggle: (s) => { a.on = s.isActive; if (!a.pts.length) build(); kick(); } });
+        ST.create({ trigger: cv, start: 'top 85%', end: 'center 55%', onUpdate: (s) => { a.tf = s.progress; a.on = true; if (!a.pts.length) build(); kick(); }, onRefresh: (s) => { a.tf = s.progress; } });
+        if (window.IntersectionObserver) { const io = new IntersectionObserver((es) => { es.forEach((e) => { a.on = e.isIntersecting; if (a.on) { if (!a.pts.length) build(); kick(); } }); }); io.observe(cv); fx.nodes.push({ remove: () => io.disconnect() }); } });
       const drawAura = (a) => { const cx = a.cv.getContext('2d'), t = (performance.now() - a.t0) / 1000, W = a.W, H = a.H, c0 = W / 2, c1 = H / 2, R = Math.min(W, H) * 0.42; a.f += (a.tf - a.f) * 0.08;
         cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
         const gr = cx.createRadialGradient(c0, c1, 0, c0, c1, R * 1.25); gr.addColorStop(0, 'rgba(235,207,195,' + (0.16 * a.f).toFixed(3) + ')'); gr.addColorStop(0.6, 'rgba(212,162,127,' + (0.06 * a.f).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(27,22,20,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
         const ry = t * 0.18, rx = 0.35 + Math.sin(t * 0.2) * 0.12, cy = Math.cos(ry), sy = Math.sin(ry), cxr = Math.cos(rx), sxr = Math.sin(rx), br = 1 + Math.sin(t * 0.9) * 0.025;
         for (let i = 0; i < a.sph.length; i++) { const p = a.sph[i], rr = R * p.r * br; let X = rr * Math.sin(p.ph) * Math.cos(p.th), Y = rr * Math.cos(p.ph), Z = rr * Math.sin(p.ph) * Math.sin(p.th); const x1 = X * cy + Z * sy, z1 = -X * sy + Z * cy, y1 = Y * cxr - z1 * sxr, z2 = Y * sxr + z1 * cxr; const d = (z2 / R + 1) / 2; if (d < 0.08) continue;
           cx.globalAlpha = (0.12 + 0.75 * d) * a.f * (0.6 + 0.4 * Math.sin(t * 2 + p.b * 9)); cx.fillStyle = p.b > 0.85 ? '#FFF6EC' : (p.b > 0.5 ? '#EBCFC3' : '#D4A27F'); cx.beginPath(); cx.arc(c0 + x1 * (0.8 + 0.4 * d), c1 + y1 * (0.8 + 0.4 * d), 0.5 + 1.6 * d, 0, 6.283); cx.fill(); }
-        for (let i = 0; i < a.pts.length; i++) { const p = a.pts[i], k = ez(cl((a.f - p.dl) / 0.6)); let x = p.sx + (p.x - p.sx) * k + Math.sin(t * 1.4 + p.ph) * 0.8, y = p.sy + (p.y - p.sy) * k + Math.cos(t * 1.2 + p.ph) * 0.8; const dx = x - a.mx, dy = y - a.my, dd = dx * dx + dy * dy; if (dd < 4900) { const f = (1 - Math.sqrt(dd) / 70) * 18; x += dx / Math.sqrt(dd + 1) * f; y += dy / Math.sqrt(dd + 1) * f; }
-          cx.globalAlpha = 0.35 + 0.65 * k; cx.fillStyle = p.c; cx.fillRect(x - a.st * 0.42, y - a.st * 0.42, a.st * 0.84, a.st * 0.84); }
+        /* image nette sous les grains, une fois l'emblème formé */
+        const net = cl((a.f - 0.85) / 0.15); if (a.im && net > 0) { cx.globalAlpha = net * 0.92; cx.drawImage(a.im, a.ox, a.oy, a.iw, a.ih); }
+        /* tourbillon : les grains arrivent en spirale, puis une onde tournante les fait virevolter */
+        const wa = t * 0.9;
+        for (let i = 0; i < a.pts.length; i++) { const p = a.pts[i], k = ez(cl((a.f - p.dl) / 0.6)); const ang = (1 - k) * p.sp, ca2 = Math.cos(ang), sa2 = Math.sin(ang); let bx = p.sx + (p.x - p.sx) * k - c0, by = p.sy + (p.y - p.sy) * k - c1; let x = c0 + bx * ca2 - by * sa2, y = c1 + bx * sa2 + by * ca2;
+          const pa = Math.atan2(p.y - c1, p.x - c0), dr = Math.hypot(p.x - c0, p.y - c1), wv = Math.pow(Math.max(0, Math.cos(pa - wa - dr * 0.012)), 14) * k; x += -Math.sin(pa) * wv * 16 + Math.sin(t * 1.4 + p.ph) * 0.6; y += Math.cos(pa) * wv * 16 + Math.cos(t * 1.2 + p.ph) * 0.6; const dx = x - a.mx, dy = y - a.my, dd = dx * dx + dy * dy; if (dd < 4900) { const f = (1 - Math.sqrt(dd) / 70) * 18; x += dx / Math.sqrt(dd + 1) * f; y += dy / Math.sqrt(dd + 1) * f; }
+          cx.globalAlpha = (0.35 + 0.65 * k) * (1 - net * 0.55); cx.fillStyle = p.c; const zs = a.st * (0.36 + 0.2 * (1 - k)); cx.fillRect(x - zs, y - zs, zs * 2, zs * 2); }
         cx.globalAlpha = 1; };
+      /* Gardien de la vigne : relief éclairé en direct (WebGL) */
+      q('canvas.gard').forEach((cv) => { const fig = cv.parentNode, img = fig.querySelector('img'); let gl; try { gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: true }); } catch (e) { gl = null; } if (!gl) return;
+        const vs = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+        const fs = 'precision mediump float;uniform sampler2D T;uniform vec2 px;uniform vec3 L;uniform float warm,rev,glow;varying vec2 v;'
+          + 'float h(vec2 u){vec4 c=texture2D(T,u);return dot(c.rgb,vec3(.333))*c.a;}'
+          + 'float nz(vec2 u){return fract(sin(dot(u,vec2(12.9898,78.233)))*43758.5453);}'
+          + 'void main(){vec4 c=texture2D(T,v);if(c.a<.004){gl_FragColor=vec4(0.);return;}'
+          + 'float hx=h(v+vec2(px.x,0.))-h(v-vec2(px.x,0.)),hy=h(v+vec2(0.,px.y))-h(v-vec2(0.,px.y));'
+          + 'vec3 n=normalize(vec3(-hx*4.,-hy*4.,1.));vec3 q=vec3(v*2.-1.,0.);vec3 ld=normalize(L-q);'
+          + 'float lum=dot(c.rgb,vec3(.333));float df=max(dot(n,ld),0.);vec3 hv=normalize(ld+vec3(0.,0.,1.));float sp=pow(max(dot(n,hv),0.),36.)*(.35+lum);'
+          + 'vec3 br=mix(vec3(.11,.065,.045),vec3(.56,.34,.22),smoothstep(0.,.5,lum));br=mix(br,vec3(.95,.80,.66),smoothstep(.5,1.,lum));'
+          + 'vec3 base=mix(c.rgb,br,warm);float fall=1./(1.+dot(L.xy-q.xy,L.xy-q.xy)*.55);'
+          + 'vec3 col=base*(.5+.75*df*(.55+.45*fall))+sp*fall*mix(vec3(1.),vec3(1.,.84,.66),warm)*glow;'
+          + 'float d=length((v-vec2(.5,.48))*vec2(1.,1.4))+nz(floor(v*180.))*.06;float m=smoothstep(d-.06,d,rev*1.05);'
+          + 'gl_FragColor=vec4(col*c.a*m,c.a*m);}';
+        const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+        const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
+        const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+        const U = {}; ['T', 'px', 'L', 'warm', 'rev', 'glow'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
+        const G = { on: false, ok: false, lx: 0.55, ly: -0.6, tx: 0.55, ty: -0.6, mx: null, warm: 0, tw: 0, rev: 0, trev: 0, glow: 0.9, pin: null, rx: 0, ry: 0 };
+        const im = new Image(); im.onload = () => { const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); G.tex = tx; G.iw = im.width; G.ih = im.height; G.ok = true; fig.classList.add('glok'); try { G.draw(); } catch (e) {} kick(); };
+        im.src = cv.getAttribute('data-src');
+        const size = () => { const r = cv.getBoundingClientRect(); const w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } };
+        G.draw = () => { if (!G.ok) return; size(); const t = performance.now() / 1000;
+          if (G.mx === null) { G.tx = Math.cos(t * 0.45) * 0.75; G.ty = -0.35 + Math.sin(t * 0.6) * 0.45; } else { G.tx = G.mx; G.ty = G.my; }
+          G.lx += (G.tx - G.lx) * 0.09; G.ly += (G.ty - G.ly) * 0.09; G.warm += ((G.pin === null ? G.tw : G.pin) - G.warm) * 0.06; G.rev += (G.trev - G.rev) * 0.07;
+          G.rx += (((G.mx === null ? 0 : G.my) * -5) - G.rx) * 0.08; G.ry += (((G.mx === null ? 0 : G.mx) * 7) - G.ry) * 0.08; cv.style.transform = 'perspective(1400px) rotateX(' + G.rx.toFixed(2) + 'deg) rotateY(' + G.ry.toFixed(2) + 'deg)';
+          gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1i(U.T, 0); gl.uniform2f(U.px, 1.6 / G.iw, 1.6 / G.ih); gl.uniform3f(U.L, G.lx, G.ly, 0.85); gl.uniform1f(U.warm, G.warm); gl.uniform1f(U.rev, G.rev); gl.uniform1f(U.glow, G.glow); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+        fx.gards = fx.gards || []; fx.gards.push(G);
+        const mv = (e) => { const r = cv.getBoundingClientRect(); G.mx = Math.max(-1.3, Math.min(1.3, ((e.clientX - r.left) / r.width) * 2 - 1)); G.my = Math.max(-1.3, Math.min(1.3, ((e.clientY - r.top) / r.height) * 2 - 1)); kick(); };
+        fig.addEventListener('pointermove', mv); fig.addEventListener('pointerdown', mv); fig.addEventListener('pointerleave', () => { G.mx = null; }); fig.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') setTimeout(() => { G.mx = null; }, 1600); });
+        const sec = cv.closest('section') || fig;
+        sec.querySelectorAll('[data-metal]').forEach((b) => b.addEventListener('click', () => { const w = b.getAttribute('data-metal') === 'bronze' ? 1 : 0; G.pin = w; sec.querySelectorAll('[data-metal]').forEach((o) => o.setAttribute('aria-pressed', String(o === b))); kick(); }));
+        ST.create({ trigger: sec, refreshPriority: -1, start: 'top 80%', end: 'top 20%', onUpdate: (s) => { G.trev = s.progress; G.on = true; kick(); }, onRefresh: (s) => { G.trev = s.progress; } });
+        ST.create({ trigger: sec, refreshPriority: -1, start: 'top top', end: 'bottom 50%', onUpdate: (s) => { G.tw = s.progress; if (G.pin === null) sec.querySelectorAll('[data-metal]').forEach((o) => o.setAttribute('aria-pressed', String((o.getAttribute('data-metal') === 'bronze') === (s.progress > 0.5)))); kick(); } });
+        if (window.IntersectionObserver) { const io = new IntersectionObserver((es) => { es.forEach((e) => { G.on = e.isIntersecting; if (G.on) kick(); }); }); io.observe(sec); fx.nodes.push({ remove: () => io.disconnect() }); }
+        });
       /* Indicateur Liquid Glass */
       const hint = document.createElement('div'); hint.className = 'lgh lg lgdk'; hint.setAttribute('aria-hidden', 'true'); hint.innerHTML = '<span class="lgm"><span class="lgd"></span></span><span class="lgt">Défiler</span>'; root.appendChild(hint); fx.nodes.push(hint);
       const lab = hint.querySelector('.lgt'); let tm = 0, hz = false, end = false;
@@ -539,14 +715,14 @@ class Component extends DCLogic {
         const ctx = cv.getContext('2d'); let W = 0, H = 0, on = false, raf = 0, tgt = 0, cur = 0, auto = false, rx = 0, ry = 0, drx = 0, dry = 0; const t0 = performance.now();
         const ptr = { x: -9999, y: -9999, on: false }, waves = [];
         const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; };
-        const capSet = (s) => { const k = Math.min(NS - 1, Math.round(s)); caps.forEach((c, i) => { const v = i === k; c.style.opacity = v ? 1 : 0; c.style.transform = 'translateY(' + (v ? 0 : (i < k ? -18 : 18)) + 'px)'; c.setAttribute('aria-hidden', v ? 'false' : 'true'); }); if (bar) bar.style.transform = 'scaleX(' + (s / (NS - 1)).toFixed(3) + ')'; };
+        const capSet = (s) => { const k = Math.min(NS - 1, Math.round(s)), ch = Math.min(H || 700, 800); caps.forEach((c, i) => { const d = i - s, v = i === k; c.style.opacity = Math.max(0, 1 - Math.abs(d) * 1.7).toFixed(3); c.style.transform = 'translateY(calc(-50% + ' + (d * ch * 0.42).toFixed(1) + 'px))'; c.setAttribute('aria-hidden', v ? 'false' : 'true'); }); if (bar) bar.style.transform = 'scaleX(' + (s / (NS - 1)).toFixed(3) + ')'; };
         const SX = new Float32Array(N), SY = new Float32Array(N);
         const draw = () => { raf = 0; if (!on) return; const now = performance.now(), t = (now - t0) / 1000;
           if (auto) { const L = (t * 0.16) % 4; tgt = L < 1 ? 0 : (L < 2 ? Math.min(1, L - 1) * 1 + 0 : (L < 3 ? 1 + Math.min(1, (L - 2)) : 2 - Math.min(1, L - 3) * 2)); }
           cur += (Math.min(NS - 1, tgt) - cur) * (auto ? 0.04 : 0.08);
           const s = Math.max(0, Math.min(NS - 1, cur)), i0 = Math.min(NS - 2, Math.floor(s)), fr = s - i0; capSet(s);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-          const Sc = Math.min(W, H) * (mob ? 0.42 : 0.36), cx0 = W * 0.5, cy0 = H * (mob ? 0.4 : 0.44);
+          const Sc = Math.min(W, H) * (mob ? 0.38 : 0.3), cx0 = W * 0.5, cy0 = H * 0.5;
           drx *= 0.94; dry *= 0.94; rx += drx; ry += dry; rx *= 0.985;
           const nebW = Math.max(0, 1 - s), spin = t * 0.12 * nebW + Math.sin(t * 0.3) * 0.22 * (1 - nebW) + ry, tl = 0.32 * nebW + 0.04 + rx, cr = Math.cos(spin), sr = Math.sin(spin), ct = Math.cos(tl), st = Math.sin(tl);
           const xa = X[i0], ya = Y[i0], za = Z[i0], xb = X[i0 + 1], yb = Y[i0 + 1], zb = Z[i0 + 1], ca = C[i0], cb = C[i0 + 1];
@@ -594,7 +770,7 @@ class Component extends DCLogic {
         setTimeout(() => { if (!raf) { const r = sec.getBoundingClientRect(); if (r.bottom > 0 && r.top < window.innerHeight) { on = true; kickO(); } } }, 1200); });
       /* Le laboratoire du vigneron : de la lumière au rosé, en molécules */
       q('.lab').forEach((sec) => { const cv = sec.querySelector('canvas'), caps = Array.from(sec.querySelectorAll('.gcap')), bar = sec.querySelector('.gbar'), steps = Array.from(sec.querySelectorAll('.lstep')), ro = {}; sec.querySelectorAll('[data-ro]').forEach((e) => { ro[e.getAttribute('data-ro')] = e; }); if (!cv) return;
-        const mob = window.innerWidth < 700, N = mob ? 2000 : 3600, NS = 6, R = Math.random, TAU = 6.2832;
+        const mob = window.innerWidth < 700, N = mob ? 2200 : 4000, NS = 7, R = Math.random, TAU = 6.2832;
         const X = [], Y = [], Z = [], C = [], D = new Float32Array(N), J = [], BUB = new Uint8Array(N);
         for (let i = 0; i < N; i++) { D[i] = R(); J.push([R() - 0.5, R() - 0.5, R() - 0.5]); BUB[i] = R() < 0.3 ? 1 : 0; }
         const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
@@ -612,9 +788,17 @@ class Component extends DCLogic {
         mk((u) => { let p; if (u < 0.72) { do { p = sph(0, -0.25, 0, 0.62); } while (p[1] > -0.25 + 0.62 * 0.45); } else { const t = R(), y0 = -0.25 + 0.62 * 0.45, y = y0 + t * (1.05 - y0), r = 0.62 * 0.893 * (1 - t), a = R() * TAU; p = [r * Math.cos(a), y, r * Math.sin(a)]; } return [p[0], p[1], p[2], R() < 0.6 ? '#D9786A' : (R() < 0.6 ? '#EBA396' : '#F4C0B2')]; });
         /* IV la fermentation : une cuve, des levures, des bulles */
         mk((u, i) => { const a = R() * TAU; if (u < 0.3) { const y = -0.95 + R() * 1.9; return [0.62 * Math.cos(a), y, 0.62 * Math.sin(a), '#8A7B72']; } if (BUB[i]) { const r = 0.5 * Math.sqrt(R()); return [r * Math.cos(a), -0.9 + R() * 1.8, r * Math.sin(a), '#C9B8AC']; } const r = 0.56 * Math.sqrt(R()); return [r * Math.cos(a), -0.95 + R() * 1.35, r * Math.sin(a), R() < 0.5 ? '#D9786A' : '#E89A8C']; });
-        /* V les arômes : grappes de molécules en suspension */
-        const CL = []; for (let k = 0; k < 26; k++) CL.push(sph(0, 0, 0, 0.35 + R() * 0.8));
-        mk((u) => { const c = CL[(R() * CL.length) | 0], p = sph(c[0], c[1] * 0.8, c[2], 0.035 + R() * 0.05); return [p[0], p[1], p[2], R() < 0.4 ? '#B4593A' : (R() < 0.5 ? '#D4A27F' : '#E3A3A9')]; });
+        /* V l'élevage : un fût de chêne debout, cerclé de fer */
+        const fut = (y) => 0.4 + 0.13 * Math.cos(y / 0.8 * Math.PI / 2);
+        mk((u) => { const a = R() * TAU; if (u < 0.86) { const y = (R() < 0.3 ? [-0.68, -0.3, 0.3, 0.68][(R() * 4) | 0] + (R() - 0.5) * 0.08 : R() * 1.6 - 0.8), r = fut(y), sf = a / TAU * 18, st = Math.floor(sf), edge = Math.abs(sf - st - 0.5) > 0.44, hoop = [-0.68, -0.3, 0.3, 0.68].some((h) => Math.abs(y - h) < 0.04);
+            return [r * Math.cos(a), y, r * Math.sin(a), hoop ? '#2A211D' : (edge ? '#4A2C16' : (st % 2 ? '#8C5528' : '#B07A45'))]; }
+          const sg = R() < 0.5 ? -1 : 1, r = 0.4 * Math.sqrt(R()); return [r * Math.cos(a), sg * 0.8, r * Math.sin(a), Math.abs(r - 0.36) < 0.03 ? '#2A211D' : (R() < 0.5 ? '#8C5A30' : '#A36D3D')]; });
+        /* VI la bouteille de rosé : verre, vin, capsule */
+        const bot = (y) => y < 0.15 ? 0.27 : (y < 0.48 ? 0.07 + 0.2 * Math.pow(Math.cos((y - 0.15) / 0.33 * Math.PI / 2), 1.2) : 0.07);
+        mk((u) => { const a = R() * TAU;
+          if (u < 0.42) { const y = -0.92 + R() * 1.9, r = bot(y); return [r * Math.cos(a), y, r * Math.sin(a), y > 0.78 ? '#B9AAA0' : (R() < 0.6 ? '#D8C4BB' : '#EADDD5')]; }
+          if (u < 0.92) { const y = -0.9 + R() * 1.2, r = bot(y) * 0.93 * Math.sqrt(R()); return [r * Math.cos(a), y, r * Math.sin(a), R() < 0.65 ? '#E58F86' : '#F2B3A8']; }
+          const r = 0.27 * Math.sqrt(R()); return [r * Math.cos(a), -0.92, r * Math.sin(a), '#C9B3A8']; });
         /* VI le verre de rosé */
         const bow = (v) => 0.5 * Math.pow(Math.sin(Math.PI * v * 0.62), 0.7);
         mk((u) => { const a = R() * TAU;
@@ -634,9 +818,9 @@ class Component extends DCLogic {
           ant: { at: ring(6, 0.45, 'C').concat(ring(6, 0.45, 'C').map((p) => [p[0] + 1.2, p[1], p[2], 'C'])).concat([[0.6, 0, 0, 'O']]), bd: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 6], [0, 12], [9, 12]], name: 'anthocyane · la couleur du rosé' } };
         const COL = { C: '#3A2E2A', O: '#B4593A', H: '#E9DED4', S: '#D4A27F' }, RAD = { C: 0.13, O: 0.14, H: 0.08, S: 0.16 };
         /* quelles molécules flottent à chaque étape : [clé, x écran, y écran, échelle] */
-        const STG = [[['co2', 0.24, 0.4, 1], ['h2o', 0.8, 0.8, 1], ['glu', 0.76, 0.22, 0.8]], [['glu', 0.25, 0.42, 1], ['glu', 0.8, 0.8, 0.7], ['h2o', 0.78, 0.2, 0.8]], [['glu', 0.26, 0.42, 0.8], ['ant', 0.77, 0.22, 0.7], ['h2o', 0.8, 0.8, 0.8]], [['eth', 0.25, 0.4, 1.1], ['co2', 0.77, 0.2, 1.1], ['co2', 0.82, 0.82, 0.8]], [['est', 0.25, 0.42, 0.8], ['thi', 0.77, 0.22, 0.9], ['eth', 0.8, 0.82, 0.8]], [['ant', 0.25, 0.42, 0.7], ['thi', 0.8, 0.82, 0.8], ['est', 0.76, 0.22, 0.6]]];
+        const STG = [[['co2', 0.24, 0.4, 1], ['h2o', 0.8, 0.8, 1], ['glu', 0.76, 0.22, 0.8]], [['glu', 0.25, 0.42, 1], ['glu', 0.8, 0.8, 0.7], ['h2o', 0.78, 0.2, 0.8]], [['glu', 0.26, 0.42, 0.8], ['ant', 0.77, 0.22, 0.7], ['h2o', 0.8, 0.8, 0.8]], [['eth', 0.25, 0.4, 1.1], ['co2', 0.77, 0.2, 1.1], ['co2', 0.82, 0.82, 0.8]], [['est', 0.25, 0.42, 0.8], ['thi', 0.77, 0.22, 0.9], ['eth', 0.8, 0.82, 0.8]], [['ant', 0.25, 0.42, 0.7], ['eth', 0.78, 0.8, 0.8]], [['ant', 0.25, 0.42, 0.7], ['thi', 0.8, 0.82, 0.8], ['est', 0.76, 0.22, 0.6]]];
         /* relevés du labo à chaque étape */
-        const RO = [{ brix: 0, ph: 0, t: 14, alc: 0, co2: 0 }, { brix: 21, ph: 3.3, t: 26, alc: 0, co2: 0 }, { brix: 21.5, ph: 3.3, t: 10, alc: 0, co2: 0 }, { brix: 4, ph: 3.4, t: 16, alc: 9.8, co2: 46 }, { brix: 0.2, ph: 3.35, t: 12, alc: 12.5, co2: 2 }, { brix: 0.2, ph: 3.35, t: 9, alc: 12.5, co2: 0 }];
+        const RO = [{ brix: 0, ph: 0, t: 14, alc: 0, co2: 0 }, { brix: 22.5, ph: 3.3, t: 26, alc: 0, co2: 0 }, { brix: 23, ph: 3.3, t: 10, alc: 0, co2: 0 }, { brix: 5, ph: 3.4, t: 16, alc: 10.6, co2: 46 }, { brix: 0.2, ph: 3.35, t: 12, alc: 13.5, co2: 2 }, { brix: 0.2, ph: 3.35, t: 12, alc: 13.5, co2: 0 }, { brix: 0.2, ph: 3.35, t: 9, alc: 13.5, co2: 0 }];
         const ctx = cv.getContext('2d'); let W = 0, H = 0, on = false, raf = 0, tgt = 0, cur = 0, auto = false, mx = -9999, my = -9999; const t0 = performance.now();
         const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; };
         const capSet = (s) => { const k = Math.min(NS - 1, Math.round(s)); caps.forEach((c, i) => { const v = i === k; c.style.opacity = v ? 1 : 0; c.style.transform = 'translateY(' + (v ? 0 : (i < k ? -18 : 18)) + 'px)'; c.setAttribute('aria-hidden', v ? 'false' : 'true'); }); steps.forEach((e, i) => e.classList.toggle('on', i <= k)); if (bar) bar.style.transform = 'scaleX(' + (s / (NS - 1)).toFixed(3) + ')';
@@ -668,6 +852,24 @@ class Component extends DCLogic {
             let px = cx0 + x1 * S * pf, py = cy0 - y1 * S * pf; const dx = px - mx, dy = py - my, d2 = dx * dx + dy * dy; if (d2 < 7000) { const f = (1 - d2 / 7000) * 20 / Math.sqrt(d2 + 1); px += dx * f; py += dy * f; }
             const c0 = ca[i], c1 = cb[i]; ctx.fillStyle = 'rgb(' + ((c0[0] + (c1[0] - c0[0]) * k) | 0) + ',' + ((c0[1] + (c1[1] - c0[1]) * k) | 0) + ',' + ((c0[2] + (c1[2] - c0[2]) * k) | 0) + ')';
             ctx.globalAlpha = Math.max(0.15, Math.min(0.95, 0.35 + 0.55 * dep)); const sz = (1.1 + 1.6 * dep) * pf * (mob ? 0.9 : 1); ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz); }
+          /* le vin en liquide : bouteille (VI) puis verre (VII) */
+          const liq = (wgt, prof, y0, y1, lvl) => { if (wgt < 0.04) return; const yl = y0 + (y1 - y0) * lvl, n = 40, ct2 = Math.cos(0.16), P2 = [];
+            for (let k = 0; k <= n; k++) { const y = y0 + (yl - y0) * k / n; P2.push([prof(y) * 0.94, y]); }
+            const gr2 = ctx.createLinearGradient(0, cy0 - yl * S * ct2, 0, cy0 - y0 * S * ct2); gr2.addColorStop(0, '#F6C3B6'); gr2.addColorStop(0.5, '#E8968B'); gr2.addColorStop(1, '#D9786A');
+            ctx.globalAlpha = wgt * 0.82; ctx.fillStyle = gr2; ctx.beginPath(); P2.forEach((p, k) => { const X = cx0 + p[0] * S, Y = cy0 - p[1] * S * ct2; k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+            const rl = prof(yl) * 0.94 * S, ylp = cy0 - yl * S * ct2; for (let k = 0; k <= 24; k++) { const xx = rl - 2 * rl * k / 24; ctx.lineTo(cx0 + xx, ylp + Math.sin(t * 2.2 + k * 0.7) * 2.2 + Math.sin(t * 1.3 + k * 0.3) * 1.5); }
+            for (let k = n; k >= 0; k--) { const p = P2[k]; ctx.lineTo(cx0 - p[0] * S, cy0 - p[1] * S * ct2); } ctx.closePath(); ctx.fill();
+            ctx.globalAlpha = wgt * 0.9; ctx.strokeStyle = '#FBE3DA'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(cx0, ylp, rl, Math.max(2, rl * 0.16), 0, 0, TAU); ctx.stroke();
+            ctx.globalAlpha = wgt * 0.35; ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.ellipse(cx0 - rl * 0.45, cy0 - (y0 + (yl - y0) * 0.55) * S * ct2, Math.max(1.5, rl * 0.07), (yl - y0) * S * 0.32, 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; };
+          /* le fût de chêne dessiné : douelles et cercles */
+          const ww = Math.max(0, 1 - Math.abs(s - 4) * 1.6); if (ww > 0.04) { const ct3 = Math.cos(0.16), Yp = (y) => cy0 - y * S * ct3, n3 = 40;
+            const gw = ctx.createLinearGradient(cx0 - fut(0) * S, 0, cx0 + fut(0) * S, 0); gw.addColorStop(0, '#5A3518'); gw.addColorStop(0.45, '#B7834F'); gw.addColorStop(1, '#5E3A1C');
+            ctx.globalAlpha = ww * 0.78; ctx.fillStyle = gw; ctx.beginPath(); for (let k = 0; k <= n3; k++) { const y = -0.8 + 1.6 * k / n3; const X = cx0 + fut(y) * S; k ? ctx.lineTo(X, Yp(y)) : ctx.moveTo(X, Yp(y)); } for (let k = n3; k >= 0; k--) { const y = -0.8 + 1.6 * k / n3; ctx.lineTo(cx0 - fut(y) * S, Yp(y)); } ctx.closePath(); ctx.fill();
+            ctx.globalAlpha = ww * 0.4; ctx.strokeStyle = '#3A2414'; ctx.lineWidth = 1; const rot = t * 0.3; for (let d = 0; d < 18; d++) { const ang = d / 18 * TAU + rot; if (Math.sin(ang) < 0) continue; ctx.beginPath(); for (let k = 0; k <= n3; k++) { const y = -0.8 + 1.6 * k / n3, X = cx0 + Math.cos(ang) * fut(y) * S; k ? ctx.lineTo(X, Yp(y)) : ctx.moveTo(X, Yp(y)); } ctx.stroke(); }
+            ctx.globalAlpha = ww * 0.95; ctx.strokeStyle = '#2A211D'; ctx.lineWidth = Math.max(3, S * 0.035); [-0.68, -0.3, 0.3, 0.68].forEach((y) => { const r = fut(y) * S * 1.01; ctx.beginPath(); ctx.ellipse(cx0, Yp(y), r, r * 0.16, 0, 0, Math.PI); ctx.stroke(); });
+            ctx.globalAlpha = ww * 0.85; ctx.fillStyle = '#A36D3D'; ctx.strokeStyle = '#2A211D'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx0, Yp(0.8), fut(0.8) * S, fut(0.8) * S * 0.16, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1; }
+          liq(Math.max(0, 1 - Math.abs(s - 5) * 1.6), bot, -0.9, 0.3, 1);
+          liq(Math.max(0, 1 - Math.abs(s - 6) * 1.6), (y) => bow((y - 0.05) / 0.95), 0.06, 0.55, 1);
           /* molécules de l'étape */
           const ms = Math.min(W, H) * (mob ? 0.1 : 0.085);
           [i0, i0 + 1].forEach((si) => { const al = si === i0 ? 1 - fr : fr; if (al < 0.03) return; STG[si].forEach((m, n) => { const mm = MOL[m[0]], x = W * (mob ? (m[1] < 0.5 ? 0.17 : 0.83) : m[1]) + Math.sin(t * 0.5 + n) * 8, y = H * (mob ? 0.34 + m[2] * 0.3 : m[2]) + Math.cos(t * 0.4 + n) * 8 - (1 - al) * 30; drawMol(mm, x, y, ms * m[3], t * 0.5 + n * 1.7, al * 0.95, t); }); });
@@ -678,18 +880,18 @@ class Component extends DCLogic {
         cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }); cv.addEventListener('pointerleave', () => { mx = my = -9999; });
         size(); window.addEventListener('resize', size); fx.nodes.push({ remove: () => { window.removeEventListener('resize', size); cancelAnimationFrame(raf); on = false; } });
         const pinOk = window.innerHeight < 1400;
-        if (pinOk) ST.create({ trigger: sec, pin: true, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * 7), scrub: true, onUpdate: (s) => { tgt = s.progress * (NS - 1); }, onRefresh: size });
+        if (pinOk) ST.create({ trigger: sec, pin: true, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * 8), scrub: true, onUpdate: (s) => { tgt = s.progress * (NS - 1); }, onRefresh: size });
         else auto = true;
-        ST.create({ trigger: sec, start: 'top bottom', end: () => pinOk ? 'bottom+=' + Math.round(window.innerHeight * 7) + ' top' : 'bottom top', onToggle: (s) => { on = s.isActive; kickL(); } }); });
+        ST.create({ trigger: sec, start: 'top bottom', end: () => pinOk ? 'bottom+=' + Math.round(window.innerHeight * 8) + ' top' : 'bottom top', onToggle: (s) => { on = s.isActive; kickL(); } }); });
       /* Journal : champ de photos en profondeur, pilotable (glisser = se déplacer, pincer / molette = avancer ou reculer) */
       q('.dim').forEach((sec) => { const tl = Array.from(sec.querySelectorAll('.dt')), wrap = sec.querySelector('.wrap'); sec.classList.remove('idle');
         const P = tl.map((el) => ({ el: el, x: +el.dataset.x, y: +el.dataset.y, z: +el.dataset.z - 300 }));
-        const cam = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 }; const steer = { x: 0, y: 0, f: 0, on: false }; let on = true, hold = false; const clamp = (v) => v < 0 ? 0 : (v > 1 ? 1 : v);
+        const cam = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 }; const steer = { x: 0, y: 0, f: 0, on: false }; let on = true, hold = false, sp = 1, spT = 1, dTile = null, dMv = 0, dT0 = 0; const clamp = (v) => v < 0 ? 0 : (v > 1 ? 1 : v);
         const wr = (v, a, b) => { const w = b - a; return ((((v - a) % w) + w) % w) + a; };
-        const tick = (t, dt) => { if (!on) return; const k = dt / 16.7;
+        const tick = (t, dt) => { if (!on) return; const k = dt / 16.7; sp += (spT - sp) * Math.min(1, 0.07 * k); const k2 = k * sp;
           if (!hold) { cam.x += cam.vx * k; cam.y += cam.vy * k; cam.vx *= Math.pow(0.93, k); cam.vy *= Math.pow(0.93, k); }
-          if (!hold && steer.on) { cam.vx += steer.x * 0.55 * k; cam.vy += steer.y * 0.4 * k; } else if (!hold) { cam.x += Math.sin(t * 0.25) * 0.9 * k; cam.y += Math.cos(t * 0.19) * 0.5 * k; }
-          cam.z += (1.8 + cam.vz + steer.f) * k; cam.vz *= Math.pow(0.92, k);
+          if (!hold && steer.on) { cam.vx += steer.x * 0.55 * k2; cam.vy += steer.y * 0.4 * k2; } else if (!hold) { cam.x += Math.sin(t * 0.25) * 0.9 * k2; cam.y += Math.cos(t * 0.19) * 0.5 * k2; }
+          cam.z += (1.8 + steer.f) * k2 + cam.vz * k; cam.vz *= Math.pow(0.92, k);
           P.forEach((p) => { const z = wr(p.z + cam.z, -1600, 700), x = wr(p.x - cam.x, -800, 800), y = wr(p.y - cam.y, -480, 480);
             const o = clamp((z + 1600) / 400) * clamp((700 - z) / 260) * clamp((800 - Math.abs(x)) / 160) * clamp((480 - Math.abs(y)) / 110);
             g.set(p.el, { xPercent: -50, yPercent: -50, x: x, y: y, z: z, opacity: o }); }); };
@@ -699,11 +901,13 @@ class Component extends DCLogic {
         const pts = new Map(); let lastD = 0, lastX = 0, lastY = 0;
         const mid = () => { const a = Array.from(pts.values()); return a.reduce((m, p) => ({ x: m.x + p.x / a.length, y: m.y + p.y / a.length }), { x: 0, y: 0 }); };
         const dist = () => { const a = Array.from(pts.values()); return a.length < 2 ? 0 : Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); };
-        sec.addEventListener('pointerdown', (e) => { if (e.target.closest('button,a')) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const m = mid(); lastX = m.x; lastY = m.y; lastD = dist(); hold = true; cam.vx = 0; cam.vy = 0; sec.classList.add('grab'); try { sec.setPointerCapture(e.pointerId); } catch (er) {} });
-        sec.addEventListener('pointermove', (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const m = mid(), dx = m.x - lastX, dy = m.y - lastY; lastX = m.x; lastY = m.y;
+        sec.addEventListener('pointerdown', (e) => { if (e.target.closest('button,a')) return; dTile = e.target.closest('.dt'); dMv = 0; dT0 = Date.now(); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const m = mid(); lastX = m.x; lastY = m.y; lastD = dist(); hold = true; cam.vx = 0; cam.vy = 0; sec.classList.add('grab'); try { sec.setPointerCapture(e.pointerId); } catch (er) {} });
+        sec.addEventListener('pointermove', (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const m = mid(), dx = m.x - lastX, dy = m.y - lastY; lastX = m.x; lastY = m.y; dMv += Math.abs(dx) + Math.abs(dy);
           cam.x -= dx * 1.3; cam.y -= dy * 1.3; cam.vx = -dx * 1.1; cam.vy = -dy * 1.1;
           if (pts.size > 1) { const d = dist(); if (lastD) cam.vz = Math.max(-60, Math.min(60, cam.vz + (d - lastD) * 1.4)); lastD = d; } });
-        const up = (e) => { pts.delete(e.pointerId); lastD = dist(); if (pts.size) { const m = mid(); lastX = m.x; lastY = m.y; } else { hold = false; sec.classList.remove('grab'); } };
+        const up = (e) => { pts.delete(e.pointerId); lastD = dist(); if (pts.size) { const m = mid(); lastX = m.x; lastY = m.y; } else { hold = false; sec.classList.remove('grab'); if (e.type === 'pointerup' && dTile && dMv < 10 && Date.now() - dT0 < 700 && +(dTile.style.opacity || 1) > 0.25 && this.openTile) { const tt = dTile; dTile = null; this.openTile(tt); } dTile = null; } };
+        /* on ralentit quand on s'attarde sur une photo */
+        sec.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') spT = e.target.closest('.dt') ? 0.04 : 1; }); sec.addEventListener('pointerleave', () => { spT = 1; });
         sec.addEventListener('pointerup', up); sec.addEventListener('pointercancel', up);
         sec.addEventListener('wheel', (e) => { if (e.ctrlKey || sec.classList.contains('free')) { e.preventDefault(); cam.vz = Math.max(-60, Math.min(60, cam.vz - e.deltaY * (e.ctrlKey ? 1.2 : 0.25))); } else { cam.vz = Math.max(-40, Math.min(40, cam.vz + e.deltaY / 40)); } }, { passive: false });
         /* mode exploration plein écran : tous les gestes vont au champ */
@@ -734,6 +938,9 @@ class Component extends DCLogic {
       q('.medal').forEach((m) => g.fromTo(m, { scale: 0.4, opacity: 0, rotate: -90 }, { scale: 1, opacity: 1, rotate: 0, duration: 1.1, ease: 'back.out(1.6)', scrollTrigger: { trigger: m, start: 'top 75%', toggleActions: 'play none none reverse' } }));
       g.set(q('.rv'), { opacity: 0, y: 60 });
       ST.batch(q('.rv'), { start: 'top 90%', once: true, onEnter: (b) => g.to(b, { opacity: 1, y: 0, duration: 1.3, ease: 'power3.out', stagger: 0.12, overwrite: true }) });
+      /* vue tableau ou aperçu très haut : l'animation peut être gelée (cadre hors écran), on pose directement l'état final pour ne jamais laisser de zone vide */
+      if (window.innerHeight >= 1400) { document.documentElement.classList.add('still'); const settle = () => { try { ST.refresh(); ST.getAll().forEach((t) => { const a = t.animation; if (!a || t.pin) return; if (t.vars.scrub) a.progress(t.progress); else if (t.progress > 0 || t.isActive) a.progress(1); }); if (q('.rv').length) g.set(q('.rv'), { opacity: 1, y: 0 }); if (q('.hz3').length) g.set(q('.hz3'), { opacity: 1, filter: 'none' }); if (q('.gb').length) g.set(q('.gb'), { opacity: 1, y: 0 }); q('.wq .w').forEach((w) => w.classList.add('lit')); (fx.gards || []).forEach((G) => { G.trev = 1; G.rev = 1; G.on = true; if (G.ok) G.draw(); }); } catch (e) {} };
+        [900, 2400, 5000, 9000].forEach((ms) => setTimeout(settle, ms)); let rfT = 0; const onRf = () => { if (window.__stl) return; clearTimeout(rfT); rfT = setTimeout(() => { window.__stl = true; settle(); setTimeout(() => { window.__stl = false; }, 50); }, 120); }; ST.addEventListener('refresh', onRf); if (this.fx) this.fx.nodes.push({ remove: () => ST.removeEventListener('refresh', onRf) }); }
     }, root);
     setTimeout(() => ST.refresh(), 800);
   }
@@ -815,7 +1022,8 @@ class Component extends DCLogic {
   renderVals() {
     this.enter = this.enter || ((o) => { try { sessionStorage.setItem('favori-in', '1'); } catch (e) {} const g = this.el && this.el.querySelector('.fgate'); if (g) { this.runArrival(); g.classList.add('open'); setTimeout(() => this.setState(o), 1400); } else this.setState(o); });
     const st = this.state;
-    return { rootRef: this.rootRef, gate: st.gate,
+    const colBy = (d) => { const c = this.el && this.el.querySelector('.colx'); if (!c) return; const it = c.firstElementChild, w = it ? it.getBoundingClientRect().width + 32 : 320; const mx = c.scrollWidth - c.clientWidth; let n = c.scrollLeft + d * w; if (n > mx + 4) n = 0; else if (n < -4) n = mx; c.scrollTo({ left: n, behavior: 'smooth' }); };
+    return { rootRef: this.rootRef, colPrev: () => colBy(-1), colNext: () => colBy(1), gate: st.gate,
       enterMusic: () => { this.music(true); this.enter({ gate: false, entered: true, music: true, playing: true }); },
       enterSilent: () => { this.music(false); this.enter({ gate: false, entered: true, music: true, playing: false }); },
       showPlayer: st.music, playing: st.playing, paused: !st.playing, spinState: st.playing ? 'running' : 'paused',
