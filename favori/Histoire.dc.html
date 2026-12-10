@@ -254,9 +254,9 @@ p,li,h1,h2,h3{overflow-wrap:break-word;word-break:normal}
 <div><p class="cap" style="margin:0;color:#D4A27F;font-family:Cinzel,serif;letter-spacing:.35em">Genius loci · Le lieu à travers les âges</p></div>
 </div>
 <button type="button" class="sarr l lt" data-prev="1" onClick="{{prevEra}}" aria-label="Époque précédente">‹</button><button type="button" class="sarr r lt" data-next="1" onClick="{{nextEra}}" aria-label="Époque suivante">›</button>
-<p class="sgl" aria-hidden="true" style="position:absolute;left:0;right:0;bottom:clamp(130px,11vw,170px);justify-content:center;margin:0;color:#F6EEE4;z-index:5"><i>←</i>Glissez pour voyager dans le temps<i class="r">→</i></p>
+<p class="sgl" aria-hidden="true" style="position:absolute;left:0;right:0;bottom:clamp(20px,3vw,32px);justify-content:center;margin:0;color:#F6EEE4;z-index:5"><i>←</i>Glissez pour voyager dans le temps<i class="r">→</i></p>
 </div>
-<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(70px,8vw,120px);display:flex;flex-direction:column;gap:36px;margin-top:clamp(-120px,-8vw,-40px);position:relative">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(70px,8vw,120px);display:flex;flex-direction:column;gap:36px;margin-top:clamp(28px,4vw,48px);position:relative">
 <sc-for list="{{cap}}" as="c" hint-placeholder-count="1"><div class="lcap swv" style="display:flex;flex-wrap:wrap;gap:24px 72px;align-items:flex-end">
 <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-family:Cinzel,serif;font-size:clamp(56px,8vw,120px);line-height:.9;color:#D4A27F">{{c.n}}</p><p class="cap" style="margin:0;color:#EBCFC3">{{c.d}}</p><h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1">{{c.t}}</h2></div>
 <p style="flex:1 1 380px;margin:0;font-family:'Cormorant Garamond',serif;font-size:clamp(20px,1.8vw,25px);line-height:1.55;color:#E8DCCB">{{c.x}}</p>
