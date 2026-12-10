@@ -527,6 +527,24 @@ class Component extends DCLogic {
           const pa = Math.atan2(p.y - c1, p.x - c0), dr = Math.hypot(p.x - c0, p.y - c1), wv = Math.pow(Math.max(0, Math.cos(pa - wa - dr * 0.012)), 14) * k; x += -Math.sin(pa) * wv * 16 + Math.sin(t * 1.4 + p.ph) * 0.6; y += Math.cos(pa) * wv * 16 + Math.cos(t * 1.2 + p.ph) * 0.6; const dx = x - a.mx, dy = y - a.my, dd = dx * dx + dy * dy; if (dd < 4900) { const f = (1 - Math.sqrt(dd) / 70) * 18; x += dx / Math.sqrt(dd + 1) * f; y += dy / Math.sqrt(dd + 1) * f; }
           cx.globalAlpha = (0.35 + 0.65 * k) * (1 - net * 0.55); cx.fillStyle = p.c; const zs = a.st * (0.36 + 0.2 * (1 - k)); cx.fillRect(x - zs, y - zs, zs * 2, zs * 2); }
         cx.globalAlpha = 1; };
+      /* Vidéo avec transparence (couleur en haut, masque en bas), lue en WebGL : marche aussi sur iPhone */
+      q('canvas.avid').forEach((cv) => { const wrap = cv.parentNode; let gl; try { gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true }); } catch (e) { gl = null; } if (!gl) return;
+        const vs = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+        const fs = 'precision mediump float;uniform sampler2D T;varying vec2 v;void main(){vec3 c=texture2D(T,vec2(v.x,v.y*.5)).rgb;float a=texture2D(T,vec2(v.x,.5+v.y*.5)).r;a=smoothstep(.06,.94,a);gl_FragColor=vec4(c*a,a);}';
+        const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+        const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
+        const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+        const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        const vd = document.createElement('video'); vd.muted = true; vd.defaultMuted = true; vd.loop = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.setAttribute('muted', ''); vd.preload = 'auto'; vd.src = cv.getAttribute('data-src');
+        let alive = true, ok = false;
+        const draw = () => { if (!alive) return; if (vd.readyState >= 2) { const r = cv.getBoundingClientRect(), w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+            try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vd); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (!ok) { ok = true; wrap.classList.add('vok'); } } catch (e) { alive = false; return; } }
+          if (vd.requestVideoFrameCallback) vd.requestVideoFrameCallback(draw); else requestAnimationFrame(draw); };
+        const play = () => { const p = vd.play(); if (p && p.catch) p.catch(() => {}); };
+        vd.addEventListener('loadeddata', () => { draw(); play(); }, { once: true });
+        document.addEventListener('touchstart', play, { once: true, passive: true });
+        if (window.IntersectionObserver) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) play(); else vd.pause(); })); io.observe(wrap); fx.nodes.push({ remove: () => io.disconnect() }); }
+        play(); fx.nodes.push({ remove: () => { alive = false; vd.pause(); vd.removeAttribute('src'); vd.load(); } }); });
       /* Gardien de la vigne : relief éclairé en direct (WebGL) */
       q('canvas.gard').forEach((cv) => { const fig = cv.parentNode, img = fig.querySelector('img'); let gl; try { gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: true }); } catch (e) { gl = null; } if (!gl) return;
         const vs = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
