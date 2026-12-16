@@ -1,5 +1,8 @@
 # Seuil Studio Visions — L Oeil
 
+## v0.9.0 — 16.12.2026
+- Mode rythme : on tape au moins quatre fois sur la boule, il reprend le motif et le tempo pendant 30 secondes (sons de bouche + boucle de beatbox si le tempo s y prete), puis renvoie vers le site.
+- Reponses appuyees sur le catalogue de l Oracle (39 prestations, 14 familles, sans les cartes de restaurant), sans prix ni chiffre ; quand il ne sait pas : Je vais demander a mon art director.
 ## v0.8.0 — 16.12.2026
 - Barre de dialogue : champ pour poser une question libre, raccourcis, consigne visible.
 - Tri de la demande en trois questions (Creer / Automatiser / Etre guide, quoi, pour quand) ; Entrer dans le site passe d abord par le tri.
