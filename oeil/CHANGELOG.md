@@ -1,5 +1,7 @@
 # Seuil Studio Visions — L Oeil
 
+## v0.10.1 — 16.12.2026
+- Telephone : le panneau Habiller s affiche directement (plus de glissement), passe au-dessus de tout ; bouton Habiller en premier et en plein.
 ## v0.10.0 — 16.12.2026
 - Catalogue de l Oracle traduit en anglais, neerlandais et espagnol (39 prestations, nom et accroche) ; les reponses par mots-cles sortent dans la langue choisie.
 - Derniers libelles traduits (etat Rythme, reglage du son sur l ecran des langues).

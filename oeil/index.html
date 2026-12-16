@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studio Visions — L'Œil (seuil v0.10.0)</title>
+<title>Studio Visions — L'Œil (seuil v0.10.1)</title>
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -57,8 +57,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:700px){.logo{height:22px;left:16px;top:18px}#state{display:none}
   #cap{bottom:46vh;font-size:19px}#qs{bottom:auto;top:calc(54vh + 22px)}#talk{bottom:10px}#hint{display:none}#ask{font-size:16px}
   .only-m{display:inline-block!important}#form{bottom:18px}
-  .ctl{left:0;right:0;top:auto;max-width:none;bottom:0;padding:14px 14px 18px;background:var(--bg);border-top:2px solid var(--ink);transform:translateY(105%);transition:transform .35s;z-index:6;max-height:52vh;overflow:auto}
-  .ctl.open{transform:none}.ctl>div{flex-wrap:wrap}.ctl span{width:100%}}
+  .ctl{display:none;left:0;right:0;top:auto;max-width:none;bottom:0;padding:14px 14px 18px;background:var(--bg);border-top:2px solid var(--ink);z-index:10;max-height:56vh;overflow-y:auto}
+  .ctl.open{display:flex}.ctl>div{opacity:1;transform:none;pointer-events:auto;transition:none}.ctl>div{flex-wrap:wrap}.ctl span{width:100%}}
 </style>
 <div class="halo"></div>
 <canvas id="gl" aria-label="L'œil de Studio Visions : il te suit du regard"></canvas>
@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div id="qs"></div>
 <div id="talk">
   <form id="askf"><input id="ask" data-ip="ask_ph" autocomplete="off" maxlength="200" aria-label="question"><button class="act on go" aria-label="OK">OK</button></form>
-  <div id="acts"><button class="act go" data-act="tri" data-i="tri"></button><button class="act" data-q="0" data-i="q0"></button><button class="act" data-act="how" data-i="how"></button><button class="act" data-q="2" data-i="q2"></button><button class="act" data-q="3" data-i="q3"></button><button class="act only-m" data-act="dress" data-i="dress"></button><a class="act" id="enter" href="https://studiovisions.io/" data-i="enter"></a></div>
+  <div id="acts"><button class="act go only-m" data-act="dress" data-i="dress"></button><button class="act go" data-act="tri" data-i="tri"></button><button class="act" data-q="0" data-i="q0"></button><button class="act" data-act="how" data-i="how"></button><button class="act" data-q="2" data-i="q2"></button><button class="act" data-q="3" data-i="q3"></button><a class="act" id="enter" href="https://studiovisions.io/" data-i="enter"></a></div>
   <div id="hint" data-i="hint"></div>
 </div>
 
