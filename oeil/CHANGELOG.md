@@ -1,5 +1,8 @@
 # Seuil Studio Visions — L Oeil
 
+## v0.10.0 — 16.12.2026
+- Catalogue de l Oracle traduit en anglais, neerlandais et espagnol (39 prestations, nom et accroche) ; les reponses par mots-cles sortent dans la langue choisie.
+- Derniers libelles traduits (etat Rythme, reglage du son sur l ecran des langues).
 ## v0.9.0 — 16.12.2026
 - Mode rythme : on tape au moins quatre fois sur la boule, il reprend le motif et le tempo pendant 30 secondes (sons de bouche + boucle de beatbox si le tempo s y prete), puis renvoie vers le site.
 - Reponses appuyees sur le catalogue de l Oracle (39 prestations, 14 familles, sans les cartes de restaurant), sans prix ni chiffre ; quand il ne sait pas : Je vais demander a mon art director.
