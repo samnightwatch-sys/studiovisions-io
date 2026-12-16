@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr" class="noir">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Visions — L'Œil (seuil v0.8.0)</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFC800;--ink:#111318;--halo:rgba(255,236,150,.9)}
+html.noir{--bg:#08080a;--ink:#FFC800;--halo:rgba(255,200,0,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"JetBrains Mono",ui-monospace,monospace;overflow:hidden;transition:background .5s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.halo{position:fixed;inset:0;background:radial-gradient(ellipse 46% 50% at 50% 40%,var(--halo),transparent 70%);pointer-events:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.logo{position:fixed;left:24px;top:24px;height:30px;aspect-ratio:959/127;background:var(--ink);-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;z-index:4;transition:background .5s}
+#cap{position:fixed;left:50%;bottom:232px;transform:translateX(-50%);width:min(720px,88vw);text-align:center;font:800 clamp(18px,2.2vw,28px)/1.22 "Archivo",sans-serif;letter-spacing:-.01em;min-height:2.5em;z-index:3;pointer-events:none;transition:opacity .6s}
+#cap.fade{opacity:0}
+#qs,#gate{position:fixed;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:4;width:min(760px,92vw)}
+#qs{bottom:160px}
+#talk{position:fixed;left:50%;bottom:18px;transform:translate(-50%,10px);width:min(760px,92vw);z-index:4;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+#talk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#askf{display:flex;gap:8px}#ask{flex:1;min-width:0;background:transparent;border:2px solid var(--ink);color:var(--ink);font:500 15px "JetBrains Mono",monospace;padding:11px 14px;outline:0}
+#ask::placeholder{color:var(--ink);opacity:.5}#ask:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+#acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#acts .act{opacity:1;transform:none;pointer-events:auto;border-width:1px;padding:7px 10px;font-size:10px}
+#hint{text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.5}#gate{top:50%;transform:translate(-50%,-50%)}
+.act{border:2px solid var(--ink);padding:10px 16px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s,background .15s,color .15s;pointer-events:none}
+.act.on{opacity:1;transform:none;pointer-events:auto}.act.go{background:var(--ink);color:var(--bg)}@media (hover:hover){.act:hover{background:var(--ink);color:var(--bg)}.act.go:hover{opacity:.8}}
+.act:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#qs .act{padding:9px 14px}
+#gate{flex-direction:column;align-items:center;gap:18px}#gate .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#gate .act{font-size:13px;padding:14px 20px}#gate small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;cursor:pointer;border-bottom:1px solid currentColor;padding-bottom:2px}
+#form{position:fixed;left:50%;bottom:36px;transform:translate(-50%,12px);width:min(520px,92vw);z-index:5;display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s}
+#form.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#form:not(.on) *{pointer-events:none!important}
+#form input{width:100%;background:transparent;border:0;border-bottom:2px solid var(--ink);color:var(--ink);font:500 16px "JetBrains Mono",monospace;padding:10px 2px;outline:0}
+#form input::placeholder{color:var(--ink);opacity:.45}#form input:focus-visible{border-bottom-width:3px}
+#form .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#form .lab{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;width:100%}
+#form .act{opacity:1;transform:none;pointer-events:auto;padding:8px 12px;border-width:1px}#form .act[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#form .send{border-width:2px;margin-left:auto}
+.only-m{display:none!important}
+.ctl>div{opacity:0;transform:translateX(-12px);transition:opacity .45s,transform .45s;pointer-events:none}.ctl>div.on{opacity:1;transform:none;pointer-events:auto}
+.ctl .ttl{font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;letter-spacing:.02em;text-transform:none;margin-bottom:2px}
+.ctl{position:fixed;left:24px;top:84px;max-width:270px;z-index:3;display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.ctl div{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.ctl span{opacity:.55;width:44px}
+.chip{border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);padding:5px 8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.chip[aria-pressed=true]{opacity:1;background:var(--ink);color:var(--bg)}@media (hover:hover){.chip:hover{opacity:1;background:var(--ink);color:var(--bg)}}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#state{position:fixed;right:18px;bottom:18px;z-index:3;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+@media (max-width:700px){.logo{height:22px;left:16px;top:18px}#state{display:none}
+  #cap{bottom:46vh;font-size:19px}#qs{bottom:auto;top:calc(54vh + 22px)}#talk{bottom:10px}#hint{display:none}#ask{font-size:16px}
+  .only-m{display:inline-block!important}#form{bottom:18px}
+  .ctl{left:0;right:0;top:auto;max-width:none;bottom:0;padding:14px 14px 18px;background:var(--bg);border-top:2px solid var(--ink);transform:translateY(105%);transition:transform .35s;z-index:6;max-height:52vh;overflow:auto}
+  .ctl.open{transform:none}.ctl>div{flex-wrap:wrap}.ctl span{width:100%}}
+</style>
+<div class="halo"></div>
+<canvas id="gl" aria-label="L'œil de Studio Visions : il te suit du regard"></canvas>
+<div class="logo" id="logo" role="img" aria-label="Studio Visions"></div>
+<div class="ctl" id="ctl">
+  <div class="ttl"><b data-i="ttl"></b><button class="chip only-m" id="ctlClose" style="margin-left:auto">×</button></div>
+  <div><span data-i="peau"></span><button class="chip" data-skin="tags" aria-pressed="true">Tags</button><button class="chip" data-skin="logo">Logo</button><button class="chip" data-skin="jaune" data-i="sJ"></button><button class="chip" data-skin="nuit" data-i="sN"></button><button class="chip" data-skin="humain" data-i="sH"></button><label class="chip" style="cursor:pointer"><b data-i="drop" style="font-weight:400"></b><input id="file" type="file" accept="image/*" hidden></label></div>
+  <div id="rowTone"><span data-i="teint"></span><button class="chip" data-tone="clair" data-i="t0"></button><button class="chip" data-tone="hale" aria-pressed="true" data-i="t1"></button><button class="chip" data-tone="fonce" data-i="t2"></button></div>
+  <div><span data-i="poils"></span><button class="chip" data-fur="1" data-i="avec"></button><button class="chip" data-fur="0" aria-pressed="true" data-i="sans"></button></div>
+  <div><span data-i="son"></span><button class="chip" data-son="1" data-i="on"></button><button class="chip" data-son="0" aria-pressed="true" data-i="off"></button></div>
+  <div><span data-i="fond"></span><button class="chip" data-bg="noir" aria-pressed="true" data-i="bn"></button><button class="chip" data-bg="jaune" data-i="bj"></button></div>
+</div>
+<div id="state"></div>
+<p id="cap" aria-live="polite"></p>
+<div id="gate"><div class="row"><button class="act on go" data-lang="fr">Français</button><button class="act on" data-lang="nl">Nederlands</button><button class="act on" data-lang="en">English</button><button class="act on" data-lang="es">Español</button></div><small id="gateSnd" role="button" tabindex="0">Son : oui</small></div>
+<form id="form" novalidate>
+  <input id="mail" type="email" autocomplete="email" data-ip="ph" aria-label="e-mail">
+  <div class="row"><div class="lab" data-i="why"></div><button type="button" class="act" data-r="0" data-i="r0"></button><button type="button" class="act" data-r="1" data-i="r1"></button><button type="button" class="act" data-r="2" data-i="r2"></button><button type="button" class="act" data-r="3" data-i="r3"></button></div>
+  <div class="row"><a class="act" id="insta" href="https://www.instagram.com/" target="_blank" rel="noopener" data-i="insta"></a><button class="act go send" data-i="ok"></button></div>
+</form>
+<div id="qs"></div>
+<div id="talk">
+  <form id="askf"><input id="ask" data-ip="ask_ph" autocomplete="off" maxlength="200" aria-label="question"><button class="act on go" aria-label="OK">OK</button></form>
+  <div id="acts"><button class="act go" data-act="tri" data-i="tri"></button><button class="act" data-q="0" data-i="q0"></button><button class="act" data-act="how" data-i="how"></button><button class="act" data-q="2" data-i="q2"></button><button class="act" data-q="3" data-i="q3"></button><button class="act only-m" data-act="dress" data-i="dress"></button><a class="act" id="enter" href="https://studiovisions.io/" data-i="enter"></a></div>
+  <div id="hint" data-i="hint"></div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const g=x=>Math.exp(-x*x),rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),clamp=THREE.MathUtils.clamp;
+
+/* ============ rendu ============ */
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:1.75));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.03).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,50);
+const key=new THREE.DirectionalLight(0xfff2e2,2.4);key.position.set(-1.6,3.4,4.2);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-1.5,right:1.5,top:1.5,bottom:-1.5,near:1,far:10});
+key.shadow.bias=-.0012;key.shadow.normalBias=.03;key.shadow.radius=7;scene.add(key);scene.add(key.target);
+scene.add(new THREE.HemisphereLight(0xfff6e6,0x7a3f20,.34));
+const back=new THREE.PointLight(0xff7a45,26,10);back.position.set(2.4,.8,-2.2);scene.add(back);
+const back2=new THREE.PointLight(0xffd9a0,14,10);back2.position.set(-2.6,1.6,-1.8);scene.add(back2);
+
+/* ============ textures de peau (procédurales) ============ */
+const TW=2048,TH=1024,WID=.86,UW=WID/(2*Math.PI);
+const TONES={clair:['#e9bfa2','#b65a4c'],hale:['#c98f66','#8f3f34'],fonce:['#7d4c31','#4a1e1a']};
+function skinColor(tone){
+  const [base,red]=TONES[tone],c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');
+  x.fillStyle=base;x.fillRect(0,0,TW,TH);
+  const blob=(cx,cy,r,col)=>{const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(cx-r,cy-r,r*2,r*2)};
+  for(let i=0;i<1100;i++){const k=Math.random();blob(rnd(TW),rnd(TH),rnd(18,95),k<.4?'rgba(190,60,50,.05)':k<.7?'rgba(235,185,95,.05)':'rgba(40,15,5,.045)')}
+  // zone périorbitaire, plus sombre et plus rouge
+  x.save();x.translate(TW/2,TH/2);x.scale(1,.62);blob(0,0,430,'rgba(110,35,35,.30)');blob(0,60,300,'rgba(70,40,90,.12)');x.restore();
+  // marge des paupières puis ligne d'eau
+  for(let px=0;px<TW;px+=2){const u=px/TW,f=clamp(1-Math.pow((u-.5)/UW,2),0,1);if(f<=0)continue;
+    const gr=x.createLinearGradient(0,TH/2-34,0,TH/2+34);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,`rgba(170,55,60,${.42*f})`);gr.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=gr;x.fillRect(px,TH/2-34,2,68);x.fillStyle=`rgba(236,150,150,${Math.min(1,f*3)})`;x.fillRect(px,TH/2-4,2,8)}
+  // taches de rousseur, grains de beauté
+  for(let i=0;i<1500;i++){const top=i>900,u=.5+(Math.random()-.5)*(top?.8:.55),v=top?.62+Math.random()*.33:.47-Math.random()*.3;x.fillStyle=`rgba(90,45,20,${rnd(.08,.3)})`;x.beginPath();x.arc(u*TW,(1-v)*TH,rnd(.8,2.6),0,7);x.fill()}
+  [[.585,.33],[.41,.71],[.66,.62],[.47,.86],[.56,.8]].forEach(([u,v])=>{x.fillStyle='rgba(55,25,15,.8)';x.beginPath();x.arc(u*TW,(1-v)*TH,rnd(3,5),0,7);x.fill()});
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;return t;
+}
+function skinNormal(){
+  const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');
+  x.fillStyle='#808080';x.fillRect(0,0,TW,TH);
+  for(let i=0;i<34000;i++){x.fillStyle=`rgba(0,0,0,${rnd(.1,.28)})`;x.beginPath();x.arc(rnd(TW),rnd(TH),rnd(.7,1.9),0,7);x.fill()}
+  for(let i=0;i<7000;i++){x.fillStyle=`rgba(255,255,255,${rnd(.05,.14)})`;x.beginPath();x.arc(rnd(TW),rnd(TH),rnd(1,3),0,7);x.fill()}
+  x.lineCap='round';
+  for(let i=0;i<12000;i++){const a=(Math.random()<.5?.6:-.7)+rnd(-.35,.35),l=rnd(6,22),px=rnd(TW),py=rnd(TH);x.strokeStyle=`rgba(0,0,0,${rnd(.05,.13)})`;x.lineWidth=rnd(.6,1.4);x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}
+  const cx=TW/2,cy=TH/2,hw=UW*TW;
+  const arc=(dy,span,sag,w,a)=>{x.strokeStyle=`rgba(0,0,0,${a})`;x.lineWidth=w;x.beginPath();for(let k=0;k<=40;k++){const s=k/40*2-1,px=cx+s*span,py=cy+dy+sag*(1-s*s);k?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()};
+  arc(8,hw*.8,26,2.2,.5);arc(14,hw*.7,44,2,.42);arc(22,hw*.62,64,1.8,.32);arc(40,hw*.5,90,1.6,.22);   // rides sous l'œil
+  arc(-300,420,-22,2.4,.22);arc(-345,360,-18,2,.16);                                                  // front
+  for(let k=0;k<7;k++){const a=-.75+k*.25;x.strokeStyle=`rgba(0,0,0,${rnd(.3,.5)})`;x.lineWidth=rnd(1.4,2.4);x.beginPath();x.moveTo(cx+hw*.98,cy+rnd(-6,6));x.quadraticCurveTo(cx+hw+50,cy+a*30,cx+hw+rnd(70,150),cy+a*rnd(70,110));x.stroke()} // pattes d'oie
+  for(let k=0;k<3;k++){x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=1.6;x.beginPath();x.moveTo(cx-hw*.98,cy);x.lineTo(cx-hw-rnd(40,80),cy+(k-1)*30);x.stroke()}
+  const src=x.getImageData(0,0,TW,TH).data,out=x.createImageData(TW,TH),o=out.data,H=(px,py)=>src[((py<0?0:py>=TH?TH-1:py)*TW+((px+TW)%TW))*4];
+  for(let py=0;py<TH;py++)for(let px=0;px<TW;px++){const dx=(H(px+1,py)-H(px-1,py))/255*3.2,dy=(H(px,py+1)-H(px,py-1))/255*3.2,n=1/Math.hypot(dx,dy,1),i=(py*TW+px)*4;
+    o[i]=(-dx*n*.5+.5)*255;o[i+1]=(dy*n*.5+.5)*255;o[i+2]=(n*.5+.5)*255;o[i+3]=255}
+  x.putImageData(out,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;return t;
+}
+function toyColor(kind){
+  const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');
+  const P={jaune:['#FFC800','#111318'],tags:['#C8F03C','#111318'],nuit:['#16181d','#FFC800']}[kind];
+  x.fillStyle=P[0];x.fillRect(0,0,TW,TH);
+  for(let i=0;i<3000;i++){x.fillStyle=`rgba(0,0,0,${rnd(.02,.07)})`;x.fillRect(rnd(TW),rnd(TH),2,2)}
+  if(kind==='tags'){
+    for(let i=0;i<26;i++){x.fillStyle=`rgba(255,255,255,${rnd(.18,.45)})`;x.save();x.translate(rnd(TW),rnd(TH));x.rotate(rnd(-.3,.3));x.fillRect(0,0,rnd(60,260),rnd(160,520));x.restore()}
+    x.strokeStyle=P[1];x.lineCap='round';x.lineJoin='round';
+    const sc=(cx,cy,z)=>{const k=Math.floor(rnd(7));x.lineWidth=rnd(4,8);x.beginPath();
+      if(k===0){for(let a=0;a<rnd(9,22);a+=.25){const r=z*(.25+a*.035);a?x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.7):x.moveTo(cx+r,cy)}}
+      else if(k===1){let px=cx-z,py=cy;x.moveTo(px,py);for(let n=0;n<rnd(8,18);n++){px+=z*.16;py=cy+(n%2?-1:1)*rnd(.3,1)*z*.6;x.lineTo(px,py)}}
+      else if(k===2){x.moveTo(cx,cy+z*.5);x.bezierCurveTo(cx-z*1.2,cy-z*.3,cx-z*.4,cy-z,cx,cy-z*.3);x.bezierCurveTo(cx+z*.4,cy-z,cx+z*1.2,cy-z*.3,cx,cy+z*.5)}
+      else if(k===3){x.moveTo(cx-z,cy+z*.4);x.lineTo(cx-z,cy-z*.4);x.lineTo(cx-z*.5,cy);x.lineTo(cx,cy-z*.6);x.lineTo(cx+z*.5,cy);x.lineTo(cx+z,cy-z*.4);x.lineTo(cx+z,cy+z*.4);x.closePath()}
+      else if(k===4){x.arc(cx,cy,z*.7,0,7);x.moveTo(cx-z*.28,cy-z*.15);x.lineTo(cx-z*.28,cy-z*.3);x.moveTo(cx+z*.28,cy-z*.15);x.lineTo(cx+z*.28,cy-z*.3);x.moveTo(cx-z*.4,cy+z*.15);x.quadraticCurveTo(cx,cy+z*.6,cx+z*.4,cy+z*.15)}
+      else if(k===5){for(let n=0;n<5;n++){const a=n*2.513-1.57;n?x.lineTo(cx+Math.cos(a)*z,cy+Math.sin(a)*z):x.moveTo(cx+Math.cos(a)*z,cy+Math.sin(a)*z)}x.closePath()}
+      else{let px=cx-z,py=cy;x.moveTo(px,py);for(let n=0;n<rnd(4,9);n++){x.bezierCurveTo(px+rnd(-z,z),py+rnd(-z,z),px+rnd(-z,z)+z*.5,py+rnd(-z,z),px+z*.45,py+rnd(-.3,.3)*z);px+=z*.45}}
+      x.stroke()};
+    for(let i=0;i<230;i++)sc(rnd(TW),rnd(TH),rnd(28,80));
+  }else{
+    x.fillStyle=P[1];const N=24;[.29,.71].forEach(v=>{const th=Math.abs(v-.5)*Math.PI,ry=.085/Math.PI*TH,rx=.085/(2*Math.PI*Math.cos(th))*TW;for(let k=0;k<=N;k++){x.beginPath();x.ellipse(k/N*TW,v*TH,rx,ry,0,0,7);x.fill()}});
+    x.fillRect(0,.20*TH-3,TW,6);x.fillRect(0,.80*TH-3,TW,6);
+  }
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;return t;
+}
+const skin=new THREE.MeshPhysicalMaterial({roughness:.66,normalMap:skinNormal(),normalScale:new THREE.Vector2(1.3,1.3),sheen:.5,sheenRoughness:.6,sheenColor:new THREE.Color(0xff8a66),clearcoat:0,clearcoatRoughness:.5,envMapIntensity:.3,specularIntensity:.38,emissive:0x1a0503});
+
+/* ============ paupières : deux nappes de peau déformées à chaque image ============ */
+const B=1.25,NI=148,NJ=42,LIP=4;
+const S={ou:0,ol:0,smile:0,brow:0,browSide:1,pitch:0,yaw:0},G=new THREE.Vector3(0,0,1);
+const mask=lon=>{const x=(lon+.04)/WID;return x*x>=1?0:Math.pow(1-x*x,1.05)};
+function edgesAt(lon,o){const m=mask(lon),Cl=-.10*m;
+  let U=Cl+(.42*Math.pow(m,.8)+S.pitch*.5*m-Cl)*S.ou,L=Cl+(-.30*Math.pow(m,1.1)+S.pitch*.55*m-Cl)*S.ol+S.smile*.13*m*Math.min(1,S.ol+.3);
+  if(U<L){U=L=(U+L)/2}o.m=m;o.U=U;o.L=L;return o}
+function deform(lon,l,sign,K,E,o){
+  const m=E.m;let lat,r=1;
+  if(sign>0){lat=l<B?E.U+l*(B-E.U)/B:l;const oc=clamp(S.ou,0,1);
+    r+=-.03*oc*m*g((l-.2)/.05)+.034*m*(.35+.65*oc)*g((l-.37)/.11)+.03*g((l-.64)/.15)*g(lon/1.15)+(.005+.02*Math.max(0,S.brow))*g(lon/.85)*Math.cos((l-.86)*24)*g((l-.98)/.2);
+    lat+=S.brow*.08*g((l-.6)/.26)*g((lon-S.browSide*.35)/.85);
+  }else{lat=l>-B?E.L+l*(B+E.L)/B:l;r+=.016*m*g((l+.085)/.06)-.022*m*g((l+.2)/.045)+.01*m*g((l+.34)/.1)+S.smile*.03*m*g((l+.14)/.09)-.01*m*g((l+.5)/.07)}
+  const cl=Math.cos(lat),x=cl*Math.sin(lon),y=Math.sin(lat),z=cl*Math.cos(lon),d=x*G.x+y*G.y+z*G.z;
+  if(d>.6)r+=.034*g(Math.acos(Math.min(1,d))/.34)*g(l/.45);
+  if(K>0)r-=.078*Math.pow(K,1.3)*Math.min(1,m*8);
+  o.x=x*r;o.y=y*r;o.z=z*r;o.lat=lat;return o}
+const body=new THREE.Group();scene.add(body);window.__b=body;
+function makeLid(sign){
+  const rows=LIP+NJ+1,n=(NI+1)*rows,pos=new Float32Array(n*3),uv=new Float32Array(n*2),lA=new Float32Array(rows),kA=new Float32Array(rows),idx=[];
+  for(let r=0;r<rows;r++){if(r<LIP){kA[r]=1-r/LIP;lA[r]=0}else{lA[r]=sign*Math.pow((r-LIP)/NJ,1.4)*Math.PI/2}
+    for(let i=0;i<=NI;i++){const k=(r*(NI+1)+i)*2;uv[k]=i/NI;uv[k+1]=.5+lA[r]/Math.PI}}
+  for(let r=0;r<rows-1;r++)for(let i=0;i<NI;i++){const a=r*(NI+1)+i,b=a+1,c=a+NI+1,d=c+1;sign>0?idx.push(a,b,c,b,d,c):idx.push(a,c,b,b,c,d)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(idx);
+  const mesh=new THREE.Mesh(geo,skin);mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;body.add(mesh);
+  return {sign,geo,pos,lA,kA,rows};
+}
+const lids=[makeLid(1),makeLid(-1)],EC=Array.from({length:NI+1},()=>({})),LON=Array.from({length:NI+1},(_,i)=>-Math.PI+i/NI*2*Math.PI),tmp={};
+function updateLids(){
+  for(let i=0;i<=NI;i++)edgesAt(LON[i],EC[i]);
+  for(const L of lids){const p=L.pos;let k=0;
+    for(let r=0;r<L.rows;r++)for(let i=0;i<=NI;i++){deform(LON[i],L.lA[r],L.sign,L.kA[r],EC[i],tmp);p[k++]=tmp.x;p[k++]=tmp.y;p[k++]=tmp.z}
+    L.geo.attributes.position.needsUpdate=true;L.geo.computeVertexNormals();
+    const nr=L.geo.attributes.normal.array;k=0;
+    for(let r=0;r<L.rows;r++)for(let i=0;i<=NI;i++,k+=3)if(EC[i].m<.04){const q=1/Math.hypot(p[k],p[k+1],p[k+2]);nr[k]=p[k]*q;nr[k+1]=p[k+1]*q;nr[k+2]=p[k+2]*q}
+  }
+}
+
+/* ============ cils et sourcil ============ */
+const hairGeo=new THREE.CylinderGeometry(.0012,.0075,1,5,7);hairGeo.translate(0,.5,0);
+{const p=hairGeo.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);p.setZ(i,p.getZ(i)+.42*y*y)}}
+const hairMat=new THREE.MeshStandardMaterial({color:0x140c08,roughness:.45});
+const HAIRS=[];
+for(let i=0;i<120;i++)HAIRS.push({t:'u',lon:(i/119*2-1)*WID*.9+rnd(-.006,.006),len:rnd(.15,.21),j:rnd(-.2,.2)});
+for(let i=0;i<64;i++)HAIRS.push({t:'l',lon:(i/63*2-1)*WID*.82+rnd(-.008,.008),len:rnd(.06,.095),j:rnd(-.25,.25)});
+for(let i=0;i<760;i++){const s=Math.random(),lon=-.7+s*1.6;HAIRS.push({t:'b',lon,l:.60+.085*Math.sin(s*Math.PI*.8)+rnd(-.085,.085)*(1-.7*s),len:rnd(.13,.21)*(1-.35*s),j:rnd(-.3,.3),s})}
+for(let i=0;i<5;i++)HAIRS.push({t:'h',lon:rnd(-3,3),l:rnd(1.25,1.45),len:rnd(.16,.3),j:rnd(6.28)});
+const hairs=new THREE.InstancedMesh(hairGeo,hairMat,HAIRS.length);hairs.frustumCulled=false;hairs.castShadow=true;body.add(hairs);
+const M=new THREE.Matrix4(),vX=new THREE.Vector3(),vY=new THREE.Vector3(),vZ=new THREE.Vector3(),vP=new THREE.Vector3(),T=new THREE.Vector3(),Up=new THREE.Vector3(),N=new THREE.Vector3(),E1={},D1={};
+function updateHairs(){
+  HAIRS.forEach((h,i)=>{
+    edgesAt(h.lon,E1);const top=h.t==='h',br=h.t==='b'||top;
+    deform(h.lon,br?h.l:0,h.t==='l'?-1:1,br?0:.18,E1,D1);vP.set(D1.x,D1.y,D1.z);N.copy(vP).normalize();
+    const lat=D1.lat;T.set(Math.cos(h.lon),0,-Math.sin(h.lon));Up.set(-Math.sin(lat)*Math.sin(h.lon),Math.cos(lat),-Math.sin(lat)*Math.cos(h.lon));
+    let len=h.len;
+    if(top){vY.copy(N).addScaledVector(T,Math.sin(TNOW*2.2+h.j)*.12-gz.vx*.06).addScaledVector(Up,Math.cos(TNOW*1.7+h.j)*.1);vZ.copy(T)}
+    else if(br){const inner=1-clamp(h.s*3,0,1);vY.copy(T).multiplyScalar(.9-inner*.7).addScaledVector(Up,.32+inner*.75+h.j*.3).addScaledVector(N,.2);vZ.copy(N).multiplyScalar(-1)}
+    else if(h.t==='u'){vY.copy(N).multiplyScalar(.85).addScaledVector(Up,-.42).addScaledVector(T,h.lon/WID*.55+h.j*.25);vZ.copy(Up);len*=.45+.55*Math.pow(E1.m,.35)}
+    else{vY.copy(N).multiplyScalar(.85).addScaledVector(Up,.3).addScaledVector(T,h.lon/WID*.5+h.j*.3);vZ.copy(Up).multiplyScalar(-1);len*=.4+.6*Math.pow(E1.m,.35)}
+    if(!br&&E1.m<.06)len=0;
+    vY.normalize();vX.crossVectors(vY,vZ).normalize();vZ.crossVectors(vX,vY);
+    M.makeBasis(vX,vY,vZ).scale(vP.set(top?.22:br?.34:len*1.1,len,top?len*2.2:len)).setPosition(D1.x,D1.y,D1.z);hairs.setMatrixAt(i,M);
+  });hairs.instanceMatrix.needsUpdate=true;
+}
+
+/* ============ globe oculaire ============ */
+const eye=new THREE.Group();eye.rotation.order='YXZ';body.add(eye);
+function scleraTex(){
+  const W=1024,H=512,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#cfc9c6');gr.addColorStop(.035,'#f1ece6');gr.addColorStop(.3,'#f0e6df');gr.addColorStop(.6,'#e8c2ba');gr.addColorStop(1,'#d99a94');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  x.lineCap='round';
+  const vein=(px,py,w,a,dep)=>{let ang=-Math.PI/2+rnd(-.5,.5);x.strokeStyle=`rgba(185,40,45,${a})`;x.lineWidth=w;x.beginPath();x.moveTo(px,py);
+    for(let s=0;s<rnd(14,34);s++){ang+=rnd(-.5,.5);ang=clamp(ang,-2.6,-.5);px+=Math.cos(ang)*7;py+=Math.sin(ang)*7;if(py<H*.05)break;x.lineTo(px,py);if(dep<2&&Math.random()<.12){x.stroke();vein(px,py,w*.6,a*.8,dep+1);x.strokeStyle=`rgba(185,40,45,${a})`;x.lineWidth=w;x.beginPath();x.moveTo(px,py)}}x.stroke()};
+  for(let i=0;i<70;i++)vein(rnd(W),rnd(H*.3,H*.75),rnd(.8,2.2),rnd(.18,.45),0);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;return t;
+}
+function irisTex(C=['#f2b21a','#c9860f','#7a5a16']){
+  const Z=1024,c=document.createElement('canvas');c.width=c.height=Z;const x=c.getContext('2d'),R=Z/2;x.translate(R,R);
+  const gr=x.createRadialGradient(0,0,R*.25,0,0,R);gr.addColorStop(0,C[0]);gr.addColorStop(.45,C[1]);gr.addColorStop(.8,C[2]);gr.addColorStop(1,'#2a1c08');x.fillStyle=gr;x.beginPath();x.arc(0,0,R,0,7);x.fill();
+  x.lineCap='round';
+  for(let i=0;i<1500;i++){const a=rnd(Math.PI*2),r0=R*rnd(.26,.5),r1=R*rnd(.6,.97),w=rnd(.6,3),k=Math.random();
+    x.strokeStyle=k<.4?`rgba(255,226,120,${rnd(.1,.4)})`:k<.7?`rgba(70,36,6,${rnd(.1,.4)})`:k<.9?`rgba(255,160,30,${rnd(.1,.35)})`:`rgba(120,140,60,${rnd(.08,.25)})`;x.lineWidth=w;
+    const b=a+rnd(-.05,.05);x.beginPath();x.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);x.quadraticCurveTo(Math.cos(b)*(r0+r1)/2,Math.sin(b)*(r0+r1)/2,Math.cos(a+rnd(-.02,.02))*r1,Math.sin(a)*r1);x.stroke()}
+  // collerette, cryptes, anneau limbique
+  x.strokeStyle='rgba(255,236,170,.55)';x.lineWidth=5;x.beginPath();for(let k=0;k<=180;k++){const a=k/180*Math.PI*2,r=R*(.44+.03*Math.sin(a*9)+.018*Math.sin(a*23+1));k?x.lineTo(Math.cos(a)*r,Math.sin(a)*r):x.moveTo(Math.cos(a)*r,Math.sin(a)*r)}x.stroke();
+  for(let i=0;i<46;i++){const a=rnd(Math.PI*2),r=R*rnd(.5,.82);x.fillStyle=`rgba(40,20,4,${rnd(.15,.4)})`;x.beginPath();x.ellipse(Math.cos(a)*r,Math.sin(a)*r,rnd(4,12),rnd(8,22),a+Math.PI/2,0,7);x.fill()}
+  const lg=x.createRadialGradient(0,0,R*.8,0,0,R);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(.75,'rgba(15,8,2,.75)');lg.addColorStop(1,'rgba(10,6,2,1)');x.fillStyle=lg;x.beginPath();x.arc(0,0,R,0,7);x.fill();
+  const pg=x.createRadialGradient(0,0,0,0,0,R*.34);pg.addColorStop(.6,'rgba(20,8,0,.8)');pg.addColorStop(1,'rgba(20,8,0,0)');x.fillStyle=pg;x.beginPath();x.arc(0,0,R*.34,0,7);x.fill();
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+const TH0=.34,ER=.92;
+const sclera=new THREE.Mesh(new THREE.SphereGeometry(ER,96,64,0,Math.PI*2,TH0,Math.PI-TH0).rotateX(Math.PI/2),new THREE.MeshPhysicalMaterial({map:scleraTex(),roughness:.16,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:.9}));
+sclera.receiveShadow=true;eye.add(sclera);
+const IR=ER*Math.sin(TH0)+.004,IZ=ER*Math.cos(TH0)-.004;
+const irisGeo=new THREE.CircleGeometry(IR,96);{const p=irisGeo.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,-(1-Math.hypot(p.getX(i),p.getY(i))/IR)*.045)}irisGeo.computeVertexNormals();
+const itx=irisTex();/* remplacé par applySkin */
+const iris=new THREE.Mesh(irisGeo,new THREE.MeshPhysicalMaterial({map:itx,roughness:.5,emissive:0xffffff,emissiveMap:itx,emissiveIntensity:.22}));iris.position.z=IZ;iris.receiveShadow=true;eye.add(iris);
+const pupil=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshBasicMaterial({color:0x020101}));pupil.position.z=IZ-.04;eye.add(pupil);
+const cornea=new THREE.Mesh(new THREE.SphereGeometry(.46,64,32,0,Math.PI*2,0,.74).rotateX(Math.PI/2),new THREE.MeshPhysicalMaterial({color:0x000000,roughness:.03,clearcoat:1,clearcoatRoughness:0,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,envMapIntensity:1.5}));
+cornea.position.z=.522;eye.add(cornea);
+const car=new THREE.Mesh(new THREE.SphereGeometry(.055,24,16),new THREE.MeshPhysicalMaterial({color:0xe58f8c,roughness:.2,clearcoat:1}));car.scale.set(1,.8,.6);body.add(car);
+// ombre au sol
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(0,0,0,.78)');gr.addColorStop(.45,'rgba(0,0,0,.34)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);
+ var floor=new THREE.Mesh(new THREE.PlaneGeometry(2.5,2.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.scale.y=.5;scene.add(floor)}
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,20,128,128,128);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.55,'rgba(255,255,255,.95)');gr.addColorStop(.75,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);
+ var ring=new THREE.Mesh(new THREE.PlaneGeometry(4.6,4.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,opacity:0}));ring.rotation.x=-Math.PI/2;ring.scale.y=.5;ring.renderOrder=-1;scene.add(ring)}
+const MOOD={calm:new THREE.Color('#fff3c4'),bored:new THREE.Color('#ff8a00'),imp:new THREE.Color('#ff5a00'),angry:new THREE.Color('#e3101a'),sleep:new THREE.Color('#2d50e6'),dance:new THREE.Color('#ff2fb0'),talk:new THREE.Color('#ffffff')},haloC=MOOD.calm.clone();let haloT=MOOD.calm,frameN=0;
+
+/* ============ réglages ============ */
+let SKIN='tags',TONE='hale',customTex=null;
+const TEX={};['tags','logo'].forEach(k=>{TEX[k]=new THREE.TextureLoader().load('skin_'+k+'.jpg',()=>{if(SKIN===k){skin.needsUpdate=true}});TEX[k].colorSpace=THREE.SRGBColorSpace;TEX[k].wrapS=THREE.RepeatWrapping;TEX[k].anisotropy=8});
+const AMB=['#f2b21a','#c9860f','#7a5a16'];const IRIS={logo:AMB,humain:['#f2b21a','#c9860f','#7a5a16'],jaune:['#6b5a3a','#33271a','#120c08'],tags:AMB,nuit:['#ffd84a','#FFC800','#8a6a00'],custom:['#f2b21a','#c9860f','#7a5a16']};
+const press=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',fn(b)));
+function setFur(on){hairs.visible=on;press('[data-fur]',b=>(b.dataset.fur==='1')===on)}
+function applySkin(){
+  const human=SKIN==='humain';if(skin.map&&skin.map.userData.gen)skin.map.dispose();
+  skin.map=human?skinColor(TONE):SKIN==='custom'?customTex:TEX[SKIN]||toyColor(SKIN);if(!TEX[SKIN]&&SKIN!=='custom')skin.map.userData.gen=true;
+  Object.assign(skin,{roughness:human?.66:.26,clearcoat:human?0:1,clearcoatRoughness:human?.5:.12,sheen:human?.5:0,envMapIntensity:human?.3:.9,specularIntensity:human?.38:1});
+  skin.normalScale.setScalar(human?1.3:.35);skin.emissive.set(human?0x1a0503:0x000000);skin.needsUpdate=true;
+  const it=irisTex(IRIS[SKIN]);iris.material.map?.dispose();iris.material.map=iris.material.emissiveMap=it;iris.material.needsUpdate=true;
+  document.getElementById('rowTone').style.display=human?'':'none';
+  press('[data-skin]',b=>b.dataset.skin===SKIN);press('[data-tone]',b=>b.dataset.tone===TONE);
+}
+applySkin();hairs.visible=false;
+document.querySelectorAll('[data-tone]').forEach(b=>b.addEventListener('click',()=>{TONE=b.dataset.tone;applySkin();play('whoosh',.5);sqv+=1.2}));
+document.querySelectorAll('[data-skin]').forEach(b=>b.addEventListener('click',()=>{SKIN=b.dataset.skin;applySkin();setFur(SKIN==='humain');play('squish',.6);sqv+=1.6;if(Math.random()<.6)say(pick(TXT.skin))}));
+document.querySelectorAll('[data-fur]').forEach(b=>b.addEventListener('click',()=>{setFur(b.dataset.fur==='1');play('whoosh',.5)}));
+function loadSkin(f){if(!f||!f.type.startsWith('image/'))return;new THREE.TextureLoader().load(URL.createObjectURL(f),t=>{t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;customTex?.dispose();customTex=t;SKIN='custom';applySkin();setFur(false);play('squish',.6);sqv+=1.6})}
+document.getElementById('file').addEventListener('change',e=>loadSkin(e.target.files[0]));
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();loadSkin(e.dataTransfer.files[0])});
+document.querySelectorAll('[data-bg]').forEach(b=>b.addEventListener('click',()=>{document.documentElement.classList.toggle('noir',b.dataset.bg==='noir');NOIR=b.dataset.bg==='noir';document.querySelectorAll('[data-bg]').forEach(o=>o.setAttribute('aria-pressed',o===b))}));
+
+/* ============ sons : bouche et gorge (pack The Mouth), une prise au hasard par réaction ============ */
+const MAN={"blink":["blink01","blink02","blink03","blink04","blink05","blink06","blink07","blink08","blink09","blink10","blink11","blink12","blink13","blink14","blink15","blink16"],"kiss":["kiss01","kiss02","kiss03","kiss04","kiss05","kiss06","kiss07","kiss08","kiss09"],"gag":["gag01","gag02","gag03","gag04","gag05","gag06","gag07"],"gasp":["gasp01","gasp02","gasp03","gasp04","gasp05","gasp06"],"think":["think01","think02","think03","think04","think05","think06","think07","think08","think09","think10"],"breath":["breath01","breath02","breath03","breath04","breath05","breath06","breath07","breath08"],"monster":["monster01","monster02","monster03"],"dizzy":["dizzy01","dizzy02","dizzy03","dizzy04","dizzy05","dizzy06"],"joy":["joy01","joy02","joy03","joy04","joy05","joy06","joy07","joy08","joy09"],"squish":["squish01","squish02","squish03","squish04","squish05","squish06","squish07","squish08"],"whoosh":["whoosh01","whoosh02","whoosh03","whoosh04","whoosh05","whoosh06","whoosh07"],"body":["body01","body02","body03","body04","body05","body06","body07","body08","body09","body10","body11","body12","body13","body14","body15"],"shot":["shot01","shot02","shot03","shot04","shot05","shot06","shot07"],"beat":["beat01","beat02","beat03","beat04"],"growl":["growl01","growl02","growl03","growl04","growl05","growl06","growl07","growl08","growl09"]},BPM=[122,140,172,96],BUF={},LASTP={};let AC=null,master=null,sndOn=false;
+function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);
+  for(const k in MAN){BUF[k]=[];MAN[k].forEach((f,i)=>fetch('snd/'+f+'.mp3').then(r=>r.arrayBuffer()).then(d=>AC.decodeAudioData(d)).then(x=>{BUF[k][i]=x}).catch(()=>{}))}}
+function play(k,vol=1,o={}){if(!sndOn||!AC)return null;const L=(BUF[k]||[]).map((b,i)=>b?i:-1).filter(i=>i>=0);if(!L.length)return null;
+  let i=o.i??L[Math.floor(Math.random()*L.length)];if(o.i===undefined&&L.length>1&&i===LASTP[k])i=L[(L.indexOf(i)+1)%L.length];LASTP[k]=i;if(!BUF[k][i])return null;
+  const src=AC.createBufferSource(),gn=AC.createGain();src.buffer=BUF[k][i];src.loop=!!o.loop;src.playbackRate.value=o.loop?1:rnd(.93,1.07);gn.gain.value=vol;src.connect(gn).connect(master);src.start();return src}
+document.querySelectorAll('[data-son]').forEach(b=>b.addEventListener('click',()=>{sndOn=b.dataset.son==='1';if(sndOn){initAudio();AC?.resume?.();setTimeout(()=>play('kiss',.6),500)}else stopDance();press('[data-son]',x=>(x.dataset.son==='1')===sndOn)}));
+let dance=null;function stopDance(){if(dance){try{dance.src?.stop()}catch(e){}dance=null}}
+/* ============ parole ============ */
+const cap=document.getElementById('cap');let sayBusy=false,sayId=0,talking=false,NOIR=true;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function say(lines,o={}){if(sayBusy&&!o.force)return false;const id=++sayId,L=[].concat(lines);let li=0;sayBusy=true;
+  const next=()=>{if(id!==sayId)return;if(li>=L.length){sayBusy=false;talking=false;o.then&&o.then();setTimeout(()=>{if(id===sayId)cap.classList.add('fade')},3200);return}
+    const txt=L[li++];cap.classList.remove('fade');cap.textContent='';let i=0;talking=true;
+    (function step(){if(id!==sayId)return;cap.textContent=txt.slice(0,++i);if(i%9===1)play('think',.2,{i:3+Math.floor(Math.random()*7)});if(i%4===0)sqv+=.12;
+      if(i<txt.length)setTimeout(step,28);else{talking=false;setTimeout(next,Math.min(2800,1000+txt.length*30))}})()};
+  next();return true}
+const FAR=["Hey. Where do you think you're going?","What the hell are you doing over there?","Who's running this show, pal? You or me?","I'm talking to you. Get back here."];
+const I18N={"fr":{"greet":["Ah. Un humain.","Bienvenue chez Studio Visions. Moi, je garde la porte.","Avant d'aller plus loin : t'es qui, et tu veux quoi ?"],"bad":"Ça, c'est pas une adresse.","ok":["Noté. C'est parti chez mon art director.","Maintenant tu peux me parler. Me toucher aussi. Pas l'œil.","Et m'habiller comme tu me vois."],"ask":"Vas-y. Mais fais court.","bored":["Bon. Tu fais quoi, là ?","Tu comptes bouger, ou je pose pour un portrait ?","On dit bonjour, d'habitude."],"imp":["J'ai pas toute la journée. Enfin si. Mais pas pour toi.","Qu'est-ce que t'attends ? Le site est juste derrière moi.","Tu veux quoi ? Un logo ? Un site ? Un film ? Parle."],"angry":["C'est quoi ton problème ? Tu es venu jusqu'ici pour me fixer ?","Hé. Studio Visions, ça se visite. Clique sur Entrer ou explique-toi.","Pourquoi t'es là, exactement ?"],"sleep":["Réveille-moi quand tu sais ce que tu veux."],"back":["Ah. T'es de retour.","Tiens. Un revenant.","Tu m'as réveillé pour ça ?"],"soft":["Enfin.","Tu vois, quand tu veux."],"skin":["Pas mal.","Sérieusement ?","Ça, c'est moi.","Là, tu me respectes.","Continue, je te dirai quand c'est bon."],"poke":["Pas l'œil.","Touche encore et je ferme.","Tu fais ça à tout le monde ?"],"how":["Derrière moi, il y a un cockpit. Tu pilotes, tu te balades dans le travail du studio.","Un projet te parle ? Tu cliques. Identités, sites, films, images.","Quand tu sais ce que tu veux, tu parles à l'Oracle. Quatre questions. Pas une de plus.","Ensuite, c'est mon art director qui te répond. Un humain, un vrai. Moi, je garde la porte."],"q":[["Identité, storytelling, sites, films, images, agents IA, automatisation, formation.","Trois familles : Create, Automate, Guide. Retiens ça, il y aura une interro."],["PME, grandes boîtes, Horeca. Et toi, si tu arrêtes de fixer ma pupille.","Technology for everyone. Même pour toi."],["Ça dépend de ce que tu veux. Commence par le dire, on chiffrera après.","Tu peux en avoir pour pas cher. Tu n'auras pas la même chose."],["Là, tu parles à mon art director. Directeur de création, artiste digital.","Il crée. Je surveille. Chacun son métier."]],"ui":{"ttl":"Ton agent. Habille-le comme tu le vois.","peau":"Peau","teint":"Teint","poils":"Poils","son":"Son","fond":"Fond","avec":"Avec","sans":"Sans","on":"Ouvert","off":"Coupé","bj":"Jaune","bn":"Noir","drop":"Déposer une image","how":"Comment ça marche","q":"Questions","enter":"Entrer dans le site","q0":"Vous faites quoi ?","q1":"C'est pour qui ?","q2":"Ça coûte combien ?","q3":"C'est qui derrière ?","ph":"ton adresse mail","why":"Pourquoi t'es là ?","r0":"Un logo","r1":"Un site","r2":"Un film","r3":"Autre chose","insta":"Suivre sur Instagram","ok":"C'est moi","dress":"Habiller","sH":"Humain","sJ":"Jaune","sN":"Nuit","t0":"Clair","t1":"Hâlé","t2":"Foncé","ask_ph":"Pose-moi une question","tri":"Trier ma demande","hint":"Clique-le. Parle-lui. Vise pas l'œil."},"st":{},"tri":{"q1":"Bon. Qu'est-ce que tu veux ?","a1":["Créer","Automatiser","Être guidé","Je regarde"],"q2c":"Créer quoi ?","a2c":["Une identité","Un site","Un film ou des images","Autre chose"],"q2a":"Automatiser quoi ?","a2a":["Un agent IA","Des tâches répétitives","Mon contenu","Je sais pas encore"],"q2g":"Guidé comment ?","a2g":["Une formation","Un accompagnement","Juste un avis"],"q3":"Et c'est pour quand ?","a3":["Hier","Ce mois-ci","Un jour"],"tour":["Touriste. Très bien.","Entre, regarde, et reviens quand tu sais."],"end":["Bien. C'est clair.","Je transmets à mon art director. Lui, il répond pour de vrai.","En attendant, entre. Regarde ce qu'on sait faire."],"stop":"Pas si vite. Trois questions d'abord."},"unk":["Ça, c'est une question pour mon art director.","Laisse-moi trier ta demande, il te répondra."],"yes":["Oui, on fait ça.","Laisse-moi trier ta demande, qu'on parle de la tienne."],"wait":"Deux secondes, je réfléchis."},"en":{"greet":["Oh. A human.","Welcome to Studio Visions. I guard the door.","Before we go any further: who are you, and what do you want?"],"bad":"That is not an email address.","ok":["Noted. Sent to my art director.","Now you can talk to me. Touch me too. Not the eye.","And dress me the way you see me."],"ask":"Go on. Keep it short.","bored":["So. What exactly are you doing?","Are you going to move, or am I posing for a portrait?","People usually say hello."],"imp":["I don't have all day. Well, I do. Just not for you.","What are you waiting for? The site is right behind me.","What do you want? A logo? A site? A film? Speak."],"angry":["What's your problem? You came all this way to stare at me?","Hey. Studio Visions is meant to be visited. Click Enter or explain yourself.","Why are you here, exactly?"],"sleep":["Wake me up when you know what you want."],"back":["Oh. You're back.","Look who's alive.","You woke me up for this?"],"soft":["Finally.","See? You can do it."],"skin":["Not bad.","Seriously?","Now that's me.","Now you're showing respect.","Keep going, I'll tell you when it's good."],"poke":["Not the eye.","Touch it again and I close.","Do you do that to everyone?"],"how":["Behind me there is a cockpit. You fly it and wander through the studio's work.","A project speaks to you? Click it. Identities, sites, films, images.","When you know what you want, you talk to the Oracle. Four questions. Not one more.","Then my art director answers you. A human, a real one. I just guard the door."],"q":[["Identity, storytelling, websites, films, images, AI agents, automation, training.","Three families: Create, Automate, Guide. Remember that, there will be a test."],["Small businesses, big companies, hotels and restaurants. And you, if you stop staring at my pupil.","Technology for everyone. Even you."],["Depends on what you want. Say it first, we'll price it after.","You can get it cheap. You won't get the same thing."],["That would be my art director. Creative director, digital artist.","He creates. I watch. To each his job."]],"ui":{"ttl":"Your agent. Dress it the way you see it.","peau":"Skin","teint":"Tone","poils":"Hair","son":"Sound","fond":"Backdrop","avec":"With","sans":"Without","on":"On","off":"Off","bj":"Yellow","bn":"Black","drop":"Drop an image","how":"How it works","q":"Questions","enter":"Enter the site","q0":"What do you do?","q1":"Who is it for?","q2":"How much?","q3":"Who's behind it?","ph":"your email address","why":"Why are you here?","r0":"A logo","r1":"A website","r2":"A film","r3":"Something else","insta":"Follow on Instagram","ok":"That's me","dress":"Dress it","sH":"Human","sJ":"Yellow","sN":"Night","t0":"Light","t1":"Tan","t2":"Dark","ask_ph":"Ask me a question","tri":"Sort my request","hint":"Click it. Talk to it. Not the eye."},"st":{"Suit":"Tracking","S'ennuie":"Bored","S'impatiente":"Impatient","En colère":"Angry","Dort":"Asleep","Pense":"Thinking","Vertige":"Dizzy","Pas l'œil":"Not the eye","Clin":"Wink","Sursaut":"Startled","Danse":"Dancing","Cherche":"Searching"},"tri":{"q1":"Right. What do you want?","a1":["Create","Automate","Be guided","Just looking"],"q2c":"Create what?","a2c":["An identity","A website","A film or images","Something else"],"q2a":"Automate what?","a2a":["An AI agent","Repetitive tasks","My content","Not sure yet"],"q2g":"Guided how?","a2g":["Training","Ongoing support","Just an opinion"],"q3":"And when is it for?","a3":["Yesterday","This month","Someday"],"tour":["A tourist. Fine.","Go in, look around, come back when you know."],"end":["Good. That's clear.","I'm passing it to my art director. He actually answers.","Meanwhile, go in. See what we can do."],"stop":"Not so fast. Three questions first."},"unk":["That one is for my art director.","Let me sort your request, he'll answer you."],"yes":["Yes, we do that.","Let me sort your request so we can talk about yours."],"wait":"Two seconds, I'm thinking."},"nl":{"greet":["Ah. Een mens.","Welkom bij Studio Visions. Ik bewaak de deur.","Voor we verdergaan: wie ben je, en wat wil je?"],"bad":"Dat is geen e-mailadres.","ok":["Genoteerd. Het is onderweg naar mijn art director.","Nu mag je met me praten. Me aanraken ook. Niet het oog.","En me aankleden zoals jij me ziet."],"ask":"Vooruit. Maar hou het kort.","bored":["Zo. Wat ben je eigenlijk aan het doen?","Ga je nog bewegen, of poseer ik voor een portret?","Normaal zeggen mensen hallo."],"imp":["Ik heb niet de hele dag. Nou ja, wel. Maar niet voor jou.","Waar wacht je op? De site ligt vlak achter mij.","Wat wil je? Een logo? Een site? Een film? Zeg het."],"angry":["Wat is jouw probleem? Ben je helemaal hierheen gekomen om me aan te staren?","Hé. Studio Visions is er om te bezoeken. Klik op Binnen of leg het uit.","Waarom ben je hier, precies?"],"sleep":["Maak me wakker als je weet wat je wil."],"back":["Ah. Je bent terug.","Kijk eens wie er leeft.","Heb je me hiervoor wakker gemaakt?"],"soft":["Eindelijk.","Zie je wel, als je wil."],"skin":["Niet slecht.","Serieus?","Dat ben ik.","Nu toon je respect.","Ga door, ik zeg wel wanneer het goed is."],"poke":["Niet het oog.","Nog één keer en ik ga dicht.","Doe je dat bij iedereen?"],"how":["Achter mij ligt een cockpit. Jij stuurt en vliegt door het werk van de studio.","Spreekt een project je aan? Klik erop. Identiteiten, sites, films, beelden.","Weet je wat je wil, dan praat je met het Orakel. Vier vragen. Geen één meer.","Daarna antwoordt mijn art director. Een mens, een echte. Ik bewaak alleen de deur."],"q":[["Identiteit, storytelling, websites, films, beelden, AI-agenten, automatisering, opleiding.","Drie families: Create, Automate, Guide. Onthoud dat, er komt een toets."],["Kmo's, grote bedrijven, horeca. En jij, als je stopt met naar mijn pupil te staren.","Technology for everyone. Zelfs voor jou."],["Hangt af van wat je wil. Zeg het eerst, daarna rekenen we.","Het kan goedkoop. Dan krijg je niet hetzelfde."],["Dan heb je het over mijn art director. Creatief directeur, digitaal kunstenaar.","Hij maakt. Ik waak. Ieder zijn vak."]],"ui":{"ttl":"Jouw agent. Kleed hem aan zoals jij hem ziet.","peau":"Huid","teint":"Tint","poils":"Haar","son":"Geluid","fond":"Achtergrond","avec":"Met","sans":"Zonder","on":"Aan","off":"Uit","bj":"Geel","bn":"Zwart","drop":"Sleep een beeld","how":"Hoe het werkt","q":"Vragen","enter":"Naar de site","q0":"Wat doen jullie?","q1":"Voor wie?","q2":"Wat kost het?","q3":"Wie zit erachter?","ph":"je e-mailadres","why":"Waarom ben je hier?","r0":"Een logo","r1":"Een site","r2":"Een film","r3":"Iets anders","insta":"Volg op Instagram","ok":"Dat ben ik","dress":"Aankleden","sH":"Mens","sJ":"Geel","sN":"Nacht","t0":"Licht","t1":"Getint","t2":"Donker","ask_ph":"Stel me een vraag","tri":"Sorteer mijn vraag","hint":"Klik erop. Praat ermee. Niet het oog."},"st":{"Suit":"Volgt","S'ennuie":"Verveelt zich","S'impatiente":"Ongeduldig","En colère":"Boos","Dort":"Slaapt","Pense":"Denkt","Vertige":"Duizelig","Pas l'œil":"Niet het oog","Clin":"Knipoog","Sursaut":"Schrikt","Danse":"Danst","Cherche":"Zoekt"},"tri":{"q1":"Goed. Wat wil je?","a1":["Creëren","Automatiseren","Begeleid worden","Ik kijk alleen"],"q2c":"Wat creëren?","a2c":["Een identiteit","Een site","Een film of beelden","Iets anders"],"q2a":"Wat automatiseren?","a2a":["Een AI-agent","Repetitieve taken","Mijn content","Weet ik nog niet"],"q2g":"Hoe begeleid?","a2g":["Een opleiding","Een traject","Gewoon een mening"],"q3":"En tegen wanneer?","a3":["Gisteren","Deze maand","Ooit"],"tour":["Een toerist. Prima.","Ga binnen, kijk rond, kom terug als je het weet."],"end":["Goed. Dat is duidelijk.","Ik geef het door aan mijn art director. Hij antwoordt echt.","Ga ondertussen binnen. Kijk wat we kunnen."],"stop":"Niet zo snel. Eerst drie vragen."},"unk":["Dat is een vraag voor mijn art director.","Laat me je vraag sorteren, hij antwoordt je."],"yes":["Ja, dat doen we.","Laat me je vraag sorteren, dan hebben we het over de jouwe."],"wait":"Twee seconden, ik denk na."},"es":{"greet":["Ah. Un humano.","Bienvenido a Studio Visions. Yo vigilo la puerta.","Antes de seguir: ¿quién eres y qué quieres?"],"bad":"Eso no es un correo.","ok":["Anotado. Ya está en manos de mi art director.","Ahora puedes hablarme. Tocarme también. El ojo no.","Y vestirme como tú me ves."],"ask":"Venga. Pero sé breve.","bored":["Bueno. ¿Qué haces exactamente?","¿Piensas moverte, o estoy posando para un retrato?","Normalmente la gente saluda."],"imp":["No tengo todo el día. Bueno, sí. Pero no para ti.","¿A qué esperas? El sitio está justo detrás de mí.","¿Qué quieres? ¿Un logo? ¿Una web? ¿Una película? Habla."],"angry":["¿Cuál es tu problema? ¿Has venido hasta aquí para mirarme fijamente?","Eh. Studio Visions se visita. Haz clic en Entrar o explícate.","¿Por qué estás aquí, exactamente?"],"sleep":["Despiértame cuando sepas lo que quieres."],"back":["Ah. Has vuelto.","Mira quién sigue vivo.","¿Me has despertado para esto?"],"soft":["Por fin.","¿Ves? Cuando quieres, puedes."],"skin":["No está mal.","¿En serio?","Ese soy yo.","Ahora me respetas.","Sigue, ya te diré cuando esté bien."],"poke":["El ojo no.","Tócalo otra vez y cierro.","¿Le haces eso a todo el mundo?"],"how":["Detrás de mí hay una cabina. Tú pilotas y recorres el trabajo del estudio.","¿Un proyecto te llama? Haz clic. Identidades, webs, películas, imágenes.","Cuando sepas lo que quieres, hablas con el Oráculo. Cuatro preguntas. Ni una más.","Después te responde mi art director. Un humano, de verdad. Yo solo vigilo la puerta."],"q":[["Identidad, storytelling, webs, películas, imágenes, agentes de IA, automatización, formación.","Tres familias: Create, Automate, Guide. Apúntalo, habrá examen."],["Pymes, grandes empresas, hostelería. Y tú, si dejas de mirarme la pupila.","Technology for everyone. Incluso para ti."],["Depende de lo que quieras. Dilo primero, luego hablamos de precio.","Puede salirte barato. No tendrás lo mismo."],["Ese es mi art director. Director creativo, artista digital.","Él crea. Yo vigilo. Cada uno a lo suyo."]],"ui":{"ttl":"Tu agente. Vístelo como tú lo ves.","peau":"Piel","teint":"Tono","poils":"Pelo","son":"Sonido","fond":"Fondo","avec":"Con","sans":"Sin","on":"Activado","off":"Apagado","bj":"Amarillo","bn":"Negro","drop":"Suelta una imagen","how":"Cómo funciona","q":"Preguntas","enter":"Entrar en el sitio","q0":"¿Qué hacéis?","q1":"¿Para quién es?","q2":"¿Cuánto cuesta?","q3":"¿Quién está detrás?","ph":"tu correo electrónico","why":"¿Por qué estás aquí?","r0":"Un logo","r1":"Una web","r2":"Una película","r3":"Otra cosa","insta":"Seguir en Instagram","ok":"Soy yo","dress":"Vestir","sH":"Humano","sJ":"Amarillo","sN":"Noche","t0":"Claro","t1":"Moreno","t2":"Oscuro","ask_ph":"Hazme una pregunta","tri":"Clasificar mi petición","hint":"Haz clic. Háblale. El ojo no."},"st":{"Suit":"Sigue","S'ennuie":"Se aburre","S'impatiente":"Impaciente","En colère":"Enfadado","Dort":"Duerme","Pense":"Piensa","Vertige":"Mareado","Pas l'œil":"El ojo no","Clin":"Guiño","Sursaut":"Sobresalto","Danse":"Baila","Cherche":"Busca"},"tri":{"q1":"Bien. ¿Qué quieres?","a1":["Crear","Automatizar","Que me guíen","Solo miro"],"q2c":"¿Crear qué?","a2c":["Una identidad","Una web","Una película o imágenes","Otra cosa"],"q2a":"¿Automatizar qué?","a2a":["Un agente de IA","Tareas repetitivas","Mi contenido","Aún no lo sé"],"q2g":"¿Guiado cómo?","a2g":["Una formación","Un acompañamiento","Solo una opinión"],"q3":"¿Y para cuándo?","a3":["Ayer","Este mes","Algún día"],"tour":["Un turista. Muy bien.","Entra, mira, y vuelve cuando lo sepas."],"end":["Bien. Está claro.","Se lo paso a mi art director. Él responde de verdad.","Mientras tanto, entra. Mira lo que sabemos hacer."],"stop":"No tan rápido. Primero tres preguntas."},"unk":["Esa pregunta es para mi art director.","Déjame clasificar tu petición y él te responderá."],"yes":["Sí, hacemos eso.","Déjame clasificar tu petición y hablamos de la tuya."],"wait":"Dos segundos, estoy pensando."}};
+let LANG='fr',TXT=I18N.fr;
+function setLang(l){LANG=l;TXT=I18N[l];TXT.far=FAR;document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=TXT.ui[e.dataset.i]??''});document.querySelectorAll('[data-ip]').forEach(e=>{e.placeholder=TXT.ui[e.dataset.ip]})}
+setLang('fr');
+let STAGE='gate',introT=0,bored=0,farCool=0,gasped=false,gulped=false;
+function reveal(){const rows=[...document.querySelectorAll('.ctl>div')];rows.forEach((r,i)=>setTimeout(()=>{r.classList.add('on');play('blink',.4);sqv+=.4},i*380));
+  setTimeout(()=>{document.getElementById('talk').classList.add('on');play('whoosh',.3)},rows.length*380+300)}
+let gateSnd=true;const gs=document.getElementById('gateSnd');gs.addEventListener('click',()=>{gateSnd=!gateSnd;gs.textContent='Son : '+(gateSnd?'oui':'non')});
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.lang);if(gateSnd){sndOn=true;initAudio();AC?.resume?.()}press('[data-son]',x=>(x.dataset.son==='1')===sndOn);
+  askTilt();document.getElementById('gate').remove();STAGE='intro';introT=clock.getElapsedTime()+.5}));
+// Adresse de réception : sam@studiovisions.io. ENDPOINT = URL du point d'envoi (webhook Make ou script du site) ; vide = rien ne part.
+const ENDPOINT='',DEST='sam@studiovisions.io';
+function sendLead(){if(!ENDPOINT)return;try{fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:DEST,tri:TRI.a,mail:VIS.mail,why:VIS.why===null?'':I18N.fr.ui['r'+VIS.why],insta:VIS.insta,lang:LANG,skin:SKIN,at:new Date().toISOString()})}).catch(()=>{})}catch(e){}}
+const form=document.getElementById('form'),VIS={mail:'',why:null,insta:false};
+function showForm(){form.classList.add('on');STAGE='form'}
+form.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{VIS.why=+b.dataset.r;form.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));play('blink',.4);sqv+=.5}));
+document.getElementById('insta').addEventListener('click',()=>{VIS.insta=true;smileHold=clock.getElapsedTime()+1.2;play('joy',.5)});
+form.addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('mail').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(m)){say(TXT.bad,{force:true});play('growl',.5);sqv-=1.5;return}
+  VIS.mail=m;sendLead();document.getElementById('mail').blur();form.classList.remove('on');setTimeout(()=>{form.hidden=true},500);STAGE='ready';P.last=clock.getElapsedTime();play('kiss',.6);say(TXT.ok,{force:true,then:reveal})});
+/* --- tri de la demande --- */
+const TRI={a:[],done:false},qsEl=document.getElementById('qs');
+function chips(list,cb){qsEl.textContent='';list.forEach((txt,i)=>{const b=document.createElement('button');b.className='act';b.textContent=txt;
+  b.addEventListener('click',()=>{play('blink',.4);sqv+=.6;qsEl.textContent='';bored=0;cb(i,txt)});qsEl.appendChild(b);setTimeout(()=>b.classList.add('on'),60+i*90)})}
+function triage(pre){TRI.a=[];qsEl.textContent='';bored=0;const R=TXT.tri;
+  say(pre?[pre,R.q1]:R.q1,{force:true,then:()=>chips(R.a1,(i,x)=>{TRI.a.push(x);
+    if(i===3){TRI.done=true;sendLead();say(R.tour,{force:true});return}
+    const k='cag'[i];say(R['q2'+k],{force:true,then:()=>chips(R['a2'+k],(j,y)=>{TRI.a.push(y);
+      say(R.q3,{force:true,then:()=>chips(R.a3,(m,z)=>{TRI.a.push(z);TRI.done=true;sendLead();smileHold=clock.getElapsedTime()+2.5;play('joy',.5);say(R.end,{force:true})})})})})})})}
+document.querySelector('[data-act=tri]').addEventListener('click',()=>triage());
+document.getElementById('enter').addEventListener('click',e=>{if(!TRI.done){e.preventDefault();play('growl',.5);sqv-=1.5;triage(TXT.tri.stop)}});
+/* --- questions libres : Claude si la page y a accès, sinon réponses locales --- */
+let ASK=null,thinkHold=0;try{window.claude?.use?.('sample').then(x=>{ASK=x}).catch(()=>{})}catch(e){}
+const KB="Tu es l'agent de Studio Visions : une boule avec un seul œil qui garde la porte du site. Caractère : sec, arrogant, drôle, jamais méchant. Faits autorisés, n'invente rien d'autre : Studio Visions est le studio créatif de Night Watch Forces. Services : identité de marque, storytelling, sites web, direction artistique, UI/UX, films et teasers, images, agents IA personnels, automatisation, social media, formation pour PME, accompagnement à la transformation digitale. Trois familles : Create, Automate, Guide. Clients : PME, grandes entreprises, Horeca, et aussi les petites demandes. Devises : Further. Future. Now. et Technology for everyone. Prix : aucun prix public, ça dépend de la demande, on chiffre après le tri. Le site : un cockpit à piloter pour visiter les projets, puis l'Oracle pose quatre questions, puis l'art director répond en personne. Tu appelles toujours la personne derrière le studio « mon art director », sans nom ni lieu. Si la question sort de ce cadre ou demande un prix précis, un délai ou un nom de client, dis que c'est pour ton art director et propose de trier la demande. Réponds en deux phrases courtes maximum, 30 mots maximum, sans liste, sans emoji, sans guillemets.";
+const LNAME={fr:'français',nl:'néerlandais',en:'anglais',es:'espagnol'};
+function localAnswer(q){const x=' '+q.toLowerCase()+' ';
+  if(/prix|co[uû]t|combien|tarif|price|cost|how much|kost|prijs|precio|cu[aá]nto|cuesta|budget/.test(x))return TXT.q[2];
+  if(/comment|how |hoe |c[oó]mo|marche|works?|werkt|funciona|oracle|orakel|or[aá]culo|cockpit/.test(x))return TXT.how;
+  if(/pour qui|for who|who is it for|voor wie|para qui[eé]n|client/.test(x))return TXT.q[1];
+  if(/ qui |who|wie |qui[eé]n|derri[eè]re|behind|director|patron|boss|baas|jefe/.test(x))return TXT.q[3];
+  if(/logo|identit|site|web|film|vid[eé]o|image|beeld|imagen|agent|\bia\b|\bai\b|automat|formation|training|opleiding|formaci[oó]n/.test(x))return TXT.yes;
+  if(/fai(s|tes)|what do|doen|hac[eé]|servic|propos|offre|offer|dienst/.test(x))return TXT.q[0];
+  return TXT.unk}
+async function answer(q){bored=0;P.last=clock.getElapsedTime();
+  if(ASK){say(TXT.wait,{force:true});thinkHold=clock.getElapsedTime()+12;play('think',.4,{i:0});
+    try{const r=await ASK(KB+" Réponds en "+LNAME[LANG]+". Question du visiteur : "+q,{modelTier:'quick',cache:false});thinkHold=0;
+      const parts=String(r.text||'').trim().split(/(?<=[.!?…])\s+/).filter(Boolean).slice(0,3);if(parts.length){say(parts,{force:true});return}}
+    catch(e){if(e&&e.code==='not_granted')ASK=null}}
+  thinkHold=0;say(localAnswer(q),{force:true})}
+document.getElementById('askf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('ask'),q=i.value.trim();if(!q)return;i.value='';play('blink',.4);sqv+=.8;answer(q)});
+document.getElementById('ask').addEventListener('focus',()=>{smileHold=clock.getElapsedTime()+.8});
+document.querySelector('[data-act=dress]').addEventListener('click',()=>document.getElementById('ctl').classList.toggle('open'));
+document.getElementById('ctlClose').addEventListener('click',()=>document.getElementById('ctl').classList.remove('open'));
+document.querySelector('[data-act=how]').addEventListener('click',()=>{bored=0;say(TXT.how,{force:true})});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{bored=0;say(TXT.q[+b.dataset.q],{force:true})}));
+document.documentElement.addEventListener('mouseleave',()=>{const t=clock.getElapsedTime();if(STAGE==='ready'&&t>farCool){farCool=t+12;play('gasp',.6);say(pick(TXT.far),{force:true});sqv+=1.5}});
+/* ============ comportement ============ */
+const P={tx:0,ty:0,last:-99,speed:0,near:0,dist:9,px:0,py:0,pt:0},gz={x:0,y:0,vx:0,vy:0};
+let BASEY=.4,R_PX=200,CX=0,CY=0;
+function aim(e){const now=performance.now()/1000,dt=Math.max(.008,now-P.pt);P.speed+=((Math.hypot(e.clientX-P.px,e.clientY-P.py)/dt)-P.speed)*.3;P.px=e.clientX;P.py=e.clientY;P.pt=now;
+  const dx=(e.clientX-CX)/R_PX,dy=(CY-e.clientY)/R_PX;P.dist=Math.hypot(dx,dy);P.tx=clamp(dx/2.2,-1,1);P.ty=clamp(dy/2.2,-1,1);P.near=clamp(1.6-P.dist,0,1);P.last=clock.getElapsedTime()}
+let tiltOK=false,tilt0=null;
+function onTilt(e){if(e.gamma==null||e.beta==null)return;if(!tilt0)tilt0={b:e.beta,g:e.gamma};tiltOK=true;
+  tilt0.b+=(e.beta-tilt0.b)*.003;tilt0.g+=(e.gamma-tilt0.g)*.003;
+  const gx=clamp((e.gamma-tilt0.g)/22,-1,1),gy=clamp(-(e.beta-tilt0.b)/22,-1,1);
+  if(Math.abs(gx-P.tx)+Math.abs(gy-P.ty)>.035)P.last=clock.getElapsedTime();P.tx=gx;P.ty=gy;P.dist=9;P.near=0}
+function onShake(e){const a=e.accelerationIncludingGravity||{},m=Math.hypot(a.x||0,a.y||0,a.z||0);if(m>22){P.speed=4000;P.last=clock.getElapsedTime()}}
+function askTilt(){try{const D=window.DeviceOrientationEvent;if(!D||innerWidth>900)return;const go=()=>{addEventListener('deviceorientation',onTilt);addEventListener('devicemotion',onShake)};
+  if(typeof D.requestPermission==='function')D.requestPermission().then(r=>{if(r==='granted')go()}).catch(()=>{});else go()}catch(e){}}
+addEventListener('pointermove',e=>{if(tiltOK&&e.pointerType==='touch'){P.last=clock.getElapsedTime();return}aim(e)});
+addEventListener('pointerdown',e=>{if(tiltOK&&e.pointerType==='touch'){const dx=(e.clientX-CX)/R_PX,dy=(CY-e.clientY)/R_PX;P.dist=Math.hypot(dx,dy);P.last=clock.getElapsedTime();setTimeout(()=>{P.dist=9},400);return}aim(e)});
+['keydown','input','touchstart'].forEach(ev=>addEventListener(ev,()=>{P.last=clock.getElapsedTime()},{passive:true}));
+const stateEl=document.getElementById('state');let lastLabel='';const label=s=>{if(s!==lastLabel){stateEl.textContent=(TXT.st&&TXT.st[s])||s;lastLabel=s}};
+let nextBreath=0,nextBody=12,wasSmile=false;
+let closeK=0,angryEnd=0;
+let mode='track',modeEnd=0,nextThink=6,thinkSide=1,blinkEnd=0,nextBlink=2,blinks=0,startleEnd=0,flinchCool=0,dizzy=0,smileHold=0,hoverLogo=false,wanderAt=0,jx=0,jy=0,nextJ=0,sq=0,sqv=0,pup=.125,bz=0;
+function startle(){play('gasp',.6);startleEnd=clock.getElapsedTime()+.4;blinks=2;nextBlink=startleEnd+.05;sqv+=1.2}
+const clicks=[];
+canvas.addEventListener('click',()=>{if(P.dist>1.05)return;const t=clock.getElapsedTime();clicks.push(t);while(clicks.length>3)clicks.shift();
+  if(clicks.length===3&&t-clicks[0]<1.3&&!dance){const i=Math.floor(Math.random()*4);dance={i,end:t+8.5,beat:60/BPM[i],next:t,src:play('beat',.7,{i,loop:true})};clicks.length=0;return}
+  if(P.dist<.24){mode='flinch';modeEnd=t+.7;flinchCool=t+2.5;sqv-=2.5;play('shot',.75);return}
+  blinkEnd=t+.24;smileHold=t+.9;sqv+=2.2;label('Clin');play('kiss',.7)});
+const logo=document.getElementById('logo');logo.addEventListener('pointerenter',()=>hoverLogo=true);logo.addEventListener('pointerleave',()=>hoverLogo=false);
+
+let lastW=0,portrait=false;
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;if(w!==lastW){portrait=h>w*1.05;lastW=w}
+  BASEY=portrait?1.55:.9;cam.position.set(0,.1,portrait?11.5:7.4);cam.lookAt(0,.1,0);cam.updateProjectionMatrix();
+  const c=new THREE.Vector3(0,BASEY,0).project(cam),e=new THREE.Vector3(1,BASEY,0).project(cam);CX=(c.x*.5+.5)*w;CY=(-c.y*.5+.5)*h;R_PX=(e.x-c.x)*.5*w;floor.position.set(0,BASEY-1.3,0)}
+const clock=new THREE.Clock();addEventListener('resize',size);size();
+let prev=0,TNOW=0;
+function frame(){
+  const t=TNOW=clock.getElapsedTime(),dt=Math.min(.05,t-prev);prev=t;const idle=t-P.last;
+  P.speed*=Math.pow(.02,dt);
+  if(STAGE!=='ready'||(sayBusy&&bored===0))P.last=Math.max(P.last,t-1);
+  if(STAGE==='form'&&document.activeElement?.id==='mail'){P.tx=0;P.ty=-.9}
+  // --- humeur
+  let tx=P.tx,ty=P.ty,ouT=1+P.near*.1,olT=1,browT=P.near*.25,smT=0,pupT=.125-.035*P.near,bzT=0;
+  if(mode==='track'){
+    if(idle>900){if(t>wanderAt){P.tx=rnd(-.8,.8);P.ty=rnd(-.5,.6);wanderAt=t+rnd(.7,2.6)}}       // personne : il regarde autour
+    if(idle>37&&bored>=4&&!sayBusy){mode='sleep'}
+    else if(idle>2.5&&bored<1&&STAGE==='ready'&&!sayBusy&&t>nextThink){mode='think';if(!sayBusy)play('think',.4);modeEnd=t+rnd(1.6,2.6);thinkSide=Math.random()<.5?-1:1;S.browSide=thinkSide}
+    if(P.speed>2600)dizzy+=dt;else dizzy=Math.max(0,dizzy-dt*.5);
+    if(dizzy>.7){play('dizzy',.6);mode='dizzy';modeEnd=t+1.7;dizzy=0}
+    if(P.dist<.3&&idle<.4&&t>flinchCool){mode='flinch';play('gag',.8);setTimeout(()=>play('growl',.55),450);if(Math.random()<.6)say(pick(TXT.poke));modeEnd=t+.7;flinchCool=t+2.5;sqv-=1.5}
+    label(idle>900?'Cherche':bored===3?'En colère':bored===2?"S'impatiente":bored===1?"S'ennuie":'Suit');
+    if(STAGE==='ready'){
+      if(idle<.3){if(bored>=2&&!sayBusy)say(pick(TXT.soft));bored=0}
+      else if(!sayBusy){
+        const MOB=innerWidth<700&&!tiltOK?2:1;
+        if(idle>7*MOB&&bored<1){bored=1;say(pick(TXT.bored));play('joy',.45)}
+        else if(idle>15*MOB&&bored<2){bored=2;say(pick(TXT.imp));sqv+=1.5}
+        else if(idle>24*MOB&&bored<3){bored=3;say(pick(TXT.angry));play('growl',.6);sqv+=2.5}
+        else if(idle>33*MOB&&bored<4){bored=4;say(TXT.sleep)}}
+      if(bored===1){ouT=.62;browT=-.2;tx=Math.sin(t*.5)*.7;ty=.35}
+      if(bored===2){ouT=.8;browT=-.6;tx=Math.sin(t*1.3)>.6?.8:P.tx;ty=Math.sin(t*1.3)>.6?-.3:P.ty;if(Math.sin(t*9)>.97)sqv+=.5}
+      if(bored>=3){ouT=.66;olT=.6;browT=-1.2;S.browSide=0;pupT=.085}
+      if(!tiltOK&&P.dist>4.2&&P.dist<8&&idle<.5&&t>farCool&&!sayBusy){farCool=t+25;say(pick(TXT.far));play('gasp',.5)}
+    }
+  }
+  if(mode==='think'){tx=thinkSide*.6;ty=.8;ouT=.82;browT=1;pupT=.16;label('Pense');if(t>modeEnd||idle<.15){mode='track';nextThink=t+rnd(7,13);blinks=1;nextBlink=t+.05}}
+  if(mode==='sleep'){tx=.1;ty=-.6;ouT=0;olT=0;browT=-.6;pupT=.15;label('Dort');bored=4;if(t>nextBreath){play(Math.random()<.15?'monster':'breath',.32);nextBreath=t+rnd(2.6,3.6)}if(idle<.2){mode='track';angryEnd=t+3.2;blinks=1;nextBlink=t+.3;sqv+=2.5;play('growl',.7);nextThink=t+9;bored=0;if(STAGE==='ready')say(pick(TXT.back),{force:true})}}
+  if(mode==='dizzy'){tx=Math.cos(t*15)*.7;ty=Math.sin(t*15)*.6;ouT=.75;browT=.6;S.browSide=Math.sin(t*6);label('Vertige');if(t>modeEnd){mode='track';blinks=2;nextBlink=t}}
+  if(mode==='flinch'){ouT=0;olT=0;smT=.9;browT=-1;bzT=-.35;label("Pas l'œil");if(t>modeEnd){mode='track'}}
+  if(t<thinkHold){tx=.6;ty=.8;browT=1;S.browSide=1;ouT=.85;label('Pense')}
+  if(document.activeElement?.id==='ask'){tx=0;ty=-.75;P.last=Math.max(P.last,t-3)}
+  if(t<angryEnd){ouT=.6;olT=.55;browT=-1.3;S.browSide=0;pupT=.08;label('En colère')}
+  if(t<startleEnd){ouT=1.28;browT=1.2;S.browSide=0;pupT=.08;label('Sursaut')}
+  if(hoverLogo&&!wasSmile)play('joy',.5);wasSmile=hoverLogo;
+  if(mode==='track'&&t>nextBody){if(idle<60)play('body',.28);nextBody=t+rnd(14,30)}
+  if(dance){if(t>dance.end||!sndOn){stopDance()}else{label('Danse');if(t>dance.next){sqv+=1.6;dance.next+=dance.beat}tx=Math.sin(t*Math.PI/dance.beat)*.5;ty=.15;smT=1;olT=.6;browT=.6+.5*Math.sin(t*2*Math.PI/dance.beat)}}
+  if(hoverLogo||t<smileHold){smT=1;olT=.55;browT=.4}
+  // --- clignements
+  if(t>nextBlink&&mode!=='flinch'){blinkEnd=t+.11;if(mode!=='sleep'&&Math.random()<.7)play('blink',.22);blinks=Math.max(0,blinks-1);nextBlink=t+(blinks?.24:rnd(1.8,5.5))}
+  // --- entrée en scène
+  let iz=0,iy=0;
+  if(STAGE==='gate'){body.visible=floor.visible=ring.visible=false}
+  else if(STAGE==='intro'){const p=t-introT;body.visible=p>0;floor.visible=ring.visible=false;label('');
+    const e=x=>1-Math.pow(1-clamp(x,0,1),3);
+    if(p<1.5){iz=-45+49.4*e(p/1.5);ouT=p>1.25?1.3:0;olT=p>1.25?1:0;browT=p>1.25?1.2:0;S.browSide=0;if(p>1.25&&!gasped){gasped=true;play('gasp',.8)}}
+    else if(p<3.7){iz=4.4+Math.sin(p*2)*.04;tx=Math.sin((p-1.5)*3.1)*.85;ty=Math.cos((p-1.5)*2.3)*.35;pupT=.07;const sus=p>2.7;ouT=sus?.5:1.15;olT=sus?.55:1;browT=sus?-1:.8;S.browSide=sus?0:Math.sin(p*3);if(p>2.3&&!gulped){gulped=true;play('body',.6,{i:0})}}
+    else if(p<4.6){const q=(p-3.7)/.9;iz=4.4*(1-e(q))-Math.sin(q*Math.PI)*.5;if(p<3.85){ouT=0;olT=0}}
+    else{STAGE='greet';P.last=t;floor.visible=ring.visible=true;sqv+=2.5;play('squish',.5);say(TXT.greet,{force:true,then:showForm})}
+    iy=(.1-BASEY)*clamp(iz/4.4,0,1);
+  }
+  if(t<blinkEnd){ouT=0;olT=0}
+  // --- micro-saccades et ressort du regard
+  if(t>nextJ){jx=rnd(-.018,.018);jy=rnd(-.014,.014);nextJ=t+rnd(.25,1.1)}
+  const k=mode==='dizzy'?90:190,c=mode==='dizzy'?10:20;
+  gz.vx+=((tx+jx-gz.x)*k-gz.vx*c)*dt;gz.vy+=((ty+jy-gz.y)*k-gz.vy*c)*dt;gz.x+=gz.vx*dt;gz.y+=gz.vy*dt;
+  S.yaw=gz.x*.6;S.pitch=gz.y*.33;
+  const cl=dt*(ouT<S.ou?38:13);S.ou+=(ouT-S.ou)*Math.min(1,cl);S.ol+=(olT-S.ol)*Math.min(1,dt*(olT<S.ol?30:12));
+  S.smile+=(smT-S.smile)*Math.min(1,dt*9);S.brow+=(browT-S.brow)*Math.min(1,dt*7);if(mode==='track'&&t>startleEnd)S.browSide+=(gz.x-S.browSide)*Math.min(1,dt*3);
+  pup+=(pupT+Math.sin(t*2.3)*.004-pup)*Math.min(1,dt*5);bz+=(bzT-bz)*Math.min(1,dt*14);
+  // --- corps
+  sqv+=(-sq*120-sqv*9)*dt;sq+=sqv*dt;const br=Math.sin(t*1.5)*.006;
+  const sn=mode==='sleep'?Math.sin(t*1.9)*.022:0;body.scale.set(1+sq*.05+br+sn,1-sq*.09-br*.6+sn,1+sq*.05+br+sn);
+  body.position.set(bored>=3&&mode==='track'?Math.sin(t*47)*.012:0,BASEY+iy+Math.sin(t*.9)*.03,bz+iz+(STAGE==='ready'?Math.sin(t*.45)*.13+P.near*.16:0));
+  key.position.set(body.position.x-1.6,body.position.y+2.8,body.position.z+4.2);key.target.position.copy(body.position);body.rotation.set(-.07-S.pitch*.22,S.yaw*.3,Math.sin(t*.6)*.02+gz.x*-.03);
+  floor.scale.x=1-Math.sin(t*.9)*.03;floor.material.opacity=NOIR?.0:1;
+  haloT=dance?MOOD.dance:mode==='sleep'?MOOD.sleep:bored>=3?MOOD.angry:bored===2?MOOD.imp:bored===1?MOOD.bored:talking?MOOD.talk:MOOD.calm;haloC.lerp(haloT,Math.min(1,dt*3));
+  ring.position.set(0,BASEY-1.31,0);ring.material.color.copy(haloC);ring.material.opacity=(NOIR?.55:.8)*(.75+.25*Math.sin(t*(bored>=3?9:2.2)));const rs=1+.05*Math.sin(t*2.2)+(talking?.06:0);if(t<angryEnd)haloC.lerp(MOOD.angry,.3);ring.scale.set(rs,.5*rs,1);
+  if(++frameN%8===0)document.documentElement.style.setProperty('--halo',`rgba(${haloC.r*255|0},${haloC.g*255|0},${haloC.b*255|0},${NOIR?.22:.85})`);
+  eye.rotation.set(-S.pitch,S.yaw,0);G.set(Math.sin(S.yaw)*Math.cos(S.pitch),Math.sin(S.pitch),Math.cos(S.yaw)*Math.cos(S.pitch));
+  pupil.scale.setScalar(pup);
+  updateLids();updateHairs();
+  edgesAt(-WID*.9,E1);const la=E1.L+.012;car.position.set(Math.cos(la)*Math.sin(-WID*.9)*.945,Math.sin(la)*.945,Math.cos(la)*Math.cos(-WID*.9)*.945);
+  renderer.render(scene,cam);requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

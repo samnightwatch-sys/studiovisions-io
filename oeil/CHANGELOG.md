@@ -1,0 +1,47 @@
+# Seuil Studio Visions — L Oeil
+
+## v0.8.0 — 16.12.2026
+- Barre de dialogue : champ pour poser une question libre, raccourcis, consigne visible.
+- Tri de la demande en trois questions (Creer / Automatiser / Etre guide, quoi, pour quand) ; Entrer dans le site passe d abord par le tri.
+- Reponses libres par Claude quand la page y a acces, sinon reponses locales par mots-cles, dans les quatre langues.
+- Correction : le formulaire invisible bloquait les appuis en bas d ecran sur telephone.
+- Options deplacees sous le logo sur ordinateur.
+## v0.7.0 — 16.12.2026
+- Logo officiel Studio Visions (R) en haut a gauche.
+- Telephone : le regard suit l inclinaison de l appareil (hors page Claude, capteurs bloques), secousse = vertige ; delais d ennui adaptes ; clavier qui ne deforme plus la scene ; survols collants supprimes.
+- Il parle de Sam comme de mon art director ; plus de mention du lieu.
+- Envoi du formulaire prevu vers sam@studiovisions.io via un point d envoi a renseigner.
+## v0.6.0 — 16.12.2026
+- Choix de langue en ouverture (FR, NL, EN, ES) pour les sous-titres et l interface.
+- Logo exact (serif) en haut a gauche, repris de la capture fournie.
+- Depart sur fond noir, peau Tags (visuel fourni) par defaut ; nouvelle peau Logo ; Humain en dernier.
+- Etape d identification avant l habillage : e-mail, raison de la visite, Instagram (rien n est envoye pour l instant).
+- Sommeil : paupieres completement fermees ; reveil en colere avec rale.
+- Rale et bruit de gorge a chaque fois qu on vise l oeil ; 9 rales ajoutes.
+- Mise en page telephone (panneau Habiller) ; allegement du maillage et des ombres.
+## v0.5.0 — 16.12.2026
+- Entree en scene : ecran vide avec logo, l oeil arrive du fond, colle son oeil a l ecran, inspecte, recule.
+- Il parle (texte + babil de gorge) : accueil, ennui a 7 s, impatience a 15 s, colere a 24 s, abandon a 33 s puis sommeil ; anglais quand le curseur quitte la page.
+- Options qui apparaissent une a une (Ton agent), boutons Comment ca marche, Questions (4), Entrer dans le site.
+- Halo au sol qui change avec l humeur ; ombres portees sur la peau et par les cils ; leger va-et-vient avant/arriere.
+- Logo classique en haut a gauche.
+## v0.4.0 — 16.12.2026
+- Son : 115 prises decoupees dans 37 des 44 fichiers du pack The Mouth, une prise au hasard par reaction (clignement, clin d oeil, recul, sursaut, reflexion, sommeil, vertige, sourire, changement de peau, bruits de corps).
+- Trois clics rapides : il danse sur une boucle de beatbox. Clic sur la pupille : coup de feu a la bouche et recul.
+- Interrupteur Son (coupe par defaut).
+## v0.3.0 — 16.12.2026
+- Retour des options : peaux Humain / Jaune pellicule / Tags / Nuit + image deposee ; poils avec ou sans.
+- Peau humaine moins plastique (mate, grain plus fort, plus de brillance vernie).
+- Paupiere basse redessinee (plaque, pli, cerne) ; plis du front qui suivent le sourcil ; quelques poils sur le crane.
+- Emplacements de sons a remplir (clignement, clic, recul, ambiance).
+## v0.2.0 — 16.12.2026
+- Refonte complete : boule de peau humaine en 3D temps reel (pores, rides, taches, 3 teints), paupieres deformables avec ligne d eau, cils, sourcil, caroncule.
+- Globe : sclere veinee, iris ambre fibre, pupille reactive, cornee brillante, ombre des paupieres.
+- Comportements : suit, pense, dort, sursaute, vertige, recule si on vise la pupille, clin d oeil au clic, sourire au survol du logo.
+- Logo classique complet repris tel quel du fichier fourni. Fond jaune ou noir.
+- Synthese sonore retiree (sons Artlist a choisir).
+## v0.1.0 — 16.12.2026
+- Sphere-oeil 3D (Three.js) qui suit le curseur, cligne, plisse en sourire au survol.
+- Pellicule du logo enroulee sur la sphere, logotype vectoriel d origine.
+- Skins Jaune / Fluo / Nuit + depot d une skin image 2:1.
+- Rituel : question, 3 choix, entree cockpit. Son de synthese (coupe par defaut).
