@@ -1,5 +1,23 @@
 # Poste de pilotage Studio Visions — journal des versions
 
+## v10.0.0 — 16 décembre 2026 (branche `cockpit-v10-voyage`, pas encore en ligne)
+
+### Le voyage (version légère d'Odyssée)
+- Le vol devient un voyage dans le Book : les visuels flottent dans l'espace, groupés par série, comme dans Odyssée.
+- Trois gestes : glisser pour tourner, molette ou pincement pour avancer, toucher un visuel pour s'en approcher.
+- Devant un visuel : sa fiche (série, titre, mots-clés), « Voir en grand », « Un projet comme celui-ci » vers l'Oracle, flèches pour passer au suivant.
+- Filtres par série (type de projet) et par couleur. Pilote automatique. Plein écran. Pilotable au doigt.
+- Book : 50 visuels retenus dans la sélection « Studio Vision » d'Odyssée (`js/book.js`). 22 sont en place ; 28 attendent leur fichier (voir `book/`).
+
+### Structure
+- Il ne reste que le voyage, l'Oracle et le contact. Les sept caps ne sont plus accessibles ; leurs adresses ramènent au voyage.
+- Contact : une fenêtre simple (nom, email, demande), plus le mail et le téléphone en direct.
+- Menu de l'écran titre : NEW GAME, MISSION ORACLE, CONTACT, SOUND.
+
+### Textes
+- Écran titre : « Create · Automate · Guide », « Further. Future. Now. », « Technology for everyone ».
+- Signature : « Développé par Studio Visions, by The Night Watch Forces ».
+
 ## v9.0.0 — 16 décembre 2026 (branche `cockpit-v9-son`, pas encore en ligne)
 
 ### Son

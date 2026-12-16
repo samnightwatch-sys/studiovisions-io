@@ -1,0 +1,62 @@
+/* =====================================================================
+   STUDIO VISIONS v10 — LE BOOK DU VOYAGE
+   50 visuels choisis dans la sélection « Studio Vision » d'Odyssée (partage/studio-vision.json).
+   on:1 = l'image est dans book/ ; les autres attendent leur fichier et n'apparaissent pas encore.
+   Pour ajouter une image : la poser dans book/<k>.jpg et book/s/<k>.jpg, puis passer on à 1 avec son rapport ar.
+   ===================================================================== */
+window.SV_BOOK = {
+  dir: "book/",
+  series: [{"id": "tetes-lune", "name": "Têtes-lune"}, {"id": "elfes", "name": "Elfes"}, {"id": "creatures", "name": "Créatures"}, {"id": "mascottes-bleues", "name": "Mascottes bleues"}, {"id": "gorilles", "name": "Gorilles"}, {"id": "mutica-et-insectes", "name": "Mutica et insectes"}, {"id": "grands-paysages", "name": "Grands paysages"}, {"id": "figures-rouges", "name": "Figures rouges"}, {"id": "robots", "name": "Robots"}, {"id": "logos-et-marques", "name": "Logos et marques"}, {"id": "mode-et-lumiere", "name": "Mode et lumière"}, {"id": "mondes", "name": "Mondes"}, {"id": "affiches-et-collages", "name": "Affiches et collages"}],
+  items: [
+    {"k": "mare-vaporum", "id": "877d0c68130bb1d6", "t": "Mare Vaporum", "s": "tetes-lune", "tags": ["lune", "visage", "bouche", "cri", "combinaison"], "c": ["nb"]},
+    {"k": "mare-undarum", "id": "c35a06e06c1e1b58", "t": "Mare Undarum", "s": "tetes-lune", "tags": ["lune", "bouche", "drapé", "tissu", "combinaison"], "c": ["nb"]},
+    {"k": "elfe-au-collier", "id": "61bcd2fc50cf722c", "t": "Elfe au collier", "s": "elfes", "tags": ["elfe", "portrait", "oreilles", "bijou", "beauté"], "c": ["orange"], "ar": 1.24, "on": 1},
+    {"k": "elfe-au-voile-blanc", "id": "32094c4a61729899", "t": "Elfe au voile blanc", "s": "elfes", "tags": ["elfe", "portrait", "voile", "calme", "oreilles"], "c": ["nb"], "ar": 1.791, "on": 1},
+    {"k": "le-gardien-en-fourrure", "id": "c827c6c34c40b618", "t": "Le gardien en fourrure", "s": "elfes", "tags": ["elfe", "portrait", "fourrure", "masque", "force"], "c": ["bleu"]},
+    {"k": "elfe-elle-approche", "id": "cd66daed1bd37307", "t": "Elfe, elle approche", "s": "elfes", "tags": ["elfe", "portrait", "oreilles", "regard", "mouvement"], "c": []},
+    {"k": "monstre-blanc-a-oreilles-bleues", "id": "3d57ac9a61cfcfff", "t": "Monstre blanc à oreilles bleues", "s": "creatures", "tags": ["monstre", "créature", "fourrure", "peluche", "sourire"], "c": ["bleu", "nb"]},
+    {"k": "monstre-rose-a-cornes", "id": "6b45764d7695d22b", "t": "Monstre rose à cornes", "s": "creatures", "tags": ["monstre", "créature", "fourrure", "cornes", "dents"], "c": ["bleu", "rose"]},
+    {"k": "masque-de-monstre-jaune", "id": "dd41d32a863efcd0", "t": "Masque de monstre jaune", "s": "creatures", "tags": ["monstre", "masque", "cornes", "cigarette", "dents"], "c": ["bleu", "orange", "rouge"]},
+    {"k": "lapin-demon", "id": "cef4a89f15568bfb", "t": "Lapin démon", "s": "creatures", "tags": ["lapin", "monstre", "créature", "langue", "fourrure"], "c": ["bleu"]},
+    {"k": "ambassadeur-insecte", "id": "af37841ff57f996a", "t": "Ambassadeur insecte", "s": "creatures", "tags": ["créature", "insecte", "extraterrestre", "antennes", "portrait"], "c": []},
+    {"k": "heroine-bleue", "id": "8f2014497bdaeecc", "t": "Héroïne bleue", "s": "mascottes-bleues", "tags": ["créature", "héroïne", "mascotte", "sourire"], "c": ["bleu"]},
+    {"k": "gorille-au-chapeau", "id": "c5e8b22a92e43238", "t": "Gorille au chapeau", "s": "gorilles", "tags": ["gorille", "singe", "chapeau", "portrait"], "c": ["nb"]},
+    {"k": "gorille-clair-obscur", "id": "03e761f2f91674dd", "t": "Gorille, clair-obscur", "s": "gorilles", "tags": ["gorille", "singe", "chapeau", "portrait", "ombre"], "c": ["nb"]},
+    {"k": "mutica-la-cigale", "id": "090ef9d8520aa997", "t": "Mutica, la cigale", "s": "mutica-et-insectes", "tags": ["affiche", "festival", "musique", "insecte", "cigale"], "c": []},
+    {"k": "mutica-le-scarabee", "id": "f5103205ca3ac5aa", "t": "Mutica, le scarabée", "s": "mutica-et-insectes", "tags": ["affiche", "festival", "musique", "insecte", "scarabée"], "c": []},
+    {"k": "mutica-la-luciole", "id": "54577fa62fdef38a", "t": "Mutica, la luciole", "s": "mutica-et-insectes", "tags": ["affiche", "festival", "musique", "insecte", "luciole"], "c": []},
+    {"k": "mutica-les-meduses", "id": "19cdaf722b1852b7", "t": "Mutica, les méduses", "s": "mutica-et-insectes", "tags": ["affiche", "festival", "musique", "méduse", "forêt"], "c": []},
+    {"k": "mutica-l-insecte-de-verre", "id": "291ae24b6edfcf6c", "t": "Mutica, l'insecte de verre", "s": "mutica-et-insectes", "tags": ["affiche", "festival", "musique", "insecte", "verre"], "c": []},
+    {"k": "insecte-rouge", "id": "d6c319e07c373962", "t": "Insecte rouge", "s": "mutica-et-insectes", "tags": ["insecte", "forêt", "nuit", "machine"], "c": ["rouge"], "ar": 1.791, "on": 1},
+    {"k": "la-riviere-dans-la-brume", "id": "0118f02c6a3818f0", "t": "La rivière dans la brume", "s": "grands-paysages", "tags": ["paysage", "rivière", "brume", "forêt", "silhouette"], "c": [], "ar": 1.5, "on": 1},
+    {"k": "face-a-la-vallee", "id": "2ba4f75af1e39e75", "t": "Face à la vallée", "s": "grands-paysages", "tags": ["paysage", "vallée", "brume", "silhouette", "nuages"], "c": [], "ar": 1.5, "on": 1},
+    {"k": "l-anneau-de-lumiere", "id": "a230c52663eceaa0", "t": "L'anneau de lumière", "s": "grands-paysages", "tags": ["paysage", "anneau", "ciel", "silhouette", "lumière"], "c": [], "ar": 1.5, "on": 1},
+    {"k": "a-contre-jour", "id": "5e154132fd0086d3", "t": "À contre-jour", "s": "grands-paysages", "tags": ["paysage", "lumière", "soleil", "silhouette", "vallée"], "c": [], "ar": 1.5, "on": 1},
+    {"k": "le-veilleur", "id": "aff6a9d9dea0ee43", "t": "Le veilleur", "s": "grands-paysages", "tags": ["silhouette", "horizon", "nuit", "route", "lumière"], "c": ["orange"], "ar": 1.791, "on": 1},
+    {"k": "profil-rouge", "id": "53ac0517a2a37454", "t": "Profil rouge", "s": "figures-rouges", "tags": ["silhouette", "profil", "lumière", "nuit", "mystère"], "c": ["rouge"], "ar": 0.8, "on": 1},
+    {"k": "figure-rouge-de-face", "id": "7827148ad9460636", "t": "Figure rouge, de face", "s": "figures-rouges", "tags": ["silhouette", "masque", "lumière", "nuit", "mystère"], "c": ["rouge"], "ar": 0.56, "on": 1},
+    {"k": "figure-rouge-de-pres", "id": "5b626abf5ece6101", "t": "Figure rouge, de près", "s": "figures-rouges", "tags": ["silhouette", "masque", "lumière", "nuit", "mystère"], "c": ["rouge"], "ar": 0.56, "on": 1},
+    {"k": "masque-de-verre", "id": "4384f124b5169823", "t": "Masque de verre", "s": "robots", "tags": ["crâne", "masque", "verre", "robot", "cyborg"], "c": [], "ar": 0.667, "on": 1},
+    {"k": "profil-de-robot", "id": "c76a15bfb449dbfd", "t": "Profil de robot", "s": "robots", "tags": ["robot", "cyborg", "profil", "machine"], "c": ["nb"]},
+    {"k": "studio-visions", "id": "7132529100899b2c", "t": "Studio Visions", "s": "robots", "tags": ["robot", "cyborg", "profil", "logo"], "c": ["nb"], "ar": 1.948, "on": 1},
+    {"k": "signature-studio-visions", "id": "fcd926b834715b3d", "t": "Signature Studio Visions", "s": "logos-et-marques", "tags": ["logo", "signature", "typographie", "calligraphie"], "c": ["nb"]},
+    {"k": "blason-caprice", "id": "27e02382da378c0e", "t": "Blason Caprice", "s": "logos-et-marques", "tags": ["blason", "logo", "sanglier", "tour", "métal"], "c": ["nb"], "ar": 1.0, "on": 1},
+    {"k": "blason-au-cheval-aile", "id": "0608cebefc16413a", "t": "Blason au cheval ailé", "s": "logos-et-marques", "tags": ["blason", "logo", "cheval", "ailes", "métal"], "c": ["nb"], "ar": 1.0, "on": 1},
+    {"k": "badge-lumineux", "id": "1567e20f8b9daf20", "t": "Badge lumineux", "s": "logos-et-marques", "tags": ["néon", "logo", "main", "lumière", "objet"], "c": ["orange"], "ar": 1.5, "on": 1},
+    {"k": "chicken-sunny", "id": "36ad435b42413a8d", "t": "Chicken Sunny", "s": "logos-et-marques", "tags": ["logo", "coq", "oiseau", "métal", "chrome"], "c": ["nb"], "ar": 1.0, "on": 1},
+    {"k": "play-one-le-mur", "id": "16ec030ac5770100", "t": "Play One, le mur", "s": "logos-et-marques", "tags": ["affiche", "mur", "marque", "logo", "passant"], "c": ["rouge", "vert"]},
+    {"k": "velvet-society", "id": "c796d49d3833bb48", "t": "Velvet Society", "s": "logos-et-marques", "tags": ["logo", "marque", "typographie"], "c": ["nb"]},
+    {"k": "regard-vert", "id": "d7be38b292d42d97", "t": "Regard vert", "s": "mode-et-lumiere", "tags": ["regard", "œil", "visage", "tissu", "goutte"], "c": ["vert"], "ar": 1.838, "on": 1},
+    {"k": "cheveux-roses", "id": "7f799ec78fa36629", "t": "Cheveux roses", "s": "mode-et-lumiere", "tags": ["portrait", "mode", "cuir", "beauté"], "c": ["rose", "vert"]},
+    {"k": "la-cape", "id": "fc2bb63edffedc31", "t": "La cape", "s": "mode-et-lumiere", "tags": ["personnage", "cape", "mode", "nuit", "mystère"], "c": ["rose"]},
+    {"k": "the-further-future-is-now", "id": "da9e35ca611e14ef", "t": "The further future is now", "s": "mode-et-lumiere", "tags": ["couverture", "portrait", "lunettes", "mode", "typographie"], "c": ["nb"]},
+    {"k": "planche-d-univers", "id": "6ebe7c10115f7150", "t": "Planche d'univers", "s": "mondes", "tags": ["univers", "planète", "espace", "vaisseau", "elfe"], "c": [], "ar": 1.791, "on": 1},
+    {"k": "le-studio-la-nuit", "id": "30ac576ef81c09fa", "t": "Le studio, la nuit", "s": "mondes", "tags": ["studio", "bureau", "écrans", "nuit", "travail"], "c": ["bleu"], "ar": 1.793, "on": 1},
+    {"k": "devant-le-portail", "id": "3784a4e2fe961818", "t": "Devant le portail", "s": "mondes", "tags": ["silhouette", "cape", "portail", "lumière", "mystère"], "c": [], "ar": 1.209, "on": 1},
+    {"k": "le-monde-renverse", "id": "0f7a39f691fa7d8d", "t": "Le monde renversé", "s": "mondes", "tags": ["planète", "espace", "glace", "montagne", "science-fiction"], "c": [], "ar": 1.209, "on": 1},
+    {"k": "visage-et-fleurs", "id": "3abe4182b67513c4", "t": "Visage et fleurs", "s": "affiches-et-collages", "tags": ["fleurs", "visage", "collage", "plantes"], "c": ["orange", "vert"]},
+    {"k": "l-arche", "id": "7d3beb3548118e51", "t": "L'arche", "s": "affiches-et-collages", "tags": ["arche", "planètes", "escalier", "illustration"], "c": ["rouge", "vert"]},
+    {"k": "daily-burger", "id": "a1e063c369697a5a", "t": "Daily Burger", "s": "affiches-et-collages", "tags": ["affiche", "publicité", "burger", "restaurant", "sourire"], "c": ["orange", "rose"]},
+    {"k": "affiche-en-vitrine", "id": "6423b44c4ad4de71", "t": "Affiche en vitrine", "s": "affiches-et-collages", "tags": ["affiche", "vitrine", "lumière", "nuit"], "c": ["nb"]}
+  ]
+};

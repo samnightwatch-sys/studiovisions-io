@@ -33,7 +33,8 @@
     title: { mode: "lines", horizonPx: null, alpha: 0, now: true },          /* l'accueil a sa propre scène : l'essaim de particules */
     oath: { mode: "lines", horizonPx: null, alpha: .5, speed: .4, horizon: .64, amp: .8 },
     hq: { mode: "lidar", alpha: 1, speed: .55, horizon: .4, amp: 1 },
-    oracle: { mode: "lines", horizonPx: null, alpha: 0 }
+    oracle: { mode: "lines", horizonPx: null, alpha: 0 },
+    voyage: { mode: "lines", horizonPx: null, alpha: 0 }             /* v10 : le voyage a son propre ciel */
   };
   let backHash = "#vol";
   function show(id) {
@@ -46,7 +47,8 @@
     $("#snd").hidden = id === "boot";
     Terrain.set(TERRAIN[id]);
     if (id !== "hq") { closeDossier(true); closeTx(true); closeCmd(); }
-    Sfx.hum(id === "hq");
+    Sfx.hum(id === "hq" || id === "voyage");
+    if (prev === "voyage" && id !== "voyage") window.Voyage.close();
     if (id !== "title" && window.Adn) window.Adn.stop();
     visPaint();
     if (prev === "hq" && id !== "hq") { Voice.hush(); metClear(); }
@@ -146,8 +148,7 @@
     tItems = [
       { id: "start", label: seen ? G.cont[0] : G.start[0], desc: seen ? G.cont[1] : G.start[1] },
       { id: "oracle", label: G.oracle[0], desc: G.oracle[1] },
-      home ? { id: "site", label: G.site[0], desc: G.site[1] } : null,
-      { id: "oath", label: G.oath[0], desc: G.oath[1] },
+      { id: "contact", label: G.contact[0], desc: G.contact[1] },      /* v10 : voyage, Oracle, contact, rien d'autre */
       { id: "sound", label: G.options[0], desc: "" }
     ].filter(Boolean);
     $("#title").innerHTML =
@@ -194,6 +195,7 @@
     else if (id === "oracle") { Sfx.select(); Sfx.cue("tinnitus", { gain: .5 }); oracleGo(); }
     else if (id === "site") { Sfx.select(); window.open(S.home.url, "_top"); }
     else if (id === "oath") { Sfx.select(); go("#serment"); }
+    else if (id === "contact") { Sfx.select(); go("#liaison"); }
     else if (id === "sound") { toggleSound(); tPaint(false); }
   }
   /* entrée dans le poste : le vaisseau passe, la porte se ferme */
@@ -1356,6 +1358,11 @@
     setTimeout(() => { location.hash = "#oracle"; }, RM ? 0 : 750);
     setTimeout(() => c.classList.remove("red", "cover"), RM ? 60 : 1050);
   }
+  function goVoyage(k, contact) {
+    clearTimers();
+    show("voyage");
+    window.Voyage.open({ focus: k, contact });
+  }
   function goOracle() {
     clearTimers();
     show("oracle");
@@ -1453,6 +1460,7 @@
     kpos = (k.toLowerCase() === KONAMI[kpos].toLowerCase()) ? kpos + 1 : (k === KONAMI[0] ? 1 : 0);
     if (kpos === KONAMI.length) { kpos = 0; setVision(vision === "nv" ? "std" : "nv", true); toast("CODE ACCEPTÉ — VISION NOCTURNE"); return; }
     if (current === "oracle" && window.Oracle.key(e)) return;
+    if (current === "voyage" && window.Voyage.key(e)) return;
     /* ⌘K ou Ctrl+K : le menu, depuis n'importe où dans le poste */
     if ((e.metaKey || e.ctrlKey) && (k === "k" || k === "K") && current === "hq") {
       e.preventDefault();
@@ -1568,10 +1576,12 @@
     if (a === "oracle") { goOracle(); return; }
     backHash = location.hash;
     if (a === "serment") { goOath(); return; }
-    if (a === "vol") { goHQ(null); return; }
-    if (S.missions.some(m => m.id === a)) { goHQ(a, b); return; }
-    history.replaceState(null, "", "#vol");
-    goHQ(null);
+    /* v10 : le vol est le voyage dans le Book. Les anciens caps ramènent au voyage ;
+       #liaison ouvre le contact, #op-<clé> arrive devant le visuel du même nom s'il est dans le Book. */
+    if (a === "liaison") { goVoyage(null, true); return; }
+    if (a === "operations" && b) { history.replaceState(null, "", "#vol"); backHash = "#vol"; goVoyage(b, false); return; }
+    if (a !== "vol") { history.replaceState(null, "", "#vol"); backHash = "#vol"; }
+    goVoyage(null, false);
   }
   addEventListener("hashchange", route);
   route();

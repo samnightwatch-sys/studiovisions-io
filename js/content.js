@@ -6,7 +6,7 @@
    ===================================================================== */
 window.SV = {
   draft: true,
-  version: "v9.0-a",
+  version: "v10.0-a",
   oracleUrl: "#oracle",
   /* le site Framer : c'est le site personnel de Sam (son parcours, ses images), pas « le site du studio » */
   home: { url: "https://fantastic-terms-202563.framer.app/", label: "Le site perso de Sam" },
@@ -28,11 +28,11 @@ window.SV = {
 
   title: {
     presents: "NIGHT WATCH FORCES présente",
-    kicker: "Agence de pub · print · web · campagnes · IA",
+    kicker: "Create · Automate · Guide",
     name: "Studio Visions",
-    tag: "(SV® — Poste de pilotage)",
+    tag: "(SV® — Technology for everyone)",
     jp: "スタジオ・ビジョンズ",
-    line: "Créer le futur. Résoudre le présent.",
+    line: "Further. Future. Now.",
     sub: "Une agence de pub complète, portée par un imprimeur de métier : print de luxe, sites, campagnes, pitchs. Petit ou grand budget. Et si tu veux aller plus vite, on ajoute l'IA.",
     /* même entrée que le site officiel : un grand bouton avec le son, un lien sans le son */
     start: "Décoller",
@@ -51,9 +51,10 @@ window.SV = {
        puis une phrase en français qui dit ce qui se passe (45 caractères au plus, pour le téléphone) */
     game: {
       label: "Menu principal",
-      start: ["NEW GAME", "Entrer dans le poste de pilotage"],
-      cont: ["CONTINUE", "Reprendre le vol"],
-      oracle: ["MISSION ORACLE", "Ton projet chiffré en cinq questions"],
+      start: ["NEW GAME", "Voyager dans nos images"],
+      cont: ["CONTINUE", "Reprendre le voyage"],
+      oracle: ["MISSION ORACLE", "Ton projet chiffré en trente secondes"],
+      contact: ["CONTACT", "Une carte ou une campagne : écris-nous"],
       site: ["PLAYER 1 ↗", "Vers moi : Sam Ahodikpe, mon site perso"],
       oath: ["CINEMATIC", "Le serment de la Nightwatch"],
       options: ["SOUND", ""],
@@ -610,8 +611,35 @@ window.SV = {
     }
   },
 
+  /* ---------- v10 : LE VOYAGE, version légère d'Odyssée ---------- */
+  voyage: {
+    spaceLabel: "Les visuels du studio, dans l'espace",
+    home: "Studio Visions, retour à l'écran titre",
+    visuals: "VISUELS", seriesWord: "SÉRIES",
+    auto: "PILOTE AUTO", full: "PLEIN ÉCRAN", fullOff: "QUITTER LE PLEIN ÉCRAN", contact: "CONTACT", oracle: "Chiffrer un projet",
+    prev: "Visuel précédent", next: "Visuel suivant",
+    hint: [["Glisse", "pour tourner"], ["Molette", "pour avancer"], ["Clique", "un visuel"]],
+    hintTouch: [["Glisse", "pour tourner"], ["Pince", "pour avancer"], ["Touche", "un visuel"]],
+    filters: "Séries et couleurs", all: "TOUT",
+    colors: { nb: "Noir et blanc", rouge: "Rouge", orange: "Orange et or", vert: "Vert", bleu: "Bleu", rose: "Rose et violet" },
+    sign: "Développé par Studio Visions, by The Night Watch Forces",
+    bigLabel: "Visuel en grand", close: "FERMER",
+    same: "Un projet comme celui-ci", big: "Voir en grand", map: "Retour à la carte"
+  },
+  contact: {
+    kicker: "CONTACT — CANAL DIRECT",
+    title: "Dis-nous ce qu'il te faut.",
+    text: "Une carte de visite, une affiche pour la semaine prochaine, un site, une campagne complète ou un outil IA. Petit ou grand, on prend. On te dit ce que ça coûte.",
+    name: "Nom", email: "Email", what: "Ce qu'il te faut",
+    send: "Envoyer", oracle: "Ou chiffre-le avec l'Oracle", direct: "EN DIRECT",
+    sending: "TRANSMISSION EN COURS",
+    invalid: "Il manque ton nom, ton email ou ta demande.",
+    ok: "Reçu. On revient vers toi sous 24 h ouvrées.",
+    fallback: "Le serveur ne répond pas ici. Ton logiciel de mail s'ouvre avec le message prêt."
+  },
+
   footer: {
-    line: "L'agence de pub et le studio créatif de Night Watch Forces. Créer le futur, résoudre le présent.",
+    line: "Studio Visions, by The Night Watch Forces. Further. Future. Now.",
     copy: "© 2026 Studio Visions — Night Watch Forces. CREATIVE FOREVER & EVER."
   }
 };
