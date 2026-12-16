@@ -335,6 +335,11 @@
         '<button type="button" class="dk-arrow r" aria-label="Cap suivant">›</button>' +
         '<p class="dk-prompt" id="dkPrompt" aria-hidden="true"></p>' +
         '<div class="dk-coach" id="dkCoach" hidden></div>' +
+        /* v9 : tous les dossiers, à portée de main, sans avoir à attraper un visuel en vol */
+        '<nav class="dk-rail" aria-label="' + esc(K.rail.label) + '"><span class="rl-h"><b>' + esc(K.rail.title) + "</b><i>" + pad(metItems().length) + "</i></span>" +
+          '<div class="rl-s">' + metItems().map((it, i) => { const o = S.operations.list.find(p => "#op-" + p.k === it.href) || {};
+            return '<a class="rc" href="' + esc(it.href) + '" data-m="' + i + '"><img src="' + esc(it.src) + '" alt="" loading="lazy" decoding="async"><span><b>' + esc(it.label) + "</b><small>" + esc((o.role || "").split(",")[0]) + (o.year ? " · " + esc(o.year) : "") + "</small></span></a>"; }).join("") +
+          "</div></nav>" +
       "</section>" +
       '<section class="dk-mfds">' +
         '<nav class="mfd mfd-nav" aria-label="Caps"><h2><span>' + esc(K.nav) + "</span><span>" + pad(NW) + "</span></h2>" +
@@ -394,10 +399,19 @@
 
     /* glisser sur le pare-brise pour changer de cap */
     const wind = $(".dk-wind"); let sx0 = null;
-    wind.addEventListener("pointerdown", e => { if (!e.target.closest("button,.mt")) { sx0 = e.clientX; D.push = true; } });
+    wind.addEventListener("pointerdown", e => { if (!e.target.closest("button,.mt,.dk-rail")) { sx0 = e.clientX; D.push = true; } });
+    wind.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; const r = wind.getBoundingClientRect(); PT.x = e.clientX - r.left; PT.y = e.clientY - r.top; PT.on = true; });
+    /* rangée des dossiers : survol = le visuel correspondant s'arrête dans le pare-brise ; clic = dossier ouvert */
+    const rail = $(".dk-rail"), railS = $(".rl-s", rail);
+    const railPin = (a, v) => { const it = metItems()[+a.dataset.m]; MET.list.forEach(m => { if (m.it === it) { m.pin = v; m.el.classList.toggle("near", v || m.near); } }); };
+    rail.addEventListener("mouseover", e => { const a = e.target.closest(".rc"); if (a && !a.contains(e.relatedTarget)) { Sfx.move(); railPin(a, true); } });
+    rail.addEventListener("mouseout", e => { const a = e.target.closest(".rc"); if (a && !a.contains(e.relatedTarget)) railPin(a, false); });
+    rail.addEventListener("focusin", e => { const a = e.target.closest(".rc"); if (a) a.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+    rail.addEventListener("click", e => { const a = e.target.closest(".rc"); if (!a) return; coachDone(); Sfx.ok(); Sfx.whoosh("thud", { gain: .3, delay: .05 }); });
+    rail.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { railS.scrollLeft += e.deltaY; e.preventDefault(); } e.stopPropagation(); }, { passive: false });
     wind.addEventListener("pointerup", e => { D.push = false; if (sx0 !== null && Math.abs(e.clientX - sx0) > 44) stepWp(e.clientX < sx0 ? 1 : -1); sx0 = null; });
     wind.addEventListener("pointercancel", () => { sx0 = null; D.push = false; });
-    wind.addEventListener("pointerleave", () => { D.push = false; });
+    wind.addEventListener("pointerleave", () => { D.push = false; PT.on = false; });
     /* molette ou pavé tactile : un cran = un cap. Dans une page du site officiel,
        seul le geste horizontal tourne, pour ne pas bloquer le défilement de la page. */
     let wAcc = 0, wLock = 0, wLast = 0;
@@ -475,7 +489,7 @@
     coachDone();
     if (RM) { location.hash = "#" + m.id; return; }
     if (D.going) return;                                /* un seul départ à la fois */
-    D.going = true; D.wpGo = true; D.boost = 1; D.warpT = .62; Sfx.warp(.6);
+    D.going = true; D.wpGo = true; D.boost = 1; D.warpT = .62; Sfx.warp(.6); Sfx.whoosh("thud", { gain: .42, delay: .38 });
     copilot(S.deck.toward + " " + m.say + ".", true);
     later(() => { D.going = false; location.hash = "#" + m.id; }, 600);
   }
@@ -673,6 +687,7 @@
 
   /* ---- météorites : les visuels traversent le pare-brise en nuage de points ---- */
   const MET = { list: [], next: 0, last: 0, items: null, told: false };
+  const PT = { x: 0, y: 0, on: false };                  /* pointeur dans le pare-brise */
   function metItems() {
     if (!MET.items) {
       const M = S.meteors || {};
@@ -698,13 +713,13 @@
       const left = MET.next % 2 === 0, lane = (MET.next % 3) / 3, el = document.createElement("a");   /* côtés alternés, trois couloirs */
       el.className = "mt"; el.href = it.href; el.tabIndex = -1;
       el.setAttribute("aria-label", it.label + " — " + S.deck.meteor.hint);
-      el.innerHTML = '<img src="' + esc(it.src) + '" alt=""><span><b>' + esc(it.label) + "</b>" + esc(S.deck.meteor.hint) + "</span>";
+      el.innerHTML = '<img src="' + esc(it.src) + '" alt=""><span><b>' + esc(it.label) + "</b><em>" + esc(touch ? S.deck.meteor.hintTouch : S.deck.meteor.hint) + "</em></span>";
       /* profondeur : 0 = loin (petit, lent, pâle), 1 = près (grand, rapide). Un sur quatre est un bolide. */
       const z = Math.random(), fast = Math.random() < .26;
       const m = { it, c, el, t: 0, z, fast, hover: false, fly: 0, x: 0, y: 0, w: 0,
-        dur: fast ? 5 + Math.random() * 2.5 : 24 - z * 11 + Math.random() * 5,
+        dur: fast ? 10 + Math.random() * 3 : 26 - z * 10 + Math.random() * 5,
         x0: left ? -.18 : 1.18, x1: left ? 1.18 : -.18, y0: .12 + lane * .2 + Math.random() * .06, y1: .18 + (1 - lane) * .32 + Math.random() * .06,
-        s0: .26 + z * .3, s1: .5 + z * .72, rot: (Math.random() - .5) * .3, spin: (Math.random() - .5) * (fast ? .5 : .14),
+        s0: .26 + z * .3, s1: .5 + z * .72, rot: (Math.random() - .5) * .22, spin: (Math.random() - .5) * (fast ? .16 : .07), near: false, held: 0, pin: false,
         dust: metDust(22 + Math.round(z * 30)), dsp: (Math.random() < .5 ? -1 : 1) * (.12 + Math.random() * .2) };
       el.addEventListener("mouseenter", () => { m.hover = true; Sfx.ping(); });
       el.addEventListener("mouseleave", () => { m.hover = false; });
@@ -713,8 +728,15 @@
       el.addEventListener("click", e => {
         if (e.metaKey || e.ctrlKey || RM) { Sfx.select(); return; }
         e.preventDefault();
+        /* au doigt, pas de survol : un premier toucher arrête le visuel et le montre, le second l'ouvre */
+        if (touch && !m.held) {
+          MET.list.forEach(o => { if (o !== m && o.held) metRelease(o); });
+          m.held = performance.now(); m.hover = true; el.classList.add("hold"); Sfx.ping();
+          return;
+        }
         metFly(m);
       });
+      if (fast) Sfx.cue("car", { gain: .2, flip: left, rate: .9 });       /* un bolide passe : on l'entend traverser, du bon côté */
       $(".dk-mets").appendChild(el);
       MET.list.push(m);
       MET.list.sort((a, b) => a.z - b.z);                 /* les plus lointains dessinés d'abord */
@@ -726,8 +748,9 @@
     if (m.fly || D.going) return;
     D.going = true; m.fly = performance.now(); m.fx = m.x; m.fy = m.y; m.fw = m.w;
     m.el.classList.add("fly");
-    D.warpT = .6; Sfx.select(); Sfx.warp(.55);
+    D.warpT = .6; Sfx.select(); Sfx.warp(.55); Sfx.whoosh("thud", { gain: .45, delay: .34 });
   }
+  function metRelease(m) { m.held = 0; m.hover = false; m.el.classList.remove("hold"); }
   function metClear() { MET.list.forEach(m => m.el.remove()); MET.list = []; }
   function metTick(dt, g, W, H, ink) {
     const now = performance.now();
@@ -743,7 +766,11 @@
         x = m.fx + (W / 2 - m.fx) * e; y = m.fy + (H * (D.hz || .5) - m.fy) * e; w = m.fw * (1 + e * 4.2);
         fade = 1 - Math.max(0, (p - .72) / .28);
       } else {
-        m.t += dt / m.dur * (m.hover ? .08 : 1);
+        if (m.held && now - m.held > 5200) metRelease(m);
+        /* le pointeur approche : le visuel ralentit et montre son nom, avant même le survol */
+        const nr = !touch && PT.on && Math.hypot(PT.x - m.x, PT.y - m.y) < Math.max(m.w * .95, 130);
+        if (nr !== m.near) { m.near = nr; m.el.classList.toggle("near", nr); }
+        m.t += dt / m.dur * (m.hover || m.pin ? .06 : m.near ? .28 : 1);
         if (m.t >= 1) { m.el.remove(); MET.list.splice(i, 1); i--; continue; }
         const e = m.t;
         x = (m.x0 + (m.x1 - m.x0) * e) * W; y = (m.y0 + (m.y1 - m.y0) * e) * H;
@@ -781,6 +808,7 @@
       const st = m.el.style;
       st.width = w.toFixed(1) + "px"; st.height = h.toFixed(1) + "px"; st.opacity = fade.toFixed(2);
       st.transform = "translate(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2).toFixed(1) + "px) rotate(" + m.rot.toFixed(3) + "rad)";
+      st.setProperty("--r", (-m.rot).toFixed(3) + "rad");
     }
   }
 
@@ -1028,8 +1056,9 @@
           '<div class="step"><div class="ph">PHASE ' + s.n + '</div><div class="node" aria-hidden="true"></div><b>' + esc(s.name) + "</b><p>" + esc(s.t) + "</p></div>").join("") + "</div>" +
         '<h2 class="h3">' + esc(P.compareLabel) + "</h2>" +
         '<h2 class="sec-title sm" data-decode>' + esc(P.compareTitle) + '</h2><p class="sec-sub">' + esc(P.compareSub) + "</p>" +
-        '<table class="cmp"><thead><tr><th scope="col">' + P.cols[0] + '</th><th scope="col" class="sv">' + P.cols[1] + "</th><th scope=\"col\">" + P.cols[2] + "</th></tr></thead><tbody>" +
-        P.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td class="sv">' + esc(r[1]) + '</td><td class="ag">' + esc(r[2]) + "</td></tr>").join("") +
+        '<table class="cmp"><thead><tr><th scope="col">' + P.cols[0] + '</th><th scope="col" class="sv">' + P.cols[1] + "</th></tr></thead><tbody>" +
+        /* v9 : plus de colonne « agence classique ». On dit ce qu'on fait, on ne compare pas. */
+        P.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td class="sv">' + esc(r[1]) + "</td></tr>").join("") +
         "</tbody></table>";
     },
 
@@ -1191,7 +1220,7 @@
     document.title = m.label + " — Studio Visions";
     D.going = false; D.wpGo = false;
     if (!RM && D.warpT <= 0) D.warpT = .32;            /* un reste de vitesse derrière le panneau qui arrive */
-    Sfx.arrive();
+    Sfx.arrive(); Sfx.whoosh("air", { gain: .24 });
   }
   function closePanel() {
     const panel = $("#panel");
@@ -1238,7 +1267,7 @@
     D.going = false;
     if (!RM && D.warpT <= 0) D.warpT = .32;
     visPaint();
-    Sfx.arrive();
+    Sfx.arrive(); Sfx.whoosh("switch", { gain: .4 }); Sfx.cue("grant", { gain: .26, delay: .5 });
   }
   function setImg(n, first) {
     if (!dS || dS.busy) return;
@@ -1267,7 +1296,7 @@
     if (d.hidden) return;
     d.hidden = true; d.innerHTML = ""; dS = null; Radar.focus(null);
     visPaint();
-    if (!silent) Sfx.back();
+    if (!silent) { Sfx.back(); Sfx.whoosh("fast", { gain: .26 }); }
     const a = $(".op[data-k]"); if (current === "hq" && curMission === "operations" && a) { /* garder la place */ }
     if (curMission) document.title = S.missions.find(x => x.id === curMission).label + " — Studio Visions";
   }
@@ -1320,7 +1349,7 @@
   }
   function oracleGo() {
     if (current === "oracle") return;
-    Sfx.alert(); setAlert(true);
+    Sfx.alert(); Sfx.cue("shimmer", { gain: .34, delay: .15 }); setAlert(true);
     const c = $("#curtain");
     $(".msg", c).textContent = "LIAISON ORACLE — 神託 — CANAL SÉCURISÉ";
     c.classList.remove("go"); c.classList.add("red", "cover");
@@ -1334,7 +1363,7 @@
     setAlert(true);
     window.Oracle.open();
   }
-  window.Oracle.quit = () => { Sfx.back(); location.hash = backHash; };
+  window.Oracle.quit = () => { Sfx.back(); Sfx.down(); location.hash = backHash; };
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-oracle]");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;

@@ -383,19 +383,25 @@
     /* sons enregistrés : un seul fichier découpé en repères [début, durée].
        Le fichier est demandé à l'avance, décodé au premier geste, et ne joue que si le son est actif. */
     const CUES = { beeps: [0.0, 5.9], startup: [6.3, 4.0], riser: [10.7, 5.0], tinnitus: [16.1, 2.5], impact: [19.0, 5.5], flyby: [24.9, 3.7], door: [29.0, 2.1], whale: [31.5, 9.0] };
-    const BANK_URL = ((window.SV && window.SV.media) || "media/") + "sfx.mp3";
-    let bank = null, bytesP = null, bankP = null, live = {};
+    /* v9 : deuxième banque, sons d'interface et de transition (AMUSIA, licence Artlist).
+       Chaque repère nomme sa banque : 0 = sfx.mp3 (historique), 1 = sfx2.mp3. */
+    const CUES2 = {ok:[0.0,0.375],grant:[0.675,0.5],done:[1.475,0.5],err:[2.275,0.594],denied:[3.169,1.153],down:[4.622,2.0],data:[6.922,3.944],modem:[11.166,4.441],glitch:[15.907,1.5],stutter:[17.707,2.5],thud:[20.507,0.935],stinger:[21.742,4.832],air:[26.874,3.112],switch:[30.286,1.076],rewind:[31.662,4.333],fast:[36.294,1.284],car:[37.878,2.804],shimmer:[40.983,2.434]};
+    Object.keys(CUES2).forEach(k => { CUES[k] = [CUES2[k][0], CUES2[k][1], 1]; });
+    const MEDIA = (window.SV && window.SV.media) || "media/";
+    const BANKS = [{ url: MEDIA + "sfx.mp3", buf: null, bytes: null, p: null }, { url: MEDIA + "sfx2.mp3?v=9.0.0", buf: null, bytes: null, p: null }];
+    let live = {};
     function prefetch() {
-      if (!on || bytesP) return;
-      bytesP = fetch(BANK_URL).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+      if (!on) return;
+      BANKS.forEach(B => { if (!B.bytes) B.bytes = fetch(B.url).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null); });
     }
-    function loadBank() {
+    function loadBank(i) {
       const c = ensure(); if (!c) return null;
-      if (!bankP) {
+      const B = BANKS[i || 0];
+      if (!B.p) {
         prefetch();
-        bankP = (bytesP || Promise.resolve(null)).then(b => (b ? new Promise(res => c.decodeAudioData(b, res, () => res(null))) : null)).then(buf => { bank = buf; return buf; });
+        B.p = (B.bytes || Promise.resolve(null)).then(b => (b ? new Promise(res => c.decodeAudioData(b, res, () => res(null))) : null)).then(buf => { B.buf = buf; return buf; });
       }
-      return bankP;
+      return B.p;
     }
     function cut(name, fade) {
       const p = live[name]; if (!p || !ctx) return;
@@ -409,21 +415,38 @@
       /* joue un repère du fichier ; opt : { gain, delay } */
       cue(name, opt) {
         const c = ensure(), q = CUES[name]; if (!c || !q) return;
+        const B = BANKS[q[2] || 0];
         const go = () => {
-          if (!bank || !on) return;
+          if (!B.buf || !on) return;
           cut(name, .05);
           const sN = c.createBufferSource(), gN = c.createGain(), t = c.currentTime + ((opt && opt.delay) || 0);
-          sN.buffer = bank; gN.gain.value = (opt && opt.gain) || .8;
-          sN.connect(gN); gN.connect(c.destination); sN.start(t, q[0], q[1]);
+          sN.buffer = B.buf; gN.gain.value = (opt && opt.gain) || .8;
+          if (opt && opt.rate) sN.playbackRate.value = opt.rate;
+          sN.connect(gN);
+          /* flip : inverse gauche et droite, pour qu'un passage enregistré de droite à gauche serve aussi dans l'autre sens */
+          if (opt && opt.flip && B.buf.numberOfChannels > 1) {
+            const sp = c.createChannelSplitter(2), mg = c.createChannelMerger(2);
+            gN.connect(sp); sp.connect(mg, 0, 1); sp.connect(mg, 1, 0); mg.connect(c.destination);
+          } else gN.connect(c.destination);
+          sN.start(t, q[0], q[1]);
           const rec = live[name] = { s: sN, g: gN };
           sN.onended = () => { if (live[name] === rec) delete live[name]; };
         };
-        if (bank) go(); else { const pr = loadBank(); if (pr) pr.then(go); }
+        if (B.buf) go(); else { const pr = loadBank(q[2] || 0); if (pr) pr.then(go); }
       },
       cut,
       cutAll(fade) { Object.keys(live).forEach(k => cut(k, fade)); },
       toggle(v) { on = v === undefined ? !on : v; store.set("sv7.sound", on ? "1" : "0"); if (on) { ensure(); this.select(); } else { this.hum(false); this.cutAll(.1); } return on; },
       unlock() { armed = true; ensure(); },
+      /* --- v9 : sons enregistrés, posés par-dessus les bips --- */
+      ok() { this.cue("ok", { gain: .42 }); },                                  /* choix validé */
+      grant() { this.cue("grant", { gain: .4 }); },                             /* accès accordé : plan prêt, dossier ouvert */
+      done() { this.cue("done", { gain: .45 }); },                              /* transfert terminé */
+      err() { this.cue("err", { gain: .45 }); },                                /* action incomplète */
+      denied() { this.cue("denied", { gain: .42 }); },                          /* accès refusé */
+      down() { this.cue("down", { gain: .36 }); },                              /* on quitte un canal */
+      whoosh(kind, opt) { this.cue(kind || "air", Object.assign({ gain: .34 }, opt || {})); },
+      names() { return Object.keys(CUES); },
       move() { tone(1480, .03, "square", .07); },
       select() { tone(740, .045, "square", .1); tone(1110, .07, "square", .1, .05); },
       back() { tone(620, .07, "square", .08, 0, 310); },
@@ -435,7 +458,7 @@
       turn() { noise(.16, .07, 0, 700); tone(1320, .025, "square", .05); },                 /* changement de cap : souffle et clic */
       lock() { tone(1568, .05, "sine", .09); tone(2093, .09, "sine", .09, .07); },          /* cap verrouillé */
       ping() { tone(1175, .28, "sine", .08); },                                             /* visuel en approche */
-      sw() { noise(.03, .16, 0, 3200); tone(190, .05, "square", .06, .01); },               /* interrupteur */
+      sw() { noise(.03, .16, 0, 3200); tone(190, .05, "square", .06, .01); this.cue("glitch", { gain: .3 }); },               /* interrupteur */
       radio() { noise(.07, .06, 0, 2600); },                                                /* ouverture du canal du copilote */
       arrive() { tone(70, .45, "sine", .3, 0, 38); noise(.4, .1, 0, 1400); tone(660, .12, "sine", .06, .05); },
       /* accélération : une montée de moteur et un souffle qui grimpent pendant d secondes */

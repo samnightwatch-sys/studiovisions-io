@@ -6,7 +6,7 @@
    ===================================================================== */
 window.SV = {
   draft: true,
-  version: "v8.7-a",
+  version: "v9.0-a",
   oracleUrl: "#oracle",
   /* le site Framer : c'est le site personnel de Sam (son parcours, ses images), pas « le site du studio » */
   home: { url: "https://fantastic-terms-202563.framer.app/", label: "Le site perso de Sam" },
@@ -138,7 +138,7 @@ window.SV = {
     { id: "terrains",      n: "04", label: "TERRAINS",      jp: "地形",         sub: "Secteurs", say: "les terrains",
       desc: "Six secteurs qu'on connaît par cœur, de la PME à la culture." },
     { id: "protocole",     n: "05", label: "PROTOCOLE",     jp: "手順",         sub: "Méthode", say: "le protocole",
-      desc: "Quatre temps, pas un de plus. Et le comparatif avec une agence classique." },
+      desc: "Quatre temps, pas un de plus. Et ce qu'on fait, point par point." },
     { id: "renseignement", n: "06", label: "RENSEIGNEMENT", jp: "情報",         sub: "Journal et questions", say: "le renseignement",
       desc: "Ce qu'on a appris en faisant, et les questions qu'on nous pose." },
     { id: "liaison",       n: "07", label: "LIAISON",       jp: "通信",         sub: "Contact", say: "la liaison",
@@ -153,6 +153,7 @@ window.SV = {
   /* ---------- POSTE DE PILOTAGE ---------- */
   deck: {
     callsign: "NWF-01 « VEILLEUR »",
+    rail: { label: "Tous les dossiers", title: "DOSSIERS" },
     chips: ["PILOTE AUTO", "LIDAR", "LIAISON BRU"],
     nav: "NAV — CAPS",
     target: "CAP SÉLECTIONNÉ",
@@ -222,8 +223,9 @@ window.SV = {
     close: "Fermer",
     states: { idle: "EN VEILLE", talk: "PARLE", listen: "ÉCOUTE" },
     meteor: {
-      intro: "Visuels en approche. Clique sur l'un d'eux pour ouvrir son dossier.",
+      intro: "Dossiers en approche. Attrape un visuel en vol, ou choisis dans la rangée du bas.",
       hint: "OUVRIR LE DOSSIER",
+      hintTouch: "TOUCHE ENCORE POUR OUVRIR",
       none: "Aucun visuel en vue pour l'instant."
     }
   },
@@ -378,10 +380,10 @@ window.SV = {
       { n: "03", name: "On produit et on installe", t: "Tu valides aux étapes clés, jamais de surprise à la livraison." },
       { n: "04", name: "On fait progresser", t: "Formation, maintenance, veille : ton entreprise monte d'un niveau à chaque phase." }
     ],
-    compareLabel: "ANALYSE TACTIQUE",
-    compareTitle: "Studio Visions contre l'agence classique.",
-    compareSub: "Même exigence, sans la lourdeur.",
-    cols: ["CRITÈRE", "Studio Visions", "AGENCE CLASSIQUE"],
+    compareLabel: "ENGAGEMENTS",
+    compareTitle: "Ce qu'on fait, point par point.",
+    compareSub: "Huit engagements. On les tient sur chaque projet.",
+    cols: ["POINT", "Studio Visions"],
     rows: [
       ["IA", "Dans chaque process, installée et expliquée à ton équipe.", "Un outil de plus, sans méthode."],
       ["Délai", "Premiers visuels en 48 à 72 h.", "Trois semaines avant la première maquette."],
@@ -481,6 +483,22 @@ window.SV = {
       start: "OUVRIR LA LIAISON",
       alt: "Je préfère le formulaire",
       say: "Liaison ouverte. Cinq questions. Réponds juste, pas joli."
+    },
+    /* v9 : la console, tout le brief sur un écran */
+    console: {
+      kicker: "ORACLE — BRIEF DE MISSION",
+      text: "Cinq réglages, trente secondes. Choisis ce qu'il te faut et ton budget : l'Oracle chiffre en direct avec la grille réelle du studio. Petit ou grand budget.",
+      say: "Canal ouvert. Règle ton brief, je chiffre en direct.",
+      prio: { tag: "OBJECTIF", ph: "Choisis jusqu'à trois objectifs", max: "Trois objectifs maximum. Retires-en un pour en changer." },
+      budget: { tag: "BUDGET DE DÉPART", ph: "Choisis ton budget" },
+      who: { tag: "TU ES", ph: "Facultatif" },
+      horizon: { tag: "DURÉE", short: ["PONCTUEL", "UNE ANNÉE", "CAP 2030"] },
+      level: { tag: "IA", short: ["SANS IA", "UN PEU", "AUTOMATISER", "À FOND"] },
+      read: { title: "ESTIMATION EN DIRECT", p1: "PHASE 01", all: "PLAN COMPLET", rec: "RÉCURRENT", bricks: "BRIQUES",
+        wait: "Choisis un objectif et un budget : l'estimation s'affiche ici.", note: "Montants HTVA, grille Studio Visions 2026. Indicatif jusqu'au devis signé." },
+      go: "COMPOSER LE PLAN",
+      guided: "Mode guidé : l'Oracle pose les questions",
+      edit: "MODIFIER LE BRIEF"
     },
     steps: [
       { key: "who", tag: "IDENTITÉ", video: "lr-1", q: "Qui es-tu ?", say: "Commençons. Qui es-tu ?",

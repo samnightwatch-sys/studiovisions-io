@@ -182,18 +182,113 @@
     return R;
   }
 
+  /* v9 — LA CONSOLE : tout le brief sur un seul écran. Objectif et budget en menus déroulants,
+     profil, durée et IA en réglages, et l'estimation qui suit en direct. Le mode guidé
+     (l'Oracle pose les cinq questions, à la voix si on veut) reste à un bouton. */
+  const NUMKEY = { horizon: 1, level: 1 };
+  const stepOf = k => O.steps.find(x => x.key === k);
+  function ddHTML(key, n) {
+    const s = stepOf(key), C = O.console[key];
+    return '<div class="oc-m oc-dd" data-key="' + key + '"><button type="button" class="oc-dd-b" aria-expanded="false" aria-controls="ocl_' + key + '">' +
+      '<span class="oc-n">' + n + '</span><span class="oc-t">' + esc(C.tag) + '</span><span class="oc-v"></span><i class="oc-car" aria-hidden="true"></i></button>' +
+      '<ul class="oc-dd-l" id="ocl_' + key + '" role="listbox"' + (s.multi ? ' aria-multiselectable="true"' : "") + " hidden>" +
+      s.opts.map(o => '<li role="none"><button type="button" role="option" class="oc-o" data-v="' + esc(o.v) + '" aria-selected="false"><i class="oc-box" aria-hidden="true"></i><span>' + esc(o.t) + "</span></button></li>").join("") + "</ul></div>";
+  }
+  function segHTML(key, n) {
+    const s = stepOf(key), C = O.console[key];
+    return '<div class="oc-m oc-seg" data-key="' + key + '"><p class="oc-h"><span class="oc-n">' + n + '</span><span class="oc-t">' + esc(C.tag) + "</span></p>" +
+      '<div class="oc-sg" role="radiogroup" aria-label="' + esc(C.tag) + '">' + s.opts.map((o, i) =>
+        '<button type="button" role="radio" aria-checked="false" data-v="' + esc(o.v) + '">' + esc(C.short[i]) + "</button>").join("") + "</div></div>";
+  }
+  function consoleReady() { return !!((st.a.prio || []).length && st.a.budget); }
+  function consolePaint(flash) {
+    const C = O.console, a = st.a, R = $("#oRight");
+    $$(".oc-dd", R).forEach(dd => {
+      const key = dd.dataset.key, s = stepOf(key), cur = a[key], sel = s.multi ? (cur || []) : (cur === undefined ? [] : [cur]);
+      $$(".oc-o", dd).forEach(b => b.setAttribute("aria-selected", sel.map(String).includes(b.dataset.v)));
+      const v = $(".oc-v", dd);
+      v.textContent = sel.length ? sel.map(x => (key === "prio" ? NOTION.prio[x] : s.opts.find(o => o.v === x).t)).join(" · ") : C[key].ph;
+      v.classList.toggle("ph", !sel.length);
+      dd.classList.toggle("set", !!sel.length);
+    });
+    $$(".oc-seg", R).forEach(sg => { const cur = String(a[sg.dataset.key]); $$("[role=radio]", sg).forEach(b => b.setAttribute("aria-checked", b.dataset.v === cur)); });
+    const rd = $(".oc-read", R), ok = consoleReady();
+    rd.classList.toggle("live", ok);
+    if (ok) {
+      st.items = []; compose();
+      const t = totals(), n = st.items.filter(i => !i.off && i.phase <= st.horizon).length;
+      $("[data-r=p1]", rd).textContent = eur(t.phase[1]);
+      $("[data-r=all]", rd).textContent = eur(t.all);
+      $("[data-r=rec]", rd).innerHTML = eur(t.monthly) + "<small>/MOIS</small>";
+      $("[data-r=n]", rd).textContent = pad(n);
+      $(".oc-msg", rd).textContent = verdict();
+      if (flash) { rd.classList.remove("tick"); void rd.offsetWidth; rd.classList.add("tick"); }
+    } else {
+      $$("[data-r]", rd).forEach(e => { e.textContent = "—"; });
+      $(".oc-msg", rd).textContent = C.read.wait;
+    }
+    $(".oc-go", R).disabled = !ok;
+    $(".oc-go-p", R).textContent = ok ? eur(totals().phase[1]) : "";
+    log();
+  }
+  function ddClose(R, except) { $$(".oc-dd", R).forEach(dd => { if (dd === except) return; $(".oc-dd-b", dd).setAttribute("aria-expanded", "false"); $(".oc-dd-l", dd).hidden = true; dd.classList.remove("open"); }); }
   function vIntro() {
-    view = "intro"; crumbs(); setVideo("lr-1"); log();
-    const I = O.intro;
+    view = "intro"; crumbs(); setVideo("lr-1");
+    const I = O.intro, C = O.console, a = st.a;
+    if (a.horizon === undefined) a.horizon = 1;
+    if (a.level === undefined) a.level = 0;
+    if (!a.prio) a.prio = [];
     const R = right(
-      '<p class="o-tag">' + esc(I.kicker) + "</p>" +
-      '<h2 class="o-q" data-decode>' + esc(I.title) + "</h2>" +
-      '<p class="o-text">' + esc(I.text) + "</p>" +
-      '<div class="o-acts"><button type="button" class="btn-oracle big o-start"><i></i>' + esc(I.start) + " <kbd>ENTRÉE</kbd></button>" +
-      '<a class="btn" href="#liaison">' + esc(I.alt) + "</a></div>", "intro");
-    $(".o-start", R).addEventListener("click", () => { Sfx.select(); go(0); say(I.say, () => { if (view === "question" && st.step === 0 && st.a.who === undefined) say(O.steps[0].say); }); });
-    $(".o-start", R).focus({ preventScroll: true });
+      '<p class="o-tag">' + esc(C.kicker) + "</p>" +
+      '<h2 class="o-q oc-q" data-decode>' + esc(I.title) + "</h2>" +
+      '<p class="o-text oc-text">' + esc(C.text) + "</p>" +
+      '<div class="oc"><div class="oc-set">' + ddHTML("prio", "01") + ddHTML("budget", "02") + ddHTML("who", "03") + segHTML("horizon", "04") + segHTML("level", "05") + "</div>" +
+        '<aside class="oc-read" aria-live="polite"><p class="oc-rh"><span>' + esc(C.read.title) + '</span><i></i></p>' +
+          '<div class="oc-big"><span>' + esc(C.read.p1) + '</span><b data-r="p1">—</b></div>' +
+          '<dl><div><dt>' + esc(C.read.all) + '</dt><dd data-r="all">—</dd></div><div><dt>' + esc(C.read.rec) + '</dt><dd data-r="rec">—</dd></div><div><dt>' + esc(C.read.bricks) + '</dt><dd data-r="n">—</dd></div></dl>' +
+          '<p class="oc-msg"></p><p class="oc-note">' + esc(C.read.note) + "</p></aside></div>" +
+      '<div class="o-acts"><button type="button" class="btn-oracle big oc-go" disabled><i></i>' + esc(C.go) + '<b class="oc-go-p"></b> <kbd>ENTRÉE</kbd></button>' +
+      '<button type="button" class="btn o-start">' + esc(C.guided) + "</button>" +
+      '<a class="btn oc-alt" href="#liaison">' + esc(I.alt) + "</a></div>", "intro");
+    consolePaint(false);
+    $(".o-start", R).addEventListener("click", () => { Sfx.select(); Sfx.cue("modem", { gain: .2 }); go(0); say(I.say, () => { if (view === "question" && st.step === 0) say(O.steps[0].say); }); });
+    $(".oc-go", R).addEventListener("click", () => { if (!consoleReady()) return; Sfx.select(); st.step = O.steps.length - 1; computing(); });
+    const f = $(".oc-dd-b", R); f && f.focus({ preventScroll: true });
     $(".o-line", root).textContent = "";
+    say(C.say);
+  }
+  function consoleClick(e) {
+    if (view !== "intro") return;
+    const R = $("#oRight"), head = e.target.closest(".oc-dd-b"), opt = e.target.closest(".oc-o"), rad = e.target.closest(".oc-sg [role=radio]");
+    if (head) {
+      const dd = head.parentNode, open = head.getAttribute("aria-expanded") !== "true";
+      ddClose(R, dd);
+      head.setAttribute("aria-expanded", open); $(".oc-dd-l", dd).hidden = !open; dd.classList.toggle("open", open);
+      Sfx.move();
+      if (open) { const cur = $('.oc-o[aria-selected="true"]', dd) || $(".oc-o", dd); cur && cur.focus({ preventScroll: true }); dd.scrollIntoView({ block: "nearest" }); }
+      return;
+    }
+    if (opt) {
+      const dd = opt.closest(".oc-dd"), key = dd.dataset.key, s = stepOf(key), o = s.opts.find(x => String(x.v) === opt.dataset.v);
+      if (s.multi) {
+        const arr = st.a[key] || (st.a[key] = []), k = arr.indexOf(o.v);
+        if (k >= 0) arr.splice(k, 1);
+        else if (arr.length < s.multi) arr.push(o.v);
+        else { Sfx.err(); say(O.console.prio.max); return; }
+        Sfx.ok();
+      } else {
+        st.a[key] = st.a[key] === o.v && key === "who" ? undefined : o.v;
+        Sfx.ok(); ddClose(R); $(".oc-dd-b", dd).focus({ preventScroll: true });
+        if (st.a[key] !== undefined && o.r) say(o.r);
+      }
+      consolePaint(true); return;
+    }
+    if (rad) {
+      const key = rad.closest(".oc-seg").dataset.key, s = stepOf(key), o = s.opts.find(x => String(x.v) === rad.dataset.v);
+      st.a[key] = NUMKEY[key] ? +o.v : o.v;
+      Sfx.ok(); if (o.r) say(o.r);
+      consolePaint(true);
+    }
   }
 
   function go(n) {
@@ -228,14 +323,14 @@
       const k = st.sel.indexOf(o.v);
       if (k >= 0) st.sel.splice(k, 1);
       else if (st.sel.length < s.multi) st.sel.push(o.v);
-      else { Sfx.back(); return; }
+      else { Sfx.err(); return; }
       Sfx.move();
       $$(".o-opt", root).forEach((b, j) => b.setAttribute("aria-pressed", st.sel.includes(s.opts[j].v)));
       $(".o-next", root).disabled = !st.sel.length;
       return;
     }
     if (st.busy) return;
-    st.busy = true; Sfx.select();
+    st.busy = true; Sfx.select(); Sfx.ok();
     st.a[s.key] = o.v; log();
     $$(".o-opt", root).forEach((b, j) => { b.setAttribute("aria-pressed", j === i); b.disabled = true; });
     say(o.r, () => advance());
@@ -261,9 +356,9 @@
     const R = right(
       '<div class="o-calc">' + (RM ? "" : '<video class="o-tri" src="' + M + 'triangle.mp4" muted playsinline autoplay loop></video>') +
       '<p class="o-tag">' + esc(O.computing) + '</p><ol class="o-calc-l">' + lines.map(l => "<li>" + l + "</li>").join("") + "</ol></div>", "calc");
-    say(O.computing);
+    say(O.computing); Sfx.cue("data", { gain: .3 });
     $$(".o-calc-l li", R).forEach((li, i) => setTimeout(() => { li.classList.add("ok"); Sfx.tick(); }, RM ? 0 : 350 + i * 380));
-    setTimeout(plan, RM ? 200 : 2000);
+    setTimeout(() => { Sfx.cut("data", .25); Sfx.grant(); plan(); }, RM ? 200 : 2000);
   }
 
   /* ---------------------------------------------------------------- plan */
@@ -332,9 +427,10 @@
       '<div><span>PLAN COMPLET</span><b>' + eur(t.all) + "</b></div>" +
       '<div><span>RÉCURRENT</span><b>' + eur(t.monthly) + "<small>/MOIS</small></b></div>" +
       '<p>Montants HTVA, grille Studio Visions. Indicatif jusqu\'au devis signé.</p>' +
-      '<div class="o-sum-a"><button type="button" class="btn-oracle big o-send"><i></i>TRANSMETTRE LE PLAN</button><button type="button" class="btn o-restart">RECOMMENCER</button></div>';
+      '<div class="o-sum-a"><button type="button" class="btn-oracle big o-send"><i></i>TRANSMETTRE LE PLAN</button><button type="button" class="btn o-edit">' + esc(O.console.edit) + '</button><button type="button" class="btn o-restart">RECOMMENCER</button></div>';
     S2.hidden = false;
     $(".o-send", S2).addEventListener("click", vTransmit);
+    $(".o-edit", S2).addEventListener("click", () => { Sfx.back(); $(".o-sum", root).hidden = true; root.classList.remove("planmode"); vIntro(); });
     $(".o-restart", S2).addEventListener("click", () => { Sfx.back(); st = fresh(); $(".o-sum", root).hidden = true; vIntro(); });
     if (react) say(verdict());
   }
@@ -342,7 +438,7 @@
   /* ---------------------------------------------------------------- transmission */
   function brief(who) {
     const a = st.a, t = totals(), q = k => O.steps.find(s => s.key === k);
-    const lab = (k, v) => q(k).opts.find(o => o.v === v).t;
+    const lab = (k, v) => { const o = q(k).opts.find(x => x.v === v); return o ? o.t : "non précisé"; };
     let s = "PLAN CHIFFRÉ — Oracle Studio Visions v8\n\n" +
       "Profil : " + lab("who", a.who) +
       "\nBesoin : " + (a.prio || []).map(v => lab("prio", v)).join(" / ") +
@@ -381,11 +477,11 @@
     form.addEventListener("submit", async e => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form));
-      if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email.trim())) { msg(X.invalid, "err"); Sfx.back(); return; }
+      if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email.trim())) { msg(X.invalid, "err"); Sfx.err(); return; }
       let who = d.name.trim(), code = "";
       if (d.code.trim()) {
         const c = X.codes.find(c => c.code.toUpperCase() === d.code.trim().toUpperCase());
-        if (!c) { msg(X.badCode, "err"); Sfx.back(); return; }
+        if (!c) { msg(X.badCode, "err"); Sfx.denied(); return; }
         code = c.code; who = d.name.trim() + " (code " + c.who + ")";
       }
       st.who = { name: d.name.trim(), company: (d.company || "").trim() };
@@ -409,7 +505,7 @@
     say(X.text);
   }
   function vSent(fallback) {
-    view = "sent"; st.sent = !fallback; Sfx.seal();
+    view = "sent"; st.sent = !fallback; Sfx.seal(); Sfx.done();
     const msg = fallback === true ? O.report.fallback : O.verdict.sent;
     const R = right('<div class="o-sent"><img class="o-patch" src="' + M + 'patch.jpg" alt="Écusson Studio Visions : taureau ailé, スタジオ ビジョンズ, CREATIVE FOREVER & EVER">' +
       '<p class="o-tag">' + T(msg) + "</p>" +
@@ -471,6 +567,7 @@
       "</div>";
     $(".o-quit", root).addEventListener("click", () => Oracle.quit());
     bindPlan($("#oRight"));
+    $("#oRight").addEventListener("click", consoleClick);
     /* téléphone : glisser vers la droite revient à la question précédente */
     let tsx = null, tsy = 0;
     const OR = $("#oRight");
@@ -534,8 +631,16 @@
     key(e) {
       const k = e.key, tg = e.target;
       if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return false;
+      if (k === "Escape" && view === "intro" && $(".oc-dd.open", root)) { const dd = $(".oc-dd.open", root); e.preventDefault(); ddClose($("#oRight")); $(".oc-dd-b", dd).focus({ preventScroll: true }); Sfx.back(); return true; }
       if (k === "Escape") { e.preventDefault(); Oracle.quit(); return true; }
-      if (view === "intro" && (k === "Enter" || k === " ")) { if (tg && tg.tagName === "A") return false; e.preventDefault(); $(".o-start", root).click(); return true; }
+      if (view === "intro") {
+        const R = $("#oRight"), openDd = $(".oc-dd.open", R);
+        if (openDd && (k === "ArrowDown" || k === "ArrowUp")) {
+          const os = $$(".oc-o", openDd), i = os.indexOf(document.activeElement);
+          e.preventDefault(); os[(i + (k === "ArrowDown" ? 1 : -1) + os.length) % os.length].focus({ preventScroll: true }); Sfx.move(); return true;
+        }
+        if (k === "Enter" && !(tg && /^(A|BUTTON)$/.test(tg.tagName)) && consoleReady()) { e.preventDefault(); $(".oc-go", R).click(); return true; }
+      }
       if (view === "question") {
         if (/^[1-9]$/.test(k)) { e.preventDefault(); pick(+k - 1); return true; }
         if (k === "Enter" && O.steps[st.step].multi) { e.preventDefault(); confirmMulti(); return true; }

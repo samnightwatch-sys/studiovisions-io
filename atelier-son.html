@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atelier son — Poste de pilotage Studio Visions</title>
+<link rel="stylesheet" href="css/v7.css?v=9.0.0">
+<style>
+html,body{overflow:auto;height:auto}
+body{padding:clamp(20px,4vw,56px);max-width:980px;margin:0 auto}
+h1{font-family:var(--cond);text-transform:uppercase;font-size:clamp(34px,5vw,64px);line-height:.9;margin:0 0 10px}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.26em;color:var(--sig);margin:0 0 14px}
+.lead{color:var(--ink);font-weight:300;max-width:62ch;margin:0 0 28px}
+h2{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;font-weight:400;color:var(--mute);margin:30px 0 8px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line2)}
+li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;align-items:center;background:#05070a;padding:6px 6px 6px 14px}
+li b{font-family:var(--mono);font-size:12px;letter-spacing:.08em;font-weight:400;color:#fff}
+li span{font-size:14px;color:var(--ink)}
+li small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;margin-top:2px}
+li button{font-family:var(--mono);font-size:11px;letter-spacing:.16em;padding:11px 16px;border:1px solid var(--line2);min-width:96px}
+li button:hover,li button:focus-visible{background:#fff;color:#000}
+@media (max-width:640px){li{grid-template-columns:minmax(0,1fr) auto}li b{grid-column:1}li span{grid-column:1}li button{grid-row:1/3;grid-column:2}}
+</style>
+</head>
+<body>
+<canvas id="terrain" aria-hidden="true" style="display:none"></canvas>
+<p class="k">STUDIO VISIONS — POSTE DE PILOTAGE v9</p>
+<h1>Atelier son</h1>
+<p class="lead">Chaque son du poste de pilotage, avec l'endroit où il joue. Clique pour écouter. Note ceux qui ne te plaisent pas : on les remplace par un autre son des packs AMUSIA.</p>
+<div id="out"></div>
+<script src="js/content.js?v=9.0.0"></script>
+<script src="js/fx.js?v=9.0.0"></script>
+<script>
+(function () {
+  const Sfx = window.FX.Sfx;
+  const G = [
+    ["NOUVEAUX — INTERFACE (AMUSIA, pack Textural)", [
+      ["ok", "Choix validé", "Oracle : chaque réglage · rangée des dossiers", .42],
+      ["grant", "Accès accordé", "Plan de l'Oracle prêt · dossier ouvert", .4],
+      ["done", "Transfert terminé", "Plan transmis", .45],
+      ["err", "Action incomplète", "Formulaire incomplet · quatrième objectif refusé", .45],
+      ["denied", "Accès refusé", "Code Nightwatch inconnu", .42],
+      ["down", "Extinction", "On quitte l'Oracle", .36],
+      ["data", "Transfert de données", "L'Oracle compose le plan", .3],
+      ["modem", "Connexion", "Ouverture du mode guidé de l'Oracle", .2],
+      ["glitch", "Bascule", "Changement de vision (claire, nuit, thermique, rouge)", .3],
+      ["stutter", "Transfert interrompu", "En réserve, pas encore utilisé", .35]]],
+    ["NOUVEAUX — VOL ET TRANSITIONS (AMUSIA, pack Transition)", [
+      ["thud", "Arrivée", "On fonce vers un cap ou un visuel", .45],
+      ["car", "Passage rapide", "Un visuel rapide traverse le pare-brise", .2],
+      ["air", "Souffle", "Un cap s'ouvre", .24],
+      ["switch", "Montée courte", "Un dossier s'ouvre", .4],
+      ["fast", "Retour", "Un dossier se ferme", .26],
+      ["shimmer", "Scintillement grave", "Liaison Oracle demandée", .34],
+      ["stinger", "Passage aigu", "En réserve, pas encore utilisé", .3],
+      ["rewind", "Retour en place", "En réserve, pas encore utilisé", .3]]],
+    ["DÉJÀ EN PLACE (v8)", [
+      ["startup", "Allumage", "Démarrage", .7], ["beeps", "Bips de données", "Démarrage", .55], ["riser", "Montée", "Fin du démarrage", .6],
+      ["impact", "Impact", "Arrivée sur l'écran titre", .8], ["flyby", "Passage", "Entrée dans le poste", .7], ["door", "Porte", "Entrée dans le poste", .6],
+      ["tinnitus", "Sifflement", "Mission Oracle depuis le menu", .5], ["whale", "Chant grave", "Ambiance", .6]]]
+  ];
+  document.getElementById("out").innerHTML = G.map(g => "<h2>" + g[0] + "</h2><ul>" + g[1].map(c =>
+    '<li><b>' + c[0] + '</b><span>' + c[1] + '<small>' + c[2] + '</small></span><button type="button" data-c="' + c[0] + '" data-g="' + c[3] + '">ÉCOUTER</button></li>').join("") + "</ul>").join("");
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-c]"); if (!b) return;
+    if (!Sfx.on) Sfx.toggle(true);
+    Sfx.unlock(); Sfx.cutAll(.05); Sfx.cue(b.dataset.c, { gain: +b.dataset.g });
+  });
+})();
+</script>
+</body>
+</html>
