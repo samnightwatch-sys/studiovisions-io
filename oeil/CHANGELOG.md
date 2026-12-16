@@ -1,5 +1,11 @@
 # Seuil Studio Visions — L Oeil
 
+## v0.11.0 — 16.12.2026
+- Mode d emploi guide apres le choix de la langue : cinq etapes ou le visiteur fait le geste (bouger, cliquer, taper un rythme), avec bouton pour passer.
+- Tour des commandes apres l identification : chaque zone est encadree pendant qu il l explique.
+- Formulaire : plusieurs raisons possibles ; adresses mal formees, fautes de frappe courantes, adresses jetables et bidon refusees ; code personnel SV-XXX-XXXX affiche et joint au lien vers le site.
+- Legendes centrees et placees sous la boule d apres sa position reelle, sur toutes les tailles d ecran.
+- Les sequences guidees ne peuvent plus etre coupees par une replique parasite.
 ## v0.10.1 — 16.12.2026
 - Telephone : le panneau Habiller s affiche directement (plus de glissement), passe au-dessus de tout ; bouton Habiller en premier et en plein.
 ## v0.10.0 — 16.12.2026
