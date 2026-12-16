@@ -1,6 +1,6 @@
 # Poste de pilotage Studio Visions — journal des versions
 
-## v9.0.1 — 16 décembre 2026 (branche `cockpit-v9-son`, pas encore en ligne)
+## v9.0.0 — 16 décembre 2026 (branche `cockpit-v9-son`, pas encore en ligne)
 
 ### Son
 - Deuxième banque de sons `media/sfx2.mp3` : 18 sons AMUSIA (packs Textural et Transition, licence Artlist).
