@@ -146,8 +146,7 @@
     tItems = [
       { id: "start", label: seen ? G.cont[0] : G.start[0], desc: seen ? G.cont[1] : G.start[1] },
       { id: "oracle", label: G.oracle[0], desc: G.oracle[1] },
-      home ? { id: "site", label: G.site[0], desc: G.site[1] } : null,
-      { id: "oath", label: G.oath[0], desc: G.oath[1] },
+      { id: "contact", label: G.contact[0], desc: G.contact[1] },
       { id: "sound", label: G.options[0], desc: "" }
     ].filter(Boolean);
     $("#title").innerHTML =
@@ -193,7 +192,7 @@
     if (id === "start") enter();
     else if (id === "oracle") { Sfx.select(); Sfx.cue("tinnitus", { gain: .5 }); oracleGo(); }
     else if (id === "site") { Sfx.select(); window.open(S.home.url, "_top"); }
-    else if (id === "oath") { Sfx.select(); go("#serment"); }
+    else if (id === "contact") { Sfx.select(); go("#liaison"); }
     else if (id === "sound") { toggleSound(); tPaint(false); }
   }
   /* entrée dans le poste : le vaisseau passe, la porte se ferme */
@@ -323,7 +322,7 @@
         '<div class="dk-chips" aria-hidden="true">' + K.chips.map(c => '<span class="chip on">' + esc(c) + "</span>").join("") + "</div>" +
         '<div class="status"><i class="dot"></i><span id="stTxt">' + esc(H.status) + '</span><span class="jp" id="stJp">' + H.statusJp + "</span></div>" +
         '<div class="clock"><span id="clk">--:--:--</span> <span class="dim">BRUXELLES</span></div>' +
-        menuBtn + oracleBtn() +
+        '<a class="hud-btn dk-ct" href="#liaison">' + esc(K.contactBtn) + "</a>" + oracleBtn() +
       "</header>" +
       '<section class="dk-wind" aria-label="Pare-brise et caps">' +
         '<canvas id="hud" aria-hidden="true"></canvas>' +
@@ -691,8 +690,10 @@
   function metItems() {
     if (!MET.items) {
       const M = S.meteors || {};
-      MET.items = (M.items && M.items.length) ? M.items
-        : S.operations.list.map(p => ({ src: S.img + p.k + ".jpg", label: p.lab, href: "#op-" + p.k }));
+      /* v11 : ce sont les visuels du Book qui passent, mélangés pour que les séries se croisent */
+      const BK = window.SV_BOOK, L = BK.items.filter(i => i.on).map(i => ({ src: BK.dir + "s/" + i.k + ".jpg", label: i.t, href: "#op-" + i.k }));
+      for (let i = L.length - 1; i > 0; i--) { const j = (i * 7919 + 13) % (i + 1); const t = L[i]; L[i] = L[j]; L[j] = t; }
+      MET.items = L;
     }
     return MET.items;
   }
@@ -754,7 +755,7 @@
   function metClear() { MET.list.forEach(m => m.el.remove()); MET.list = []; }
   function metTick(dt, g, W, H, ink) {
     const now = performance.now();
-    if (D.open) { if (MET.list.length) metClear(); return; }
+    if (D.open || dS) { if (MET.list.length) metClear(); return; }      /* page d'un visuel ouverte : le ciel se vide, il se repeuple au retour */
     if (!RM && !D.going && MET.list.length < 5 && now - MET.last > (MET.list.length ? 2600 + MET.list.length * 700 : 1800)) metSpawn(now);
     const base = Math.max(Math.min(W * .2, H * .46), Math.min(W * .4, 150)), pal = VISION[vision].m5;
     for (let i = 0; i < MET.list.length; i++) {
@@ -1238,36 +1239,73 @@
 
   /* ---------------------------------------------------------------- DOSSIER */
   let dS = null;
+  /* v11 : la page d'un visuel. Le visuel en grand, son titre, sa série, deux lignes sur ce qu'on a fait. Rien d'autre. */
   function openDossier(k) {
-    const L = S.operations.list, i = L.findIndex(p => p.k === k);
+    const BK = window.SV_BOOK, L = BK.items.filter(i => i.on), i = L.findIndex(p => p.k === k);
     if (i < 0) return;
-    const p = L[i], nx = L[(i + 1) % L.length], d = $("#dossier");
-    dS = { p, n: 0, busy: false };
+    const p = L[i], se = BK.series.find(x => x.id === p.s), d = $("#dossier");
+    dS = { p: { imgs: [k] }, n: 0, busy: true };
+    d.className = "vz" + (p.lo ? " lo" : "") + (p.ar < .9 ? " tall" : "");
     d.innerHTML =
-      '<div class="dtop"><span>DOSSIER <b>OP-' + pad(i + 1) + "</b> / " + pad(L.length) + '</span><span class="hide-s">CLASSIFICATION : OUVERT</span><span class="sp"></span>' +
-        '<button class="btn" type="button" data-close>Retour <kbd>ÉCHAP</kbd></button></div>' +
-      '<div class="dstage"><div class="frame brk"><img id="dimg" alt=""></div>' +
-        '<div class="dnav"><button type="button" data-prev>PRÉCÉDENT</button><span id="dcount" aria-live="polite"></span><button type="button" data-next>SUIVANT</button></div></div>' +
-      '<div class="dinfo"><p class="code">OPÉRATION ' + pad(i + 1) + " — " + esc(p.year) + "</p>" +
-        '<h2 data-decode>' + esc(p.lab) + "</h2>" +
-        '<div class="tags"><span>' + esc(p.role) + "</span><span>" + esc(p.year) + "</span></div>" +
-        '<div class="sect"><h3>[01/02] — LE DOSSIER</h3><p>' + T(p.txt) + "</p></div>" +
-        '<div class="sect"><h3>[02/02] — STATUT</h3><p>' + T(S.operations.note) + "</p></div>" +
-        '<div class="acts"><a class="btn solid" href="#op-' + nx.k + '">Opération suivante — ' + esc(nx.lab) + "</a>" + oracleA() + "</div></div>";
+      '<div class="dtop"><span>VISUEL <b>' + pad(i + 1) + "</b> / " + pad(L.length) + '</span><span class="hide-s">' + esc(S.deck.visual.serie) + " : <b>" + esc(se.name) + '</b></span><span class="sp"></span>' +
+        '<button class="btn" type="button" data-close>' + esc(S.deck.visual.back) + " <kbd>ÉCHAP</kbd></button></div>" +
+      '<div class="dstage"><div class="frame brk"><img id="dimg" src="' + esc(BK.dir + p.k + ".jpg") + '" alt="' + esc(p.t) + '"></div></div>' +
+      '<div class="dinfo"><p class="code">' + esc(se.name) + "</p>" +
+        "<h2 data-decode>" + esc(p.t) + "</h2>" +
+        '<div class="tags">' + p.tags.map(t => "<span>" + esc(t) + "</span>").join("") + "</div>" +
+        '<p class="vz-d">' + esc(se.d) + "</p></div>";
     d.hidden = false;
     d.classList.remove("in"); void d.offsetWidth; d.classList.add("in");
-    setImg(0, true);
-    $("[data-close]", d).addEventListener("click", () => { Sfx.back(); location.hash = "#operations"; });
-    $("[data-prev]", d).addEventListener("click", () => setImg(dS.n - 1));
-    $("[data-next]", d).addEventListener("click", () => setImg(dS.n + 1));
+    $("[data-close]", d).addEventListener("click", () => { Sfx.back(); location.hash = "#vol"; });
     $("[data-close]", d).focus({ preventScroll: true });
     decode($("h2", d));
-    Radar.focus(k);
-    document.title = p.lab + " — Opérations — Studio Visions";
+    document.title = p.t + " — Studio Visions";
     D.going = false;
     if (!RM && D.warpT <= 0) D.warpT = .32;
     visPaint();
     Sfx.arrive(); Sfx.whoosh("switch", { gain: .4 }); Sfx.cue("grant", { gain: .26, delay: .5 });
+  }
+  /* v11 : le contact, une fenêtre simple par-dessus le vol */
+  const CT = { open: false, el: null };
+  function contact(v) {
+    if (!v && !CT.el) return;
+    if (!CT.el) {
+      const C = S.contact, L = S.liaison, el = document.createElement("div");
+      el.className = "vy-contact"; el.id = "ct"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "ctT");
+      el.innerHTML = '<div class="vy-ct-in"><button type="button" class="hud-btn vy-ct-x">' + esc(C.close) + " <kbd>ÉCHAP</kbd></button>" +
+        '<p class="vy-k">' + esc(C.kicker) + '</p><h2 id="ctT">' + esc(C.title) + '</h2><p class="vy-ct-t">' + esc(C.text) + "</p>" +
+        '<form class="vy-form" novalidate>' +
+          '<div class="fld"><label for="ct_name">' + esc(C.name) + '</label><input id="ct_name" name="name" type="text" autocomplete="name"></div>' +
+          '<div class="fld"><label for="ct_email">' + esc(C.email) + '</label><input id="ct_email" name="email" type="email" autocomplete="email"></div>' +
+          '<div class="fld full"><label for="ct_what">' + esc(C.what) + '</label><textarea id="ct_what" name="what" rows="4"></textarea></div>' +
+          '<input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+          '<div class="vy-ct-a"><button class="btn solid" type="submit">' + esc(C.send) + "</button>" + oracleA() + "</div>" +
+          '<p class="fstat" role="status"></p></form>' +
+        '<p class="vy-direct"><span>' + esc(C.direct) + '</span><a href="mailto:' + esc(L.email) + '">' + esc(L.email) + '</a><a href="tel:' + esc(L.phoneHref) + '">' + esc(L.phone) + "</a><em>" + esc(L.place) + "</em></p></div>";
+      document.body.appendChild(el); CT.el = el;
+      el.addEventListener("click", e => { if (e.target === el || e.target.closest(".vy-ct-x")) { Sfx.back(); location.hash = "#vol"; } });
+      const form = $("form", el), stat = $(".fstat", el), msg = (m, c) => { stat.className = "fstat " + (c || ""); stat.textContent = m; };
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const d = Object.fromEntries(new FormData(form));
+        if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email.trim()) || !d.what.trim()) { msg(C.invalid, "err"); Sfx.err(); return; }
+        msg(C.sending, "busy"); Sfx.select();
+        const brief = "MESSAGE — poste de pilotage Studio Visions\n\n" + d.what.trim();
+        const payload = { from: d.email.trim(), phone: "", note: d.name.trim(), brief, subject: "Contact site — " + d.name.trim(), total: "à chiffrer", page: location.href, hp: d.hp, session: { who: d.name.trim(), code: "" } };
+        try {
+          const r = await fetch("send.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+          const j = await r.json();
+          if (!j.ok) throw new Error(j.msg);
+          msg(C.ok, "ok"); form.reset(); Sfx.done();
+        } catch (err) {
+          msg(C.fallback, "err");
+          location.href = "mailto:" + L.email + "?subject=" + encodeURIComponent(payload.subject) + "&body=" + encodeURIComponent(brief + "\n\n" + d.email);
+        }
+      });
+    }
+    if (CT.open === v) return;
+    CT.open = v; CT.el.hidden = !v;
+    if (v) { CT.el.classList.remove("in"); void CT.el.offsetWidth; CT.el.classList.add("in"); Sfx.whoosh("air", { gain: .22 }); setTimeout(() => { const f = $("#ct_name"); f && f.focus({ preventScroll: true }); }, 60); }
   }
   function setImg(n, first) {
     if (!dS || dS.busy) return;
@@ -1460,7 +1498,7 @@
       return;
     }
     const tg = e.target, typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
-    if (typing) { if (k === "Escape") tg.blur(); return; }
+    if (typing) { if (k === "Escape") { tg.blur(); if (CT.open) { Sfx.back(); location.hash = "#vol"; } } return; }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (!$("#cmd").hidden) { if (k === "Escape") { e.preventDefault(); closeCmd(true); } return; }
     if (k === "m" || k === "M") { toggleSound(); return; }
@@ -1496,18 +1534,10 @@
           if (f.length) { e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
           return;
         }
-        if (k === "Escape") { e.preventDefault(); Sfx.back(); location.hash = "#operations"; }
-        else if (k === "ArrowLeft") { e.preventDefault(); setImg(dS.n - 1); }
-        else if (k === "ArrowRight") { e.preventDefault(); setImg(dS.n + 1); }
+        if (k === "Escape") { e.preventDefault(); Sfx.back(); location.hash = "#vol"; }
         return;
       }
-      if (k === "/") { e.preventDefault(); openCmd(); return; }
-      if (/^[1-7]$/.test(k)) {
-        e.preventDefault();
-        const i = +k - 1; Sfx.select(); selectWp(i, true);
-        if (D.open) location.hash = "#" + S.missions[i].id; else engage();
-        return;
-      }
+      if (CT.open) { if (k === "Escape") { e.preventDefault(); Sfx.back(); location.hash = "#vol"; } return; }
       const onCtl = tg && tg.closest && tg.closest("a,button,summary,[role=tab]");
       if (D.open) {
         if (k === "Escape") { e.preventDefault(); Sfx.back(); location.hash = "#vol"; }
@@ -1516,8 +1546,11 @@
       }
       if (k === "ArrowLeft" || k === "ArrowUp") { e.preventDefault(); stepWp(-1); }
       else if (k === "ArrowRight" || k === "ArrowDown") { e.preventDefault(); stepWp(1); }
-      else if (k === "Enter" && !onCtl) { e.preventDefault(); engage(); }
-      else if (k === " " && !onCtl) { e.preventDefault(); if (!e.repeat) talkStart(); }
+      else if (k === "Enter" && !onCtl) {                   /* Entrée : on fonce vers le visuel le plus proche du centre */
+        e.preventDefault();
+        const m = MET.list.slice().sort((x, y) => Math.abs(x.t - .5) - Math.abs(y.t - .5))[0];
+        if (m) { if (RM) location.hash = m.it.href; else metFly(m); }
+      }
     }
   });
   document.addEventListener("keyup", e => {
@@ -1568,10 +1601,11 @@
     if (a === "oracle") { goOracle(); return; }
     backHash = location.hash;
     if (a === "serment") { goOath(); return; }
-    if (a === "vol") { goHQ(null); return; }
-    if (S.missions.some(m => m.id === a)) { goHQ(a, b); return; }
-    history.replaceState(null, "", "#vol");
-    goHQ(null);
+    /* v11 : plus de caps. On vole, on ouvre un visuel (#op-<clé>) ou le contact (#liaison). */
+    if (a === "operations" && b && window.SV_BOOK.items.some(i => i.k === b && i.on)) { goHQ(null); contact(false); openDossier(b); return; }
+    if (a === "liaison") { goHQ(null); contact(true); return; }
+    if (a !== "vol") { history.replaceState(null, "", "#vol"); backHash = "#vol"; }
+    goHQ(null); contact(false);
   }
   addEventListener("hashchange", route);
   route();

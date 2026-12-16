@@ -1,5 +1,17 @@
 # Poste de pilotage Studio Visions — journal des versions
 
+## v11.0.0 — 16 décembre 2026 (branche `cockpit-v11-pilotage`, pas encore en ligne)
+
+Base : la v9 (pare-brise de la v8, sons AMUSIA, console Oracle). Le voyage v10 est abandonné ; on n'en garde que le Book.
+
+- **Pare-brise seul** : tout le bas est retiré (caps, cap sélectionné, copilote), ainsi que le menu, la rangée des dossiers et les sept caps.
+- **Ce qui passe devant** : les 50 visuels du Book (`js/book.js`), en nuages de points, mélangés.
+- **Page d'un visuel** : le visuel en grand, son titre, sa série, ses mots-clés et deux lignes sur ce qu'on a fait (un texte par série, à valider).
+- **Reste à l'écran** : le logo, les quatre visions, le contact, l'Oracle.
+- **Contact** : une fenêtre simple par-dessus le vol.
+- **Écran titre** : « Create · Automate · Guide », « Further. Future. Now. », menu NEW GAME, MISSION ORACLE, CONTACT, SOUND.
+- 22 visuels sont en pleine définition ; 28 sont en miniature de 420 px en attendant leurs originaux.
+
 ## v9.0.0 — 16 décembre 2026 (branche `cockpit-v9-son`, pas encore en ligne)
 
 ### Son

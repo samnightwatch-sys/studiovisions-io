@@ -1,0 +1,72 @@
+/* =====================================================================
+   STUDIO VISIONS v11 — LE PARE-BRISE SEUL
+   On garde le vol de la v8 : horizon, sol en points, cap, visuels en nuage de points.
+   On retire tout le bas, les caps et le menu. Restent le logo, les visions, le contact et l'Oracle.
+   ===================================================================== */
+#hq .dk-mfds,#hq .mbar,#hq .dk-wps,#hq .dk-arrow,#hq .dk-prompt,#hq .dk-rail,#hq .dk-call,#hq .dk-chips,#hq .dk-top .status,#hq .dk-top .clock,#hq .cmdb,#hq #skipNav{display:none!important}
+#hq{grid-template-rows:auto minmax(0,1fr)!important}
+.dk-top .dk-ct{margin-left:auto}
+.dk-coach:not([hidden]){bottom:38px}
+.dk-wind::after{content:"DÉVELOPPÉ PAR STUDIO VISIONS, BY THE NIGHT WATCH FORCES";position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--dim);pointer-events:none}
+body.paneled .dk-wind::after{display:none}
+
+/* ---------- la page d'un visuel ---------- */
+#dossier.vz{grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);background:rgba(0,0,0,.96)}
+#dossier.vz .dstage{padding:clamp(14px,2.4vw,34px)}
+#dossier.vz .dstage img{box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#dossier.vz.lo .dstage img{max-width:min(100%,520px);max-height:min(100%,520px);width:100%;image-rendering:auto}
+#dossier.vz .dinfo{display:flex;flex-direction:column;justify-content:center;background:
+  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/100% 56px}
+#dossier.vz .dinfo .code{color:var(--sig)}
+#dossier.vz .dinfo h2{font-size:clamp(34px,3.6vw,64px)}
+.vz-d{margin:0;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--ink);font-weight:300;max-width:38ch;padding-top:20px;border-top:1px solid var(--line)}
+@media (max-width:860px){
+  #dossier.vz{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.15fr) auto}
+  #dossier.vz .dinfo{border-left:0;border-top:1px solid var(--line);padding:18px 16px calc(22px + env(safe-area-inset-bottom));justify-content:flex-start}
+  #dossier.vz .dinfo h2{font-size:clamp(28px,8.4vw,40px)}
+  #dossier.vz .dinfo .tags{margin-bottom:14px}
+  .vz-d{font-size:15.5px;padding-top:14px}
+  .dk-top .dk-ct{padding:9px 12px}
+  .dk-wind::after{font-size:7.5px;letter-spacing:.12em;bottom:8px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #dossier.vz{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #dossier.vz .dinfo{border-top:0;border-left:1px solid var(--line);padding:12px 16px}
+  #dossier.vz .dinfo h2{font-size:26px}
+  #dossier.vz .dinfo .tags{display:none}
+  .dk-wind::after{display:none}
+}
+
+/* ---------- contact ---------- */
+.vy-contact{position:fixed;inset:0;z-index:62;display:grid;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:auto;cursor:default;touch-action:pan-y;user-select:text;-webkit-user-select:text}
+.vy-contact[hidden]{display:none}
+.vy-contact.in .vy-ct-in{animation:vyin .4s var(--snap,ease-out)}
+.vy-ct-in{position:relative;width:min(680px,100%);padding:clamp(20px,3.4vw,40px);border:1px solid rgba(255,255,255,.18);background:rgba(3,5,8,.94)}
+.vy-ct-in::before,.vy-ct-in::after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(234,242,255,.8);pointer-events:none}
+.vy-ct-in::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.vy-ct-in::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.vy-ct-x{position:absolute;right:14px;top:14px}
+.vy-ct-in .vy-k{justify-content:flex-start;color:var(--sig);margin-bottom:14px;padding-right:120px}
+.vy-ct-in h2{margin:0 0 12px;font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(32px,4.4vw,60px);line-height:.92}
+.vy-ct-t{margin:0 0 22px;color:var(--ink);font-weight:300;font-size:clamp(15px,1.2vw,17px);max-width:56ch}
+.vy-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vy-form .fld.full,.vy-ct-a,.vy-form .fstat{grid-column:1/-1}
+.vy-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.vy-form .fstat{margin:0;min-height:1.4em;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink)}
+.vy-form .fstat.err{color:#ffb4a8}
+.vy-form .fstat.ok{color:var(--sig)}
+.vy-ct-a{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vy-direct{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;font-size:14px}
+.vy-direct span{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--mute)}
+.vy-direct a{color:#fff;text-underline-offset:4px}
+.vy-direct em{font-style:normal;color:var(--mute);font-size:13px}
+.vy-k{margin:0 0 10px;display:flex;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
+@keyframes vyin{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@media (max-width:860px){.vy-form{grid-template-columns:1fr}.vy-contact{place-items:start center}}
+.dk-top .dk-ct{text-decoration:none}
+/* téléphone : l'Oracle garde un accès direct, seul, en bas */
+@media (max-width:860px) and (min-height:521px){
+  #hq{grid-template-rows:auto minmax(0,1fr) auto!important}
+  #hq .mbar{display:flex!important}
+  #hq .mbar .mic{display:none}
+}

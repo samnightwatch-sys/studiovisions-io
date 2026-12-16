@@ -6,7 +6,7 @@
    ===================================================================== */
 window.SV = {
   draft: true,
-  version: "v9.0-a",
+  version: "v11.0-a",
   oracleUrl: "#oracle",
   /* le site Framer : c'est le site personnel de Sam (son parcours, ses images), pas « le site du studio » */
   home: { url: "https://fantastic-terms-202563.framer.app/", label: "Le site perso de Sam" },
@@ -28,11 +28,11 @@ window.SV = {
 
   title: {
     presents: "NIGHT WATCH FORCES présente",
-    kicker: "Agence de pub · print · web · campagnes · IA",
+    kicker: "Create · Automate · Guide",
     name: "Studio Visions",
-    tag: "(SV® — Poste de pilotage)",
+    tag: "(SV® — Technology for everyone)",
     jp: "スタジオ・ビジョンズ",
-    line: "Créer le futur. Résoudre le présent.",
+    line: "Further. Future. Now.",
     sub: "Une agence de pub complète, portée par un imprimeur de métier : print de luxe, sites, campagnes, pitchs. Petit ou grand budget. Et si tu veux aller plus vite, on ajoute l'IA.",
     /* même entrée que le site officiel : un grand bouton avec le son, un lien sans le son */
     start: "Décoller",
@@ -53,7 +53,8 @@ window.SV = {
       label: "Menu principal",
       start: ["NEW GAME", "Entrer dans le poste de pilotage"],
       cont: ["CONTINUE", "Reprendre le vol"],
-      oracle: ["MISSION ORACLE", "Ton projet chiffré en cinq questions"],
+      oracle: ["MISSION ORACLE", "Ton projet chiffré en trente secondes"],
+      contact: ["CONTACT", "Une carte ou une campagne : écris-nous"],
       site: ["PLAYER 1 ↗", "Vers moi : Sam Ahodikpe, mon site perso"],
       oath: ["CINEMATIC", "Le serment de la Nightwatch"],
       options: ["SOUND", ""],
@@ -153,6 +154,8 @@ window.SV = {
   /* ---------- POSTE DE PILOTAGE ---------- */
   deck: {
     callsign: "NWF-01 « VEILLEUR »",
+    contactBtn: "CONTACT",
+    visual: { serie: "SÉRIE", back: "Retour au vol" },
     rail: { label: "Tous les dossiers", title: "DOSSIERS" },
     chips: ["PILOTE AUTO", "LIDAR", "LIAISON BRU"],
     nav: "NAV — CAPS",
@@ -198,8 +201,8 @@ window.SV = {
     },
     /* aide de première visite, une seule fois */
     coach: {
-      keys: [["Tourne", "← → ou la molette"], ["Ouvre", "Entrée"], ["Menu", "/"]],
-      touch: [["Tourne", "glisse, ou penche le téléphone"], ["Accélère", "garde le doigt posé"], ["Ouvre", "touche le losange"]],
+      keys: [["Tourne", "← → ou la molette"], ["Attrape", "un visuel qui passe"], ["Ouvre", "clic ou Entrée"]],
+      touch: [["Tourne", "glisse, ou penche le téléphone"], ["Arrête", "touche un visuel"], ["Ouvre", "touche-le encore"]],
       ok: "Compris"
     },
     /* les quatre visions, proposées sur le poste (touche N) */
@@ -223,8 +226,8 @@ window.SV = {
     close: "Fermer",
     states: { idle: "EN VEILLE", talk: "PARLE", listen: "ÉCOUTE" },
     meteor: {
-      intro: "Dossiers en approche. Attrape un visuel en vol, ou choisis dans la rangée du bas.",
-      hint: "OUVRIR LE DOSSIER",
+      intro: "Visuels en approche. Attrape celui qui te parle.",
+      hint: "OUVRIR",
       hintTouch: "TOUCHE ENCORE POUR OUVRIR",
       none: "Aucun visuel en vue pour l'instant."
     }
@@ -610,8 +613,20 @@ window.SV = {
     }
   },
 
+  contact: {
+    kicker: "CONTACT — CANAL DIRECT", close: "FERMER",
+    title: "Dis-nous ce qu'il te faut.",
+    text: "Une carte de visite, une affiche pour la semaine prochaine, un site, une campagne complète ou un outil IA. Petit ou grand, on prend. On te dit ce que ça coûte.",
+    name: "Nom", email: "Email", what: "Ce qu'il te faut",
+    send: "Envoyer", direct: "EN DIRECT",
+    sending: "TRANSMISSION EN COURS",
+    invalid: "Il manque ton nom, ton email ou ta demande.",
+    ok: "Reçu. On revient vers toi sous 24 h ouvrées.",
+    fallback: "Le serveur ne répond pas ici. Ton logiciel de mail s'ouvre avec le message prêt."
+  },
+
   footer: {
-    line: "L'agence de pub et le studio créatif de Night Watch Forces. Créer le futur, résoudre le présent.",
+    line: "Studio Visions, by The Night Watch Forces. Further. Future. Now.",
     copy: "© 2026 Studio Visions — Night Watch Forces. CREATIVE FOREVER & EVER."
   }
 };
