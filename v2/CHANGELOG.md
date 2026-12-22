@@ -1,5 +1,10 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v9.3.1 — 22.12.2026
+- L'Œil ouvre maintenant la page Studio Visions (flèche posée par Sam sur le plan du site, confirmée le 22.12). Le cockpit reste à un clic : « Retour au cockpit ».
+- L'aide en trois gestes et le mot d'accueil du copilote se montrent à la première vue du poste, même quand on y arrive depuis une page.
+- Plan de passage T3 renommé « Œil → Studio Visions » : il se place à l'arrivée sur la page (cadre visible avec ?tr=1).
+
 ## v9.3.0 — 22.12.2026
 - Nouvel ordre d'ouverture, posé par Sam sur le plan du site : 1 la porte, 2 l'accueil, 3 le démarrage, 4 le générique, 5 le cockpit.
 - La porte (« Press start ») règle le son et ouvre l'accueil, où l'on choisit la langue. Le démarrage Night Watch Forces et le blason jouent ensuite, une fois par visite, quand on lance la partie ; puis le cockpit. Passer le démarrage ou le générique mène droit au cockpit.

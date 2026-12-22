@@ -20,7 +20,7 @@
   const S = window.SV;
 
   /* ---------- RÉGLAGES DU PARCOURS ---------- */
-  S.version = "v9.3.0";
+  S.version = "v9.3.1";
   S.draft = false;                        /* true : les balises jaunes [À VALIDER] reviennent à l'écran */
   /* L'Œil : sorti du site pour l'instant (décision du 22.12). Son adresse à mettre sur Instagram : studiovisions.io/eye/
      on: true le remet partout (bouton flottant, entrées « Questions »). */
@@ -99,7 +99,7 @@
      src: "tr/T5.mp4" (16:9) et srcTall: "tr/T5-9x16.mp4" (téléphone). Elle joue à la place du cadre. */
   S.transitions = {
     show: /[?&]tr=1\b/.test(location.search),                    /* cadres vides masqués pour le public ; ?tr=1 dans l'adresse les montre */
-    T3: { name: "Œil → Cockpit", dur: "5 s", src: null, srcTall: null },
+    T3: { name: "Œil → Studio Visions", dur: "5 s", src: null, srcTall: null },
     T4: { name: "Le fauteuil", dur: "4 s", src: null, srcTall: null },
     T5: { name: "Logo → Univers", dur: "3 s", src: null, srcTall: null },
     T6: { name: "Retour au cockpit", dur: "2 à 3 s", src: null, srcTall: null },

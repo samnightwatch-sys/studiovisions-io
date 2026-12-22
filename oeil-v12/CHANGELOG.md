@@ -1,5 +1,7 @@
 # Seuil Studio Visions — L Oeil
 
+## v0.15.0 — 22.12.2026
+- Le bouton « Entrer dans le site » ouvre la page Studio Visions (fleche posee par Sam sur le plan du site, confirmee le 22.12), dans la langue choisie. Avant : le cockpit. Reglage : la constante ENTER_TO de la page ('#u-studio-visions' ; le cockpit : '#vol' ; la porte : '').
 ## v0.14.1 — 22.12.2026
 - Le nom s ecrit Blacktintin, en un mot : Blacktintin World dans les repliques des quatre langues.
 ## v0.14.0 — 22.12.2026 (en ligne, racine du site)

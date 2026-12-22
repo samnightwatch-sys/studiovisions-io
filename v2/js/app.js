@@ -411,7 +411,19 @@
   const deg3 = d => String(Math.round(((d % 360) + 360) % 360) % 360).padStart(3, "0") + "°";
   let FONT_MONO = "monospace", FONT_HUD = "sans-serif";
 
+  /* première vue du poste lui-même, sans page ouverte : l'aide en trois gestes et le mot du copilote.
+     v9.3.1 : vaut aussi quand on arrive par une page (depuis l'Œil, par un lien) et qu'on revient ensuite au poste. */
+  function deckGreet(arriving) {
+    coachShow();
+    if (ss.get("sv9.hello") === "1") return;
+    ss.set("sv9.hello", "1");
+    later(() => { if (current === "hq" && !D.open && !D.world) copilot(S.deck.hello, true); }, 900);
+    /* arrivée directe au poste : les plans de passage (cadres « TRANSITION » tant que les vidéos n'existent pas) */
+    if (arriving) { if (FROM_EYE) transition("T3", () => transition("T4")); else transition("T4"); }
+  }
+
   function goHQ(id, sub, world) {
+    const wasHQ = current === "hq";
     if (current !== "hq") {
       clearTimers();
       show("hq");
@@ -420,13 +432,9 @@
       deckTick(0);                                   /* première image tout de suite, sans attendre la boucle */
       if (!D.raf) { D.last = 0; D.raf = requestAnimationFrame(deckLoop); }
       paintSound();
-      if (!id && !world) coachShow();
-      if (ss.get("sv9.hello") !== "1") {
-        ss.set("sv9.hello", "1");
-        later(() => { if (current === "hq" && !D.open && !D.world) copilot(S.deck.hello, true); }, 900);
-        /* première arrivée au poste : les plans de passage (cadres « TRANSITION » tant que les vidéos n'existent pas) */
-        if (!id && !world) { if (FROM_EYE) transition("T3", () => transition("T4")); else transition("T4"); }
-      }
+      if (!id && !world) deckGreet(true);
+      /* arrivée de l'Œil sur une page (v9.3.1 : il ouvre la page Studio Visions) : le plan de passage T3, une fois par visite */
+      else if (FROM_EYE && world && ss.get("sv9.t3") !== "1") { ss.set("sv9.t3", "1"); transition("T3"); }
     }
     if (id) {
       closeWorld(true);
@@ -435,7 +443,7 @@
       if (id === "operations" && sub) openDossier(sub); else closeDossier(true);
     } else {
       closePanel(); closeDossier(true);
-      if (world) openWorld(world); else closeWorld();
+      if (world) openWorld(world); else { closeWorld(); if (wasHQ) deckGreet(false); }
     }
   }
 

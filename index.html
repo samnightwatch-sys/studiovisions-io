@@ -2,7 +2,7 @@
 <html lang="fr" class="noir">
 <head>
 <meta charset="utf-8">
-<!-- STUDIO VISIONS, PAGE D'ENTRÉE DU SITE : L'ŒIL (v0.14.1, 22.12.2026).
+<!-- STUDIO VISIONS, PAGE D'ENTRÉE DU SITE : L'ŒIL (v0.15.0, 22.12.2026).
      Ce fichier est servi à la racine, studiovisions.io. Ses images, ses sons et ses vidéos restent dans le dossier oeil-v12/ :
      la ligne <base> ci-dessous fait partir de ce dossier toutes les adresses relatives de la page (logo.png, snd/, tr/, ../v2/).
      L'ancien cockpit v8.7.2 est gardé à l'adresse /cockpit-v8.html. -->
@@ -103,7 +103,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div id="qs"></div>
 <div id="talk">
   <form id="askf"><input id="ask" data-ip="ask_ph" autocomplete="off" maxlength="200" aria-label="question"><button class="act on go" aria-label="OK">OK</button></form>
-  <div id="acts"><button class="act go only-m" data-act="dress" data-i="dress"></button><button class="act go" data-act="tri" data-i="tri"></button><button class="act" data-q="0" data-i="q0"></button><button class="act" data-act="how" data-i="how"></button><button class="act" data-q="2" data-i="q2"></button><button class="act" data-q="3" data-i="q3"></button><a class="act" id="enter" href="../v2/#vol" data-i="enter"></a></div>
+  <div id="acts"><button class="act go only-m" data-act="dress" data-i="dress"></button><button class="act go" data-act="tri" data-i="tri"></button><button class="act" data-q="0" data-i="q0"></button><button class="act" data-act="how" data-i="how"></button><button class="act" data-q="2" data-i="q2"></button><button class="act" data-q="3" data-i="q3"></button><a class="act" id="enter" href="../v2/#u-studio-visions" data-i="enter"></a></div>
   <div id="hint" data-i="hint"></div>
 </div>
 
@@ -351,8 +351,9 @@ function setLang(l){LANG=l;TXT=I18N[l];TXT.far=FAR;document.documentElement.lang
 setLang('fr');
 {let pre=null;try{pre=new URLSearchParams(location.search).get('lang')||localStorage.getItem('sv_lang')}catch(e){}
  if(pre&&I18N[pre])document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('go',b.dataset.lang===pre))}
-const SITE='../v2/',TRSHOW=/[?&]tr=1\b/.test(location.search);   /* ?tr=1 dans l'adresse : les cadres « TRANSITION » vides se montrent */
-function setEnter(){const e=document.getElementById('enter');if(e)e.href=SITE+'?lang='+LANG+'&from=oeil'+(TRSHOW?'&tr=1':'')+'#vol';try{if(VIS&&VIS.code)localStorage.setItem('sv_code',VIS.code)}catch(e){}}
+const SITE='../v2/',ENTER_TO='#u-studio-visions',TRSHOW=/[?&]tr=1\b/.test(location.search);   /* ENTER_TO : où mène « Entrer dans le site ». v0.15.0 : la page Studio Visions (flèche posée par Sam sur le plan du site). Le cockpit : '#vol'. La porte : ''. */
+/* ?tr=1 dans l'adresse : les cadres « TRANSITION » vides se montrent */
+function setEnter(){const e=document.getElementById('enter');if(e)e.href=SITE+'?lang='+LANG+'&from=oeil'+(TRSHOW?'&tr=1':'')+ENTER_TO;try{if(VIS&&VIS.code)localStorage.setItem('sv_code',VIS.code)}catch(e){}}
 let STAGE='gate',introT=0,bored=0,farCool=0,gasped=false,gulped=false;
 function reveal(){const rows=[...document.querySelectorAll('.ctl>div')];rows.forEach((r,i)=>setTimeout(()=>{r.classList.add('on');play('blink',.4);sqv+=.4},i*380));
   setTimeout(()=>{document.getElementById('talk').classList.add('on');play('whoosh',.3);setTimeout(tour,700)},rows.length*380+300)}
