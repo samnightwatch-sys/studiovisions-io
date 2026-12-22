@@ -218,13 +218,32 @@ body.paneled .dk-eye img{width:52px;height:52px}
 .bl-sheen{position:absolute;inset:0;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat;mix-blend-mode:screen;
   background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) 150% 0/300% 100% no-repeat}
 
-/* ---------- le choix de la langue, en haut de l'accueil ---------- */
-.lg-sel{position:relative;z-index:2;display:flex;gap:2px;margin-left:auto}
-.lg-sel button{min-width:34px;height:30px;padding:0 6px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute);transition:background .15s,color .15s}
-.lg-sel button:hover,.lg-sel button:focus-visible{color:#fff}
-.lg-sel button[aria-pressed=true]{background:#fff;color:#000}
+/* ---------- le choix de la langue, en haut de l'accueil : un menu déroulant (v9.2.2) ---------- */
+.lg-sel{position:relative;z-index:6;margin-left:auto;font-family:var(--mono);text-transform:uppercase}
+.lg-btn{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 15px 0 17px;border:1.5px solid rgba(255,255,255,.62);border-radius:999px;background:rgba(0,0,0,.62);color:#fff;
+  font-family:inherit;font-size:13.5px;letter-spacing:.14em;text-transform:inherit;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .15s,color .15s,border-color .15s}
+.lg-btn small{font-size:10px;letter-spacing:.2em;color:var(--mute);transition:color .15s}
+.lg-btn b,.lg-list b{font-weight:500}
+.lg-btn i{flex:none;width:7px;height:7px;margin:-4px 2px 0 3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s,margin .2s}
+.lg-sel.open .lg-btn i{transform:rotate(-135deg);margin-top:4px}
+.lg-btn:hover,.lg-btn:focus-visible,.lg-sel.open .lg-btn{background:#fff;color:#000;border-color:#fff}
+.lg-btn:hover small,.lg-btn:focus-visible small,.lg-sel.open .lg-btn small{color:#55555c}
+.lg-list{position:absolute;top:calc(100% + 8px);right:0;min-width:244px;margin:0;padding:6px;list-style:none;border:1px solid var(--line2);background:rgba(0,0,0,.92);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:lgIn .16s ease-out}
+.lg-list[hidden]{display:none}
+.lg-list li{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:46px;padding:0 14px;font-size:14.5px;letter-spacing:.14em;color:var(--ink);cursor:pointer;outline:0;white-space:nowrap}
+.lg-list li small{font-size:10.5px;letter-spacing:.2em;color:var(--mute)}
+.lg-list li[aria-selected=true]{color:#fff}
+.lg-list li[aria-selected=true] b::before{content:"";display:inline-block;width:7px;height:7px;margin-right:11px;background:currentColor;vertical-align:1px}
+.lg-list li:hover,.lg-list li:focus-visible{background:#fff;color:#000}
+.lg-list li:hover small,.lg-list li:focus-visible small{color:#55555c}
+@keyframes lgIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .en-top>span:first-child{white-space:nowrap}
-@media (max-width:560px){.lg-sel{gap:0}.lg-sel button{min-width:28px;padding:0 4px;font-size:10.5px;letter-spacing:.08em}}
+@media (max-width:560px){
+  .lg-btn{height:38px;gap:8px;padding:0 12px 0 14px;font-size:12.5px;letter-spacing:.1em}.lg-btn small{display:none}
+  .lg-list{min-width:216px}.lg-list li{min-height:48px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.lg-list{animation:none}.lg-btn i{transition:none}}
 
 @media (prefers-reduced-motion:reduce){.wl-s{transition:none}.wl-gal.auto .wl-prog b{animation:none}}
 @media (prefers-reduced-motion:reduce){.wp.sel .lg,.wp.sel .sh,.dk-eye img,#world.in .wl-body>*,#world.in .wl-ph img,#world.in .wl-ph video{animation:none!important}#world.in .wl-ph img,#world.in .wl-ph video{opacity:.92}}

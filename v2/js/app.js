@@ -196,8 +196,18 @@
   const homeA = () => (S.home && S.home.url)
     ? '<a href="' + esc(S.home.url) + '" target="_top" rel="noopener">' + esc(S.home.label) + " ↗</a>" : "";
   /* la langue : choisie à l'accueil (ou dans le menu), gardée sur l'appareil, transmise aux pages des univers */
-  const langSel = () => '<span class="lg-sel" role="group" aria-label="' + esc(S.v2.lang) + '">' + S.langs.map(([c, n]) =>
-    '<button type="button" data-lang="' + c + '" lang="' + c + '" title="' + esc(n) + '" aria-pressed="' + (c === S.lang) + '">' + c.toUpperCase() + "</button>").join("") + "</span>";
+  /* v9.2.2 : un menu déroulant, en plus grand. Le bouton montre la langue en cours ; la liste donne les quatre noms en entier. */
+  const langSel = () => {
+    const cur = S.langs.find(l => l[0] === S.lang) || S.langs[0];
+    return '<span class="lg-sel">' +
+      '<button type="button" class="lg-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="' + esc(S.v2.lang + " : " + cur[1]) + '">' +
+        "<small>" + esc(S.v2.lang) + "</small><b>" + esc(cur[1]) + '</b><i aria-hidden="true"></i></button>' +
+      '<ul class="lg-list" role="listbox" aria-label="' + esc(S.v2.lang) + '" hidden>' + S.langs.map(([c, n]) =>
+        '<li role="option" tabindex="-1" data-lang="' + c + '" lang="' + c + '" aria-selected="' + (c === S.lang) + '"><b>' + esc(n) + "</b><small>" + c.toUpperCase() + "</small></li>").join("") +
+      "</ul></span>";
+  };
+  let lgOpen = null;                                     /* ouvre ou ferme le menu des langues de l'accueil */
+  document.addEventListener("click", e => { if (lgOpen && !e.target.closest(".lg-sel")) lgOpen(false); });
   function setLang(c) {
     try { localStorage.setItem("sv_lang", c); } catch (e) {}
     ss.set("sv9.noboot", "1");                          /* la page se recharge dans la langue, sans rejouer le démarrage */
@@ -231,7 +241,31 @@
       "</div>" +
       '<footer class="en-foot"><span>' + sig() + '</span><span class="en-r">' + esc(t.place) + " · " + esc(S.version) + "</span></footer>";
     const ls = $("#title .lg-sel");
-    if (ls) ls.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b && b.dataset.lang !== S.lang) { Sfx.select(); setLang(b.dataset.lang); } });
+    if (ls) {
+      const btn = $(".lg-btn", ls), list = $(".lg-list", ls), opts = $$("[data-lang]", list);
+      const at = fn => { const o = fn(); if (o) o.focus({ preventScroll: true }); };
+      lgOpen = on => {
+        list.hidden = !on; ls.classList.toggle("open", on); btn.setAttribute("aria-expanded", on);
+        if (on) at(() => opts.find(o => o.dataset.lang === S.lang) || opts[0]);
+      };
+      const pick = o => { lgOpen(false); if (o.dataset.lang !== S.lang) { Sfx.select(); setLang(o.dataset.lang); } else btn.focus({ preventScroll: true }); };
+      btn.addEventListener("click", () => { Sfx.move(); lgOpen(list.hidden); });
+      list.addEventListener("click", e => { const o = e.target.closest("[data-lang]"); if (o) pick(o); });
+      /* le clavier reste dans le menu des langues : sans cela, Entrée et les flèches piloteraient le menu de jeu en dessous */
+      ls.addEventListener("keydown", e => {
+        const k = e.key, i = opts.indexOf(document.activeElement), n = opts.length;
+        if (list.hidden) {
+          if (k === "ArrowDown" || k === "ArrowUp" || k === "Enter" || k === " ") { e.preventDefault(); e.stopPropagation(); Sfx.move(); lgOpen(true); }
+          return;
+        }
+        e.stopPropagation();
+        if (k === "Escape") { e.preventDefault(); lgOpen(false); btn.focus({ preventScroll: true }); }
+        else if (k === "Tab") lgOpen(false);
+        else if (k === "ArrowDown" || k === "ArrowUp") { e.preventDefault(); at(() => opts[((i < 0 ? 0 : i) + (k === "ArrowDown" ? 1 : -1) + n) % n]); Sfx.move(); }
+        else if (k === "Home" || k === "End") { e.preventDefault(); at(() => opts[k === "Home" ? 0 : n - 1]); }
+        else if (k === "Enter" || k === " ") { e.preventDefault(); if (i >= 0) pick(opts[i]); }
+      });
+    } else lgOpen = null;
     const menu = $(".gm");
     menu.addEventListener("mouseover", e => { const b = e.target.closest("button"); if (b && +b.dataset.i !== tSel) { tSel = +b.dataset.i; tPaint(false); Sfx.move(); } });
     menu.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tSel = +b.dataset.i; tPaint(false); tAct(); } });
