@@ -1,5 +1,7 @@
 # Seuil Studio Visions — L Oeil
 
+## v0.15.1 — 22.12.2026
+- Catalogue de l Oeil, serie de dix visuels : « Produit, lieu ou ambiance » a la place de « Produit, plat ou lieu », dans les quatre langues (demande de Sam : parler generique, pas restaurant).
 ## v0.15.0 — 22.12.2026
 - Le bouton « Entrer dans le site » ouvre la page Studio Visions (fleche posee par Sam sur le plan du site, confirmee le 22.12), dans la langue choisie. Avant : le cockpit. Reglage : la constante ENTER_TO de la page ('#u-studio-visions' ; le cockpit : '#vol' ; la porte : '').
 ## v0.14.1 — 22.12.2026

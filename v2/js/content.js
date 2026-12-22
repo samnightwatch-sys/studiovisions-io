@@ -285,9 +285,9 @@ window.SV = {
         items: ["Logo et refonte", "Palette et typographies", "Guide d'utilisation", "Déclinaisons réseaux"],
         who: ["Entreprises qui se lancent", "Artisans qui montent en gamme", "Marques qui se sont éparpillées"] },
       { n: "6", name: "DESIGN & PRINT", line: "Des supports qui donnent envie avant même d'être lus.",
-        intro: "Une affiche, un packaging ou une carte, c'est le premier contact avec ton client. On les conçoit pour qu'ils travaillent pour toi : lisibles, désirables, prêts à imprimer.",
-        items: ["Affiches et campagnes print", "Packaging et étiquettes", "Cartes, menus et papeterie", "Signalétique et salons"],
-        who: ["Commerces et marques", "Hôtellerie et restauration", "Événements"] }
+        intro: "Une affiche, un packaging ou une brochure, c'est le premier contact avec ton client. On les conçoit pour qu'ils travaillent pour toi : lisibles, désirables, prêts à imprimer.",
+        items: ["Affiches et campagnes print", "Packaging et étiquettes", "Brochures, dépliants et papeterie", "Signalétique et salons"],
+        who: ["Commerces et marques", "Lieux qui reçoivent du public", "Événements"] }
     ],
     levels: [
       { n: "I", name: "ESSENTIEL", l: "Le bon travail, rapidement. Idéal pour démarrer ou tester." },
@@ -365,7 +365,7 @@ window.SV = {
       { z: "B", name: "Bâtiment & artisans", t: "Un savoir-faire solide mérite une image solide : identité, site, suivi de chantier et devis automatisés.", x: 63, y: 22 },
       { z: "C", name: "Immobilier & promotion", t: "Des projets qu'on voit avant qu'ils existent : visuels, films, 3D immersive, dossiers investisseurs.", x: 80, y: 58 },
       { z: "D", name: "Agences de communication", t: "Ton studio IA en marque blanche. Tu vends, on produit, ton client ne voit que toi.", x: 44, y: 54 },
-      { z: "E", name: "Marques, commerces & hôtellerie", t: "Campagnes, packaging, réseaux, cartes : une marque cohérente sur chaque point de contact, en salle comme à l'écran.", x: 18, y: 74 },
+      { z: "E", name: "Marques, commerces & hôtellerie", t: "Campagnes, packaging, réseaux, print : une marque cohérente sur chaque point de contact, sur place comme à l'écran.", x: 18, y: 74 },
       { z: "F", name: "Culture, cinéma & événements", t: "Affiches, teasers, univers visuels. Là où le cinégraphisme est né.", x: 60, y: 82 }
     ]
   },
@@ -389,7 +389,7 @@ window.SV = {
       ["Interlocuteur", "Un seul, qui fait lui-même.", "Commercial, chef de projet, créatif, sous-traitant."],
       ["Production", "Tes vraies images, augmentées par l'IA.", "Banques d'images et gabarits."],
       ["Prix", "Chiffré à la main, projet par projet.", "Forfait global, dépassements en fin de projet."],
-      ["Qualité", "Standard cinéma, même pour un menu.", "Selon le junior disponible."],
+      ["Qualité", "Standard cinéma, même pour un flyer.", "Selon le junior disponible."],
       ["Cohérence", "Site, vidéo, réseaux et automatisation se tiennent.", "Chaque prestataire repart avec sa pièce."],
       ["Horizon", "Un plan en phases jusqu'en 2030.", "Le projet suivant, au coup par coup."]
     ]
@@ -404,7 +404,7 @@ window.SV = {
         chapo: "L'outil est puissant. Il faut donc des règles.",
         body: [
           "Ce qu'on fait : partir de tes vraies images et les augmenter, générer des plans impossibles à tourner pour ton budget, décliner une campagne en dix formats, prêter une voix en plusieurs langues à ta vidéo.",
-          "Ce qu'on ne fait jamais : faire passer une image générée pour une preuve (un chantier, un plat, un résultat), utiliser le visage ou la voix de quelqu'un sans son accord, livrer un fichier dont on ne maîtrise pas les droits.",
+          "Ce qu'on ne fait jamais : faire passer une image générée pour une preuve (un chantier, un produit, un résultat), utiliser le visage ou la voix de quelqu'un sans son accord, livrer un fichier dont on ne maîtrise pas les droits.",
           "L'IA accélère. La direction artistique, elle, reste humaine."
         ] },
       { cat: "MÉTHODE", date: "[À REMPLIR]", title: "Essentiel, Studio ou Signature : comment choisir ton niveau.",
@@ -413,23 +413,23 @@ window.SV = {
           "Choisis Essentiel si tu dois tester une idée, ouvrir vite ou tenir un petit budget. C'est du travail propre, livré rapidement.",
           "Choisis Studio si la pièce va vivre longtemps et représenter ton entreprise : plus de recherche, plus de déclinaisons, plus de finitions.",
           "Choisis Signature si c'est ta pièce maîtresse : lancement, marque haut de gamme, projet qui doit marquer les esprits. Direction artistique complète et suivi rapproché.",
-          "Tu peux mélanger : un site en Studio, un menu en Essentiel, un teaser en Signature. On te donne le total quand tu nous écris."
+          "Tu peux mélanger : un site en Studio, une affiche en Essentiel, un teaser en Signature. On te donne le total quand tu nous écris."
         ] },
-      { cat: "VIDÉO & CINÉMA", date: "[À REMPLIR]", title: "Cinégraphisme : pourquoi on éclaire un plat du jour comme une scène de film.",
+      { cat: "VIDÉO & CINÉMA", date: "[À REMPLIR]", title: "Cinégraphisme : pourquoi on éclaire un objet du quotidien comme une scène de film.",
         chapo: "Parce que l'émotion vend mieux que l'information.",
         body: [
           "Le cinéma a cent ans d'avance sur la publicité pour une raison simple : il sait faire ressentir. Cadrer, éclairer, choisir un rythme, laisser respirer une image.",
           "Le cinégraphisme, c'est appliquer ces règles à tout ce qu'on fabrique, même à un visuel fixe.",
           "Concrètement, avant de dessiner, on se pose trois questions de réalisateur : qu'est-ce que le spectateur doit ressentir, où doit aller son regard, et que doit-il faire juste après ? Les réponses changent tout, même sur une affiche A4."
         ] },
-      { cat: "DESIGN & PRINT", date: "[À REMPLIR]", title: "Le menu est ta première publicité.",
-        chapo: "Avant de goûter, ton client lit. Et il décide souvent là.",
+      { cat: "DESIGN & PRINT", date: "[À REMPLIR]", title: "Le print est ta première publicité.",
+        chapo: "Avant d'acheter, ton client lit. Et il décide souvent là.",
         body: [
-          "Un menu n'est pas une liste de prix. C'est la seule publicité que ton client tient en main pendant plusieurs minutes, assis, disponible. Trois règles suffisent à le rendre efficace.",
-          "Un : une hiérarchie claire. L'œil doit trouver en deux secondes les plats que tu veux vendre, pas ceux qui te rapportent le moins.",
-          "Deux : une identité. Le menu doit ressembler à ta salle, à ta cuisine, à toi. Un gabarit trouvé en ligne dit le contraire.",
-          "Trois : des déclinaisons. Table, comptoir, vitrine, QR code, réseaux : le même menu doit vivre partout sans être refait à chaque fois.",
-          "C'est souvent par là qu'on commence avec un restaurant. Puis viennent les photos, le site, la vidéo."
+          "Une affiche, une brochure, un emballage : ce n'est pas du décor. C'est la seule publicité que ton client touche, emporte et retrouve une semaine plus tard. Trois règles suffisent à la rendre efficace.",
+          "Un : une hiérarchie claire. L'œil doit trouver en deux secondes ce que tu veux vendre en premier, pas ce qui te rapporte le moins.",
+          "Deux : une identité. Le support doit ressembler à ton lieu, à ton métier, à toi. Un gabarit trouvé en ligne dit le contraire.",
+          "Trois : des déclinaisons. Affiche, dépliant, vitrine, emballage, QR code, réseaux : le même visuel doit vivre partout sans être refait à chaque fois.",
+          "C'est souvent par là qu'on commence. Puis viennent les photos, le site, la vidéo."
         ] }
     ],
     faqLabel: "QUESTIONS",
@@ -437,7 +437,7 @@ window.SV = {
     faq: [
       ["C'est quoi, le cap 2030 ?", "Un plan de progression en phases : ce que tu gagnes tout de suite, ce que tu structures en 2027, ce que tu accélères en 2028, et l'entreprise que tu veux être en 2030. On le construit avec toi."],
       ["Combien ça coûte ?", "Ça dépend de ce que tu prends et du niveau choisi. Pas de prix affiché ici : tu nous écris, on chiffre ton projet à la main, et tu reçois un prix clair."],
-      ["En combien de temps c'est livré ?", "Un menu ou un visuel : 48 à 72 h. Un site vitrine ou une identité : une à deux semaines. Un lancement complet : trois à six semaines."],
+      ["En combien de temps c'est livré ?", "Une affiche ou un visuel : 48 à 72 h. Un site vitrine ou une identité : une à deux semaines. Un lancement complet : trois à six semaines."],
       ["Vous utilisez l'IA ? Ça se voit ?", "Oui, et non. L'IA accélère la production, on part de tes vraies images et on dirige chaque plan. Le résultat doit tenir la comparaison avec un tournage."],
       ["Faut-il un code pour poser une question ?", "Non. L'Œil répond à tout le monde. Quand tu lui laisses ton mail, il te donne un code personnel : on préfère savoir à qui on parle."],
       ["Vous travaillez hors de Belgique ?", "Oui. Le studio est à La Roche-en-Ardenne, avec un pied à Bruxelles, et on livre partout où arrive un fichier."],
@@ -495,7 +495,7 @@ window.SV = {
         ] },
       { key: "prio", tag: "BESOIN", video: "lr-2", multi: 3, q: "Qu'est-ce qu'on fait pour toi ?", say: "Qu'est-ce qu'on fait pour toi ? Trois choix maximum.",
         opts: [
-          { v: "print", t: "Du print : affiches, menus, packaging, édition" },
+          { v: "print", t: "Du print : affiches, brochures, packaging, édition" },
           { v: "ident", t: "Une identité : logo, charte, univers de marque" },
           { v: "site", t: "Un site internet qui vend" },
           { v: "campagne", t: "Une campagne : pub, réseaux sociaux, lancement" },

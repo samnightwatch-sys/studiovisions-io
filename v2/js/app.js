@@ -1199,7 +1199,7 @@
       const R = S.renseignement;
       return head(m, R.title, R.sub) +
         R.articles.map((a, i) =>
-          '<details class="intel"><summary><span class="ic">INTERCEPTION ' + pad(i + 1) + " — <em>" + esc(a.cat) + "</em> — " + T(a.date) + "</span>" +
+          '<details class="intel"><summary><span class="ic">INTERCEPTION ' + pad(i + 1) + " — <em>" + esc(a.cat) + "</em>" + (T(a.date) ? " — " + T(a.date) : "") + "</span>" +
           '<span class="it">' + esc(a.title) + '</span><p class="ichap">' + esc(a.chapo) + '</p><span class="pm" aria-hidden="true"></span></summary>' +
           '<div class="ibody">' + a.body.map(p => "<p>" + T(p) + "</p>").join("") + "</div></details>").join("") +
         '<h2 class="h3">' + esc(R.faqLabel) + "</h2>" +

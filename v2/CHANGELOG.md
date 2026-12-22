@@ -1,5 +1,10 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v9.3.2 — 22.12.2026
+- Les textes du studio ne parlent plus de restaurant, ils parlent de print pour tout le monde (demande de Sam). Renseignement : l'article « Le menu est ta première publicité » devient « Le print est ta première publicité », réécrit ; titre du cinégraphisme, exemples des deux autres articles et de la FAQ. Arsenal (Design & print), Terrains (zone E), comparatif du Protocole.
+- Renseignement : plus de tiret orphelin après la catégorie quand la date n'est pas encore remplie.
+- Non touché : la grille chiffrée de l'Oracle (catalogue.js, en pause, invisible) garde ses deux briques « menu ».
+
 ## v9.3.1 — 22.12.2026
 - L'Œil ouvre maintenant la page Studio Visions (flèche posée par Sam sur le plan du site, confirmée le 22.12). Le cockpit reste à un clic : « Retour au cockpit ».
 - L'aide en trois gestes et le mot d'accueil du copilote se montrent à la première vue du poste, même quand on y arrive depuis une page.
