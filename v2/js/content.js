@@ -6,7 +6,7 @@
    ===================================================================== */
 window.SV = {
   draft: true,
-  version: "v9.0-test",
+  version: "v9.1-test",
   oracleUrl: "#oracle",
   /* le site Framer : c'est le site personnel de Sam (son parcours, ses images), pas « le site du studio » */
   home: { url: "https://fantastic-terms-202563.framer.app/", label: "Le site perso de Sam" },

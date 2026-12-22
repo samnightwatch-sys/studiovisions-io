@@ -968,7 +968,7 @@
   };
   const footer = () => {
     const L = S.liaison, F = S.footer;
-    return '<footer class="pfoot"><div><b class="sv-name">Studio Visions<sup>®</sup></b><p>' + esc(F.line) + "</p></div>" +
+    return '<footer class="pfoot">' + (F.sign ? '<p class="pf-sign">' + esc(F.sign) + "</p>" : "") + '<div><b class="sv-name">Studio Visions<sup>®</sup></b><p>' + esc(F.line) + "</p></div>" +
       '<div><a href="mailto:' + L.email + '">' + L.email + '</a><br><a href="tel:' + L.phoneHref + '">' + L.phone + "</a><br>La Roche-en-Ardenne, Belgique</div>" +
       '<p class="copy">' + esc(F.copy) + '</p><p class="copy sign">' + sig() + (homeA() ? " · " + homeA() : "") + "</p></footer>";
   };
@@ -1232,19 +1232,22 @@
       : m.url ? '<a class="btn solid wl-go" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.cta) + arrow("↗") + "</a>"
       : '<button type="button" class="btn solid wl-go" data-soon>' + esc(m.cta) + "</button>";
     el.innerHTML =
-      '<div class="wl-ph">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="">' : '<div class="slot"><i></i><i></i><i></i><i></i><b>' + esc(S.v2.photoTodo) + "</b><small>" + esc(m.label) + "</small></div>") + "</div>" +
+      '<div class="wl-ph">' + (m.video && !RM ? '<video src="' + esc(m.video) + '"' + (m.photo ? ' poster="' + esc(m.photo) + '"' : "") + ' autoplay muted loop playsinline preload="auto"></video>'
+        : m.photo ? '<img src="' + esc(m.photo) + '" alt="">' : '<div class="slot"><i></i><i></i><i></i><i></i><b>' + esc(S.v2.photoTodo) + "</b><small>" + esc(m.label) + "</small></div>") + "</div>" +
       '<header class="wl-top"><button type="button" class="hud-btn" id="wlBack">‹ ' + esc(S.v2.back) + " <kbd>ÉCHAP</kbd></button>" +
         '<span class="wl-n">' + pad(i + 1) + " / " + pad(NW) + "</span>" +
         '<span class="wl-nav"><button type="button" class="gl-step" data-w="-1" aria-label="' + esc(S.v2.prev) + '">‹</button><button type="button" class="gl-step" data-w="1" aria-label="' + esc(S.v2.next) + '">›</button></span></header>' +
       '<div class="wl-body">' +
         (m.logo ? '<img class="wl-logo' + (m.wide ? " wide" : "") + '" src="' + esc(m.logo) + '" alt="' + esc(m.label) + '">'
                 : '<div class="wl-logo ph"><b>' + esc(m.code) + "</b><small>" + esc(S.v2.logoTodo) + "</small></div>") +
+        (m.motto ? '<p class="wl-motto">' + esc(m.motto) + "</p>" : "") +
         '<p class="wl-tag">' + esc(m.tag) + "</p>" +
         '<h1 class="wl-title" data-decode>' + esc(m.title) + "</h1>" +
         '<p class="wl-text">' + T(m.text) + "</p>" +
         '<p class="wl-inv">' + esc(m.invite) + "</p>" +
         '<div class="wl-acts">' + act + '<a class="btn-oracle" data-oracle href="' + esc(eyeHref()) + '"><i></i>' + esc(S.v2.questions) + "</a></div>" +
         (S.lang !== "fr" && m.go ? '<p class="wl-note">' + esc(S.v2.frOnly) + "</p>" : "") +
+        (m.foot ? '<p class="wl-foot">' + esc(m.foot) + "</p>" : "") +
       "</div>";
     el.hidden = false; el.classList.remove("in"); void el.offsetWidth; el.classList.add("in");
     el.scrollTop = 0;
@@ -1259,7 +1262,7 @@
     if (!D.world) return;
     D.world = null;
     document.body.classList.remove("worlded");
-    const el = $("#world"); if (el) el.hidden = true;
+    const el = $("#world"); if (el) { el.hidden = true; el.innerHTML = ""; }   /* la vidéo de fond s'arrête avec la page */
     visPaint();
     if (!quiet) document.title = "Poste de pilotage — Studio Visions";
   }

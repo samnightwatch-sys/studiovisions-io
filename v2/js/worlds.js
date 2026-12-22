@@ -6,6 +6,8 @@
    - go  : une page de ce site (ex. "#briefing")
    - url : un autre site (s'ouvre dans un nouvel onglet)
    - ni l'un ni l'autre : le bouton affiche « lien à brancher »
+   - video : une vidéo en fond à la place de la photo (photo sert alors d'image d'attente)
+   - motto : une devise sous le logo, en Helvetica ; foot : une signature en bas de page
    Balises [À VALIDER] : textes écrits par Claude, à relire par Sam.
    ===================================================================== */
 (function () {
@@ -13,6 +15,7 @@
   const S = window.SV;
 
   S.eyeUrl = "../oeil-v12/";              /* l'Œil : la mission Questions */
+  const FRAMER = S.home.url;              /* le site Framer (Night Watch Forces, Pretoria V) : le lien « site perso » déjà en place */
   S.seat = { img: null };                 /* image maître du fauteuil (PNG détouré) : "img/fauteuil.png" */
 
   S.worlds = [
@@ -22,42 +25,44 @@
       text: "[À VALIDER] Identité, design, sites, films, campagnes, automatisation. Tu arrives avec une idée, tu repars avec quelque chose qui existe.",
       invite: "Let's create everything you need in this world.",
       cta: "Entrer dans le studio", go: "#briefing",
+      foot: ".future.now",
       photo: S.media + "phase-1.jpg" },
     { id: "night-watch-forces", code: "NWF", label: "NIGHT WATCH FORCES", logo: "logos/nwf.webp", say: "Night Watch Forces",
       tag: "Recherche et développement",
       title: "Night Watch Forces",
       text: "[À VALIDER] Le laboratoire. On teste, on cherche, on creuse ce qui arrive. Ce qui tient la route passe ensuite chez Studio Visions.",
       invite: "Join the Guard.",
-      cta: "En savoir plus sur la Garde", url: null,
+      cta: "En savoir plus sur la Garde", url: FRAMER,
       photo: S.img + "veilleur.jpg" },
     { id: "bastard-club", code: "BC", label: "BASTARD CLUB", logo: "logos/bastard.webp", wide: true, say: "le Bastard Club",
       tag: "Vêtements et club privé",
       title: "Bastard Club",
       text: "[À VALIDER] Une marque de vêtements et un club privé. Pour le fun, et pour les soirées.",
       invite: "Join the Club.",
+      motto: "The Bastards Never Die",
       cta: "Entrer au Club", url: null,
-      photo: null },
+      photo: "img/bastard.jpg" },
     { id: "pretoria-v", code: "PV", label: "PRETORIA V", logo: "logos/pretoria.webp", say: "Pretoria V",
       tag: "NWF Originals",
       title: "Pretoria V",
       text: "[À VALIDER] Dans 40 000 ans, nous sommes des reliques. Ils nous parlent, à nous, dans le passé. Il y a des choses qu'on ne comprend pas, et c'est voulu.",
       invite: "They are not like you. We are them.",
-      cta: "Entrer dans Pretoria V", url: null,
+      cta: "Entrer dans Pretoria V", url: FRAMER,
       photo: S.img + "univers.jpg" },
-    { id: "new-toys-robotics", code: "NTR", label: "NEW TOYS ROBOTICS", logo: null, say: "New Toys Robotics",
+    { id: "new-toys-robotics", code: "NTR", label: "NEW TOYS ROBOTICS", logo: "logos/ntr.webp", wide: true, say: "New Toys Robotics",
       tag: "Things that shouldn't exist yet",
       title: "New Toys Robotics",
       text: "[À VALIDER] Des interfaces nouvelle génération pour créatifs. Et un compagnon, en accès privé pour l'instant.",
       invite: "Things that shouldn't exist yet.",
       cta: "Voir les interfaces", url: null,
-      photo: null },
+      photo: "img/ntr.jpg" },
     { id: "black-tintin-world", code: "BTW", label: "BLACK TINTIN WORLD", logo: "logos/btw.webp", say: "le Bureau des Archives",
       tag: "Bureau des Archives",
       title: "Black Tintin World",
       text: "[À VALIDER] Black Tintin World, c'est Sam. Des années de créations restées dans les tiroirs. Les archives s'ouvrent.",
       invite: "Bureau des Archives.",
       cta: "Ouvrir le dossier", url: null,
-      photo: null, tr: "T7" }
+      video: "media/btw.mp4", photo: "media/btw.jpg", tr: "T7" }       /* une vidéo à la place de la photo ; photo = image d'attente */
   ];
 
   /* ---------- TRANSITIONS ----------
@@ -90,6 +95,7 @@
   S.deck.keys = "← → OU MOLETTE : PILOTER · ENTRÉE : OUVRIR · / : MENU · N : VISION · M : SON";
   S.deck.coach.touch[2] = ["Ouvre", "touche le logo"];
   S.deck.menu.caps = "Pages du studio";
+  S.footer.sign = ".future.now";          /* signature du pied de page Studio Visions */
   S.deck.vision.modes = { std: "Claire", nv: "Nuit" };
   S.deck.vision.toast = { std: "VISION CLAIRE", nv: "VISION NOCTURNE" };
 
