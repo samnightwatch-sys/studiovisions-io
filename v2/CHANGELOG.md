@@ -1,5 +1,11 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v9.2.1 — 22.12.2026
+- Le cockpit est maintenant sur le parcours public : studiovisions.io ouvre l'Œil, qui ouvre le cockpit dans la langue choisie.
+- Cadres « TRANSITION » vides masqués pour le public (T3 à T7). Pour les revoir : ajouter ?tr=1 à l'adresse.
+- Titre de l'onglet sans la mention « test » ; numéro de version affiché : v9.2.1.
+- Adresse de l'Œil dans les réglages : la racine du site (S.eye.url).
+
 ## v9.2.0 — 22.12.2026
 - Liens branchés. Chaque univers mène à une adresse studiovisions.io/quelque-chose :
   Night Watch Forces → /night-watch-forces/ (le seuil : film, serment, fiche d'enrôlement), Bastard Club → /bastard-club/, New Toys Robotics → /new-toys-robotics/ (page d'attente), Pretoria V → /pretoria-v/ (adresse courte vers le site Framer, page Pretoria), Black Tintin World → /archives/ (adresse courte vers les archives, sur Framer pour l'instant). Studio Visions ouvre toujours les pages du studio.

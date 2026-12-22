@@ -1,5 +1,12 @@
 # Seuil Studio Visions — L Oeil
 
+## v0.14.0 — 22.12.2026 (en ligne, racine du site)
+- L Oeil devient la page d entree du site : studiovisions.io. La page est le fichier index.html a la racine du depot ; ses images, ses sons et ses videos restent dans ce dossier (ligne base dans la page).
+- Les anciennes adresses /oeil-v12/ et /eye/ renvoient a la racine, avec leurs reglages (?lang=, ?q=1).
+- L ancien cockpit v8.7.2 est garde a l adresse /cockpit-v8.html.
+- Cadres TRANSITION vides masques pour le public. Pour les revoir : ajouter ?tr=1 a l adresse (le reglage suit jusque dans le cockpit).
+- Titre de l onglet : Studio Visions (plus de mention test).
+- Plan T2 (blason vers oeil) : emplacement pret, en attente du fichier video.
 ## v0.13.0 — 22.12.2026 (test, /oeil-v12/)
 - Le bouton vers le site ouvre le cockpit v2 de test (/v2/) dans la langue choisie ; le code personnel reste sur l'appareil, il n'est plus dans l'adresse.
 - Acces direct aux questions depuis le cockpit (?q=1) : pas de porte, pas de tutoriel, pas de formulaire.
