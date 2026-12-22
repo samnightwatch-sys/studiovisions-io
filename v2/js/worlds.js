@@ -20,7 +20,7 @@
   const S = window.SV;
 
   /* ---------- RÉGLAGES DU PARCOURS ---------- */
-  S.version = "v9.2.2";
+  S.version = "v9.2.3";
   S.draft = false;                        /* true : les balises jaunes [À VALIDER] reviennent à l'écran */
   /* L'Œil : sorti du site pour l'instant (décision du 22.12). Son adresse à mettre sur Instagram : studiovisions.io/eye/
      on: true le remet partout (bouton flottant, entrées « Questions »). */
@@ -85,10 +85,10 @@
       cta: "Voir les interfaces", page: SITE.ntr,
       links: [],                                                       /* à brancher : { label: "Levée de fonds", page: "../new-toys-robotics/…" } */
       photos: ["img/ntr.jpg"].concat(serie("new-toys-robotics", 2, 4)) },
-    { id: "black-tintin-world", code: "BTW", label: "BLACK TINTIN WORLD", logo: "logos/btw.webp", say: "le Bureau des Archives",
+    { id: "black-tintin-world", code: "BTW", label: "BLACKTINTIN WORLD", logo: "logos/btw.webp", say: "le Bureau des Archives",
       tag: "Bureau des Archives",
-      title: "Black Tintin World",
-      text: "[À VALIDER] Black Tintin World, c'est Sam. Des années de créations restées dans les tiroirs. Les archives s'ouvrent.",
+      title: "Blacktintin World",
+      text: "[À VALIDER] Blacktintin World, c'est Sam. Des années de créations restées dans les tiroirs. Les archives s'ouvrent.",
       invite: "Bureau des Archives.",
       cta: "Ouvrir le dossier", url: SITE.archives,
       video: "media/btw.mp4", photo: "media/btw.jpg", tr: "T7" }       /* une vidéo à la place de la photo ; photo = image d'attente */
@@ -197,7 +197,7 @@
         { tag: "Clothing and private club", text: "[À VALIDER] A clothing brand and a private club. For fun, and for the nights out.", cta: "Enter the Club", say: "the Bastard Club" },
         { tag: "NWF Originals", text: "[À VALIDER] In 40,000 years, we are relics. They speak to us, here, in the past. Some things can't be understood, and that's on purpose.", cta: "Enter Pretoria V", say: "Pretoria V" },
         { tag: "Things that shouldn't exist yet", text: "[À VALIDER] Next-generation interfaces for creatives. And a companion, private access for now.", cta: "See the interfaces", say: "New Toys Robotics" },
-        { tag: "Archives Bureau", text: "[À VALIDER] Black Tintin World is Sam. Years of work kept in drawers. The archives are opening.", invite: "Archives Bureau.", cta: "Open the file", say: "the Archives Bureau" }
+        { tag: "Archives Bureau", text: "[À VALIDER] Blacktintin World is Sam. Years of work kept in drawers. The archives are opening.", invite: "Archives Bureau.", cta: "Open the file", say: "the Archives Bureau" }
       ]
     },
     nl: {
@@ -246,7 +246,7 @@
         { tag: "Kleding en privéclub", text: "[À VALIDER] Een kledingmerk en een privéclub. Voor de fun, en voor de avonden.", cta: "Stap de Club binnen", say: "de Bastard Club" },
         { tag: "NWF Originals", text: "[À VALIDER] Over 40.000 jaar zijn wij relikwieën. Ze spreken tot ons, hier, in het verleden. Sommige dingen begrijp je niet, en dat is de bedoeling.", cta: "Stap Pretoria V binnen", say: "Pretoria V" },
         { tag: "Things that shouldn't exist yet", text: "[À VALIDER] Interfaces van de nieuwe generatie voor creatieven. En een compagnon, voorlopig met privétoegang.", cta: "Bekijk de interfaces", say: "New Toys Robotics" },
-        { tag: "Bureau van de Archieven", text: "[À VALIDER] Black Tintin World, dat is Sam. Jaren aan werk dat in de lade bleef. De archieven gaan open.", invite: "Bureau van de Archieven.", cta: "Open het dossier", say: "het Bureau van de Archieven" }
+        { tag: "Bureau van de Archieven", text: "[À VALIDER] Blacktintin World, dat is Sam. Jaren aan werk dat in de lade bleef. De archieven gaan open.", invite: "Bureau van de Archieven.", cta: "Open het dossier", say: "het Bureau van de Archieven" }
       ]
     },
     es: {
@@ -295,7 +295,7 @@
         { tag: "Ropa y club privado", text: "[À VALIDER] Una marca de ropa y un club privado. Por diversión, y por las noches.", cta: "Entrar en el Club", say: "el Bastard Club" },
         { tag: "NWF Originals", text: "[À VALIDER] Dentro de 40 000 años, somos reliquias. Nos hablan a nosotros, aquí, en el pasado. Hay cosas que no se entienden, y es a propósito.", cta: "Entrar en Pretoria V", say: "Pretoria V" },
         { tag: "Things that shouldn't exist yet", text: "[À VALIDER] Interfaces de nueva generación para creativos. Y un compañero, de momento con acceso privado.", cta: "Ver las interfaces", say: "New Toys Robotics" },
-        { tag: "Oficina de Archivos", text: "[À VALIDER] Black Tintin World es Sam. Años de creaciones guardadas en cajones. Los archivos se abren.", invite: "Oficina de Archivos.", cta: "Abrir el expediente", say: "la Oficina de Archivos" }
+        { tag: "Oficina de Archivos", text: "[À VALIDER] Blacktintin World es Sam. Años de creaciones guardadas en cajones. Los archivos se abren.", invite: "Oficina de Archivos.", cta: "Abrir el expediente", say: "la Oficina de Archivos" }
       ]
     }
   };

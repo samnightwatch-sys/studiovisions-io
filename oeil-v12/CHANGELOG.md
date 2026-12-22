@@ -1,5 +1,7 @@
 # Seuil Studio Visions — L Oeil
 
+## v0.14.1 — 22.12.2026
+- Le nom s ecrit Blacktintin, en un mot : Blacktintin World dans les repliques des quatre langues.
 ## v0.14.0 — 22.12.2026 (en ligne, racine du site)
 - L Oeil devient la page d entree du site : studiovisions.io. La page est le fichier index.html a la racine du depot ; ses images, ses sons et ses videos restent dans ce dossier (ligne base dans la page).
 - Les anciennes adresses /oeil-v12/ et /eye/ renvoient a la racine, avec leurs reglages (?lang=, ?q=1).

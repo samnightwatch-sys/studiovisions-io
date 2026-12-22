@@ -1,5 +1,8 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v9.2.3 — 22.12.2026
+- Le nom s'écrit Blacktintin, en un mot : BLACKTINTIN WORLD dans le cockpit, sur la page de l'univers et dans les quatre langues (correction posée par Sam sur le plan du site).
+
 ## v9.2.2 — 22.12.2026
 - Accueil : le choix de la langue devient un menu déroulant, en plus grand. Le bouton montre la langue en cours ; la liste donne les quatre langues en toutes lettres. Souris, doigt et clavier (flèches, Entrée, Échap).
 
