@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%23eaf2ff'/%3E%3C/svg%3E">
+<title>Bastard Club</title>
+<meta name="description" content="Bastard Club. Only limited edition. Drop 01 on preorder.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070808">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070808;--bg2:#0c0d0d;--ink:#ededea;--mute:#8e908e;--dim:#5c5f5e;--line:#1f2121;--y:#f2d90a;
+  --disp:"Archivo",system-ui,sans-serif;--sans:"Geist",system-ui,sans-serif;
+  --duration-stagger:40ms;--duration-quick:150ms;--duration-fast:250ms;--duration-very-slow:500ms;
+  --ease-smooth-out:cubic-bezier(.22,1,.36,1);
+  --distance-medium:12px;--blur-medium:3px;
+  --z-nav:20;--z-grain:30
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+p{text-wrap:pretty}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.lbl{font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.lbl.m{color:var(--mute)}
+.ph{margin:0;font:500 13px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.skip{position:absolute;left:-999px;top:8px;background:var(--y);color:#0a0a0a;padding:10px 14px;z-index:40}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.star{display:inline-block;width:12px;height:12px;vertical-align:middle;margin-left:10px;fill:currentColor}
+
+body::after{content:"";position:fixed;inset:-50%;z-index:var(--z-grain);pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:var(--z-nav);transition:background var(--duration-fast) var(--ease-smooth-out)}
+nav.on{background:rgba(7,8,8,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 -1px 0 var(--line)}
+nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;gap:20px}
+nav .logo img{height:30px;width:auto}
+nav ul{display:flex;gap:clamp(22px,3.4vw,54px);list-style:none;margin:0;padding:0}
+nav ul a{font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.82;transition:opacity var(--duration-fast) var(--ease-smooth-out)}
+nav ul a:hover{opacity:1}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.lang{display:flex}
+.lang button{background:none;border:0;font:500 11px var(--sans);letter-spacing:.12em;color:var(--dim);padding:0 6px;min-height:44px;min-width:30px;cursor:pointer;transition:color var(--duration-fast) var(--ease-smooth-out)}
+.lang button:hover,.lang button[aria-pressed=true]{color:var(--ink)}
+.navcta{font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:980px){nav ul{display:none}nav .wrap{grid-template-columns:auto 1fr}}
+@media(max-width:560px){.navcta{display:none}}
+
+.pill{display:inline-flex;align-items:center;gap:26px;min-height:48px;padding:0 22px 0 26px;border:1px solid #4a4d4c;border-radius:999px;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:transparent;cursor:pointer;white-space:nowrap;transition:border-color var(--duration-fast) var(--ease-smooth-out),background var(--duration-fast) var(--ease-smooth-out),transform var(--duration-quick) var(--ease-smooth-out)}
+.pill svg{width:18px;height:10px;transition:transform var(--duration-fast) var(--ease-smooth-out)}
+.pill:hover{border-color:var(--ink);background:rgba(237,237,234,.06)}
+.pill:hover svg{transform:translateX(4px)}
+.pill:active{transform:scale(.98)}
+.pill.y{background:var(--y);border-color:var(--y);color:#0a0a0a}
+.pill.y:hover{background:var(--ink);border-color:var(--ink)}
+.arrow{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid #3a3d3c;min-width:140px;align-self:flex-start;transition:border-color var(--duration-fast) var(--ease-smooth-out)}
+.arrow:hover{border-color:var(--ink)}
+.arrow svg{width:16px;height:9px}
+.barcode{height:28px;width:136px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px,var(--ink) 12px 13px,transparent 13px 16px)}
+
+.hero{position:relative;min-height:100dvh;overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.hero .photo{position:absolute;top:0;right:0;width:min(72vw,1180px);height:100%;object-fit:cover;object-position:50% 30%;filter:contrast(1.08) brightness(.92);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,#000 62%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,#000 62%,transparent 100%);mask-composite:intersect}
+.hero .orbit{position:absolute;top:10%;right:3%;width:min(64vw,1000px);height:auto;pointer-events:none;opacity:.7}
+.hero .orbit ellipse{fill:none;stroke:#cfd0cc;stroke-width:1;stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 2.4s var(--ease-smooth-out) .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px;padding-top:110px;padding-bottom:60px}
+.brandtag{display:grid;gap:2px;margin-bottom:clamp(40px,9vh,96px);position:relative;padding:14px 0 0 14px}
+.brandtag::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-left:1px solid var(--dim);border-top:1px solid var(--dim)}
+h1{margin:0;font-family:var(--disp);font-stretch:118%;font-weight:600;text-transform:uppercase;font-size:clamp(46px,6.4vw,96px);line-height:.98;letter-spacing:-.01em;max-width:9ch;background:linear-gradient(180deg,#f4f4f1 0%,#bdbebb 46%,#7c7e7c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{margin:22px 0 34px;font:400 clamp(13px,1.1vw,15px)/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.hero .code{margin-top:clamp(36px,7vh,70px);display:grid;gap:8px}
+.side{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;gap:30px}
+.side .vline{flex:1;width:1px;max-height:180px;background:linear-gradient(180deg,transparent,#5c5f5e,transparent)}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media(max-width:860px){
+  .hero{display:block;min-height:0;padding-top:72px}
+  .hero .photo{position:relative;width:100%;height:auto;aspect-ratio:1400/713;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+  .hero .orbit{top:60px;right:-6%;width:112%}
+  .hero .wrap{grid-template-columns:1fr;padding-top:0;margin-top:-20px}
+  .brandtag{margin-bottom:26px}
+  .side{align-items:flex-start;text-align:left}.side .vline{display:none}
+}
+
+.ld{animation:rise var(--duration-very-slow) ease-in-out both;animation-delay:calc(var(--i,0)*80ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(var(--distance-medium));filter:blur(var(--blur-medium))}}
+
+.panels{display:grid;border-bottom:1px solid var(--line)}
+.panels>*{position:relative;border-right:1px solid var(--line);overflow:hidden}
+.panels>*:last-child{border-right:0}
+.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel{padding:30px 28px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:340px}
+.panel .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.42) contrast(1.1);z-index:0;transition:transform 1.2s var(--ease-smooth-out),filter var(--duration-very-slow) ease-in-out}
+.panel:hover .bgimg{transform:scale(1.03);filter:grayscale(1) brightness(.5) contrast(1.1)}
+.panel>*:not(.bgimg):not(.rack){position:relative;z-index:1}
+.panel p{margin:0;color:#c5c6c2;max-width:30ch;font-size:14px;line-height:1.75}
+.panel .cat{list-style:none;margin:0;padding:18px 0 0;display:grid;gap:12px;border-top:1px solid var(--line);width:46%}
+.panel .cat li{font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#b9bab6}
+.panel .rack{position:absolute;right:0;bottom:0;width:58%;height:88%;object-fit:cover;filter:grayscale(1) brightness(.8);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%);z-index:0}
+@media(max-width:900px){.p3{grid-template-columns:1fr}.panels>*{border-right:0;border-bottom:1px solid var(--line)}.panels>*:last-child{border-bottom:0}}
+
+.drops{padding:30px 0 40px;border-bottom:1px solid var(--line)}
+.drops .head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.ctrls{display:flex;gap:8px}
+.ctrls button{width:44px;height:44px;border:1px solid #3a3d3c;border-radius:999px;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:border-color var(--duration-fast) var(--ease-smooth-out)}
+.ctrls button:hover{border-color:var(--ink)}
+.ctrls svg{width:16px;height:9px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.prod{flex:0 0 clamp(220px,calc((100% - 64px)/5),320px);scroll-snap-align:start}
+.prod .im{aspect-ratio:4/5;overflow:hidden;background:#111}
+.prod img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.86) contrast(1.05);transition:filter var(--duration-very-slow) ease-in-out,transform var(--duration-very-slow) var(--ease-smooth-out)}
+.prod:hover img{filter:grayscale(.15);transform:scale(1.03)}
+.prod h3{margin:14px 0 4px;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.prod span{font-size:12px;color:var(--mute);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.drops .note{margin:18px 0 0;font-size:12px;color:var(--dim)}
+
+.amb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border-bottom:1px solid var(--line)}
+.amb>div{padding:clamp(40px,6vw,80px) clamp(16px,3vw,40px)}
+.amb .l{position:relative;overflow:hidden;border-right:1px solid var(--line);min-height:480px;display:flex;flex-direction:column;justify-content:flex-end}
+.amb .l .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.36) contrast(1.1)}
+.amb .l>*:not(.bg){position:relative}
+.amb .l .tag{position:absolute;top:28px;right:28px;width:150px;transform:rotate(-5deg);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.amb .r{display:flex;align-items:center}
+h2{margin:14px 0 0;font-family:var(--disp);font-stretch:118%;font-weight:600;text-transform:uppercase;font-size:clamp(28px,3.4vw,48px);line-height:1;max-width:16ch;text-wrap:balance}
+.amb .l p{max-width:46ch;color:#c5c6c2;margin:18px 0 0}
+@media(max-width:900px){.amb{grid-template-columns:1fr}.amb .l{border-right:0;border-bottom:1px solid var(--line)}}
+
+form{display:grid;gap:16px;width:100%;max-width:440px}
+.fld{display:grid;gap:8px}
+label{font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#b0b1ad}
+input{width:100%;min-height:48px;padding:0 18px;border:1px solid #3d403f;border-radius:999px;background:#0b0c0c;color:var(--ink);font:16px var(--sans);transition:border-color var(--duration-quick) var(--ease-smooth-out)}
+input:focus{outline:none;border-color:var(--ink)}
+input[aria-invalid=true]{border-color:#e0664f}
+.err{font-size:13px;color:#ef8a76;margin:0}.err:empty{display:none}
+.ok{display:none;color:var(--y);font-size:14px;margin:0}
+form.sent .ok{display:block}
+.small{font-size:12px;color:var(--mute);margin:0}
+.small a{text-decoration:underline;text-underline-offset:4px}
+
+.idt{grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.3fr)}
+.idt>*{padding:30px 28px;min-height:300px}
+.idt .logo-big{width:min(300px,82%);margin:36px 0 26px}
+.marks{display:flex;align-items:center;gap:22px}
+.marks img{width:110px}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+.sw figure{margin:0}
+.sw div{aspect-ratio:1/1.15;border:1px solid #2a2c2c}
+.sw span{display:block;margin-top:8px;font:500 10px var(--sans);letter-spacing:.08em;color:var(--mute)}
+.typo{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.typo .a{font-family:var(--disp);font-stretch:125%;font-weight:600;font-size:clamp(22px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase;margin:10px 0 16px}
+.typo .b{font:300 14px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#c5c6c2}
+.app{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:end;margin-top:24px}
+.app .case{aspect-ratio:4/5;object-fit:cover;width:100%}
+@media(max-width:1000px){.idt{grid-template-columns:1fr}.idt>*{border-right:0;border-bottom:1px solid var(--line)}}
+
+.list{padding:clamp(70px,10vw,130px) 0;border-bottom:1px solid var(--line);text-align:center}
+.list h2{margin:16px auto 0;max-width:none}
+.list p.lp{color:#c5c6c2;max-width:52ch;margin:18px auto 0}
+.list form{margin:34px auto 0;text-align:left}
+.inline{display:flex;gap:10px;flex-wrap:wrap}.inline input{flex:1 1 230px;width:auto}
+
+footer .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;padding:40px 0 44px}
+footer .box{position:relative;padding:18px 22px;display:flex;align-items:center;gap:18px;justify-self:start}
+footer .box::before,footer .box::after{content:"";position:absolute;width:16px;height:16px;border-color:var(--dim);border-style:solid}
+footer .box::before{left:0;top:0;border-width:1px 0 0 1px}
+footer .box::after{right:0;bottom:0;border-width:0 1px 1px 0}
+footer .box .star{width:24px;height:24px;margin:0}
+footer .fl{width:min(240px,100%);margin:0 auto}
+footer .words{display:grid;gap:4px;justify-items:center}
+footer .bc{display:grid;gap:8px;justify-items:end;text-align:right}
+footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 0 26px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+footer .bot a:hover{color:var(--ink)}
+@media(max-width:900px){footer .row{grid-template-columns:1fr 1fr}footer .fl{margin:0}footer .words{justify-items:start}}
+@media(max-width:520px){footer .row{grid-template-columns:1fr}footer .bc{justify-items:start;text-align:left}}
+
+.rv{opacity:0;transform:translateY(var(--distance-medium));filter:blur(var(--blur-medium));transition:opacity var(--duration-very-slow) ease-in-out,transform var(--duration-very-slow) ease-in-out,filter var(--duration-very-slow) ease-in-out;transition-delay:calc(var(--i,0)*var(--duration-stagger))}
+.rv.in{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.hero .orbit ellipse{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="st" viewBox="0 0 24 24"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></symbol>
+  <symbol id="ar" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="al" viewBox="0 0 18 10"><path d="M18 5H2M6 1L2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+</svg>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Bastard Club"><img src="img/logo.png" alt="Bastard Club"></a>
+  <ul>
+    <li><a href="#drops" data-t="n1">Drop 01</a></li>
+    <li><a href="#story" data-t="n2">Story</a></li>
+    <li><a href="#ambassadors" data-t="n3">Ambassadors</a></li>
+    <li><a href="#club" data-t="n4">Club</a></li>
+  </ul>
+  <div class="right">
+    <div class="lang" role="group" aria-label="Language" id="lang"></div>
+    <a class="navcta" href="#club" data-t="cta">Join the list</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <img class="photo" src="img/hero-head.jpg" alt="" data-ta="heroAlt" fetchpriority="high">
+  <svg class="orbit" viewBox="0 0 1000 520" aria-hidden="true"><ellipse cx="560" cy="300" rx="430" ry="120" transform="rotate(-24 560 300)"/></svg>
+  <div class="wrap">
+    <div>
+      <div class="brandtag ld">
+        <span class="lbl m">Bastard Club</span>
+        <span class="lbl m">Edition 1 / 2024</span>
+      </div>
+      <h1 class="ld" style="--i:1">The bastards never die</h1>
+      <p class="sub ld" style="--i:2" data-t="heroSub">Only limited edition. Every piece numbered, one by one.</p>
+      <a class="pill ld" style="--i:3" href="#drops"><span data-t="heroCta">See the drop</span><svg aria-hidden="true"><use href="#ar"/></svg></a>
+      <div class="code ld" style="--i:4">
+        <div class="barcode" aria-hidden="true"></div>
+        <span class="lbl m">Only limited edition</span>
+      </div>
+    </div>
+    <div class="side ld" style="--i:3">
+      <span class="lbl">Drop 01<svg class="star" aria-hidden="true"><use href="#st"/></svg></span>
+      <span class="vline" aria-hidden="true"></span>
+      <ul><li class="lbl" data-t="s1">You order.</li><li class="lbl" data-t="s2">We make it.</li><li class="lbl" data-t="s3">One by one, numbered.</li></ul>
+    </div>
+  </div>
+</header>
+<span id="sentinel" aria-hidden="true" style="position:absolute;top:120px;height:1px;width:1px"></span>
+
+<main id="main">
+<div class="panels p3" id="story">
+  <article class="panel rv">
+    <img class="bgimg" src="img/p20.jpg" alt="">
+    <h2 class="ph"><span data-t="p1T">The story</span><svg class="star" aria-hidden="true"><use href="#st"/></svg></h2>
+    <p data-t="p1P"></p>
+    <a class="arrow" href="#ambassadors"><span data-t="n3">Ambassadors</span><svg aria-hidden="true"><use href="#ar"/></svg></a>
+  </article>
+  <article class="panel rv" style="--i:2">
+    <img class="rack" src="img/p17.jpg" alt="">
+    <h2 class="ph">Collection<svg class="star" aria-hidden="true"><use href="#st"/></svg></h2>
+    <ul class="cat" id="cats"></ul>
+    <a class="arrow" href="#drops"><span data-t="viewAll">View all</span><svg aria-hidden="true"><use href="#ar"/></svg></a>
+  </article>
+  <article class="panel rv" style="--i:4">
+    <img class="bgimg" src="img/hero.jpg" alt="">
+    <h2 class="ph">Club<svg class="star" aria-hidden="true"><use href="#st"/></svg></h2>
+    <p data-t="p3P"></p>
+    <a class="arrow" href="#club"><span data-t="cta">Join the list</span><svg aria-hidden="true"><use href="#ar"/></svg></a>
+  </article>
+</div>
+
+<section class="drops" id="drops">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="ph">Drop 01<svg class="star" aria-hidden="true"><use href="#st"/></svg></h2>
+      <div class="ctrls">
+        <button type="button" id="prev" data-ta="prev" aria-label="Previous"><svg aria-hidden="true"><use href="#al"/></svg></button>
+        <button type="button" id="next" data-ta="next" aria-label="Next"><svg aria-hidden="true"><use href="#ar"/></svg></button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0"></div>
+    <p class="note" data-t="dNote"></p>
+  </div>
+</section>
+
+<section class="amb" id="ambassadors">
+  <div class="l rv">
+    <img class="bg" src="img/p22.jpg" alt="">
+    <img class="tag" src="img/label.png" alt="The Bastard Shirt, limited edition, Belgium, Edition 1 / 2024">
+    <span class="lbl m" data-t="n3">Ambassadors</span>
+    <h2 data-t="aH"></h2>
+    <p data-t="aP"></p>
+  </div>
+  <div class="r rv" style="--i:2">
+    <form id="f-amb" novalidate>
+      <div class="fld"><label for="amb-name" data-t="lName"></label><input id="amb-name" name="name" type="text" autocomplete="given-name"></div>
+      <div class="fld"><label for="amb-ig" data-t="lIg"></label><input id="amb-ig" name="ig" type="text"></div>
+      <p class="err" role="alert"></p>
+      <div><button class="pill y" type="submit"><span data-t="aBtn"></span><svg aria-hidden="true"><use href="#ar"/></svg></button></div>
+      <p class="ok" role="status" data-t="aOk"></p>
+      <p class="small"><span data-t="aDm"></span> <a href="https://www.instagram.com/bastardclub_studio/">@bastardclub_studio</a></p>
+    </form>
+  </div>
+</section>
+
+<div class="panels idt">
+  <div class="rv">
+    <h2 class="ph">Logo<svg class="star" aria-hidden="true"><use href="#st"/></svg></h2>
+    <img class="logo-big" src="img/logo.png" alt="Bastard Club">
+    <div class="marks"><img src="img/label.png" alt=""><span class="lbl m">Edition 1 / 2024</span></div>
+  </div>
+  <div class="rv" style="--i:2">
+    <h2 class="ph"><span data-t="colT">Colours</span><svg class="star" aria-hidden="true"><use href="#st"/></svg></h2>
+    <div class="sw" id="sw"></div>
+    <div class="typo">
+      <span class="lbl m" data-t="typT">Typography</span>
+      <div class="a">Archivo Expanded</div>
+      <div class="b">Geist / Light / Regular / Medium</div>
+    </div>
+  </div>
+  <div class="rv" style="--i:4">
+    <h2 class="ph"><span data-t="appT">Application</span><svg class="star" aria-hidden="true"><use href="#st"/></svg></h2>
+    <div class="app">
+      <img src="img/label.png" alt="">
+      <img class="case" src="img/p34.jpg" alt="" data-ta="caseAlt">
+    </div>
+  </div>
+</div>
+
+<section class="list" id="club">
+  <div class="wrap rv">
+    <span class="lbl m">Club</span>
+    <h2 data-t="lH"></h2>
+    <p class="lp" data-t="lP"></p>
+    <form id="f-list" novalidate>
+      <div class="fld">
+        <label for="list-mail">Email</label>
+        <div class="inline">
+          <input id="list-mail" name="email" type="email" autocomplete="email">
+          <button class="pill y" type="submit"><span data-t="cta">Join the list</span><svg aria-hidden="true"><use href="#ar"/></svg></button>
+        </div>
+      </div>
+      <p class="err" role="alert"></p>
+      <p class="ok" role="status" data-t="cOk"></p>
+      <p class="small" data-t="cNote"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="box"><svg class="star" aria-hidden="true"><use href="#st"/></svg><span class="lbl">The bastards<br>never die</span></div>
+      <img class="fl" src="img/logo.png" alt="Bastard Club">
+      <div class="words"><span class="lbl m">Only</span><span class="lbl m">Limited</span><span class="lbl m">Edition</span></div>
+      <div class="bc"><div class="barcode" aria-hidden="true"></div><span class="lbl m">Bastard Club<br>Edition 1 / 2024</span></div>
+    </div>
+    <div class="bot">
+      <a href="https://www.instagram.com/bastardclub_studio/">Instagram @bastardclub_studio</a>
+      <a href="../v2/#u-bastard-club" data-t="back">Produced by The Night Watch Forces</a>
+      <span>© 2026 Bastard Club</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const T={
+en:{skip:"Skip to content",n1:"Drop 01",n2:"Story",n3:"Ambassadors",n4:"Club",cta:"Join the list",
+heroAlt:"A bald figure with pointed ears and a metal face piece, in black and white",
+heroSub:"Only limited edition. Every piece numbered, one by one.",heroCta:"See the drop",
+s1:"You order.",s2:"We make it.",s3:"One by one, numbered.",
+p1T:"The story",p1P:"We gave most of Edition 1 away. No plan, no stock. We did it all wrong, properly. Very Bastard Club.",
+cats:["Tees","Outerwear","Headwear","Accessories"],viewAll:"View all",
+p3P:"A brand first. Then a private club. First on the list, first in.",
+prev:"Previous",next:"Next",dNote:"Every piece numbered one by one. Indicative prices, confirmed when preorders open.",
+aH:"Got an Edition\u00a01 tee? We're looking for you.",aP:"Those who wear the first edition become our ambassadors. First access to every drop, and a reserved spot when the Club opens.",
+lName:"First name",lIg:"Instagram or email",aBtn:"I'm a Bastard",aOk:"Got it. We'll find you.",aDm:"Send us a photo in your tee by DM:",
+colT:"Colours",typT:"Typography",appT:"Application",caseAlt:"Black iPhone case with the Bastard Club logo",
+lH:"Drop 01 is coming.",lP:"Preorders open soon. Every piece is made to order and numbered one by one. When it's gone, it's gone.",
+cOk:"You're on the list.",cNote:"Preview: sign-ups aren't saved yet.",eReq:"Fill in both fields.",eMail:"That email doesn't look right.",
+items:["The Bastard Shirt","Embroidered bomber","Bucket hat “Only God Can Judge Me”","Embroidered beanie","Skate deck","Basketball","iPhone 18 Pro Max case"]},
+fr:{skip:"Aller au contenu",n1:"Drop 01",n2:"Histoire",n3:"Ambassadeurs",n4:"Club",cta:"Rejoindre la liste",
+heroAlt:"Un personnage chauve aux oreilles pointues avec une pièce de métal sur le visage, en noir et blanc",
+heroSub:"Only limited edition. Chaque pièce numérotée, une par une.",heroCta:"Voir le drop",
+s1:"Tu commandes.",s2:"On fabrique.",s3:"Numéroté, une par une.",
+p1T:"L'histoire",p1P:"L'Edition 1, on l'a presque toute offerte. Pas de plan, pas de stock. On a fait la merde comme du monde. Très Bastard Club.",
+cats:["T-shirts","Vestes","Bobs & bonnets","Accessoires"],viewAll:"Tout voir",
+p3P:"D'abord une marque. Ensuite, un club privé. Les premiers inscrits entrent en premier.",
+prev:"Précédent",next:"Suivant",dNote:"Chaque pièce est numérotée une par une. Prix indicatifs, confirmés à l'ouverture des précommandes.",
+aH:"T'as un t\u2011shirt Edition\u00a01 ? On te cherche.",aP:"Ceux qui portent la première édition deviennent nos ambassadeurs. Accès avant tout le monde aux drops, et une place réservée quand le Club ouvrira.",
+lName:"Prénom",lIg:"Instagram ou email",aBtn:"Je suis un Bastard",aOk:"Reçu. On te retrouve.",aDm:"Envoie-nous une photo avec ton t-shirt en DM :",
+colT:"Couleurs",typT:"Typographie",appT:"Application",caseAlt:"Coque iPhone noire avec le logo Bastard Club",
+lH:"Le Drop 01 arrive.",lP:"Les précommandes ouvrent bientôt. Chaque pièce est produite à la commande et numérotée une par une. Quand c'est fini, c'est fini.",
+cOk:"T'es sur la liste.",cNote:"Aperçu : les inscriptions ne sont pas encore enregistrées.",eReq:"Remplis les deux champs.",eMail:"Cet email n'a pas l'air valide.",
+items:["The Bastard Shirt","Bomber brodé","Bob « Only God Can Judge Me »","Bonnet brodé","Skate deck","Ballon de basket","Coque iPhone 18 Pro Max"]},
+nl:{skip:"Naar de inhoud",n1:"Drop 01",n2:"Verhaal",n3:"Ambassadeurs",n4:"Club",cta:"Zet me op de lijst",
+heroAlt:"Een kaal personage met puntige oren en een metalen stuk op het gezicht, in zwart-wit",
+heroSub:"Only limited edition. Elk stuk genummerd, één voor één.",heroCta:"Bekijk de drop",
+s1:"Jij bestelt.",s2:"Wij maken het.",s3:"Genummerd, één voor één.",
+p1T:"Het verhaal",p1P:"Edition 1 hebben we bijna helemaal weggegeven. Geen plan, geen voorraad. Helemaal fout, en grondig. Heel Bastard Club.",
+cats:["T-shirts","Jassen","Hoeden & mutsen","Accessoires"],viewAll:"Alles bekijken",
+p3P:"Eerst een merk. Dan een privéclub. Wie eerst op de lijst staat, komt eerst binnen.",
+prev:"Vorige",next:"Volgende",dNote:"Elk stuk is één voor één genummerd. Indicatieve prijzen, bevestigd bij de start van de voorverkoop.",
+aH:"Heb jij een Edition\u00a01 T\u2011shirt? We zoeken je.",aP:"Wie de eerste editie draagt, wordt onze ambassadeur. Als eerste toegang tot elke drop, en een gereserveerde plek wanneer de Club opengaat.",
+lName:"Voornaam",lIg:"Instagram of e-mail",aBtn:"Ik ben een Bastard",aOk:"Ontvangen. We vinden je.",aDm:"Stuur ons een foto met je T-shirt via DM:",
+colT:"Kleuren",typT:"Typografie",appT:"Toepassing",caseAlt:"Zwart iPhone-hoesje met het Bastard Club-logo",
+lH:"Drop 01 komt eraan.",lP:"De voorverkoop start binnenkort. Elk stuk wordt op bestelling gemaakt en één voor één genummerd. Op is op.",
+cOk:"Je staat op de lijst.",cNote:"Voorbeeld: inschrijvingen worden nog niet opgeslagen.",eReq:"Vul beide velden in.",eMail:"Dat e-mailadres klopt niet.",
+items:["The Bastard Shirt","Geborduurde bomber","Vissershoedje “Only God Can Judge Me”","Geborduurde muts","Skateboard deck","Basketbal","iPhone 18 Pro Max-hoesje"]},
+es:{skip:"Ir al contenido",n1:"Drop 01",n2:"Historia",n3:"Embajadores",n4:"Club",cta:"Únete a la lista",
+heroAlt:"Un personaje calvo con orejas puntiagudas y una pieza de metal en la cara, en blanco y negro",
+heroSub:"Only limited edition. Cada pieza numerada, una a una.",heroCta:"Ver el drop",
+s1:"Tú pides.",s2:"Nosotros fabricamos.",s3:"Numerado, una a una.",
+p1T:"La historia",p1P:"Regalamos casi toda la Edition 1. Sin plan, sin stock. Lo hicimos todo mal, a lo grande. Muy Bastard Club.",
+cats:["Camisetas","Chaquetas","Gorros","Accesorios"],viewAll:"Ver todo",
+p3P:"Primero una marca. Después, un club privado. Los primeros de la lista entran primero.",
+prev:"Anterior",next:"Siguiente",dNote:"Cada pieza está numerada una a una. Precios orientativos, confirmados al abrir la preventa.",
+aH:"¿Tienes una camiseta Edition\u00a01? Te estamos buscando.",aP:"Quien lleva la primera edición se convierte en embajador. Acceso antes que nadie a cada drop, y un sitio reservado cuando abra el Club.",
+lName:"Nombre",lIg:"Instagram o email",aBtn:"Soy un Bastard",aOk:"Recibido. Te encontraremos.",aDm:"Mándanos una foto con tu camiseta por DM:",
+colT:"Colores",typT:"Tipografía",appT:"Aplicación",caseAlt:"Funda de iPhone negra con el logo de Bastard Club",
+lH:"Llega el Drop 01.",lP:"La preventa abre pronto. Cada pieza se fabrica bajo pedido y se numera una a una. Cuando se acaba, se acabó.",
+cOk:"Ya estás en la lista.",cNote:"Vista previa: las inscripciones aún no se guardan.",eReq:"Rellena los dos campos.",eMail:"Ese email no parece válido.",
+items:["The Bastard Shirt","Bomber bordada","Gorro de pescador “Only God Can Judge Me”","Gorro bordado","Tabla de skate","Balón de baloncesto","Funda iPhone 18 Pro Max"]}
+};
+const LOC={en:"en-IE",fr:"fr-BE",nl:"nl-BE",es:"es-ES"};
+const P=[["p17",75],["p08",149],["p26",42],["p15",35],["p23",110],["p31",55],["p34",29]];
+const SW=["#070808","#0C0D0D","#1F2121","#EDEDEA","#F2D90A"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('sw').innerHTML=SW.map(c=>`<figure><div style="background:${c}"></div><span>${c}</span></figure>`).join('');
+const langBox=document.getElementById('lang');
+langBox.innerHTML=Object.keys(T).map(l=>`<button type="button" data-l="${l}" aria-pressed="false" lang="${l}">${l.toUpperCase()}</button>`).join('');
+let cur='en';
+
+function render(l){
+  const d=T[l];cur=l;
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=d[el.dataset.t];if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('[data-ta]').forEach(el=>{const v=d[el.dataset.ta];if(el.tagName==='IMG')el.alt=v;else el.setAttribute('aria-label',v)});
+  const fmt=new Intl.NumberFormat(LOC[l],{style:'currency',currency:'EUR',maximumFractionDigits:0});
+  document.getElementById('track').innerHTML=P.map(([img,pr],k)=>`<article class="prod"><div class="im"><img src="img/${img}.jpg" alt="${esc(d.items[k])}" loading="lazy"></div><h3>${esc(d.items[k])}</h3><span>${fmt.format(pr)}</span></article>`).join('');
+  document.getElementById('cats').innerHTML=d.cats.map(c=>`<li>${esc(c)}</li>`).join('');
+  langBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+  document.querySelectorAll('form .err').forEach(e=>e.textContent='');
+  document.querySelectorAll('input[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));
+}
+let saved=null;try{saved=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase()||localStorage.getItem('bc-lang')}catch(e){}
+const pref=(navigator.languages||[navigator.language||'en']).map(x=>x.slice(0,2).toLowerCase()).find(x=>T[x]);
+render(T[saved]?saved:(pref||'en'));
+langBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;render(b.dataset.l);try{localStorage.setItem('bc-lang',b.dataset.l)}catch(_){}});
+
+const track=document.getElementById('track');
+const step=dir=>{const c=track.querySelector('.prod');const w=c?c.getBoundingClientRect().width+16:300;track.scrollBy({left:dir*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const nav=document.getElementById('nav');
+const navObs=new IntersectionObserver(([e])=>nav.classList.toggle('on',!e.isIntersecting));
+navObs.observe(document.getElementById('sentinel'));
+
+for(const id of ['f-amb','f-list']){
+  const f=document.getElementById(id),err=f.querySelector('.err');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const ins=[...f.querySelectorAll('input')];
+    ins.forEach(i=>i.removeAttribute('aria-invalid'));
+    const empty=ins.filter(i=>!i.value.trim());
+    const mail=f.querySelector('input[type=email]');
+    let msg='';
+    if(mail&&(!mail.value.trim()||!mail.checkValidity())){msg=T[cur].eMail;mail.setAttribute('aria-invalid','true')}
+    else if(empty.length){msg=T[cur].eReq;empty.forEach(i=>i.setAttribute('aria-invalid','true'))}
+    err.textContent=msg;
+    if(msg){f.querySelector('[aria-invalid=true]').focus();return}
+    f.classList.add('sent');f.reset();
+  });
+}
+}
+</script>
+</body>
+</html>

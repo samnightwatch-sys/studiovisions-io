@@ -2,21 +2,47 @@
    STUDIO VISIONS v9 — LES SIX UNIVERS, LES TRANSITIONS, LES LANGUES
    Chargé juste après content.js. Tout ce qui est nouveau dans le cockpit v2 est ici.
 
-   Pour changer un univers : son logo (logos/…), sa photo, son texte, son lien.
-   - go  : une page de ce site (ex. "#briefing")
-   - url : un autre site (s'ouvre dans un nouvel onglet)
-   - ni l'un ni l'autre : le bouton affiche « lien à brancher »
-   - video : une vidéo en fond à la place de la photo (photo sert alors d'image d'attente)
+   Pour changer un univers : son logo (logos/…), ses photos, son texte, ses liens.
+   LE BOUTON D'ENTRÉE, au choix :
+   - go   : une page du studio, dans le cockpit (ex. "#briefing")
+   - page : une page de studiovisions.io (ex. "../bastard-club/") : même onglet, la langue suit
+   - url  : un autre site, ou une adresse courte qui y mène (ex. "../pretoria-v/") : nouvel onglet
+   - aucun des trois : le bouton affiche « bientôt »
+   LES PHOTOS : photos = la liste, dans l'ordre. La première est celle de l'arrivée.
+     Le visiteur les fait défiler avant d'entrer (numéros, flèches haut et bas, glisser au doigt).
+     video : une vidéo en premier plan de la série (photo sert alors d'image d'attente).
+   LES AUTRES LIENS : links = [{ label: "YouTube", url: "https://…" }] : petits liens sous le bouton.
    - motto : une devise sous le logo, en Helvetica ; foot : une signature en bas de page
-   Balises [À VALIDER] : textes écrits par Claude, à relire par Sam.
+   Balises [À VALIDER] : textes écrits par Claude, à relire par Sam (S.draft = true pour les revoir en jaune).
    ===================================================================== */
 (function () {
   "use strict";
   const S = window.SV;
 
-  S.eyeUrl = "../oeil-v12/";              /* l'Œil : la mission Questions */
-  const FRAMER = S.home.url;              /* le site Framer (Night Watch Forces, Pretoria V) : le lien « site perso » déjà en place */
+  /* ---------- RÉGLAGES DU PARCOURS ---------- */
+  S.version = "v9.2-test";
+  S.draft = false;                        /* true : les balises jaunes [À VALIDER] reviennent à l'écran */
+  /* L'Œil : sorti du site pour l'instant (décision du 22.12). Son adresse à mettre sur Instagram : studiovisions.io/eye/
+     on: true le remet partout (bouton flottant, entrées « Questions »). */
+  S.eye = { on: false, url: "../oeil-v12/" };
+  S.eyeUrl = S.eye.url;
+  S.home = null;                          /* l'ancien « site perso » (Framer) devient le site de Pretoria V : plus d'entrée « Player 1 » à l'accueil */
+  /* le blason Studio Visions arrive en générique, après « Night Watch Forces présente » et avant le menu. on: false le retire. */
+  S.intro = { on: true, logo: "logos/stv-blason.webp", ms: 5600 };
   S.seat = { img: null };                 /* image maître du fauteuil (PNG détouré) : "img/fauteuil.png" */
+
+  /* ---------- LES ADRESSES : studiovisions.io/quelque-chose ----------
+     Tout ce qui sort du cockpit passe par ici. Une adresse change : on la change ici, une seule fois. */
+  const SITE = {
+    nwf: "../night-watch-forces/",        /* le seuil Night Watch Forces : film, serment, fiche d'enrôlement */
+    bastard: "../bastard-club/",          /* la page Bastard Club : Drop 01, ambassadeurs, liste d'attente */
+    ntr: "../new-toys-robotics/",         /* la page d'attente New Toys Robotics (à venir : levée de fonds, explication) */
+    pretoria: "../pretoria-v/",           /* adresse courte : mène au site Framer de Pretoria V */
+    archives: "../archives/",             /* adresse courte : mène aux archives (Framer pour l'instant, à déplacer) */
+    bastardInsta: "https://www.instagram.com/bastardclub_studio/"
+  };
+  const U = "img/u/";                     /* les photos des univers : img/u/<univers>/02.jpg, 03.jpg… */
+  const serie = (id, from, to) => { const a = []; for (let i = from; i <= to; i++) a.push(U + id + "/" + String(i).padStart(2, "0") + ".jpg"); return a; };
 
   S.worlds = [
     { id: "studio-visions", code: "STV", label: "STUDIO VISIONS", logo: "logos/stv.webp", say: "Studio Visions",
@@ -26,42 +52,45 @@
       invite: "Let's create everything you need in this world.",
       cta: "Entrer dans le studio", go: "#briefing",
       foot: ".future.now",
-      photo: S.media + "phase-1.jpg" },
+      photos: [S.media + "phase-1.jpg", { src: U + "studio-visions/02.jpg", fit: "contain" }].concat(serie("studio-visions", 3, 8)) },   /* 02 : une affiche, montrée entière */
     { id: "night-watch-forces", code: "NWF", label: "NIGHT WATCH FORCES", logo: "logos/nwf.webp", say: "Night Watch Forces",
       tag: "Recherche et développement",
       title: "Night Watch Forces",
       text: "[À VALIDER] Le laboratoire. On teste, on cherche, on creuse ce qui arrive. Ce qui tient la route passe ensuite chez Studio Visions.",
       invite: "Join the Guard.",
-      cta: "En savoir plus sur la Garde", url: FRAMER,
-      photo: S.img + "veilleur.jpg" },
+      cta: "En savoir plus sur la Garde", page: SITE.nwf,
+      photos: [S.img + "veilleur.jpg"].concat(serie("night-watch-forces", 2, 4)) },
     { id: "bastard-club", code: "BC", label: "BASTARD CLUB", logo: "logos/bastard.webp", wide: true, say: "le Bastard Club",
       tag: "Vêtements et club privé",
       title: "Bastard Club",
       text: "[À VALIDER] Une marque de vêtements et un club privé. Pour le fun, et pour les soirées.",
       invite: "Join the Club.",
       motto: "The Bastards Never Die",
-      cta: "Entrer au Club", url: null,
-      photo: "img/bastard.jpg" },
+      cta: "Entrer au Club", page: SITE.bastard,
+      links: [{ label: "Instagram", url: SITE.bastardInsta }],
+      photos: ["img/bastard.jpg"].concat(serie("bastard-club", 2, 8)) },
     { id: "pretoria-v", code: "PV", label: "PRETORIA V", logo: "logos/pretoria.webp", say: "Pretoria V",
       tag: "NWF Originals",
       title: "Pretoria V",
       text: "[À VALIDER] Dans 40 000 ans, nous sommes des reliques. Ils nous parlent, à nous, dans le passé. Il y a des choses qu'on ne comprend pas, et c'est voulu.",
       invite: "They are not like you. We are them.",
-      cta: "Entrer dans Pretoria V", url: FRAMER,
-      photo: S.img + "univers.jpg" },
+      cta: "Entrer dans Pretoria V", url: SITE.pretoria,
+      links: [],                                                       /* à brancher : { label: "YouTube", url: "https://…" } */
+      photos: serie("pretoria-v", 1, 7) },                              /* images du teaser v3, puis Novice */
     { id: "new-toys-robotics", code: "NTR", label: "NEW TOYS ROBOTICS", logo: "logos/ntr.webp", wide: true, say: "New Toys Robotics",
       tag: "Things that shouldn't exist yet",
       title: "New Toys Robotics",
       text: "[À VALIDER] Des interfaces nouvelle génération pour créatifs. Et un compagnon, en accès privé pour l'instant.",
       invite: "Things that shouldn't exist yet.",
-      cta: "Voir les interfaces", url: null,
-      photo: "img/ntr.jpg" },
+      cta: "Voir les interfaces", page: SITE.ntr,
+      links: [],                                                       /* à brancher : { label: "Levée de fonds", page: "../new-toys-robotics/…" } */
+      photos: ["img/ntr.jpg"].concat(serie("new-toys-robotics", 2, 4)) },
     { id: "black-tintin-world", code: "BTW", label: "BLACK TINTIN WORLD", logo: "logos/btw.webp", say: "le Bureau des Archives",
       tag: "Bureau des Archives",
       title: "Black Tintin World",
       text: "[À VALIDER] Black Tintin World, c'est Sam. Des années de créations restées dans les tiroirs. Les archives s'ouvrent.",
       invite: "Bureau des Archives.",
-      cta: "Ouvrir le dossier", url: null,
+      cta: "Ouvrir le dossier", url: SITE.archives,
       video: "media/btw.mp4", photo: "media/btw.jpg", tr: "T7" }       /* une vidéo à la place de la photo ; photo = image d'attente */
   ];
 
@@ -83,13 +112,18 @@
     back: "RETOUR AU COCKPIT",
     prev: "Univers précédent", next: "Univers suivant",
     worlds: "Univers",
-    soon: "LIEN À BRANCHER — BIENTÔT EN LIGNE",
+    soon: "BIENTÔT EN LIGNE", soonTag: "bientôt",
     photoTodo: "PHOTO À FOURNIR",
     logoTodo: "LOGO À FOURNIR",
     transition: "TRANSITION", slot: "EMPLACEMENT VIDÉO", skip: "TOUCHE POUR PASSER",
     site: "Le site Studio Visions",
-    frOnly: "Cette partie du site est encore en français."
+    frOnly: "Cette partie du site est encore en français.",
+    contact: "Contact", contactTip: "Écris-nous. On répond.",
+    photos: "Photos", photoPrev: "Photo précédente", photoNext: "Photo suivante",
+    lang: "Langue"
   };
+  S.langs = [["fr", "Français"], ["nl", "Nederlands"], ["en", "English"], ["es", "Español"]];
+  S.title.game.contact = ["CONTACT", "Écris-nous. On répond."];
 
   /* ---- textes du poste revus pour les six univers (français) ---- */
   S.deck.keys = "← → OU MOLETTE : PILOTER · ENTRÉE : OUVRIR · / : MENU · N : VISION · M : SON";
@@ -98,6 +132,18 @@
   S.footer.sign = ".future.now";          /* signature du pied de page Studio Visions */
   S.deck.vision.modes = { std: "Claire", nv: "Nuit" };
   S.deck.vision.toast = { std: "VISION CLAIRE", nv: "VISION NOCTURNE" };
+
+  /* ---- sans l'Œil : les textes du studio qui le citaient passent par le contact (Liaison) ---- */
+  if (!S.eye.on) {
+    S.boot = S.boot.filter(l => l[0] !== "L'ŒIL");
+    S.hud.keys = S.hud.keys.filter(k => k[0] !== "O");
+    S.transmission.text = "Ici le commandement. Tu es au poste de pilotage. Devant toi, six univers. Vise un logo, puis entre. Bonne veille.";
+    const li = S.missions.find(m => m.id === "liaison");
+    if (li) li.desc = "Le formulaire, le téléphone ou le mail.";
+    S.protocole.steps[0] = { n: "01", name: "Tu nous dis ce que tu veux", t: "Tu écris ou tu appelles. On te dit ce qu'on fait, ce qu'on peut faire et ce qu'on ne fait pas. Tu sais vers quoi aller." };
+    for (const k in S) { const o = S[k]; if (o && Array.isArray(o.faq)) o.faq = o.faq.filter(q => !/L'Œil/.test(q[1])); }
+    S.liaison.sub = "Le formulaire, le téléphone ou le mail. On répond.";   /* les trois textes de ce bloc sont écrits par Claude : à relire par Sam */
+  }
 
   /* =====================================================================
      LANGUES — français (base), anglais, néerlandais, espagnol.
@@ -114,6 +160,7 @@
           start: ["NEW GAME", "Enter the cockpit"],
           cont: ["CONTINUE", "Resume the flight"],
           oracle: ["QUESTIONS", "Ask the Eye. It answers, and it knows how to say no."],
+          contact: ["CONTACT", "Write to us. We answer."],
           site: ["PLAYER 1 ↗", "To me: Sam Ahodikpe, my personal site"],
           oath: ["CINEMATIC", "The Nightwatch oath"],
           soundOn: "On · press to mute", soundOff: "Muted · press to turn on",
@@ -141,7 +188,7 @@
       v2: {
         questions: "Questions", eyeTip: "A question? Ask the Eye.", back: "BACK TO COCKPIT",
         prev: "Previous world", next: "Next world", worlds: "Worlds",
-        soon: "LINK TO CONNECT — ONLINE SOON", photoTodo: "PHOTO TO COME", logoTodo: "LOGO TO COME",
+        soon: "ONLINE SOON", soonTag: "soon", contact: "Contact", contactTip: "Write to us. We answer.", photos: "Photos", photoPrev: "Previous photo", photoNext: "Next photo", lang: "Language", photoTodo: "PHOTO TO COME", logoTodo: "LOGO TO COME",
         skip: "TAP TO SKIP", site: "The Studio Visions site", frOnly: "This part of the site is still in French."
       },
       worlds: [
@@ -162,6 +209,7 @@
           start: ["NEW GAME", "Stap in de cockpit"],
           cont: ["CONTINUE", "Hervat de vlucht"],
           oracle: ["VRAGEN", "Vraag het aan het Oog. Het antwoordt, en het kan nee zeggen."],
+          contact: ["CONTACT", "Schrijf ons. We antwoorden."],
           site: ["PLAYER 1 ↗", "Naar mij: Sam Ahodikpe, mijn persoonlijke site"],
           oath: ["CINEMATIC", "De eed van de Nightwatch"],
           soundOn: "Aan · druk om te dempen", soundOff: "Gedempt · druk om aan te zetten",
@@ -189,7 +237,7 @@
       v2: {
         questions: "Vragen", eyeTip: "Een vraag? Vraag het aan het Oog.", back: "TERUG NAAR DE COCKPIT",
         prev: "Vorige wereld", next: "Volgende wereld", worlds: "Werelden",
-        soon: "LINK NOG TE KOPPELEN — BINNENKORT ONLINE", photoTodo: "FOTO VOLGT", logoTodo: "LOGO VOLGT",
+        soon: "BINNENKORT ONLINE", soonTag: "binnenkort", contact: "Contact", contactTip: "Schrijf ons. We antwoorden.", photos: "Foto's", photoPrev: "Vorige foto", photoNext: "Volgende foto", lang: "Taal", photoTodo: "FOTO VOLGT", logoTodo: "LOGO VOLGT",
         skip: "TIK OM OVER TE SLAAN", site: "De site van Studio Visions", frOnly: "Dit deel van de site is nog in het Frans."
       },
       worlds: [
@@ -210,6 +258,7 @@
           start: ["NEW GAME", "Entrar en la cabina"],
           cont: ["CONTINUE", "Retomar el vuelo"],
           oracle: ["PREGUNTAS", "Pregunta al Ojo. Responde, y sabe decir que no."],
+          contact: ["CONTACTO", "Escríbenos. Respondemos."],
           site: ["PLAYER 1 ↗", "Hacia mí: Sam Ahodikpe, mi sitio personal"],
           oath: ["CINEMATIC", "El juramento de la Nightwatch"],
           soundOn: "Activado · pulsa para silenciar", soundOff: "Silenciado · pulsa para activar",
@@ -237,7 +286,7 @@
       v2: {
         questions: "Preguntas", eyeTip: "¿Una pregunta? Pregunta al Ojo.", back: "VOLVER A LA CABINA",
         prev: "Universo anterior", next: "Universo siguiente", worlds: "Universos",
-        soon: "ENLACE POR CONECTAR — PRONTO EN LÍNEA", photoTodo: "FOTO PENDIENTE", logoTodo: "LOGO PENDIENTE",
+        soon: "PRONTO EN LÍNEA", soonTag: "pronto", contact: "Contacto", contactTip: "Escríbenos. Respondemos.", photos: "Fotos", photoPrev: "Foto anterior", photoNext: "Foto siguiente", lang: "Idioma", photoTodo: "FOTO PENDIENTE", logoTodo: "LOGO PENDIENTE",
         skip: "TOCA PARA SALTAR", site: "El sitio de Studio Visions", frOnly: "Esta parte del sitio sigue en francés."
       },
       worlds: [

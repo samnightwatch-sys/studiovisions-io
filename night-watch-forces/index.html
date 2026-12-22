@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%23eaf2ff'/%3E%3C/svg%3E">
+<title>The Night Watch Forces</title>
+<meta name="description" content="The Night Watch Forces. The future is coming.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+/* VOICE: agence fermée, on n'entre pas par hasard. IDEA: le film porte tout, le texte se pose dessus comme un générique.
+   COLOUR/TYPE: noir, blanc cassé, un seul rouge braise repris de l'éclipse ; Cormorant capitales très espacées + Courier.
+   LAYOUT: plein écran, rien d'autre que le film, liens minuscules aux angles. */
+:root{color-scheme:dark;--ink:#f1f0ea;--dim:rgba(241,240,234,.56);--ember:#ff5a3c;--serif:"Cormorant Garamond","Times New Roman",serif;--mono:"Courier Prime","Courier New",monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:#000;color:var(--ink);font-family:var(--mono);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#film{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;background:#000}
+#still{position:fixed;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 46%;display:none;animation:drift 38s ease-in-out infinite alternate}
+body.nofilm #still{display:block}body.nofilm #film,body.nofilm #snd{display:none}
+@keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.6%,1.2%)}}
+.veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#000 0,transparent 16%,transparent 62%,rgba(0,0,0,.72) 100%),radial-gradient(ellipse at 50% 46%,transparent 40%,rgba(0,0,0,.5) 100%);transition:background-color 1.4s}
+body[data-s="oath"] .veil,body[data-s="open"] .veil{background-color:rgba(0,0,0,.42)}
+.bar{position:fixed;left:0;right:0;height:0;background:#000;z-index:2;transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar.t{top:0}.bar.b{bottom:0}
+body[data-s="oath"] .bar{height:9vh}
+</style>
+<video id="film" src="media/seuil.mp4" poster="media/poster.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+<img id="still" src="media/poster.jpg" alt="" aria-hidden="true">
+<div class="veil"></div><div class="bar t"></div><div class="bar b"></div>
+
+<style>
+.corner{position:fixed;z-index:5;display:flex;gap:18px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim)}
+.corner.tr{top:22px;right:24px}.corner.bl{bottom:20px;left:24px}.corner.br{bottom:20px;right:24px;text-align:right}
+.corner a,.corner button{letter-spacing:inherit;text-transform:inherit;color:inherit;padding:6px 0;transition:color .3s}
+.corner a:hover,.corner button:hover{color:var(--ink)}
+.corner :focus-visible,.go:focus-visible,#seal:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+#snd i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--dim);margin-right:9px;vertical-align:1px}
+#snd[aria-pressed=true] i{background:var(--ember);box-shadow:0 0 8px var(--ember)}
+@media (max-width:640px){.corner{font-size:9px;letter-spacing:.24em;gap:14px}.corner.tr{top:14px;right:16px}.corner.bl{left:0;right:0;bottom:34px;justify-content:center}.corner.br{left:0;right:0;bottom:12px;justify-content:center;text-align:center;font-size:8px}}
+</style>
+<div class="corner tr"><button id="snd" type="button" aria-pressed="false"><i></i><span>Sound off</span></button><button id="full" type="button" data-t="full">Full screen</button><button id="lng" type="button" aria-label="Language">EN</button></div>
+<div class="corner bl"><button type="button" data-watch>The Night Watch</button><button type="button" data-file data-t="contact">Contact</button></div>
+<div class="corner br"><span>Produced by The Night Watch Forces</span></div>
+
+<style>
+.scene{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6vw;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
+body[data-s="title"] #title,body[data-s="oath"] #oath,body[data-s="open"] #open{opacity:1;visibility:visible;transition:opacity 1.6s .2s}
+.tag{font-size:clamp(10px,1.05vw,15px);letter-spacing:.9em;text-indent:.9em;text-transform:uppercase;color:var(--dim)}
+#title{justify-content:space-between;padding-top:8.2vh;padding-bottom:13vh}
+#title h1{font:600 clamp(20px,3.5vw,58px)/1.1 var(--serif);letter-spacing:.62em;text-indent:.62em;text-transform:uppercase;margin-bottom:3.4vh;text-shadow:0 0 40px rgba(0,0,0,.6)}
+.gate{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:4.6vh}
+.go{font-size:11px;letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;padding:14px 26px;border:1px solid rgba(241,240,234,.34);transition:background .3s,color .3s,border-color .3s}
+.go:hover{background:var(--ink);color:#000;border-color:var(--ink)}
+.quiet{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);padding:6px}
+.quiet:hover{color:var(--ink)}
+@media (max-width:640px){#title h1{letter-spacing:.34em;text-indent:.34em;font-size:6.4vw}.tag{letter-spacing:.5em;text-indent:.5em}#title{padding-bottom:15vh}}
+</style>
+<style>
+#lang{justify-content:center;gap:5vh}
+body[data-s="lang"] #lang{opacity:1;visibility:visible;transition:opacity 1.6s .2s}
+body[data-s="lang"] .veil{background-color:rgba(0,0,0,.5)}
+body[data-s="lang"] .corner.bl,body[data-s="lang"] #lng{display:none}
+#lang ul{list-style:none;display:flex;justify-content:center;gap:10px 3.6vw}
+#lang button{font:600 clamp(20px,2vw,32px)/1.2 var(--serif);letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--dim);padding:10px 4px;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+#lang button:hover,#lang button:focus-visible{color:var(--ink);border-color:var(--ink);outline:0}
+@media (max-width:640px){#lang ul{flex-direction:column;align-items:center;gap:14px}}
+</style>
+<section class="scene" id="lang" aria-label="Language">
+  <p class="tag">Night Watch Forces</p>
+  <ul>
+    <li><button type="button" data-lang="en" lang="en">English</button></li>
+    <li><button type="button" data-lang="fr" lang="fr">Français</button></li>
+    <li><button type="button" data-lang="es" lang="es">Español</button></li>
+    <li><button type="button" data-lang="nl" lang="nl">Nederlands</button></li>
+  </ul>
+</section>
+<section class="scene" id="title" aria-label="The Night Watch Forces">
+  <p class="tag">The future is coming</p>
+  <div>
+    <h1>Night Watch Forces</h1>
+    <p class="tag">The future is coming</p>
+    <div class="gate"><button class="go" id="enter" type="button" data-t="enter">Request access</button><button class="quiet" type="button" data-watch data-t="whatBtn">What is the Night Watch</button></div>
+  </div>
+</section>
+
+<style>
+#oath{justify-content:center;gap:0}
+#oath .lab{font-size:10px;letter-spacing:.6em;text-indent:.6em;text-transform:uppercase;color:var(--ember);margin-bottom:5vh}
+#lines{position:relative;width:min(900px,88vw);min-height:9.5em;display:grid;place-items:center}
+#lines p{grid-area:1/1;font:500 clamp(22px,3vw,46px)/1.28 var(--serif);letter-spacing:.02em;opacity:0;transform:translateY(10px);filter:blur(6px);transition:opacity 1.1s,transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1.1s;text-shadow:0 2px 30px #000}
+#lines p.on{opacity:1;transform:none;filter:none}
+#lines p.out{opacity:0;transform:translateY(-8px);filter:blur(6px)}
+#count{font-size:10px;letter-spacing:.4em;color:var(--dim);margin-top:4vh}
+#seal{position:relative;margin-top:5vh;width:min(360px,80vw);padding:16px 0;font-size:11px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;border:1px solid rgba(241,240,234,.34);overflow:hidden;opacity:0;pointer-events:none;transition:opacity .8s;touch-action:none;user-select:none;-webkit-user-select:none}
+#seal.on{opacity:1;pointer-events:auto}
+#seal b{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;mix-blend-mode:difference}
+#skip{position:fixed;z-index:6;top:calc(9vh + 16px);right:24px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);padding:6px;display:none}
+body[data-s="oath"] #skip{display:block}
+#skip:hover{color:var(--ink)}
+</style>
+<section class="scene" id="oath" aria-label="The oath of the Night Watch">
+  <p class="lab" data-t="oathLab">The oath of the Night Watch</p>
+  <div id="lines" aria-live="polite">
+    <p>When the screens go dark, the Night Watch lights up.</p>
+    <p>We stand guard over the future, because the future is tomorrow.</p>
+    <p>We protect creation, and those who create.</p>
+    <p>We test what has never been tested.</p>
+    <p>We bring our skills, and we leave our egos at the gate.</p>
+    <p>Alone, each of us is one mind. Together, we are a force.</p>
+  </div>
+  <p id="count"></p>
+  <button id="seal" type="button"><b></b><span>Hold to seal the oath</span></button>
+</section>
+<button id="skip" type="button" data-t="skip">Skip</button>
+
+<style>
+#open{justify-content:center;gap:3.4vh}
+#open .ok{font-size:10px;letter-spacing:.6em;text-indent:.6em;text-transform:uppercase;color:var(--ember)}
+#open h2{font:600 clamp(22px,3.2vw,52px)/1.15 var(--serif);letter-spacing:.4em;text-indent:.4em;text-transform:uppercase}
+#open .motto{font-size:clamp(10px,1vw,14px);letter-spacing:.7em;text-indent:.7em;text-transform:uppercase;color:var(--dim)}
+#open nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;margin-top:2vh;font-size:11px;letter-spacing:.42em;text-transform:uppercase}
+#open nav a,#open nav button{letter-spacing:inherit;text-transform:inherit;color:var(--dim);padding:8px 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+#open nav a:hover,#open nav button:hover{color:var(--ink);border-color:var(--ink)}
+#open nav .main{color:var(--ink);border-color:rgba(241,240,234,.4)}
+#open .prod{font-size:10px;line-height:2.2;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);margin-top:1vh}#open .prod a{color:var(--ink)}#open .prod i{font-style:normal;opacity:.5;margin:0 .5em}
+@media (max-width:640px){#open h2{letter-spacing:.22em;text-indent:.22em}#open nav{flex-direction:column;gap:6px}}
+</style>
+<section class="scene" id="open" aria-label="Access granted">
+  <p class="ok" data-t="ok">Oath sealed — access granted</p>
+  <h2 data-t="welcome">Welcome to the Night Watch</h2>
+  <p class="motto">Creative forever &amp; ever</p>
+  <nav aria-label="Destinations">
+    <button class="main" type="button" data-watch data-t="whatBtn">What is the Night Watch</button>
+    <button type="button" data-file data-t="navFile">Enlistment file</button>
+    <button id="again" type="button" data-t="navAgain">Replay the oath</button>
+  </nav>
+  <p class="prod"><span>Produced by the Night Watch Forces</span><br><a href="../v2/#u-night-watch-forces">Studio Visions</a> <i>/</i> <a href="../new-toys-robotics/">New Toys Robotics</a> <i>/</i> <a href="../bastard-club/">Bastard Club</a> <i>/</i> <span data-t="more">and many more</span></p>
+</section>
+
+<style>
+#file,#watch{z-index:7;display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;text-align:left;padding:0;background:rgba(2,4,4,.94)}
+body[data-s="file"] #file,body[data-s="watch"] #watch{opacity:1;visibility:visible;transition:opacity .7s}
+body[data-s="file"] .corner,body[data-s="watch"] .corner.bl,body[data-s="watch"] .corner.br,body[data-s="watch"] #lng,body[data-s="watch"] #full{display:none}
+.sheet{width:min(720px,100%);margin:0 auto;padding:9vh 26px 12vh}
+.sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid rgba(241,240,234,.3);padding-bottom:14px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim)}
+.sheet header b{color:var(--ember);font-weight:400}
+.sheet h2{font:600 clamp(24px,4.4vw,44px)/1.1 var(--serif);letter-spacing:.3em;text-transform:uppercase;margin:5vh 0 16px}
+.sheet .lede{font:500 clamp(18px,2.2vw,24px)/1.4 var(--serif);color:var(--ink);max-width:30em}
+.sheet .lede em{font-style:normal;color:var(--dim)}
+.sheet form{margin-top:5vh;display:grid;gap:30px}
+.fld{display:grid;grid-template-columns:44px 1fr;column-gap:8px;align-items:start}
+.fld>span{font-size:10px;letter-spacing:.2em;color:var(--ember);padding-top:3px}
+.fld label{display:block;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.fld input,.fld textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(241,240,234,.3);color:var(--ink);font:500 20px/1.4 var(--serif);padding:6px 0 9px;border-radius:0;resize:vertical;outline:0;transition:border-color .3s}
+.fld textarea{min-height:2.4em}
+.fld input:focus,.fld textarea:focus{border-color:var(--ink)}
+.fld.bad input,.fld.bad textarea{border-color:var(--ember)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-top:8px;padding-left:52px}
+#fmsg{font-size:10px;line-height:1.8;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);flex:1 1 220px}
+#fmsg.bad{color:var(--ember)}
+#fclose{position:fixed;z-index:8;top:20px;right:24px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);padding:6px;display:none}
+body[data-s="file"] #fclose,body[data-s="watch"] #fclose{display:block}
+body[data-s="watch"] .corner.tr{right:auto;left:24px}
+#fclose:hover{color:var(--ink)}
+#done{display:none;margin-top:7vh}
+#file.sent form,#file.sent .lede{display:none}#file.sent #done{display:block}
+#done p{font:500 clamp(20px,2.6vw,30px)/1.4 var(--serif)}#done p+p{color:var(--dim);margin-top:.6em}
+.prog{height:1px;background:rgba(241,240,234,.18);margin-bottom:26px}.prog b{display:block;height:1px;background:var(--ember);transform-origin:left;transform:scaleX(.1);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sheet form{display:block}
+#qn{font-size:10px;letter-spacing:.34em;color:var(--ember);margin-bottom:14px}
+#ql{display:block;font:600 clamp(24px,3.6vw,40px)/1.2 var(--serif);margin-bottom:22px;min-height:2.4em}
+.q{display:none;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(241,240,234,.4);color:var(--ink);font:500 22px/1.4 var(--serif);padding:8px 0 11px;border-radius:0;outline:0;resize:vertical;transition:border-color .3s}
+.q.cur{display:block}.q:focus{border-color:var(--ink)}.q.bad{border-color:var(--ember)}
+select.q{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:34px;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 14px) 55%/7px 7px no-repeat,linear-gradient(135deg,var(--ink) 50%,transparent 50%) calc(100% - 7px) 55%/7px 7px no-repeat}
+select.q option{background:#0a0d0c;color:#f1f0ea;font-family:Georgia,serif}
+#qh{font-size:10px;line-height:1.8;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-top:12px;min-height:1.8em}
+.send{padding-left:0;margin-top:26px}
+#qback[disabled]{display:none}
+@media (max-width:640px){.sheet{padding:64px 18px 90px}.sheet h2{letter-spacing:.16em}#fclose{top:14px;right:16px}}
+</style>
+<section class="scene" id="file" aria-label="Enlistment file">
+  <div class="sheet">
+    <header><span>Night Watch Forces <b>/</b> <span data-t="navFile">Enlistment file</span></span><span id="fref"></span></header>
+    <h2 data-t="fTitle">State your case</h2>
+    <p class="lede"><span data-t="lede1">We don't need you.</span> <em data-t="lede2">If you think we should, fill in the whole file. Every line. We read it, and we come back to you. Never the other way around.</em></p>
+    <form id="enlist" novalidate>
+      <div class="prog" aria-hidden="true"><b id="pbar"></b></div>
+      <p id="qn"></p>
+      <label id="ql" for="q0"></label>
+      <div id="qs">
+        <input class="q" id="q0" name="name" autocomplete="name" maxlength="120">
+        <input class="q" id="q1" name="origin" maxlength="200">
+        <select class="q" id="q2" name="intent"></select>
+        <select class="q" id="q3" name="rank"></select>
+        <textarea class="q" id="q4" name="trade" rows="3" maxlength="1500"></textarea>
+        <textarea class="q" id="q5" name="night" rows="3" maxlength="2000"></textarea>
+        <textarea class="q" id="q6" name="unseen" rows="3" maxlength="2000"></textarea>
+        <textarea class="q" id="q7" name="build" rows="3" maxlength="2000"></textarea>
+        <input class="q" id="q8" name="knows" maxlength="300">
+        <input class="q" id="q9" name="reach" autocomplete="email" maxlength="160">
+      </div>
+      <p id="qh"></p>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="send"><button class="quiet" id="qback" type="button" data-t="back">Back</button><button class="go" id="qnext" type="submit">Next</button><p id="fmsg" aria-live="polite"></p></div>
+    </form>
+    <div id="done"><p data-t="done1">File received.</p><p data-t="done2">Do not write again. If the Watch wants you, the Watch will find you.</p></div>
+  </div>
+</section>
+<style>
+#watch .say{margin-top:5vh;display:grid;gap:1.1em}
+#watch .say p{font:500 clamp(20px,2.5vw,30px)/1.36 var(--serif);max-width:26em}
+#watch .say p:nth-child(even){color:var(--dim)}
+#watch .say p:last-child{color:var(--ink);font-weight:600}
+#watch h3{font-size:10px;font-weight:400;letter-spacing:.5em;text-transform:uppercase;color:var(--ember);margin:8vh 0 18px}
+#ranks{list-style:none;border-top:1px solid rgba(241,240,234,.3)}
+#ranks li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid rgba(241,240,234,.16);font:600 clamp(17px,2vw,24px)/1.2 var(--serif);letter-spacing:.22em;text-transform:uppercase}
+#ranks li i{font:400 10px var(--mono);letter-spacing:.2em;color:var(--dim)}
+#watch .note{font-size:10px;line-height:1.9;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin-top:14px}
+#watch .prod{font-size:10px;line-height:2.3;letter-spacing:.34em;text-transform:uppercase;color:var(--dim)}
+#watch .prod a{color:var(--ink);border-bottom:1px solid rgba(241,240,234,.4)}#watch .prod i{font-style:normal;opacity:.5;margin:0 .5em}
+#watch .join{margin-top:7vh}
+</style>
+<section class="scene" id="watch" aria-label="What is the Night Watch">
+  <div class="sheet">
+    <header><span>Night Watch Forces</span><span>The future is coming</span></header>
+    <h2 data-t="whatBtn">What is the Night Watch</h2>
+    <div class="say" id="say"><p></p><p></p><p></p><p></p><p></p></div>
+    <h3 data-t="ranksTitle">The ranks</h3>
+    <ul id="ranks"><li><span></span><i>01</i></li><li><span></span><i>02</i></li><li><span></span><i>03</i></li><li><span></span><i>04</i></li><li><span></span><i>05</i></li></ul>
+    <p class="note" data-t="ranksNote">Names appear here only with consent.</p>
+    <h3>Produced by the Night Watch Forces</h3>
+    <p class="prod"><a href="../v2/#u-night-watch-forces">Studio Visions</a> <i>/</i> <a href="../new-toys-robotics/">New Toys Robotics</a> <i>/</i> <a href="../bastard-club/">Bastard Club</a> <i>/</i> <span data-t="more">and many more</span></p>
+    <div class="join"><button class="go" type="button" data-file data-t="join">Join the Watch</button></div>
+  </div>
+</section>
+<button id="fclose" type="button" data-t="close">Close</button>
+
+<script>
+(function(){
+var T={"en": {"full": "Full screen", "contact": "Contact", "enter": "Request access", "sndOn": "Sound on", "sndOff": "Sound off", "oathLab": "The oath of the Night Watch", "skip": "Skip", "close": "Close", "oath": ["When the screens go dark, the Night Watch lights up.", "We stand guard over the future, because the future is tomorrow.", "We protect creation, and those who create.", "We test what has never been tested.", "We bring our skills, and we leave our egos at the gate.", "Alone, each of us is one mind. Together, we are a force."], "sealTouch": "Hold to seal the oath", "sealKey": "Hold Enter to seal the oath", "sealed": "Oath sealed", "ok": "Oath sealed — access granted", "welcome": "Welcome to the Night Watch", "navFile": "Enlistment file", "navAgain": "Replay the oath", "fTitle": "State your case", "lede1": "We don't need you. We need what you can do.", "lede2": "Together we are stronger. Ten lines. Answer every one. We read it, and we come back to you. Never the other way around.", "send": "Transmit the file", "done1": "File received.", "done2": "Do not write again. If the Night Watch wants you, it will find you.", "l7": "An e-mail or a phone number.", "preview": "Preview only: the line is not connected yet. Nothing was sent.", "sending": "Transmitting", "fail": "Transmission failed. Nothing was sent. Try again later.", "whatBtn": "What is the Night Watch", "ranksTitle": "The ranks", "ranksNote": "Names appear here only with consent.", "more": "and many more", "join": "Join the Watch", "say": ["An alliance of minds. Patrons, creatives, engineers, coders, people of the field. Most of them you will never see named.", "We stand guard over what comes next. We protect creation. We test what has never been tested.", "Each of us pays a fortune every month for the most powerful machines on earth. Alone, that is a cost. Together, it is an arsenal.", "Everyone brings a skill. Nobody brings an ego. AI does not scare us: we push it until it gives everything it has.", "The future is not far away. The future is tomorrow. Stand with us."], "ranks": ["Patrons", "Creatives", "Engineers", "Coders and IT", "People of the field"], "q": ["What do we call you", "Where do you come from", "Why are you here", "Where do you stand", "What do you really do", "What keeps you awake at night", "What have you made that nobody has seen", "What would you build if money were no object", "Who do you know in the Night Watch", "Where can we reach you"], "hints": ["Your name, or the name you go by", "City, country", "", "", "Not your job title. What you actually do.", "", "", "", "A name, or nobody yet", "E-mail or phone"], "intents": ["To join the ranks", "To back what you build", "To bring a project", "To make contact"], "none": "None of these", "choose": "Choose", "next": "Next", "back": "Back", "stepMiss": "Answer this line first."}, "fr": {"full": "Plein écran", "contact": "Contact", "enter": "Demander l'accès", "sndOn": "Son activé", "sndOff": "Son coupé", "oathLab": "Le serment de la Night Watch", "skip": "Passer", "close": "Fermer", "oath": ["Quand les écrans s'éteignent, la Night Watch s'allume.", "Nous montons la garde sur le futur, parce que le futur, c'est demain.", "Nous protégeons la création, et ceux qui créent.", "Nous testons ce qui n'a jamais été testé.", "Nous apportons nos savoir-faire, et nous laissons nos ego à la porte.", "Seul, chacun est un cerveau. Ensemble, nous sommes une force."], "sealTouch": "Maintiens pour sceller le serment", "sealKey": "Maintiens Entrée pour sceller le serment", "sealed": "Serment scellé", "ok": "Serment scellé — accès accordé", "welcome": "Bienvenue dans la Night Watch", "navFile": "Fiche d'enrôlement", "navAgain": "Rejouer le serment", "fTitle": "Plaide ta cause", "lede1": "On n'a pas besoin de toi. On a besoin de ce que tu sais faire.", "lede2": "Ensemble, on est plus forts. Dix lignes. Réponds à chacune. On la lit, et c'est nous qui revenons vers toi. Jamais l'inverse.", "send": "Transmettre la fiche", "done1": "Fiche reçue.", "done2": "N'écris plus. Si la Night Watch te veut, elle te trouvera.", "l7": "Un e-mail ou un numéro de téléphone.", "preview": "Aperçu : la ligne n'est pas encore branchée. Rien n'a été envoyé.", "sending": "Transmission", "fail": "Échec de la transmission. Rien n'a été envoyé. Réessaie plus tard.", "whatBtn": "C'est quoi, la Night Watch", "ranksTitle": "Les rangs", "ranksNote": "Les noms n'apparaissent ici qu'avec accord.", "more": "et bien d'autres", "join": "Rejoindre la Night Watch", "say": ["Une alliance de cerveaux. Mécènes, créatifs, ingénieurs, codeurs, gens de terrain. La plupart ne seront jamais nommés.", "Nous montons la garde sur ce qui arrive. Nous protégeons la création. Nous testons ce qui n'a jamais été testé.", "Chacun de nous paie une fortune chaque mois pour les machines les plus puissantes du monde. Seul, c'est une dépense. Ensemble, c'est un arsenal.", "Chacun apporte un savoir-faire. Personne n'apporte son ego. L'IA ne nous fait pas peur : on la pousse jusqu'à ce qu'elle donne tout.", "Le futur n'est pas lointain. Le futur, c'est demain. Tiens-toi à nos côtés."], "ranks": ["Mécènes", "Créatifs", "Ingénieurs", "Codeurs et IT", "Gens de terrain"], "q": ["Comment on t'appelle", "D'où tu viens", "Pourquoi tu es là", "Où tu te places", "Ce que tu fais vraiment", "Ce qui t'empêche de dormir", "Ce que tu as créé et que personne n'a vu", "Ce que tu construirais si l'argent ne comptait pas", "Qui tu connais dans la Night Watch", "Où te joindre"], "hints": ["Ton nom, ou celui qu'on te donne", "Ville, pays", "", "", "Pas ton titre. Ce que tu fais vraiment.", "", "", "", "Un nom, ou personne pour l'instant", "E-mail ou téléphone"], "intents": ["Rejoindre les rangs", "Soutenir ce que vous construisez", "Apporter un projet", "Prendre contact"], "none": "Aucun de ceux-là", "choose": "Choisir", "next": "Suivant", "back": "Retour", "stepMiss": "Réponds d'abord à cette ligne."}, "es": {"full": "Pantalla completa", "contact": "Contacto", "enter": "Solicitar acceso", "sndOn": "Sonido activado", "sndOff": "Sonido apagado", "oathLab": "El juramento de la Night Watch", "skip": "Saltar", "close": "Cerrar", "oath": ["Cuando las pantallas se apagan, la Night Watch se enciende.", "Montamos guardia sobre el futuro, porque el futuro es mañana.", "Protegemos la creación, y a quienes crean.", "Probamos lo que nunca se ha probado.", "Aportamos nuestros oficios, y dejamos el ego en la puerta.", "A solas, cada uno es una mente. Juntos, somos una fuerza."], "sealTouch": "Mantén pulsado para sellar el juramento", "sealKey": "Mantén Intro para sellar el juramento", "sealed": "Juramento sellado", "ok": "Juramento sellado — acceso concedido", "welcome": "Bienvenido a la Night Watch", "navFile": "Ficha de alistamiento", "navAgain": "Repetir el juramento", "fTitle": "Defiende tu caso", "lede1": "No te necesitamos. Necesitamos lo que sabes hacer.", "lede2": "Juntos somos más fuertes. Diez líneas. Responde a cada una. La leemos, y somos nosotros quienes volvemos a ti. Nunca al revés.", "send": "Transmitir la ficha", "done1": "Ficha recibida.", "done2": "No vuelvas a escribir. Si la Night Watch te quiere, te encontrará.", "l7": "Un correo o un número de teléfono.", "preview": "Vista previa: la línea aún no está conectada. No se ha enviado nada.", "sending": "Transmitiendo", "fail": "Fallo de transmisión. No se ha enviado nada. Inténtalo más tarde.", "whatBtn": "Qué es la Night Watch", "ranksTitle": "Las filas", "ranksNote": "Los nombres solo aparecen aquí con consentimiento.", "more": "y muchos más", "join": "Unirse a la Night Watch", "say": ["Una alianza de mentes. Mecenas, creativos, ingenieros, programadores, gente de terreno. A la mayoría nunca la verás nombrada.", "Montamos guardia sobre lo que viene. Protegemos la creación. Probamos lo que nunca se ha probado.", "Cada uno de nosotros paga una fortuna al mes por las máquinas más potentes del mundo. A solas, es un gasto. Juntos, es un arsenal.", "Cada uno aporta un oficio. Nadie aporta su ego. La IA no nos da miedo: la exprimimos hasta que lo da todo.", "El futuro no es algo lejano. El futuro es mañana. Ponte a nuestro lado."], "ranks": ["Mecenas", "Creativos", "Ingenieros", "Programadores e IT", "Gente de terreno"], "q": ["Cómo te llamamos", "De dónde vienes", "Por qué estás aquí", "Dónde te sitúas", "A qué te dedicas de verdad", "Qué te quita el sueño", "Qué has creado que nadie ha visto", "Qué construirías si el dinero no importara", "A quién conoces en la Night Watch", "Dónde localizarte"], "hints": ["Tu nombre, o el nombre por el que te conocen", "Ciudad, país", "", "", "No tu cargo. Lo que haces de verdad.", "", "", "", "Un nombre, o nadie todavía", "Correo o teléfono"], "intents": ["Unirme a las filas", "Apoyar lo que construís", "Traer un proyecto", "Tomar contacto"], "none": "Ninguno de estos", "choose": "Elegir", "next": "Siguiente", "back": "Atrás", "stepMiss": "Responde primero a esta línea."}, "nl": {"full": "Volledig scherm", "contact": "Contact", "enter": "Toegang aanvragen", "sndOn": "Geluid aan", "sndOff": "Geluid uit", "oathLab": "De eed van de Night Watch", "skip": "Overslaan", "close": "Sluiten", "oath": ["Wanneer de schermen doven, licht de Night Watch op.", "Wij houden de wacht over de toekomst, want de toekomst is morgen.", "Wij beschermen de creatie, en wie creëert.", "Wij testen wat nog nooit getest is.", "Wij brengen ons vak mee, en laten ons ego aan de poort.", "Alleen is ieder van ons één brein. Samen zijn wij een kracht."], "sealTouch": "Houd ingedrukt om de eed te bezegelen", "sealKey": "Houd Enter ingedrukt om de eed te bezegelen", "sealed": "Eed bezegeld", "ok": "Eed bezegeld — toegang verleend", "welcome": "Welkom bij de Night Watch", "navFile": "Inschrijvingsdossier", "navAgain": "De eed opnieuw afspelen", "fTitle": "Bepleit je zaak", "lede1": "We hebben jou niet nodig. We hebben nodig wat jij kunt.", "lede2": "Samen staan we sterker. Tien regels. Beantwoord ze allemaal. Wij lezen het, en wij komen bij jou terug. Nooit andersom.", "send": "Dossier verzenden", "done1": "Dossier ontvangen.", "done2": "Schrijf niet opnieuw. Als de Night Watch je wil, vindt ze je.", "l7": "Een e-mailadres of telefoonnummer.", "preview": "Voorbeeld: de lijn is nog niet aangesloten. Er is niets verzonden.", "sending": "Bezig met verzenden", "fail": "Verzending mislukt. Er is niets verzonden. Probeer het later opnieuw.", "whatBtn": "Wat is de Night Watch", "ranksTitle": "De rangen", "ranksNote": "Namen verschijnen hier alleen met toestemming.", "more": "en nog veel meer", "join": "Sluit je aan bij de Night Watch", "say": ["Een alliantie van breinen. Mecenassen, creatieven, ingenieurs, programmeurs, mensen uit het veld. De meesten zul je nooit bij naam zien.", "Wij houden de wacht over wat komt. Wij beschermen de creatie. Wij testen wat nog nooit getest is.", "Ieder van ons betaalt elke maand een fortuin voor de krachtigste machines ter wereld. Alleen is dat een kost. Samen is het een arsenaal.", "Iedereen brengt een vak mee. Niemand brengt zijn ego mee. AI maakt ons niet bang: wij drijven haar tot ze alles geeft.", "De toekomst is niet ver weg. De toekomst is morgen. Sta naast ons."], "ranks": ["Mecenassen", "Creatieven", "Ingenieurs", "Programmeurs en IT", "Mensen uit het veld"], "q": ["Hoe noemen we je", "Waar kom je vandaan", "Waarom ben je hier", "Waar sta je", "Wat doe je echt", "Wat houdt je 's nachts wakker", "Wat heb je gemaakt dat niemand heeft gezien", "Wat zou je bouwen als geld geen rol speelde", "Wie ken je in de Night Watch", "Waar kunnen we je bereiken"], "hints": ["Je naam, of de naam waaronder men je kent", "Stad, land", "", "", "Niet je functietitel. Wat je echt doet.", "", "", "", "Een naam, of nog niemand", "E-mail of telefoon"], "intents": ["Me bij de rangen aansluiten", "Steunen wat jullie bouwen", "Een project aanbrengen", "Contact opnemen"], "none": "Geen van deze", "choose": "Kies", "next": "Volgende", "back": "Terug", "stepMiss": "Beantwoord eerst deze regel."}},L='en',t=function(k){return T[L][k]};
+var B=document.body,film=document.getElementById('film'),snd=document.getElementById('snd'),
+    lines=[].slice.call(document.querySelectorAll('#lines p')),count=document.getElementById('count'),
+    seal=document.getElementById('seal'),fill=seal.querySelector('b'),sealTxt=seal.querySelector('span'),
+    still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,
+    touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches,
+    LINE=still?2600:4300,timer=0,idx=-1,sound=false;
+
+function setSound(on){sound=on;film.muted=!on;snd.setAttribute('aria-pressed',on?'true':'false');
+  snd.querySelector('span').textContent=t(on?'sndOn':'sndOff');
+  if(on){film.volume=.9;var p=film.play();if(p&&p.catch)p.catch(function(){setSound(false)})}}
+snd.addEventListener('click',function(){setSound(!sound)});
+document.getElementById('full').addEventListener('click',function(){try{var d=document,e=d.documentElement;
+  if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+  else{var r=(e.requestFullscreen||e.webkitRequestFullscreen);if(r){var p=r.call(e);if(p&&p.catch)p.catch(function(){})}}}catch(_){}});
+film.play&&film.play().catch(function(){});
+function noFilm(){B.classList.add('nofilm');sound=false}
+film.addEventListener('error',noFilm);if(film.error||film.networkState===3)noFilm();
+
+function show(i){lines.forEach(function(p,k){p.classList.toggle('on',k===i);p.classList.toggle('out',k<i)});
+  count.textContent=i<0?'':('0'+(i+1))+' / 0'+lines.length;idx=i}
+function next(){if(idx+1<lines.length){show(idx+1);timer=setTimeout(next,LINE)}
+  else{seal.classList.add('on');try{seal.focus({preventScroll:true})}catch(_){}}}
+function startOath(withSound){clearTimeout(timer);B.dataset.s='oath';seal.classList.remove('on');setFill(0);
+  sealTxt.textContent=t(touch?'sealTouch':'sealKey');
+  if(withSound!==undefined){try{film.currentTime=0}catch(_){}setSound(withSound)}
+  show(-1);timer=setTimeout(next,still?400:1700)}
+function granted(){clearTimeout(timer);B.dataset.s='open'}
+document.getElementById('enter').addEventListener('click',function(){startOath()});
+document.getElementById('again').addEventListener('click',function(){startOath()});
+document.getElementById('skip').addEventListener('click',function(){clearTimeout(timer);show(lines.length-1);seal.classList.add('on')});
+
+/* maintenir pour sceller : doigt, souris ou touche Entrée */
+var HOLD=1500,t0=0,raf=0,holding=false;
+function setFill(v){fill.style.transform='scaleX('+v+')'}
+function tick(now){if(!holding)return;var v=Math.min(1,(now-t0)/HOLD);setFill(v);
+  if(v>=1){holding=false;sealTxt.textContent=t('sealed');setTimeout(granted,500);return}raf=requestAnimationFrame(tick)}
+function down(){if(holding||!seal.classList.contains('on'))return;holding=true;t0=performance.now();raf=requestAnimationFrame(tick)}
+function up(){if(!holding)return;holding=false;cancelAnimationFrame(raf);fill.style.transition='transform .3s';setFill(0);
+  setTimeout(function(){fill.style.transition=''},320)}
+seal.addEventListener('pointerdown',function(e){e.preventDefault();down()});
+['pointerup','pointerleave','pointercancel'].forEach(function(n){seal.addEventListener(n,up)});
+seal.addEventListener('contextmenu',function(e){e.preventDefault()});
+addEventListener('keydown',function(e){
+  if(B.dataset.s==='file'||B.dataset.s==='watch'){if(e.key==='Escape')closeFile();return}
+  if(B.dataset.s==='oath'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat)down()}
+  else if(B.dataset.s==='oath'&&e.key==='Escape'){document.getElementById('skip').click()}
+  else if(e.key==='m'||e.key==='M'){setSound(!sound)}});
+addEventListener('keyup',function(e){if(e.key==='Enter'||e.key===' ')up()});
+
+/* fiche d'enrôlement : envoi vers un script serveur, l'adresse de réception n'existe que côté serveur.
+   ENDPOINT vide = aperçu : rien n'est envoyé, et la page le dit. */
+var ENDPOINT='',fileEl=document.getElementById('file'),form=document.getElementById('enlist'),fmsg=document.getElementById('fmsg'),prev='title',busy=false;
+document.getElementById('fref').textContent='REF. NWF-'+String(new Date().getFullYear()).slice(2)+'-'+Math.floor(1000+Math.random()*9000);
+var watchEl=document.getElementById('watch');
+function openPanel(n){var c=B.dataset.s;if(c===n)return;if(c!=='file'&&c!=='watch')prev=c;clearTimeout(timer);B.dataset.s=n;(n==='file'?fileEl:watchEl).scrollTop=0;
+  if(n==='file')setTimeout(function(){try{qs[step].focus({preventScroll:true})}catch(_){}},400)}
+function openFile(){openPanel('file')}
+function closeFile(){if(prev==='oath'){startOath()}else{B.dataset.s=prev}}
+[].forEach.call(document.querySelectorAll('[data-file]'),function(b){b.addEventListener('click',openFile)});
+[].forEach.call(document.querySelectorAll('[data-watch]'),function(b){b.addEventListener('click',function(){openPanel('watch')})});
+document.getElementById('fclose').addEventListener('click',closeFile);
+function say(t,bad){fmsg.textContent=t;fmsg.classList.toggle('bad',!!bad)}
+var qs=[].slice.call(form.querySelectorAll('.q')),step=0,ql=document.getElementById('ql'),qn=document.getElementById('qn'),qh=document.getElementById('qh'),
+    qnext=document.getElementById('qnext'),qback=document.getElementById('qback'),pbar=document.getElementById('pbar');
+function two(n){return(n<10?'0':'')+n}
+function fillSel(el,opts){var i=el.selectedIndex;el.textContent='';var o=document.createElement('option');o.value='';o.textContent=t('choose');el.appendChild(o);
+  opts.forEach(function(x){var e=document.createElement('option');e.value=x;e.textContent=x;el.appendChild(e)});el.selectedIndex=i>0?i:0}
+function showStep(i,focus){step=i;qs.forEach(function(el,k){el.classList.toggle('cur',k===i);el.classList.remove('bad')});
+  ql.textContent=T[L].q[i];ql.setAttribute('for','q'+i);qh.textContent=T[L].hints[i];qn.textContent=two(i+1)+' / '+two(qs.length);
+  pbar.style.transform='scaleX('+((i+1)/qs.length)+')';qback.disabled=i===0;qnext.textContent=t(i===qs.length-1?'send':'next');say('');
+  if(focus)setTimeout(function(){try{qs[i].focus({preventScroll:true})}catch(_){}},60)}
+function okStep(){var el=qs[step],v=el.value.trim();
+  if(!v){el.classList.add('bad');say(t('stepMiss'),true);el.focus();return false}
+  if(el.name==='reach'&&!/@|\d{6,}/.test(v.replace(/[\s./-]/g,''))){el.classList.add('bad');say(t('l7'),true);el.focus();return false}
+  return true}
+qback.addEventListener('click',function(){if(step>0)showStep(step-1,true)});
+form.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='TEXTAREA'&&!(e.ctrlKey||e.metaKey))e.stopPropagation()});
+form.addEventListener('submit',function(e){e.preventDefault();if(busy||!okStep())return;
+  if(step<qs.length-1){showStep(step+1,true);return}
+  for(var k=0;k<qs.length;k++){if(!qs[k].value.trim()){showStep(k,true);say(t('stepMiss'),true);return}}
+  var data={lang:L,website:form.elements.website.value};qs.forEach(function(el){data[el.name]=el.value.trim()});
+  if(data.website){fileEl.classList.add('sent');return}
+  if(!ENDPOINT){say(t('preview'),true);return}
+  busy=true;say(t('sending'));
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.ok)throw 0;fileEl.classList.add('sent');fileEl.scrollTop=0})
+    .catch(function(){say(t('fail'),true)}).then(function(){busy=false})});
+form.addEventListener('input',function(e){if(e.target.classList.contains('q')&&e.target.value.trim()){e.target.classList.remove('bad');say('')}});
+form.addEventListener('change',function(e){if(e.target.tagName==='SELECT'&&e.target.value&&step<qs.length-1)showStep(step+1,true)});
+
+/* langue : choix au départ, repris par le bouton d'angle */
+var lngBtn=document.getElementById('lng');
+function setLang(l){L=T[l]?l:'en';document.documentElement.lang=L;lngBtn.textContent=L.toUpperCase();
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(el){el.textContent=t(el.getAttribute('data-t'))});
+  lines.forEach(function(p,i){p.textContent=T[L].oath[i]});
+  [].forEach.call(document.querySelectorAll('#say p'),function(p,i){p.textContent=T[L].say[i]});[].forEach.call(document.querySelectorAll('#ranks li span'),function(p,i){p.textContent=T[L].ranks[i]});fillSel(document.getElementById('q2'),T[L].intents);fillSel(document.getElementById('q3'),T[L].ranks.concat([t('none')]));var st=step;
+  snd.querySelector('span').textContent=t(sound?'sndOn':'sndOff');sealTxt.textContent=t(touch?'sealTouch':'sealKey');showStep(st,false)}
+[].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));B.dataset.s='title';try{film.currentTime=0}catch(_){}setSound(true)})});
+lngBtn.addEventListener('click',function(){clearTimeout(timer);B.dataset.s='lang'});
+
+var QL='';try{QL=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase()}catch(_){}
+if(T[QL]){setLang(QL);B.dataset.s='title'}else{B.dataset.s='lang'}
+})();
+</script>
+</body>
+</html>

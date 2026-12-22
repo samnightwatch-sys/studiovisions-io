@@ -1,5 +1,17 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v9.2.0 — 22.12.2026
+- Liens branchés. Chaque univers mène à une adresse studiovisions.io/quelque-chose :
+  Night Watch Forces → /night-watch-forces/ (le seuil : film, serment, fiche d'enrôlement), Bastard Club → /bastard-club/, New Toys Robotics → /new-toys-robotics/ (page d'attente), Pretoria V → /pretoria-v/ (adresse courte vers le site Framer, page Pretoria), Black Tintin World → /archives/ (adresse courte vers les archives, sur Framer pour l'instant). Studio Visions ouvre toujours les pages du studio.
+- Les pages installées renvoient au cockpit (lien de retour) et se relient entre elles (les productions de la page Night Watch Forces). La langue choisie suit le visiteur (?lang=).
+- Plusieurs photos par univers : la série défile seule, le visiteur la parcourt avec les numéros, les flèches haut et bas, un clic sur la photo ou en glissant au doigt. Une affiche ou une image carrée est montrée entière.
+- Autres liens sous le bouton d'entrée (Instagram pour Bastard Club ; emplacements prêts pour YouTube et la levée de fonds).
+- Générique : le blason Studio Visions arrive de très près et recule dans les étoiles, après « Night Watch Forces présente » et avant le menu. Un clic ou Échap : on passe.
+- L'Œil sort du site (réglage S.eye.on dans js/worlds.js pour le remettre). Son adresse pour Instagram : /eye/. Les entrées « Questions » deviennent « Contact » (page Liaison) ; trois textes du studio qui citaient l'Œil sont réécrits.
+- L'entrée « Player 1 / site perso » quitte le menu : le site Framer devient celui de Pretoria V.
+- Choix de la langue à l'accueil (FR, NL, EN, ES) et dans le menu.
+- Les balises jaunes [À VALIDER] ne s'affichent plus (S.draft = true dans js/worlds.js pour les revoir). Bouton sans destination : marqué « bientôt ».
+
 ## v9.1.0 — 22.12.2026
 - New Toys Robotics : logo NTR métal en place (cockpit et page de l'univers), photo du robot en fond.
 - Bastard Club : photo en fond ; devise corrigée « The Bastards Never Die », écrite en texte Helvetica sous le logo.

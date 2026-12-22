@@ -1,7 +1,8 @@
 /* =====================================================================
    STUDIO VISIONS v9 — POSTE DE PILOTAGE (cockpit v2, copie de test)
    Machine d'états : boot -> titre -> serment -> vol (6 univers en logos) -> page d'univers -> pages du studio
-   Routes : # (titre)  #serment  #vol  #u-<univers>  #<page du studio>  #op-<clé>  #questions (l'Œil)
+   Machine d'états v9.2 : boot -> blason (générique) -> titre -> vol -> page d'univers (photos, liens) -> pages du site
+   Routes : # (titre)  #serment  #vol  #u-<univers>  #<page du studio>  #op-<clé>  #questions (l'Œil, s'il est dans le site)
    ===================================================================== */
 (function () {
   "use strict";
@@ -114,21 +115,78 @@
         const cur = document.createElement("div"); cur.innerHTML = '<span class="cursor"></span>'; log.appendChild(cur);
         later(() => el.classList.add("p2"), 700);
         later(() => el.classList.add("off"), 3600);
-        later(endBoot, 4050);
+        later(() => endBoot(true), 4050);
       }
     })();
     /* la montée se termine au moment où l'accueil apparaît */
     later(() => Sfx.cue("riser", { gain: .6 }), Math.max(0, S.boot.length * per + 4050 - 5000));
   }
-  function bootKey(k) { if (!bootRun) bootStart(k !== "Escape"); else endBoot(); }
-  function endBoot() {
+  function bootKey(k) { if (!bootRun && !blasonOn) bootStart(k !== "Escape"); else endBoot(); }
+  function endBoot(auto) {
     clearTimers();
     const first = !booted;
     booted = true; bootRun = false;
     Sfx.cut("beeps", .2); Sfx.cut("startup", .2); Sfx.cut("riser", .3);
+    /* la séquence est allée à son terme : le blason arrive en générique, puis le menu. Si on passe, on saute tout. */
+    if (auto === true && first && !blasonOn && blasonCan()) { blasonPlay(goTitle); return; }
+    blasonStop();
     goTitle();
     if (first) Sfx.cue("impact", { gain: .8 });
   }
+
+  /* ---------------------------------------------------------------- BLASON (générique)
+     Le blason Studio Visions arrive de très près et recule dans un champ d'étoiles, comme un titre de film.
+     Réglages : S.intro dans worlds.js (on, logo, ms). Un clic, Échap ou Entrée : on passe. */
+  let blasonOn = false, blasonRaf = 0, blasonEnd = null;
+  const blasonCan = () => !!(S.intro && S.intro.on && S.intro.logo) && !RM && !EMBED;
+  function blasonPlay(done) {
+    const ms = S.intro.ms || 5600, logo = esc(S.intro.logo);
+    const el = document.createElement("div");
+    el.id = "blason";
+    el.innerHTML = '<canvas aria-hidden="true"></canvas><div class="bl-stage"><div class="bl-crest"><img src="' + logo + '" alt="Studio Visions" draggable="false">' +
+      '<i class="bl-sheen" style="-webkit-mask-image:url(' + logo + ');mask-image:url(' + logo + ')"></i></div></div>';
+    document.body.appendChild(el);
+    blasonOn = true;
+    el.addEventListener("click", () => endBoot());
+    const cv = $("canvas", el), cx = cv.getContext("2d"), crest = $(".bl-crest", el), sheen = $(".bl-sheen", el);
+    let W = 0, H = 0, dpr = 1, ended = false;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = Math.round(innerWidth * dpr); H = cv.height = Math.round(innerHeight * dpr); };
+    size(); addEventListener("resize", size);
+    const N = innerWidth < 700 ? 700 : 1300, st = [];
+    for (let i = 0; i < N; i++) st.push({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() });
+    const t0 = performance.now(), ease = x => 1 - Math.pow(1 - x, 4);
+    blasonEnd = quick => {
+      if (ended) return;
+      ended = true; blasonEnd = null;
+      const kill = () => { cancelAnimationFrame(blasonRaf); removeEventListener("resize", size); el.remove(); blasonOn = false; };
+      if (quick) kill(); else { el.classList.add("out"); setTimeout(kill, 620); }
+    };
+    function frame(now) {
+      const t = (now - t0) / 1000, e = ease(Math.min(t / (ms / 1000 * .9), 1));
+      const warp = 1 + (1 - e) * 14;
+      crest.style.opacity = Math.min(t / .7, 1).toFixed(3);
+      crest.style.transform = "translate3d(0," + (Math.sin(t * .9) * 8 * e).toFixed(2) + "px,0) scale(" + (4.2 - 3.2 * e).toFixed(4) + ") rotateY(" +
+        (Math.sin(t * .35) * 6 * e).toFixed(2) + "deg) rotateZ(" + (Math.sin(t * .45) * 1.2 * e).toFixed(2) + "deg)";
+      sheen.style.backgroundPosition = (150 - (((t * .16) % 1.6) - .3) * 120).toFixed(1) + "% 0";
+      cx.fillStyle = "rgba(0,0,0,.55)"; cx.fillRect(0, 0, W, H);
+      const f = Math.min(W, H) * .5;
+      for (const p of st) {
+        const z0 = p.z; p.z -= .0009 * warp;
+        if (p.z <= .01) { p.z = 1; p.x = Math.random() * 2 - 1; p.y = Math.random() * 2 - 1; continue; }
+        const x = W / 2 + p.x * f / p.z, y = H / 2 + p.y * f / p.z;
+        if (x < 0 || x > W || y < 0 || y > H) continue;
+        const b = Math.min(1, (1 - p.z) * 1.3);
+        cx.strokeStyle = "rgba(" + (200 + 55 * b | 0) + "," + (210 + 45 * b | 0) + ",255," + b.toFixed(3) + ")";
+        cx.lineWidth = (1 - p.z) * 2 * dpr + .3;
+        cx.beginPath(); cx.moveTo(W / 2 + p.x * f / z0, H / 2 + p.y * f / z0); cx.lineTo(x, y); cx.stroke();
+      }
+      if (!ended && t * 1000 >= ms) { blasonEnd(false); done(); }   /* le menu apparaît sous le blason qui s'efface */
+      blasonRaf = requestAnimationFrame(frame);
+    }
+    Sfx.cue("impact", { gain: .8 });
+    blasonRaf = requestAnimationFrame(frame);
+  }
+  function blasonStop() { if (blasonEnd) blasonEnd(true); }
 
   /* ---------------------------------------------------------------- ACCUEIL
      Plein écran : l'essaim (ADN, galaxie) avec ses relevés en direct, et un menu de jeu.
@@ -137,6 +195,15 @@
   const sig = () => esc(S.signature).replace("Studio Visions", svName);
   const homeA = () => (S.home && S.home.url)
     ? '<a href="' + esc(S.home.url) + '" target="_top" rel="noopener">' + esc(S.home.label) + " ↗</a>" : "";
+  /* la langue : choisie à l'accueil (ou dans le menu), gardée sur l'appareil, transmise aux pages des univers */
+  const langSel = () => '<span class="lg-sel" role="group" aria-label="' + esc(S.v2.lang) + '">' + S.langs.map(([c, n]) =>
+    '<button type="button" data-lang="' + c + '" lang="' + c + '" title="' + esc(n) + '" aria-pressed="' + (c === S.lang) + '">' + c.toUpperCase() + "</button>").join("") + "</span>";
+  function setLang(c) {
+    try { localStorage.setItem("sv_lang", c); } catch (e) {}
+    ss.set("sv9.noboot", "1");                          /* la page se recharge dans la langue, sans rejouer le démarrage */
+    const u = new URL(location.href); u.searchParams.set("lang", c);
+    location.replace(u.toString());
+  }
   let tItems = [], tSel = 0;
   function goTitle() {
     clearTimers();
@@ -145,14 +212,14 @@
     const t = S.title, G = t.game, home = S.home && S.home.url, seen = store.get("sv7.seen") === "1";
     tItems = [
       { id: "start", label: seen ? G.cont[0] : G.start[0], desc: seen ? G.cont[1] : G.start[1] },
-      { id: "oracle", label: G.oracle[0], desc: G.oracle[1] },
+      S.eye.on ? { id: "oracle", label: G.oracle[0], desc: G.oracle[1] } : { id: "contact", label: G.contact[0], desc: G.contact[1] },
       home ? { id: "site", label: G.site[0], desc: G.site[1] } : null,
       { id: "oath", label: G.oath[0], desc: G.oath[1] },
       { id: "sound", label: G.options[0], desc: "" }
     ].filter(Boolean);
     $("#title").innerHTML =
       '<canvas class="adn" id="adn" aria-hidden="true"></canvas>' +
-      '<header class="en-top"><span>© ' + svName + '</span><span class="en-mid">' + esc(t.tag) + "</span></header>" +
+      '<header class="en-top"><span>© ' + svName + '</span><span class="en-mid">' + esc(t.tag) + "</span>" + langSel() + "</header>" +
       '<div class="en-form" id="enForm" aria-hidden="true"></div>' +
       '<div class="en-main">' +
         '<p class="en-k">' + esc(t.kicker) + "</p>" +
@@ -163,6 +230,8 @@
         '<p class="gm-hint" aria-hidden="true">' + esc(touch ? G.hintTouch : G.hint) + "</p>" +
       "</div>" +
       '<footer class="en-foot"><span>' + sig() + '</span><span class="en-r">' + esc(t.place) + " · " + esc(S.version) + "</span></footer>";
+    const ls = $("#title .lg-sel");
+    if (ls) ls.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b && b.dataset.lang !== S.lang) { Sfx.select(); setLang(b.dataset.lang); } });
     const menu = $(".gm");
     menu.addEventListener("mouseover", e => { const b = e.target.closest("button"); if (b && +b.dataset.i !== tSel) { tSel = +b.dataset.i; tPaint(false); Sfx.move(); } });
     menu.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tSel = +b.dataset.i; tPaint(false); tAct(); } });
@@ -192,6 +261,7 @@
     const id = tItems[tSel].id;
     if (id === "start") enter();
     else if (id === "oracle") oracleGo();
+    else if (id === "contact") { Sfx.select(); go("#liaison"); }
     else if (id === "site") { Sfx.select(); window.open(S.home.url, "_top"); }
     else if (id === "oath") { Sfx.select(); go("#serment"); }
     else if (id === "sound") { toggleSound(); tPaint(false); }
@@ -320,7 +390,9 @@
   function buildDeck() {
     hqBuilt = true;
     const H = S.hud, K = S.deck;
-    const eyeBtn = cls => '<a class="btn-oracle ' + (cls || "") + '" data-oracle href="' + esc(eyeHref()) + '"><i></i>' + esc(S.v2.questions) + "</a>";
+    const eyeBtn = cls => S.eye.on
+      ? '<a class="btn-oracle ' + (cls || "") + '" data-oracle href="' + esc(eyeHref()) + '"><i></i>' + esc(S.v2.questions) + "</a>"
+      : '<a class="btn-oracle ' + (cls || "") + '" href="#liaison"><i></i>' + esc(S.v2.contact) + "</a>";
     const menuBtn = '<button class="hud-btn cmdb" type="button" aria-haspopup="dialog">' + esc(K.command) + " <kbd>/</kbd></button>";
     /* le fauteuil du pilote, vu de dos : une silhouette provisoire, remplacée par l'image maître dès qu'elle existe (S.seat.img) */
     const seat = S.seat && S.seat.img ? '<img src="' + esc(S.seat.img) + '" alt="">' :
@@ -366,7 +438,10 @@
         '<div class="dk-coach" id="dkCoach" hidden></div>' +
       "</section>" +
       /* l'Œil : toujours joignable, il porte aussi les phrases du copilote */
-      '<a class="dk-eye" data-oracle href="' + esc(eyeHref()) + '" aria-label="' + esc(S.v2.eyeTip) + '"><span class="co"><b>' + esc(S.v2.questions) + '</b><span class="co-line" id="coLine" aria-live="polite"></span><span class="co-heard" id="coHeard"></span></span><img src="img/oeil.webp" alt="" width="64" height="64" draggable="false"></a>' +
+      (S.eye.on
+        ? '<a class="dk-eye" data-oracle href="' + esc(eyeHref()) + '" aria-label="' + esc(S.v2.eyeTip) + '"><span class="co"><b>' + esc(S.v2.questions) + '</b><span class="co-line" id="coLine" aria-live="polite"></span><span class="co-heard" id="coHeard"></span></span><img src="img/oeil.webp" alt="" width="64" height="64" draggable="false"></a>'
+        /* sans l'Œil : il ne reste que la bulle du copilote, en bas à droite */
+        : '<div class="dk-eye off"><span class="co"><span class="co-line" id="coLine" aria-live="polite"></span><span class="co-heard" id="coHeard"></span></span></div>') +
       /* en-tête du panneau : les sept pages du studio en onglets, plus précédent / suivant */
       '<main class="panel glass" id="panel" tabindex="-1" aria-label="' + esc(S.v2.site) + '" hidden><div class="gl-head">' +
         '<button type="button" class="gl-step" data-step="-1" aria-label="Page précédente">‹</button>' +
@@ -403,8 +478,18 @@
     $("#world").addEventListener("click", e => {
       if (e.target.closest("#wlBack")) { backToDeck(); return; }
       const st = e.target.closest("[data-w]"); if (st) { Sfx.turn(); stepWp(+st.dataset.w); return; }
-      if (e.target.closest("[data-soon]")) { Sfx.back(); toast(S.v2.soon); }
+      if (e.target.closest("[data-soon]")) { Sfx.back(); toast(S.v2.soon); return; }
+      const pk = e.target.closest("[data-pk]"); if (pk) { galGo(+pk.dataset.pk, true); return; }
+      const pp = e.target.closest("[data-p]"); if (pp) { galStep(+pp.dataset.p, true); return; }
     });
+    /* au doigt : on glisse sur la photo pour passer à la suivante */
+    let tsx = 0, tsy = 0, tsOk = false;
+    $("#world").addEventListener("touchstart", e => { const t = e.touches[0]; tsx = t.clientX; tsy = t.clientY; tsOk = GAL.n > 1 && !e.target.closest("a,button") && (innerWidth > 860 || tsy < innerHeight * .5); }, { passive: true });
+    $("#world").addEventListener("touchend", e => {
+      if (!tsOk) return;
+      const t = e.changedTouches[0], dx = t.clientX - tsx, dy = t.clientY - tsy;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.8) galStep(dx < 0 ? 1 : -1, true);
+    }, { passive: true });
     $("#skipNav").addEventListener("click", () => {
       const t = D.open ? $("#panel") : D.world ? $("#world .wl-go") : $(".dk-arrow.r");
       t && t.focus();
@@ -599,7 +684,8 @@
       return out;
     }
     S.worlds.forEach((w, i) => out.push({ g: S.v2.worlds, n: pad(i + 1), label: w.label, hint: w.tag, kw: w.say + " " + w.code + " " + w.id, run: () => { location.hash = "#u-" + w.id; } }));
-    out.push({ g: S.v2.questions, label: S.v2.questions, hint: S.v2.eyeTip, kw: "oeil oracle question prix tarif devis aide eye oog ojo", run: oracleGo });
+    if (S.eye.on) out.push({ g: S.v2.questions, label: S.v2.questions, hint: S.v2.eyeTip, kw: "oeil oracle question prix tarif devis aide eye oog ojo", run: oracleGo });
+    else out.push({ g: S.v2.contact, label: S.v2.contact, hint: S.v2.contactTip, kw: "contact question prix tarif devis aide mail telephone ecrire liaison", run: () => { location.hash = "#liaison"; } });
     S.missions.forEach((m, i) => out.push({ g: M.caps, n: m.n, label: m.label, hint: m.sub, kw: m.say + " " + m.desc, run: () => goCap(i) }));
     if (D.open || D.world) out.push({ g: M.actions, label: M.back, kw: "fermer retour vol", run: () => { location.hash = "#vol"; } });
     out.push({ g: M.actions, label: Sfx.on ? M.soundOff : M.soundOn, kw: "son silence muet audio stop", run: toggleSound });
@@ -611,6 +697,7 @@
     if (tiltCan()) out.push({ g: M.actions, label: TILT.on ? S.deck.tilt.menuOff : S.deck.tilt.menuOn, kw: "gyroscope pencher incliner telephone", run: () => { if (TILT.on) tiltOff(); else tiltOn(); } });
     out.push({ g: M.actions, label: M.oath, kw: "serment nightwatch", run: () => go("#serment") });
     out.push({ g: M.actions, label: M.title, kw: "accueil titre debut entree", run: () => go("#") });
+    S.langs.forEach(([c, n]) => out.push({ g: S.v2.lang, label: n, hint: c === S.lang ? S.deck.vision.current : "", kw: "langue language taal idioma " + c, run: () => { if (c !== S.lang) setLang(c); } }));
     if (S.home && S.home.url) out.push({ g: M.actions, label: S.home.label + " ↗", kw: "site officiel studio", run: () => { window.open(S.home.url, "_top"); } });
     return out;
   }
@@ -961,7 +1048,9 @@
   const head = (m, title, sub) =>
     '<header class="sec-head"><p class="sec-label"><span>[' + m.n + "/07] — " + esc(m.label) + '</span><span class="jp">' + m.jp + "</span></p>" +
     '<h1 class="sec-title" data-decode>' + esc(title) + "</h1>" + (sub ? '<p class="sec-sub">' + T(sub) + "</p>" : "") + "</header>";
-  const oracleA = cls => '<a class="btn-oracle ' + (cls || "") + '" data-oracle href="' + esc(eyeHref()) + '"><i></i>' + esc(S.v2.questions) + "</a>";
+  const oracleA = cls => S.eye.on
+    ? '<a class="btn-oracle ' + (cls || "") + '" data-oracle href="' + esc(eyeHref()) + '"><i></i>' + esc(S.v2.questions) + "</a>"
+    : (curMission === "liaison" ? "" : '<a class="btn-oracle ' + (cls || "") + '" href="#liaison"><i></i>' + esc(S.v2.contact) + "</a>");
   const nextBlock = idx => {
     const n = S.missions[(idx + 1) % S.missions.length];
     return '<nav class="next" aria-label="Suite"><a class="btn solid" href="#' + n.id + '">Page suivante — ' + n.n + " " + esc(n.label) + "</a>" + oracleA() + "</nav>";
@@ -1228,12 +1317,33 @@
     D.world = id; D.going = false; D.wpGo = false;
     coachDone(); metClear();
     const arrow = t => ' <span aria-hidden="true">' + t + "</span>";
+    const withLang = u => u + (u.indexOf("?") < 0 ? "?" : "&") + "lang=" + S.lang;
+    /* le bouton d'entrée : une page du studio, une page de studiovisions.io (même onglet), un autre site (nouvel onglet), ou « bientôt » */
     const act = m.go ? '<a class="btn solid wl-go" href="' + esc(m.go) + '">' + esc(m.cta) + arrow("→") + "</a>"
+      : m.page ? '<a class="btn solid wl-go" href="' + esc(withLang(m.page)) + '">' + esc(m.cta) + arrow("→") + "</a>"
       : m.url ? '<a class="btn solid wl-go" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.cta) + arrow("↗") + "</a>"
-      : '<button type="button" class="btn solid wl-go" data-soon>' + esc(m.cta) + "</button>";
+      : '<button type="button" class="btn wl-go soon" data-soon>' + esc(m.cta) + " <small>· " + esc(S.v2.soonTag) + "</small></button>";
+    const links = (m.links || []).filter(l => l && l.label && (l.url || l.page)).map(l => l.page
+      ? '<a href="' + esc(withLang(l.page)) + '">' + esc(l.label) + arrow("→") + "</a>"
+      : '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + arrow("↗") + "</a>").join("");
+    /* les photos : la vidéo d'abord s'il y en a une, puis la série. Les deux premières se chargent tout de suite, les autres à leur tour. */
+    const ph = m.photos && m.photos.length ? m.photos.slice() : [];
+    if (!ph.length && m.photo && !(m.video && !RM)) ph.push(m.photo);
+    /* une photo s'écrit "chemin.jpg", ou { src: "chemin.jpg", fit: "contain" } pour la montrer entière (affiche avec du texte) */
+    const slides = (m.video && !RM ? [{ v: m.video, p: m.photo }] : []).concat(ph.map(p => typeof p === "string" ? { i: p } : { i: p.src, fit: p.fit }));
     el.innerHTML =
-      '<div class="wl-ph">' + (m.video && !RM ? '<video src="' + esc(m.video) + '"' + (m.photo ? ' poster="' + esc(m.photo) + '"' : "") + ' autoplay muted loop playsinline preload="auto"></video>'
-        : m.photo ? '<img src="' + esc(m.photo) + '" alt="">' : '<div class="slot"><i></i><i></i><i></i><i></i><b>' + esc(S.v2.photoTodo) + "</b><small>" + esc(m.label) + "</small></div>") + "</div>" +
+      '<div class="wl-ph">' + (slides.length ? slides.map((s, k) =>
+        '<div class="wl-s' + (k === 0 ? " on" : "") + '">' + (s.v
+          ? '<video src="' + esc(s.v) + '"' + (s.p ? ' poster="' + esc(s.p) + '"' : "") + ' autoplay muted loop playsinline preload="auto"></video>'
+          : '<i class="bg"></i><img ' + (k < 2 ? "src" : "data-src") + '="' + esc(s.i) + '"' + (s.fit === "contain" ? ' data-fit="contain"' : "") + ' alt="" decoding="async" draggable="false">') + "</div>").join("")
+        : '<div class="slot"><i></i><i></i><i></i><i></i><b>' + esc(S.v2.photoTodo) + "</b><small>" + esc(m.label) + "</small></div>") + "</div>" +
+      (slides.length > 1 ? '<button type="button" class="wl-hit" data-p="1" tabindex="-1" aria-hidden="true"></button>' +
+        '<div class="wl-gal" id="wlGal" role="group" aria-label="' + esc(S.v2.photos) + '">' +
+          '<button type="button" class="gl-step" data-p="-1" aria-label="' + esc(S.v2.photoPrev) + '">‹</button>' +
+          '<span class="wl-ticks">' + slides.map((s, k) => '<button type="button" data-pk="' + k + '" aria-label="' + esc(S.v2.photos) + " " + (k + 1) + '"' + (k === 0 ? ' aria-current="true"' : "") + ">" + pad(k + 1) + "</button>").join("") + "</span>" +
+          '<span class="wl-count"><b id="wlK">01</b> / ' + pad(slides.length) + "</span>" +
+          '<button type="button" class="gl-step" data-p="1" aria-label="' + esc(S.v2.photoNext) + '">›</button>' +
+          '<i class="wl-prog" aria-hidden="true"><b></b></i></div>' : "") +
       '<header class="wl-top"><button type="button" class="hud-btn" id="wlBack">‹ ' + esc(S.v2.back) + " <kbd>ÉCHAP</kbd></button>" +
         '<span class="wl-n">' + pad(i + 1) + " / " + pad(NW) + "</span>" +
         '<span class="wl-nav"><button type="button" class="gl-step" data-w="-1" aria-label="' + esc(S.v2.prev) + '">‹</button><button type="button" class="gl-step" data-w="1" aria-label="' + esc(S.v2.next) + '">›</button></span></header>' +
@@ -1245,7 +1355,8 @@
         '<h1 class="wl-title" data-decode>' + esc(m.title) + "</h1>" +
         '<p class="wl-text">' + T(m.text) + "</p>" +
         '<p class="wl-inv">' + esc(m.invite) + "</p>" +
-        '<div class="wl-acts">' + act + '<a class="btn-oracle" data-oracle href="' + esc(eyeHref()) + '"><i></i>' + esc(S.v2.questions) + "</a></div>" +
+        '<div class="wl-acts">' + act + (S.eye.on ? '<a class="btn-oracle" data-oracle href="' + esc(eyeHref()) + '"><i></i>' + esc(S.v2.questions) + "</a>" : "") + "</div>" +
+        (links ? '<p class="wl-links">' + links + "</p>" : "") +
         (S.lang !== "fr" && m.go ? '<p class="wl-note">' + esc(S.v2.frOnly) + "</p>" : "") +
         (m.foot ? '<p class="wl-foot">' + esc(m.foot) + "</p>" : "") +
       "</div>";
@@ -1256,11 +1367,55 @@
     $$("[data-decode]", el).forEach(x => decode(x));
     document.title = m.label + " — Studio Visions";
     Sfx.arrive();
+    galStart(el, slides.length);
     const b = $(".wl-go", el); if (b && !touch) b.focus({ preventScroll: true });
   }
+
+  /* ---------------------------------------------------------------- PHOTOS D'UN UNIVERS
+     La série défile seule (une photo toutes les 6 s). Dès que le visiteur choisit lui-même, elle l'attend 15 s.
+     Numéros, flèches ‹ ›, touches ↑ ↓, glisser au doigt, ou un clic sur la photo. */
+  const GAL = { n: 0, k: 0, el: null, iv: 0, hold: 0, ms: 6000 };
+  function galLoad(k) {
+    const s = GAL.el && $$(".wl-s", GAL.el)[k], im = s && $("img", s);
+    if (!im) return;
+    if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); }
+    const fit = () => {                              /* affiche ou carré : l'image entière, posée sur son propre flou */
+      if (!im.naturalWidth || (im.dataset.fit !== "contain" && im.naturalWidth / im.naturalHeight >= 1.25)) return;
+      s.classList.add("tall"); $(".bg", s).style.backgroundImage = 'url("' + im.currentSrc.replace(/"/g, "%22") + '")';
+    };
+    if (im.complete) fit(); else im.addEventListener("load", fit, { once: true });
+  }
+  function galStart(el, n) {
+    galStop();
+    GAL.el = el; GAL.n = n; GAL.k = 0;
+    if (n < 1) return;
+    galLoad(0); galLoad(1);
+    if (n > 1 && !RM) { galProg(true); GAL.iv = setInterval(() => { if (Date.now() >= GAL.hold && !document.hidden) galGo(GAL.k + 1); }, GAL.ms); }
+  }
+  function galProg(on) {
+    const g = GAL.el && $("#wlGal", GAL.el); if (!g) return;
+    g.classList.remove("auto"); if (on) { void g.offsetWidth; g.classList.add("auto"); }
+  }
+  function galGo(k, manual) {
+    if (!GAL.el || GAL.n < 2) return;
+    k = ((k % GAL.n) + GAL.n) % GAL.n;
+    if (manual) { GAL.hold = Date.now() + 15000; Sfx.tick(); }
+    galLoad(k); galLoad((k + 1) % GAL.n);
+    $$(".wl-s", GAL.el).forEach((s, j) => {
+      s.classList.toggle("on", j === k);
+      const v = $("video", s); if (v) { if (j === k) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }
+    });
+    $$("[data-pk]", GAL.el).forEach((b, j) => { if (j === k) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    const c = $("#wlK", GAL.el); if (c) c.textContent = pad(k + 1);
+    GAL.k = k;
+    galProg(!manual && !RM);
+  }
+  function galStep(d, manual) { galGo(GAL.k + d, manual); }
+  function galStop() { clearInterval(GAL.iv); GAL.iv = 0; GAL.n = 0; GAL.el = null; GAL.hold = 0; }
   function closeWorld(quiet) {
     if (!D.world) return;
     D.world = null;
+    galStop();
     document.body.classList.remove("worlded");
     const el = $("#world"); if (el) { el.hidden = true; el.innerHTML = ""; }   /* la vidéo de fond s'arrête avec la page */
     visPaint();
@@ -1524,7 +1679,7 @@
     if (!$("#cmd").hidden) { if (k === "Escape") { e.preventDefault(); closeCmd(true); } return; }
     if (k === "m" || k === "M") { toggleSound(); return; }
     if (k === "n" || k === "N") { cycleVision(); return; }
-    if ((k === "o" || k === "O") && current !== "oracle" && current !== "boot") { e.preventDefault(); oracleGo(); return; }
+    if ((k === "o" || k === "O") && S.eye.on && current !== "oracle" && current !== "boot") { e.preventDefault(); oracleGo(); return; }
     if ((k === "v" || k === "V") && (current === "hq" || current === "oracle")) { e.preventDefault(); if (Voice.listening) Voice.stop(); else talkStart(); return; }
 
     if (current === "boot") {
@@ -1578,6 +1733,7 @@
       if (D.world) {
         if (k === "Escape") { e.preventDefault(); backToDeck(); }
         else if (k === "ArrowLeft" || k === "ArrowRight") { e.preventDefault(); Sfx.turn(); stepWp(k === "ArrowRight" ? 1 : -1); }
+        else if ((k === "ArrowUp" || k === "ArrowDown") && GAL.n > 1) { e.preventDefault(); galStep(k === "ArrowDown" ? 1 : -1, true); }
         return;
       }
       if (k === "ArrowLeft" || k === "ArrowUp") { e.preventDefault(); stepWp(-1); }
@@ -1597,7 +1753,7 @@
     if (current === "boot") endBoot();
     else if (current === "oath") { store.set("sv7.seen", "1"); go("#vol"); }
   });
-  $("#boot").addEventListener("click", () => { if (current === "boot" && bootRun) endBoot(); });   /* une fois lancée, un clic suffit pour passer */
+  $("#boot").addEventListener("click", () => { if (current === "boot" && (bootRun || blasonOn)) endBoot(); });   /* une fois lancée, un clic suffit pour passer */
   /* un clic ou un doigt dans le vide : l'essaim change de forme à partir de ce point */
   $("#title").addEventListener("click", e => {
     if (current !== "title" || e.target.closest("a,button")) return;
@@ -1626,12 +1782,16 @@
     if (!a) {
       if (current === "boot") return;
       backHash = "#";
-      if (!booted && !EMBED) boot();
+      const noboot = ss.get("sv9.noboot") === "1"; if (noboot) ss.set("sv9.noboot", "0");
+      if (!booted && !EMBED && !noboot) boot();
       else { booted = true; goTitle(); }
       return;
     }
     booted = true;
-    if (a === "oracle" || a === "questions") { location.replace(eyeHref()); return; }
+    if (a === "oracle" || a === "questions") {
+      if (S.eye.on) { location.replace(eyeHref()); return; }
+      a = "liaison"; b = undefined; history.replaceState(null, "", "#liaison");
+    }
     backHash = location.hash;
     if (a === "serment") { goOath(); return; }
     if (a === "vol") { goHQ(null); return; }
