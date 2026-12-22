@@ -1,5 +1,9 @@
 # Seuil Studio Visions — L Oeil
 
+## v0.13.0 — 22.12.2026 (test, /oeil-v12/)
+- Le bouton vers le site ouvre le cockpit v2 de test (/v2/) dans la langue choisie ; le code personnel reste sur l'appareil, il n'est plus dans l'adresse.
+- Acces direct aux questions depuis le cockpit (?q=1) : pas de porte, pas de tutoriel, pas de formulaire.
+- Cadres transparents TRANSITION : T1 a l'ouverture, T2 apres le choix de la langue (video validee par Sam, fichier a deposer).
 ## v0.12.0 — 21.12.2026 (test, /oeil-v12/)
 - Fusion avec l'Oracle : la mission devient Questions. Il explique ce que le studio fait, peut faire et ne fait pas, sans demander d'abord PME ou entreprise. Pas de prix : on laisse son mail.
 - Il sait dire non : faux avis, copie de marque, piratage, premiere place Google garantie, gratuit, reparation de vieux materiel (liste a valider par Sam).

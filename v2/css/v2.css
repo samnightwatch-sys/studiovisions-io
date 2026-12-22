@@ -1,0 +1,160 @@
+/* =====================================================================
+   STUDIO VISIONS v9 — COCKPIT V2 (copie de test)
+   Six univers en logos, plus de bandeau du bas, fauteuil, pages d'univers,
+   cadres « TRANSITION », l'Œil toujours joignable. S'ajoute à v7.css, oracle.css et deck.css.
+   ===================================================================== */
+:root{
+  --lgh:clamp(120px,22vh,210px);          /* hauteur d'un logo dans le pare-brise */
+  --seatw:min(46vw,640px);                /* largeur du fauteuil */
+  --seath:calc(var(--seatw)*.4167);
+}
+@media (max-width:860px){:root{--lgh:clamp(96px,17vh,150px);--seatw:min(84vw,420px)}}
+@media (max-height:520px){:root{--lgh:clamp(64px,26vh,110px);--seatw:min(30vw,300px)}}
+
+/* ---------- ce qui sort du poste ---------- */
+#hq .mbar,.dk-prompt{display:none!important}
+
+/* ---------- les logos à l'horizon ---------- */
+.wp{gap:12px;padding:0;transform-origin:50% 100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wp .lg{position:relative;display:block;height:var(--lgh);opacity:1}
+.wp.wide .lg{height:calc(var(--lgh)*.6)}
+.wp .lg img{display:block;height:100%;width:auto;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 0 22px rgba(var(--ionrgb),.2)) drop-shadow(0 20px 26px rgba(0,0,0,.9))}
+/* un reflet passe sur le métal du logo qu'on vise */
+.wp .sh{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen;
+  -webkit-mask:center/contain no-repeat;mask:center/contain no-repeat;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) 160% 0/320% 100% no-repeat}
+.wp.sel .lg{animation:lgfloat 5.5s ease-in-out infinite}
+.wp.sel .sh{opacity:1;animation:lgsheen 5.5s ease-in-out infinite}
+@keyframes lgfloat{50%{transform:translateY(-7px) rotate(.6deg)}}
+@keyframes lgsheen{0%,50%{background-position:160% 0}82%,100%{background-position:-60% 0}}
+.wp .nm{font-family:var(--one);font-size:10.5px;font-weight:700;letter-spacing:.26em;opacity:.55;white-space:nowrap;text-shadow:0 0 8px #000,0 0 2px #000}
+.wp.sel .nm{opacity:1}
+.wp:hover .lg img{filter:drop-shadow(0 0 30px rgba(var(--ionrgb),.5)) drop-shadow(0 20px 26px rgba(0,0,0,.9))}
+/* le viseur encadre le logo choisi */
+.wp.sel::before{left:-18px;right:-18px;top:-16px;bottom:22px;width:auto;height:auto;transform:none;--l:16px;animation:wpb2 1.8s ease-in-out infinite}
+@keyframes wpb2{50%{opacity:.4}}
+/* logo pas encore fourni : un emplacement */
+.wp .lg.ph{display:grid;place-content:center;gap:6px;aspect-ratio:.9;border:1px dashed rgba(255,255,255,.45);background:rgba(2,3,4,.4);text-align:center}
+.wp .lg.ph b{font-family:var(--cond);font-size:calc(var(--lgh)*.3);line-height:1;letter-spacing:.02em;color:#fff}
+.wp .lg.ph small{font-size:9px;letter-spacing:.18em;color:#000;background:var(--draft);padding:2px 6px;justify-self:center}
+
+/* ---------- le fauteuil du pilote, vu de dos ---------- */
+.dk-seat{position:absolute;left:50%;bottom:0;z-index:2;width:var(--seatw);height:var(--seath);transform:translateX(-50%);pointer-events:none}
+.dk-seat svg,.dk-seat img{display:block;width:100%;height:100%;overflow:visible}
+.dk-seat img{object-fit:contain;object-position:50% 100%}
+.dk-seat .st-r{stroke:rgba(var(--ionrgb),.5);stroke-width:1.3}
+.dk-seat .st-h{stroke-width:2}
+.dk-seat .st-s{stroke:rgba(255,255,255,.12);stroke-width:1}
+body.paneled .dk-seat,body.paneled .dk-tgt{display:none}
+
+/* ---------- l'univers visé : son rang, sa nature, le bouton pour entrer ---------- */
+.dk-tgt{position:absolute;left:50%;bottom:calc(var(--seath) + 16px);z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:16px;max-width:calc(100% - 32px);white-space:nowrap}
+.dk-tgt .tg-n{display:flex;align-items:center;gap:12px;margin:0;font-family:var(--one);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--inst);text-shadow:0 0 8px #000,0 0 2px #000}
+.dk-tgt .tg-n b{font-weight:400;color:var(--mute)}
+.dk-tgt .btn{padding:10px 18px}
+.dk-coach{bottom:calc(var(--seath) + 74px)}
+@media (max-width:860px){
+  .dk-tgt{flex-direction:column;gap:10px}
+  .dk-tgt .tg-n b{display:none}
+  .dk-coach{bottom:calc(var(--seath) + 104px)}
+}
+@media (max-height:520px){.dk-tgt .tg-n{display:none}.dk-tgt{bottom:12px;left:auto;right:calc(var(--gut) + 84px);transform:none}}
+
+/* ---------- l'Œil : toujours joignable, il dit aussi les phrases du copilote ---------- */
+.dk-eye{text-decoration:none;position:fixed;right:var(--gut);bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:12px;color:#fff;-webkit-tap-highlight-color:transparent}
+.dk-eye img{flex:none;width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 12px 30px rgba(0,0,0,.85);transition:transform .25s var(--ease),box-shadow .25s;animation:eyebob 6s ease-in-out infinite}
+@keyframes eyebob{50%{transform:translateY(-4px)}}
+.dk-eye:hover img,.dk-eye:focus-visible img{transform:scale(1.08);box-shadow:0 0 0 2px #ffc800,0 0 34px rgba(255,200,0,.45);animation:none}
+.dk-eye .co{display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:min(320px,60vw);text-align:right}
+.dk-eye .co b{font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 0 8px #000}
+.dk-eye .co-line{display:none;padding:9px 13px;border:1px solid var(--line2);border-radius:14px 14px 2px 14px;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13.5px;line-height:1.4}
+.dk-eye.say .co-line:not(:empty){display:block}
+.dk-eye.say .co b{display:none}
+.dk-eye .co-heard{min-height:0;text-shadow:0 0 8px #000}
+.dk-eye .co-heard:empty{display:none}
+body.paneled .dk-eye .co{display:none}
+body.paneled .dk-eye img{width:52px;height:52px}
+@media (max-width:860px){
+  .dk-eye{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:column;align-items:flex-end;gap:8px}
+  .dk-eye img{width:54px;height:54px}
+  .dk-eye .co{max-width:62vw}
+  .dk-eye .co b{display:none}
+  .dk-eye .co-line{border-radius:14px 14px 2px 14px;font-size:13px}
+}
+@media (max-height:520px){.dk-eye img{width:48px;height:48px}.dk-eye .co b{display:none}}
+
+/* ---------- page d'un univers : grande photo, texte, invitation ---------- */
+#world{position:fixed;inset:0;z-index:40;overflow:auto;-webkit-overflow-scrolling:touch;background:#020304;color:#fff;display:flex;flex-direction:column}
+#world[hidden]{display:none}
+.wl-ph{position:absolute;inset:0;min-height:100%;overflow:hidden;pointer-events:none}
+.wl-ph img{width:100%;height:100%;object-fit:cover;opacity:0}
+#world.in .wl-ph img{animation:wlimg 1.4s .05s var(--ease) forwards}
+@keyframes wlimg{from{opacity:0;transform:scale(1.06)}to{opacity:.92;transform:none}}
+.wl-ph::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(2,3,4,.97) 0%,rgba(2,3,4,.86) 32%,rgba(2,3,4,.3) 68%,rgba(2,3,4,.12) 100%),linear-gradient(0deg,rgba(2,3,4,.92),rgba(2,3,4,0) 42%)}
+/* photo pas encore fournie : un emplacement */
+.wl-ph .slot{position:absolute;right:6%;top:50%;z-index:1;width:min(44vw,620px);aspect-ratio:16/10;transform:translateY(-50%);display:grid;place-content:center;gap:8px;text-align:center;border:1px dashed rgba(255,255,255,.4);background:rgba(255,255,255,.02)}
+.slot b{font-size:11px;letter-spacing:.22em;color:#000;background:var(--draft);padding:3px 9px;justify-self:center}
+.slot small{font-size:10.5px;letter-spacing:.22em;color:var(--mute)}
+.slot i,.tr-box i{position:absolute;width:18px;height:18px;border:solid #fff;border-width:0}
+.slot i:nth-child(1),.tr-box i:nth-child(1){left:-1px;top:-1px;border-left-width:2px;border-top-width:2px}
+.slot i:nth-child(2),.tr-box i:nth-child(2){right:-1px;top:-1px;border-right-width:2px;border-top-width:2px}
+.slot i:nth-child(3),.tr-box i:nth-child(3){left:-1px;bottom:-1px;border-left-width:2px;border-bottom-width:2px}
+.slot i:nth-child(4),.tr-box i:nth-child(4){right:-1px;bottom:-1px;border-right-width:2px;border-bottom-width:2px}
+.wl-top{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:14px;padding:10px calc(var(--gut) + var(--sndw)) 10px var(--gut)}
+.wl-top .hud-btn{background:rgba(0,0,0,.5);color:#fff}
+.wl-top .hud-btn:hover,.wl-top .hud-btn:focus-visible{background:#fff;color:#000}
+.wl-n{margin-left:auto;font-size:10.5px;letter-spacing:.24em;color:var(--mute)}
+.wl-nav{display:flex;gap:8px}
+.wl-nav .gl-step{background:rgba(0,0,0,.5)}
+.wl-nav .gl-step:hover,.wl-nav .gl-step:focus-visible{background:#fff;color:#000}
+.wl-body{position:relative;z-index:2;margin:auto 0;width:100%;max-width:700px;padding:clamp(16px,4vh,48px) var(--gut) clamp(28px,7vh,80px) calc(var(--gut) + clamp(0px,4vw,72px))}
+.wl-logo{display:block;height:clamp(110px,23vh,220px);width:auto;margin:0 0 clamp(18px,3.4vh,34px);filter:drop-shadow(0 0 26px rgba(var(--ionrgb),.22)) drop-shadow(0 22px 30px rgba(0,0,0,.9))}
+.wl-logo.wide{height:auto;width:min(100%,440px)}
+.wl-logo.ph{display:grid;place-content:center;gap:6px;aspect-ratio:.9;border:1px dashed rgba(255,255,255,.45);text-align:center;filter:none}
+.wl-logo.ph b{font-family:var(--cond);font-size:44px;line-height:1}
+.wl-logo.ph small{font-size:9px;letter-spacing:.18em;color:#000;background:var(--draft);padding:2px 6px}
+.wl-tag{margin:0;font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--sig2)}
+.wl-title{margin:12px 0 18px;font-family:var(--cond);font-weight:700;font-size:clamp(34px,5vw,74px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase;max-width:13ch}
+.wl-text{margin:0;max-width:50ch;font-size:clamp(15.5px,1.35vw,18.5px);line-height:1.5;color:#dfe2e8}
+.wl-inv{margin:clamp(20px,3.6vh,34px) 0 16px;font-family:var(--cond);font-weight:700;font-size:clamp(20px,2.3vw,31px);line-height:1.1;letter-spacing:-.02em}
+.wl-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.wl-acts .btn{padding:14px 24px;font-size:13.5px}
+.wl-acts .btn-oracle{flex:none}
+.wl-note{margin:14px 0 0;font-size:12px;color:var(--mute)}
+#world.in .wl-body>*{animation:wlup .6s var(--ease) both}
+#world.in .wl-body>:nth-child(2){animation-delay:.06s}#world.in .wl-body>:nth-child(3){animation-delay:.12s}
+#world.in .wl-body>:nth-child(4){animation-delay:.18s}#world.in .wl-body>:nth-child(5){animation-delay:.24s}
+#world.in .wl-body>:nth-child(n+6){animation-delay:.3s}
+@keyframes wlup{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:860px){
+  .wl-ph{position:absolute;height:46vh;min-height:0;bottom:auto}
+  .wl-ph::after{background:linear-gradient(0deg,#020304 2%,rgba(2,3,4,.55) 46%,rgba(2,3,4,.2) 100%)}
+  .wl-ph .slot{left:16px;right:16px;top:70px;bottom:18px;width:auto;aspect-ratio:auto;transform:none}
+  .wl-top{padding:8px 12px;gap:8px}
+  .wl-top .hud-btn kbd{display:none}
+  .wl-n{display:none}
+  .wl-nav{margin-left:auto;margin-right:calc(var(--sndw) - 100px)}
+  .wl-body{margin:0;padding:calc(46vh - 150px) 18px calc(34px + env(safe-area-inset-bottom))}
+  .wl-logo{height:clamp(96px,17vh,150px)}
+  .wl-acts .btn{flex:1 1 100%;justify-content:center;text-align:center;white-space:normal}
+  .wl-acts .btn-oracle{flex:1 1 100%;justify-content:center}
+}
+
+/* ---------- transitions : l'emplacement de chaque plan de passage ---------- */
+.trans{position:fixed;inset:0;z-index:94;display:grid;place-items:center;background:rgba(2,3,4,.22);opacity:0;transition:opacity .22s;cursor:pointer}
+.trans[hidden]{display:none}
+.trans.on{opacity:1}
+.tr-box{position:relative;width:min(74vw,calc(70vh*16/9));aspect-ratio:16/9;display:grid;place-content:center;gap:8px;text-align:center;border:1px dashed rgba(255,255,255,.5);background:rgba(2,3,4,.3);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);transform:scale(.97);transition:transform .3s var(--ease)}
+.trans.on .tr-box{transform:none}
+@media (orientation:portrait){.tr-box{width:min(72vw,calc(72vh*9/16));aspect-ratio:9/16}}
+.tr-box p{margin:0}
+.tr-k{font-family:var(--cond);font-weight:700;font-size:clamp(26px,5vw,62px);line-height:1;letter-spacing:.04em}
+.tr-id{justify-self:center;padding:3px 12px;background:var(--draft);color:#000;font-size:13px;font-weight:700;letter-spacing:.2em}
+.tr-n{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.tr-s{font-size:10px;letter-spacing:.22em;color:var(--mute)}
+.trans.vid{background:#000}
+.trans.vid video{width:100%;height:100%;object-fit:cover}
+
+@media (prefers-reduced-motion:reduce){.wp.sel .lg,.wp.sel .sh,.dk-eye img,#world.in .wl-body>*,#world.in .wl-ph img{animation:none!important}#world.in .wl-ph img{opacity:.92}}
