@@ -20,7 +20,7 @@
   const S = window.SV;
 
   /* ---------- RÉGLAGES DU PARCOURS ---------- */
-  S.version = "v9.2.3";
+  S.version = "v9.3.0";
   S.draft = false;                        /* true : les balises jaunes [À VALIDER] reviennent à l'écran */
   /* L'Œil : sorti du site pour l'instant (décision du 22.12). Son adresse à mettre sur Instagram : studiovisions.io/eye/
      on: true le remet partout (bouton flottant, entrées « Questions »). */

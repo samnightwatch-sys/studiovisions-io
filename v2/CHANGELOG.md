@@ -1,5 +1,9 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v9.3.0 — 22.12.2026
+- Nouvel ordre d'ouverture, posé par Sam sur le plan du site : 1 la porte, 2 l'accueil, 3 le démarrage, 4 le générique, 5 le cockpit.
+- La porte (« Press start ») règle le son et ouvre l'accueil, où l'on choisit la langue. Le démarrage Night Watch Forces et le blason jouent ensuite, une fois par visite, quand on lance la partie ; puis le cockpit. Passer le démarrage ou le générique mène droit au cockpit.
+
 ## v9.2.3 — 22.12.2026
 - Le nom s'écrit Blacktintin, en un mot : BLACKTINTIN WORLD dans le cockpit, sur la page de l'univers et dans les quatre langues (correction posée par Sam sur le plan du site).
 

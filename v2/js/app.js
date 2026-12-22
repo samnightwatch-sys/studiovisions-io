@@ -69,9 +69,11 @@
   }
 
   /* ---------------------------------------------------------------- BOOT
+     v9.3.0, l'ordre posé par Sam sur le plan du site : 1 la porte, 2 l'accueil, 3 le démarrage, 4 le générique, 5 le cockpit.
      Rien ne démarre avant le premier geste : les navigateurs interdisent le son sans lui.
-     « Press start » lance donc la séquence, avec ou sans le son, et elle prend son temps. */
-  let bootRun = false;
+     La porte (« Press start ») règle donc le son et ouvre l'accueil. Le démarrage et le générique jouent ensuite,
+     une fois par visite, quand le visiteur lance la partie depuis l'accueil ; puis le cockpit. */
+  let bootRun = false, opened = false;
   function boot() {
     clearTimers();
     show("boot");
@@ -90,15 +92,28 @@
       '<button type="button" class="g-start" data-s="1"><i aria-hidden="true"></i>' + esc(G.start) + "</button>" +
       '<button type="button" class="g-quiet" data-s="0">' + esc(G.quiet) + "</button>" +
       '<p class="g-hint" aria-hidden="true">' + esc(touch ? G.hintTouch : G.hint) + "</p>";
-    gate.onclick = e => { const b = e.target.closest("[data-s]"); if (b) { e.stopPropagation(); bootStart(b.dataset.s === "1"); } };
+    gate.onclick = e => { const b = e.target.closest("[data-s]"); if (b) { e.stopPropagation(); gateGo(b.dataset.s === "1"); } };
     $(".g-start", gate).focus({ preventScroll: true });
   }
-  function bootStart(sound) {
+  /* 1 → 2 : la porte s'ouvre sur l'accueil */
+  function gateGo(sound) {
     if (bootRun || current !== "boot") return;
-    bootRun = true;
     setSound(sound, true);
+    booted = true;
+    goTitle();
+    Sfx.cue("impact", { gain: .8 });
+  }
+  /* 3 : le démarrage, lancé depuis l'accueil */
+  function bootStart() {
+    if (bootRun) return;
+    clearTimers();
+    show("boot");
+    bootRun = true; opened = true;
     const el = $("#boot"), log = $(".log", el), per = 560;
-    $(".gate", el).hidden = true;
+    el.classList.remove("p2", "off");
+    $(".presents p", el).textContent = S.title.presents;
+    log.innerHTML = "";
+    const gate = $(".gate", el); if (gate) gate.hidden = true;
     $("#skip").hidden = false;
     Sfx.cue("startup", { gain: .7 });                      /* le terminal s'allume, puis les bips de données */
     Sfx.cue("beeps", { gain: .55, delay: .5 });
@@ -121,17 +136,20 @@
     /* la montée se termine au moment où l'accueil apparaît */
     later(() => Sfx.cue("riser", { gain: .6 }), Math.max(0, S.boot.length * per + 4050 - 5000));
   }
-  function bootKey(k) { if (!bootRun && !blasonOn) bootStart(k !== "Escape"); else endBoot(); }
+  function bootKey(k) { if (!bootRun && !blasonOn) gateGo(k !== "Escape"); else endBoot(); }
+  /* 4 puis 5 : le démarrage est allé à son terme, le blason arrive en générique, puis le cockpit. Si on passe, on saute tout. */
   function endBoot(auto) {
     clearTimers();
-    const first = !booted;
     booted = true; bootRun = false;
     Sfx.cut("beeps", .2); Sfx.cut("startup", .2); Sfx.cut("riser", .3);
-    /* la séquence est allée à son terme : le blason arrive en générique, puis le menu. Si on passe, on saute tout. */
-    if (auto === true && first && !blasonOn && blasonCan()) { blasonPlay(goTitle); return; }
+    if (auto === true && !blasonOn && blasonCan()) { blasonPlay(toDeck); return; }
     blasonStop();
-    goTitle();
-    if (first) Sfx.cue("impact", { gain: .8 });
+    toDeck();
+  }
+  /* entrée dans le poste : le vaisseau passe, la porte se ferme */
+  function toDeck() {
+    Sfx.cue("flyby", { gain: .7 }); Sfx.cue("door", { gain: .6, delay: .9 });
+    go("#vol");
   }
 
   /* ---------------------------------------------------------------- BLASON (générique)
@@ -180,7 +198,7 @@
         cx.lineWidth = (1 - p.z) * 2 * dpr + .3;
         cx.beginPath(); cx.moveTo(W / 2 + p.x * f / z0, H / 2 + p.y * f / z0); cx.lineTo(x, y); cx.stroke();
       }
-      if (!ended && t * 1000 >= ms) { blasonEnd(false); done(); }   /* le menu apparaît sous le blason qui s'efface */
+      if (!ended && t * 1000 >= ms) { blasonEnd(false); done(); }   /* le cockpit apparaît sous le blason qui s'efface */
       blasonRaf = requestAnimationFrame(frame);
     }
     Sfx.cue("impact", { gain: .8 });
@@ -300,13 +318,13 @@
     else if (id === "oath") { Sfx.select(); go("#serment"); }
     else if (id === "sound") { toggleSound(); tPaint(false); }
   }
-  /* entrée dans le poste : le vaisseau passe, la porte se ferme */
+  /* 2 → 3 : depuis l'accueil. La première fois de la visite, le démarrage et le générique passent avant le cockpit. */
   function enter() {
     Sfx.select();
-    Sfx.cue("flyby", { gain: .7 }); Sfx.cue("door", { gain: .6, delay: .9 });
     if (store.get("sv8.tilt") === "1") tiltOn(true);
     store.set("sv7.seen", "1");
-    go("#vol");
+    if (!opened && !EMBED) { bootStart(); return; }
+    toDeck();
   }
 
   /* ---------------------------------------------------------------- SERMENT */
