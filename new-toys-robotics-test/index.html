@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0A0A0B"><title>New Toys Robotics Test</title>
+<style>@font-face{font-family:SV;src:url(../new-toys-robotics/fonts/InstrumentSans-Regular.ttf);font-weight:400}@font-face{font-family:SV;src:url(../new-toys-robotics/fonts/InstrumentSans-Bold.ttf);font-weight:700}
+*{box-sizing:border-box}html{background:#0A0A0B;color:#F2F2F0;color-scheme:dark}body{margin:0;min-height:100svh;display:grid;align-items:end;font:18px/1.45 SV,sans-serif}main{padding:22px 22px 40px;width:100%;max-width:520px}h1{font-size:clamp(36px,10vw,60px);line-height:1.02;letter-spacing:-.04em;margin:0 0 14px}p{margin:0 0 20px;color:#cdd2d6}label{display:block;font-weight:700;margin-bottom:8px}input,button{font:inherit;width:100%;min-height:52px;border-radius:0}input{background:#17181a;color:#F2F2F0;border:1px solid #85959F;padding:0 14px}button{margin-top:12px;border:0;background:#F2F2F0;color:#0A0A0B;font-weight:700}:focus-visible{outline:2px solid #F2F2F0;outline-offset:3px}[hidden]{display:none}</style></head>
+<body><main><h1>New Toys Robotics Test</h1><p id="m" role="status">Ouverture.</p><form id="f" hidden><label for="c">Code d'accès</label><input id="c" autocomplete="off" autocapitalize="none" spellcheck="false" required><button>Ouvrir</button></form><noscript><p>Cette page de test a besoin de JavaScript pour s'ouvrir.</p></noscript></main>
+<script>
+(()=>{const K="ntr-test",m=document.getElementById("m"),f=document.getElementById("f"),c=document.getElementById("c");
+const P=new URLSearchParams(location.search).get("p")==="etude"?"etude":"accueil";
+const mem={get(){try{return localStorage.getItem(K)}catch(e){return null}},set(v){try{localStorage.setItem(K,v)}catch(e){}}};
+const ask=t=>{m.textContent=t;f.hidden=false};
+async function open(code){let r;m.textContent="Ouverture.";
+ try{r=await fetch(P+".bin",{cache:"no-cache"});if(!r.ok)throw 0;r=await r.arrayBuffer()}catch(e){return ask("La page n'a pas pu se charger. Vérifie la connexion, puis réessaie.")}
+ let h;try{const n=code.toLowerCase().replace(/[^a-z0-9]/g,""),k=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",new TextEncoder().encode(n)),"AES-GCM",false,["decrypt"]);
+ h=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:r.slice(0,12)},k,r.slice(12)))}catch(e){return ask("Ce code ne fonctionne pas. Vérifie-le et réessaie.")}
+ mem.set(code);document.open();document.write(h);document.close()}
+f.onsubmit=e=>{e.preventDefault();f.hidden=true;open(c.value)};
+const h=/^#code=(.+)$/.exec(location.hash),k=h?decodeURIComponent(h[1]):mem.get();k?open(k):ask("Cette page est privée.")})()
+</script></body></html>
