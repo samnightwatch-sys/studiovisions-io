@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Studio Visions"><meta name="theme-color" content="#160e2b"><title>Steel Vision Fight · Studio Visions</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Studio Visions"><meta name="theme-color" content="#160e2b"><title>Steel Vision Fight · Studio Visions</title><meta property="og:type" content="website"><meta property="og:title" content="Steel Vision Fight"><meta property="og:description" content="Go home. Your mom made pancakes. A Christmas fighting game by Studio Visions."><meta property="og:url" content="https://studiovisions.io/christmas-game/"><meta property="og:image" content="https://studiovisions.io/christmas-game/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
  --safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);
@@ -264,7 +264,7 @@ button.cool{border-color:#9cfff7;color:#eafaff;background:linear-gradient(180deg
 'use strict';
 const CONFIG={
  STUDIO:'STUDIO VISIONS',TITRE:'STEEL VISION FIGHT',VOEUX:'HAPPY NEW YEAR!',
- URL_SITE:'https://studio-visions.com',GAME_URL:'https://studio-visions-iphone-test-17dec.vibrantcorgi128.chatgpt.site/',
+ URL_SITE:'https://studiovisions.io/',CONTACT:'sam@studiovisions.io',GAME_URL:'https://studiovisions.io/christmas-game/',
  FIGHT:{form:480,window:11,hardWindow:8,warm:35,unlock:8,burst:6.5},
  ROUND_SECONDS:60,ROUNDS_TO_WIN:1,HP:186,SPEED:1.75,JUMP:5.7,GRAVITY:.25,POW_MAX:300,POW_START:100,CONTINUE_SECONDS:10,
  ART:{heights:[72,66,70,70,68,88],scale:2,maxDPR:2,saturation:.47,mean:.39},
@@ -1762,7 +1762,7 @@ function showTitle(){
  const record=challenge===null?'Record &nbsp;'+points(best):'Bats le score de '+safe(challenger)+' : '+points(challenge);
  showPanel('<h1>STEEL VISION FIGHT</h1><div class="launch">'+
  '<div class="headline">'+record+'</div><div class="go">'+button('ARCADE','arcade','hot')+button('DUEL 2P','duel','cool')+'</div>'+
- '<div class="smallrow">'+button('COMBAT RAPIDE','quick')+button('AIDE','help')+button('RÉGLAGES','settings')+'</div></div>'+
+ '<div class="smallrow">'+button('COMBAT RAPIDE','quick')+button('AIDE','help')+button('RÉGLAGES','settings')+button('UN PROJET ?','ask')+'</div></div>'+
  '<span class="rotate">Tourne ton téléphone pour jouer en paysage.</span>',true);
 }
 function pick(mode,side=0){
@@ -1856,9 +1856,34 @@ function showEnd(win){
  showPanel('<h1>'+text+'</h1><div class="score"><span>SCORE <b>'+points(score)+'</b></span><span>RANG <b>'+rankFor(score)+'</b></span><span>'+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+'</span></div>'+
  '<div class="stats"><span>Dégâts <b>'+points(stats.damage*s.damage)+'</b></span><span>Combo ×'+stats.combo+' <b>'+points(stats.combo*s.combo)+'</b></span><span>Temps <b>'+points(stats.time*s.time)+'</b></span><span>PERFECT ×'+stats.perfect+' <b>'+points(stats.perfect*s.perfect)+'</b></span></div>'+
  (finalCut?'<p>'+stars(earned)+' · '+medals(pathList())+' / 15 ★ '+(medals()>=8?' · FUTUR 2099 DISPONIBLE':'')+'</p>':'')+'<p class="tag">'+(wasRecord?'NOUVEAU RECORD':'RECORD')+' · '+points(best)+(msg?' · '+safe(msg):'')+'</p>'+
- (finalCut?'<p>'+CONFIG.VOEUX+' &nbsp; Un projet vidéo ? <a href="'+CONFIG.URL_SITE+'" target="_blank" rel="noopener noreferrer">studio-visions.com</a></p>':'')+
- '<div class="menu">'+button('REJOUER','replay','primary')+'<button data-ui="share" id="shareBtn" disabled>PARTAGER</button></div><div class="defi"><input type="text" id="name" aria-label="Ton pseudo" value="'+safe(playerName)+'" placeholder="Pseudo" maxlength="12" autocomplete="off" autocapitalize="characters">'+button('LIEN DE DÉFI','challenge')+button('ACCUEIL','title')+'</div><div id="fallback"></div>');
+ (finalCut?'<p>'+CONFIG.VOEUX+'</p>':'')+
+ '<div class="menu">'+button('REJOUER','replay','primary')+'<button data-ui="share" id="shareBtn" disabled>PARTAGER</button></div><div class="defi"><input type="text" id="name" aria-label="Ton pseudo" value="'+safe(playerName)+'" placeholder="Pseudo" maxlength="12" autocomplete="off" autocapitalize="characters">'+button('LIEN DE DÉFI','challenge')+button('ACCUEIL','title')+'</div><div class="menu">'+button('UN PROJET ? PARLONS-EN','ask')+'</div><div id="fallback"></div>');
  $('name').oninput=ev=>{playerName=ev.target.value;};
+}
+// Questions reprises de l'Œil (studiovisions.io) ; rien ne part sans l'envoi du joueur depuis son mail.
+const ASK={first:['Créer','Automatiser','Être guidé'],
+ second:[['CRÉER QUOI ?',['Une identité','Un site','Un film ou des images','Autre chose']],['AUTOMATISER QUOI ?',['Un agent IA','Des tâches répétitives','Mon contenu','Je sais pas encore']],['GUIDÉ COMMENT ?',['Une formation','Un accompagnement','Juste un avis']]],
+ when:['Hier','Ce mois-ci','Un jour']};
+let askPath=[],askFromEnd=false;
+function askMessage(){const [a,b,c]=askPath;return 'Bonjour Sam,\n\nJe viens du jeu Steel Vision Fight.\nJe veux : '+ASK.first[a].toLowerCase()+', '+ASK.second[a][1][b].replace('IA','__').toLowerCase().replace('__','IA')+'\nPour quand : '+ASK.when[c].toLowerCase()+'\n\nÀ bientôt';}
+function showAsk(){
+ screen='ask';
+ const n=askPath.length,back=button(n?'RETOUR':askFromEnd?'MON SCORE':'ACCUEIL','askback');
+ if(n<3){
+  const [title,list]=n===0?['QU’EST-CE QUE TU VEUX ?',ASK.first]:n===1?ASK.second[askPath[0]]:['ET C’EST POUR QUAND ?',ASK.when];
+  showPanel('<h1>'+title+'</h1><p>Question '+(n+1)+' sur 3</p><div class="settingGrid">'+list.map((x,i)=>'<button data-ask="'+i+'">'+safe(x)+'</button>').join('')+'</div><div class="menu">'+back+'</div>');
+  return;
+ }
+ const m=askMessage();
+ showPanel('<h1>TON MESSAGE EST PRÊT</h1><p style="white-space:pre-line;text-align:left">'+safe(m)+'</p><p>À envoyer à <b style="user-select:text;-webkit-user-select:text">'+CONFIG.CONTACT+'</b></p><div class="menu">'+back+button('COPIER','askcopy')+'<a class="saveLink" id="askMail" style="grid-column:1/-1;text-align:center" href="mailto:'+CONFIG.CONTACT+'?subject='+encodeURIComponent('Un projet, depuis Steel Vision Fight')+'&amp;body='+encodeURIComponent(m.replace(/\n/g,'\r\n'))+'">OUVRIR MON MAIL</a></div>');
+}
+function askBack(){
+ if(askPath.length){askPath.pop();showAsk();return;}
+ if(askFromEnd){screen='end';showEnd(endWon);prepareShare();}else showTitle();
+}
+function askCopy(){
+ const fail=()=>notify('Écris à '+CONFIG.CONTACT);
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('À : '+CONFIG.CONTACT+'\n\n'+askMessage()).then(()=>notify('Message copié'),fail);else fail();
 }
 function challengeLink(){
  const url=new URL(CONFIG.GAME_URL);
@@ -1886,7 +1911,7 @@ function prepareShare(){
  if(fighterArt.naturalWidth)g.drawImage(fighterArt,box[0],box[1],box[2],box[3],540-cardW/2,314,cardW,810);
  for(let i=0;i<16;i++){g.fillStyle='#ffcb62';g.fillRect(52+62*i,1140,37,18);}
  ink(endWon&&story()?(cast[p.skin].side?'LE FILM EST SABOTÉ.':'LE FILM EST LIVRÉ.'):'MON SCORE',1250,54,ivory);
- ink(points(score),1420,148,gold);ink('RANG '+rankFor(score),1530,78,ice);ink('Bats mon score !',1660,68,ivory);ink('studio-visions.com',1790,43,gold);
+ ink(points(score),1420,148,gold);ink('RANG '+rankFor(score),1530,78,ice);ink('Bats mon score !',1660,68,ivory);ink('studiovisions.io',1790,43,gold);
  function ready(blob){
   if(sessionSerial!==serial||screen!=='end')return;
   if(!blob){notify('Image indisponible. Le lien de défi reste accessible.');return;}
@@ -1924,7 +1949,9 @@ panel.addEventListener('click',ev=>{
  }
  if(b.dataset.rival!==undefined){opponent=+b.dataset.rival;arenas();return;}
  if(b.dataset.map!==undefined){chosenStage=+b.dataset.map;startGame(chosenMode,Math.min(4,chosenStage));return;}
+ if(b.dataset.ask!==undefined){askPath.push(+b.dataset.ask);showAsk();return;}
  switch(b.dataset.ui){
+  case'ask':askFromEnd=screen==='end';askPath=[];showAsk();break;case'askback':askBack();break;case'askcopy':askCopy();break;
   case'arcade':pick('arcade');break;case'quick':pick('quick');break;case'duel':pick('duel');break;
   case'picked':if(chosenMode==='duel'){if(pickSide)arenas();else pick('duel',1);}else if(chosenMode==='quick')showQuick();else showBoard();break;
   case'backpick':if(chosenMode==='duel')pick('duel',1);else showQuick();break;
