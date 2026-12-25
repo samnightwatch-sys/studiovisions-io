@@ -6,7 +6,7 @@
   "use strict";
   const S = window.SV, C = window.SV_CONTENU || {}, L = S.lang;
   const t4 = o => o[L] || o.fr;
-  S.version = "v10.1.0";
+  S.version = "v10.1.1";
   /* les logos : ar = largeur / hauteur du fichier, o = taille optique (1 = pleine hauteur) pour qu'ils pèsent tous pareil */
   { const T = { "studio-visions": [563 / 720, 1], "night-watch-forces": [496 / 720, 1], "bastard-club": [900 / 368, .5], "pretoria-v": [676 / 720, .95], "new-toys-robotics": [780 / 414, .6], "black-tintin-world": [720 / 703, .9] };
     S.worlds.forEach(w => { const t = T[w.id]; if (t) { w.ar = t[0]; w.o = t[1]; } }); }

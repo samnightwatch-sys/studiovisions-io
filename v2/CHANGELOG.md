@@ -1,5 +1,8 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v10.1.1 — 25.12.2026
+- Couper le son ou la radio vaut pour la visite en cours. À la visite suivante, le son repart à l'arrivée.
+
 ## v10.1.0 — 25.12.2026
 - Les six logos chromés sont tous affichés dès l'arrivée, plus grands, en une rangée centrée (deux rangées de trois sur téléphone). Celui qu'on vise grandit sur place.
 - Les flèches encadrent le bouton « Entrer ». L'horizon descend, vitesse et altitude ne sont plus coupées.

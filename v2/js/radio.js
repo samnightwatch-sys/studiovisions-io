@@ -6,8 +6,9 @@
 (function () {
   "use strict";
   const S = window.SV, R = S.radio, el = document.getElementById("radio"), { Sfx, store, RM } = window.FX;
+  const visite = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };      /* radio coupée : pour cette visite seulement */
   const au = new Audio(); au.preload = "none"; au.volume = 0;
-  let i = Math.min(R.tracks.length - 1, Math.max(0, +(store.get("sv10.track") || 0))), want = store.get("sv10.radio") !== "0", scr = "", son = false, ctx = null, an = null, data = null, fade = 0, lv = 0, tour = 0;
+  let i = Math.min(R.tracks.length - 1, Math.max(0, +(store.get("sv10.track") || 0))), want = visite.get("sv10.radio") !== "0", scr = "", son = false, ctx = null, an = null, data = null, fade = 0, lv = 0, tour = 0;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const [OFF, ON, PREV, NEXT, MUTE] = R.ui;
   el.setAttribute("aria-label", R.name);
@@ -42,13 +43,13 @@
   }
   function step(d, auto) {
     i = (i + d + R.tracks.length) % R.tracks.length; store.set("sv10.track", String(i));
-    if (!auto) { want = true; store.set("sv10.radio", "1"); if (son) { Sfx.cue("radio", { gain: .28 }); annonce(); } }
+    if (!auto) { want = true; visite.set("sv10.radio", "1"); if (son) { Sfx.cue("radio", { gain: .28 }); annonce(); } }
     au.pause(); au.volume = 0; au.src = R.tracks[i].f; sync();
     if (!auto && !son) document.getElementById("snd").click();     /* demander un morceau, c'est demander le son */
   }
   function toggle() {
     if (can()) { want = false; Sfx.cue("off", { gain: .25 }); } else { want = true; }
-    store.set("sv10.radio", want ? "1" : "0");
+    visite.set("sv10.radio", want ? "1" : "0");
     if (want && !son) { document.getElementById("snd").click(); return; }
     if (want) { Sfx.cue("radio", { gain: .28 }); annonce(); }
     sync();

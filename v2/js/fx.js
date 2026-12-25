@@ -348,8 +348,10 @@
   /* =====================================================================
      SONS : bips synthétisés (Web Audio), coupables avec M
      ===================================================================== */
+  /* couper le son vaut pour la visite en cours ; à la visite suivante, il repart (demande de Sam, 25.12) */
+  const visite = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   const Sfx = (() => {
-    let ctx = null, master = null, on = store.get("sv7.sound") !== "0", hold = null, armed = false, humN = null;
+    let ctx = null, master = null, on = visite.get("sv10.son") !== "0", hold = null, armed = false, humN = null;
     function ensure() {
       if (!on || !armed) return null;   /* rien avant le premier geste du visiteur */
       if (!ctx) {
@@ -454,7 +456,7 @@
       },
       cut,
       cutAll(fade) { Object.keys(live).forEach(k => cut(k, fade)); },
-      toggle(v) { on = v === undefined ? !on : v; store.set("sv7.sound", on ? "1" : "0"); if (on) { ensure(); this.select(); } else { this.hum(false); this.cutAll(.1); this.stage(-1, .2); } return on; },
+      toggle(v) { on = v === undefined ? !on : v; visite.set("sv10.son", on ? "1" : "0"); if (on) { ensure(); this.select(); } else { this.hum(false); this.cutAll(.1); this.stage(-1, .2); } return on; },
       unlock() { armed = true; ensure(); },
       move() { tone(1480, .03, "square", .07); },
       select() { tone(740, .045, "square", .1); tone(1110, .07, "square", .1, .05); },
