@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Poste de pilotage — Studio Visions</title>
+<title>Studio Visions</title>
 <meta name="description" content="Studio Visions, agence de pub complète : print de luxe, sites, campagnes, pitchs, et l'IA pour aller plus vite. La Roche-en-Ardenne et Bruxelles.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
@@ -12,10 +12,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Studio Visions">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%23eaf2ff'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='12' font-weight='700' fill='%23fff' text-anchor='middle'%3ESV%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/v7.css?v=9.4.0">
-<link rel="stylesheet" href="css/oracle.css?v=9.4.0">
-<link rel="stylesheet" href="css/deck.css?v=9.4.0">
-<link rel="stylesheet" href="css/v2.css?v=9.4.0">
+<link rel="stylesheet" href="css/v7.css?v=10.0.0">
+<link rel="stylesheet" href="css/oracle.css?v=10.0.0">
+<link rel="stylesheet" href="css/deck.css?v=10.0.0">
+<link rel="stylesheet" href="css/v2.css?v=10.0.0">
+<link rel="stylesheet" href="css/v10.css?v=10.0.0">
 </head>
 <body>
 <canvas id="terrain" aria-hidden="true"></canvas>
@@ -37,6 +38,8 @@
 <button id="skip" class="skip" type="button" hidden>PASSER [ÉCHAP]</button>
 <!-- un seul bouton pour le son et la voix, visible sur tous les écrans -->
 <button id="snd" class="sndpill" type="button" data-on="1" hidden><i class="ic" aria-hidden="true"></i><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><span class="lb"></span></button>
+<!-- la radio du studio : bandeau d'écoute -->
+<div id="radio" class="radio" role="group" hidden></div>
 <!-- les deux visions du poste : claire et nuit -->
 <div id="vis" class="vis" role="radiogroup" aria-label="Vision" hidden></div>
 <!-- emplacement des plans de passage : cadre « TRANSITION » ou vidéo -->
@@ -50,16 +53,19 @@
 
 <noscript>
   <div style="position:fixed;inset:0;z-index:100;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:system-ui,sans-serif">
-    <p>Studio Visions — le studio IA de Night Watch Forces.<br>Active JavaScript pour entrer au poste de pilotage, ou écris à <a href="mailto:sam@studiovisions.io" style="color:#fff">sam@studiovisions.io</a>.</p>
+    <p>Studio Visions — le studio IA de Night Watch Forces.<br>Active JavaScript pour entrer, ou écris à <a href="mailto:sam@studiovisions.io" style="color:#fff">sam@studiovisions.io</a>.</p>
   </div>
 </noscript>
-<script src="js/content.js?v=9.4.0"></script>
-<script src="js/worlds.js?v=9.4.0"></script>
-<script src="js/fx.js?v=9.4.0"></script>
-<script src="js/adn.js?v=9.4.0"></script>
-<script src="js/voice.js?v=9.4.0"></script>
-<script src="js/catalogue.js?v=9.4.0"></script>
-<script src="js/oracle.js?v=9.4.0"></script>
-<script src="js/app.js?v=9.4.0"></script>
+<script src="js/content.js?v=10.0.0"></script>
+<script src="js/worlds.js?v=10.0.0"></script>
+<script src="perso/contenu.js"></script>
+<script src="js/v10.js?v=10.0.0"></script>
+<script src="js/fx.js?v=10.0.0"></script>
+<script src="js/radio.js?v=10.0.0"></script>
+<script src="js/adn.js?v=10.0.0"></script>
+<script src="js/voice.js?v=10.0.0"></script>
+<script src="js/catalogue.js?v=10.0.0"></script>
+<script src="js/oracle.js?v=10.0.0"></script>
+<script src="js/app.js?v=10.0.0"></script>
 </body>
 </html>

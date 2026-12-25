@@ -1,5 +1,5 @@
 /* =====================================================================
-   STUDIO VISIONS v9 — POSTE DE PILOTAGE (cockpit v2, copie de test)
+   STUDIO VISIONS v10 — COCKPIT
    Machine d'états : boot -> titre -> serment -> vol (6 univers en logos) -> page d'univers -> pages du studio
    Machine d'états v9.2 : boot -> blason (générique) -> titre -> vol -> page d'univers (photos, liens) -> pages du site
    Routes : # (titre)  #serment  #vol  #u-<univers>  #<page du studio>  #op-<clé>  #questions (l'Œil, s'il est dans le site)
@@ -14,6 +14,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const T = s => esc(s).replace(/\[(À REMPLIR|À VALIDER)\]/g, m => (S.draft ? '<mark class="todo">' + m + "</mark>" : ""));
   const pad = n => String(n).padStart(2, "0");
+  const pic = k => (k.indexOf("/") < 0 ? S.img + k + ".jpg" : k);      /* v10 : une clé de l'ancien dossier img/, ou un chemin complet (dossiers de Sam) */
   const touch = matchMedia("(hover: none)").matches;
   const ss = {
     get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
@@ -48,6 +49,8 @@
     Terrain.set(TERRAIN[id]);
     if (id !== "hq") { closeDossier(true); closeTx(true); closeCmd(); closeWorld(true); }
     Sfx.hum(id === "hq");
+    if (id !== "oath") Sfx.stage(-1, 1.2);
+    if (window.Radio) window.Radio.screen(id);
     if (id !== "title" && window.Adn) window.Adn.stop();
     visPaint();
     if (prev === "hq" && id !== "hq") { Voice.hush(); metClear(); }
@@ -236,7 +239,7 @@
   function goTitle() {
     clearTimers();
     show("title");
-    document.title = "Poste de pilotage — Studio Visions";
+    document.title = "Studio Visions";
     const t = S.title, G = t.game, home = S.home && S.home.url, seen = store.get("sv7.seen") === "1";
     tItems = [
       { id: "start", label: seen ? G.cont[0] : G.start[0], desc: seen ? G.cont[1] : G.start[1] },
@@ -327,43 +330,67 @@
     toDeck();
   }
 
-  /* ---------------------------------------------------------------- SERMENT */
-  let oathRun = 0, oathAll = null, hold = null;
+  /* ---------------------------------------------------------------- SERMENT
+     v10 : une conversation. La Nightwatch écrit, on répond. À chaque réponse, une couche de musique s'ouvre, l'image monte, le relief accélère. */
+  let oathRun = 0, oathAll = null, hold = null, oathPick = null;
   function goOath() {
     clearTimers();
     show("oath");
     document.title = S.oath.label + " — Studio Visions";
-    const o = $("#oath"), O = S.oath, run = ++oathRun;
-    o.className = "screen";
+    const o = $("#oath"), O = S.serment, run = ++oathRun, N = O.steps.length;
+    o.className = "screen v10"; o.style.setProperty("--p", 0);
     o.innerHTML =
+      '<video class="ofilm" src="../projets/media/night-watch.mp4" poster="../projets/images/night-watch.jpg" muted loop playsinline ' + (RM ? "" : "autoplay ") + 'aria-hidden="true"></video><i class="oveil" aria-hidden="true"></i>' +
       '<div class="bar t"></div><div class="bar b"></div>' +
-      '<p class="olabel">' + esc(O.label) + '<span class="jp">' + O.jp + "</span></p>" +
-      '<div class="lines">' + O.lines.map(l => '<p class="ol">' + esc(l) + "</p>").join("") +
-        '<p class="motto">' + esc(O.motto) + "</p></div>" +
+      '<p class="olabel"><b class="jp" aria-hidden="true">' + O.jp + "</b><span>" + esc(O.from) + "</span></p>" +
+      '<div class="otalk"><p class="oq" id="oq" aria-live="polite"></p><div class="oa" id="oa"></div></div>' +
+      '<div class="oprog" aria-hidden="true">' + O.steps.map(() => "<i></i>").join("") + "</div>" +
       '<div class="holdwrap"><button type="button" class="hold" aria-label="' + esc(touch ? O.holdTouch : O.hold) + '">' +
         '<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="trk" cx="42" cy="42" r="40"/><circle class="prg" cx="42" cy="42" r="40"/></svg>' +
         '<span class="core" aria-hidden="true">誓</span></button>' +
         '<span class="holdtxt">' + esc(touch ? O.holdTouch : O.hold) + "</span></div>" +
-      '<div class="seal" aria-live="assertive"><span class="stamp">' + esc(O.sealed) + "</span><p>" + esc(O.welcome) + "</p></div>";
+      '<div class="seal" aria-live="assertive"><span class="stamp">' + esc(O.sealed) + '</span><b class="who" id="oWho"></b><p>' + esc(O.welcome) + "</p></div>";
     later(() => o.classList.add("lb"), 40);
-    const lines = $$(".ol", o);
-    let i = 0;
-    const reveal = () => {
-      lines.forEach(l => { l.classList.add("in"); l.classList.remove("past"); });
-      $(".motto", o).classList.add("in");
-      later(() => { if (run !== oathRun) return; $(".holdwrap", o).classList.add("in"); $(".hold", o).focus({ preventScroll: true }); }, RM ? 0 : 900);
+    hold = null; oathPick = null;
+    const q = $("#oq", o), box = $("#oa", o), ticks = $$(".oprog i", o);
+    let who = "";
+    const film = $(".ofilm", o); if (!RM) film.play().catch(() => {});
+    const hush = n => { o.style.setProperty("--p", (n / N).toFixed(2)); Terrain.set({ speed: .4 + n * .55, amp: .8 + n * .12, alpha: .5 }); Sfx.stage(n >= 4 ? 3 : n >= 2 ? 2 : n >= 1 ? 1 : 0); };
+    const write = (txt, done) => {
+      box.innerHTML = ""; oathPick = null; q.classList.remove("in"); void q.offsetWidth; q.classList.add("in");
+      let i = 0; q.setAttribute("aria-label", txt);
+      const all = () => { q.textContent = txt; oathAll = null; done(); };
+      if (RM) { all(); return; }
+      oathAll = () => { clearTimers(); all(); };
+      (function pas() { if (run !== oathRun) return; i++; q.textContent = txt.slice(0, i); if (i % 2) Sfx.tick(); if (i < txt.length) later(pas, /[.?!,]/.test(txt[i - 1]) ? 210 : 34); else later(all, 220); })();
     };
-    oathAll = () => { clearTimers(); if (!$(".holdwrap", o).classList.contains("in")) reveal(); };
-    if (RM) { reveal(); }
-    else {
-      const next = () => {
-        if (run !== oathRun) return;
-        if (i > 0) lines[i - 1].classList.add("past");
-        if (i < lines.length) { lines[i].classList.add("in"); Sfx.tick(); i++; later(next, 2300); }
-        else reveal();
+    const hit = n => { Sfx.cue("impact", { gain: .22 + n * .13 }); const f = $("#flash"); if (!RM && n > 2) { f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); } o.classList.remove("hit"); void o.offsetWidth; o.classList.add("hit"); };
+    const answers = n => {
+      const st = O.steps[n];
+      if (st.name) {
+        box.innerHTML = '<form class="osign"><input id="oName" maxlength="32" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="' + esc(O.type) + '" aria-label="' + esc(O.type) + '"><button class="btn solid">' + esc(O.sign) + "</button></form>";
+        const inp = $("#oName", box); if (!touch) inp.focus({ preventScroll: true });
+        inp.addEventListener("input", () => Sfx.tick());
+        $("form", box).addEventListener("submit", e => { e.preventDefault(); who = inp.value.trim(); if (!who) { Sfx.cue("non", { gain: .3 }); inp.focus(); return; } inp.blur(); ticks[n].classList.add("on"); hit(5); hush(5); final(); });
+        return;
+      }
+      const l = Math.random() < .5 ? [1, 0] : [0, 1];                 /* la bonne réponse n'est pas toujours à la même place */
+      box.innerHTML = l.map(g => '<button type="button" class="obtn" data-g="' + g + '">' + esc(g ? st.a : st.b) + "</button>").join("");
+      const pick = g => {
+        if (!g) { Sfx.cue("non", { gain: .32 }); o.classList.remove("no"); void o.offsetWidth; o.classList.add("no"); write(st.r, () => answers(n)); return; }
+        ticks[n].classList.add("on"); hit(n + 1); hush(n + 1);
+        box.innerHTML = '<p class="orep">' + esc(st.a) + "</p>"; oathPick = null;
+        later(() => { if (run === oathRun) write(O.steps[n + 1].q, () => answers(n + 1)); }, RM ? 200 : 1300);
       };
-      later(next, 1300);
-    }
+      $$(".obtn", box).forEach(b => { b.addEventListener("click", () => pick(b.dataset.g === "1")); b.addEventListener("mouseenter", () => Sfx.move()); });
+      if (!touch) $(".obtn", box).focus({ preventScroll: true });
+    };
+    const final = () => {
+      $("#oWho", o).textContent = who;
+      write(O.end, () => { box.innerHTML = '<p class="orep sig">' + esc(who) + "</p>"; later(() => { if (run !== oathRun) return; $(".holdwrap", o).classList.add("in"); $(".hold", o).focus({ preventScroll: true }); }, RM ? 0 : 500); });
+    };
+    hush(0);
+    later(() => { if (run === oathRun) write(O.steps[0].q, () => answers(0)); }, RM ? 0 : 1100);
     bindHold(o);
   }
   function bindHold(o) {
@@ -386,11 +413,11 @@
       prg.style.transition = "stroke-dashoffset .3s"; prg.style.strokeDashoffset = C;
     };
     const finish = () => {
-      done = true; on = false; Sfx.holdStop(); Sfx.seal();
+      done = true; on = false; Sfx.holdStop(); Sfx.seal(); Sfx.cue("braam", { gain: .75 }); Sfx.stage(-1, 3.2);
       store.set("sv7.sworn", "1"); store.set("sv7.seen", "1");
       const f = $("#flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
       o.classList.add("sealed");
-      later(() => go("#vol"), RM ? 600 : 2100);
+      later(() => go("#vol"), RM ? 900 : 3400);
     };
     btn.addEventListener("pointerdown", e => { e.preventDefault(); try { btn.setPointerCapture(e.pointerId); } catch (x) {} start(); });
     ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => btn.addEventListener(ev, stop));
@@ -454,23 +481,9 @@
       ? '<a class="btn-oracle ' + (cls || "") + '" data-oracle href="' + esc(eyeHref()) + '"><i></i>' + esc(S.v2.questions) + "</a>"
       : '<a class="btn-oracle ' + (cls || "") + '" href="#liaison"><i></i>' + esc(S.v2.contact) + "</a>";
     const menuBtn = '<button class="hud-btn cmdb" type="button" aria-haspopup="dialog">' + esc(K.command) + " <kbd>/</kbd></button>";
-    /* le fauteuil du pilote, vu de dos : une silhouette provisoire, remplacée par l'image maître dès qu'elle existe (S.seat.img) */
-    const seat = S.seat && S.seat.img ? '<img src="' + esc(S.seat.img) + '" alt="">' :
-      '<svg viewBox="0 0 600 250" preserveAspectRatio="xMidYMax meet" focusable="false">' +
-      '<defs><linearGradient id="stg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10141b"/><stop offset=".45" stop-color="#06080c"/><stop offset="1" stop-color="#020304"/></linearGradient>' +
-      '<linearGradient id="stl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>' +
-      /* dossier : large, épaules arrondies, flancs qui s'évasent */
-      '<path d="M70 250 L104 172 Q118 128 170 126 L430 126 Q482 128 496 172 L530 250 Z" fill="url(#stg)"/>' +
-      '<path class="st-r" d="M104 172 Q118 128 170 126 L430 126 Q482 128 496 172" fill="none"/>' +
-      '<path class="st-h" d="M190 127 L410 127" stroke="url(#stl)" fill="none"/>' +
-      /* appuie-tête sur ses deux tiges */
-      '<path d="M262 100 h12 v28 h-12 Z M326 100 h12 v28 h-12 Z" fill="#05070a"/>' +
-      '<path d="M228 40 Q228 14 254 14 L346 14 Q372 14 372 40 L366 88 Q364 104 348 104 L252 104 Q236 104 234 88 Z" fill="url(#stg)"/>' +
-      '<path class="st-r" d="M234 88 L228 40 Q228 14 254 14 L346 14 Q372 14 372 40 L366 88" fill="none"/>' +
-      '<path class="st-h" d="M250 15 L350 15" stroke="url(#stl)" fill="none"/>' +
-      /* coutures, renforts latéraux, passages de harnais */
-      '<path class="st-s" d="M252 34 L348 34 L343 88 L257 88 Z M300 128 L300 250 M172 150 Q150 190 138 250 M428 150 Q450 190 462 250 M190 176 Q300 162 410 176 M178 214 Q300 200 422 214" fill="none"/>' +
-      '<path class="st-s" d="M246 140 h26 v9 h-26 Z M328 140 h26 v9 h-26 Z" fill="none"/></svg>';
+    /* v10 : le tableau de bord (rendu 3D, outils/tableau-de-bord.py) remplace le fauteuil dessiné. Son écran porte le menu du studio. */
+    const dash = '<nav class="dk-dash" aria-label="' + esc(S.dash.label) + '"><img src="img/tableau.webp" srcset="img/tableau-m.webp 1600w, img/tableau.webp 2800w" sizes="(max-width:860px) 190vw, 100vw" alt="" width="2800" height="476" draggable="false">' +
+      '<div class="dk-menu">' + S.missions.map((m, i) => '<a href="#' + m.id + '"><small>' + m.n + "</small><b>" + esc(S.dash.items[i]) + "</b></a>").join("") + "</div></nav>";
     $("#hq").innerHTML =
       '<button type="button" class="skiplink" id="skipNav">' + esc(K.skip) + "</button>" +
       '<header class="dk-top">' +
@@ -492,7 +505,7 @@
         '<div class="dk-pillar l" aria-hidden="true"></div><div class="dk-pillar r" aria-hidden="true"></div>' +
         '<button type="button" class="dk-arrow l" aria-label="' + esc(S.v2.prev) + '">‹</button>' +
         '<button type="button" class="dk-arrow r" aria-label="' + esc(S.v2.next) + '">›</button>' +
-        '<div class="dk-seat" aria-hidden="true">' + seat + "</div>" +
+        dash +
         '<div class="dk-tgt" id="tgBody" aria-live="polite"></div>' +
         '<p class="dk-prompt" id="dkPrompt" aria-hidden="true"></p>' +
         '<div class="dk-coach" id="dkCoach" hidden></div>' +
@@ -529,6 +542,9 @@
       const i = +b.dataset.i;
       if (i === D.sel) engage(); else selectWp(i);
     });
+    $(".dk-dash").addEventListener("mouseover", e => { const a = e.target.closest("a"); if (a && a !== D.mn) { D.mn = a; Sfx.move(); } });
+    $(".dk-dash").addEventListener("click", e => { if (e.target.closest("a")) Sfx.select(); });
+    { const mn = $(".dk-menu"); mn.addEventListener("wheel", e => { if (mn.scrollWidth > mn.clientWidth) e.stopPropagation(); }, { passive: true }); }
     $(".dk-arrow.l").addEventListener("click", () => stepWp(-1));
     $(".dk-arrow.r").addEventListener("click", () => stepWp(1));
     $("#tgBody").addEventListener("click", e => { if (e.target.closest("[data-engage]")) { e.preventDefault(); engage(); } });
@@ -557,7 +573,7 @@
 
     /* glisser sur le pare-brise pour changer de cap */
     const wind = $(".dk-wind"); let sx0 = null;
-    wind.addEventListener("pointerdown", e => { if (!e.target.closest("button,.mt")) { sx0 = e.clientX; D.push = true; } });
+    wind.addEventListener("pointerdown", e => { if (!e.target.closest("button,.mt,.dk-dash")) { sx0 = e.clientX; D.push = true; } });
     wind.addEventListener("pointerup", e => { D.push = false; if (sx0 !== null && Math.abs(e.clientX - sx0) > 44) stepWp(e.clientX < sx0 ? 1 : -1); sx0 = null; });
     wind.addEventListener("pointercancel", () => { sx0 = null; D.push = false; });
     wind.addEventListener("pointerleave", () => { D.push = false; });
@@ -633,7 +649,7 @@
     coachDone();
     if (RM) { location.hash = "#u-" + m.id; return; }
     if (D.going) return;                                /* un seul départ à la fois */
-    D.going = true; D.wpGo = true; D.boost = 1; D.warpT = .62; Sfx.warp(.6);
+    D.going = true; D.wpGo = true; D.boost = 1; D.warpT = .62; Sfx.warp(.6); Sfx.cue("enter", { gain: .32 });
     copilot(S.deck.toward + " " + m.say + ".", true);
     later(() => { transition(m.tr || "T5", () => { D.going = false; location.hash = "#u-" + m.id; }); }, 600);
   }
@@ -712,6 +728,7 @@
     if (on !== Sfx.on) Sfx.toggle(on);
     if (on && current === "hq") Sfx.hum(true);
     Voice.mute(!on);
+    if (window.Radio) window.Radio.sound(on);
     paintSound();
     if (!quiet) toast(on ? S.sound.toastOn : S.sound.toastOff);
   }
@@ -835,7 +852,7 @@
     if (!MET.items) {
       const M = S.meteors || {};
       MET.items = (M.items && M.items.length) ? M.items
-        : S.operations.list.map(p => ({ src: S.img + p.k + ".jpg", label: p.lab, href: "#op-" + p.k }));
+        : S.operations.list.map(p => ({ src: pic(p.imgs ? p.imgs[0] : p.k), label: p.lab, href: "#op-" + p.k }));
       metShuffle();
     }
     return MET.items;
@@ -1172,43 +1189,42 @@
       return head(m, O.title, O.sub) +
         '<div class="ops">' + O.list.map((p, i) =>
           '<a class="op" href="#op-' + p.k + '" data-k="' + p.k + '">' +
-          '<img src="' + S.img + p.k + '.jpg" alt="' + esc(p.alt) + '" loading="lazy" decoding="async">' +
+          '<img src="' + esc(pic(p.imgs ? p.imgs[0] : p.k)) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async">' +
           '<span class="ret brk" aria-hidden="true"></span>' +
           '<span class="top" aria-hidden="true"><span class="rec"><i></i>OP-' + pad(i + 1) + "</span><span>" + esc(p.year) + "</span></span>" +
           '<span class="open" aria-hidden="true">OUVRIR LE DOSSIER</span>' +
           '<span class="bot"><b>' + esc(p.lab) + "</b><small>" + esc(p.role) + "</small></span></a>").join("") + "</div>" +
-        '<p class="opnote">' + T(O.note) + "</p>";
+        "";
     },
 
     terrains(m) {
-      const Z = S.terrains;
+      const Z = S.terrains, n = Z.zones.reduce((t, z) => t + z.jobs.length, 0);
       return head(m, Z.title, Z.sub) +
-        '<div class="terr"><div class="map" id="map" aria-hidden="true">' + contours() +
-          '<span class="scan"></span><span class="coords tl">SECTEURS — GRILLE 10 × 10</span><span class="coords br">50°11′N 05°34′E</span>' +
-          Z.zones.map((z, i) => '<button type="button" tabindex="-1" class="zone' + (z.x > 58 ? " l" : "") + '" data-z="' + i + '" aria-pressed="' + (i === 0) + '" style="left:' + z.x + "%;top:" + z.y + '%"><i><b>' + z.z + "</b></i><span>" + esc(z.name) + "</span></button>").join("") +
-        "</div>" +
-        '<div class="zlist">' + Z.zones.map((z, i) =>
-          '<button type="button" class="zitem" data-z="' + i + '" aria-pressed="' + (i === 0) + '"><span class="zz">' + z.z + "</span><b>" + esc(z.name) + "</b><p>" + esc(z.t) + "</p></button>").join("") +
-        "</div></div>";
+        '<div class="terr v10"><div class="map" id="map"><div class="mapw" id="mapw">' + contours() +
+          Z.zones.map((z, i) => '<button type="button" class="zone" data-z="' + i + '" style="left:' + z.x + "%;top:" + z.y + '%"><i><b>' + z.z + "</b></i><span>" + esc(z.name) + "</span></button>" +
+            z.jobs.map((j, k) => { const a = (146 + 248 * (k + .5) / z.jobs.length) * Math.PI / 180, r = 1.02 + (k % 2) * .3;      /* tout autour, sauf sous le nom de la zone */
+              return '<button type="button" class="job" tabindex="-1" data-j="' + i + "." + k + '" style="left:' + (z.x + Math.cos(a) * 9.6 * r).toFixed(2) + "%;top:" + (z.y + Math.sin(a) * 11.5 * r).toFixed(2) + '%"><i></i><span>' + esc(j[0]) + "</span></button>"; }).join("")).join("") + "</div>" +
+          '<span class="coords tl">' + n + " " + esc(Z.count).toUpperCase() + '</span><span class="coords br">' + esc(Z.help) + "</span>" +
+          '<div class="mapz"><button type="button" data-m="+" aria-label="Zoomer">+</button><button type="button" data-m="-" aria-label="Dézoomer">−</button><button type="button" class="w" data-m="0">' + esc(Z.all) + "</button></div></div>" +
+        '<aside class="mpan" id="mpan" aria-live="polite"></aside></div>';
     },
 
     protocole(m) {
       const P = S.protocole;
       return head(m, P.title) +
         '<div class="steps" id="steps">' + P.steps.map(s =>
-          '<div class="step"><div class="ph">PHASE ' + s.n + '</div><div class="node" aria-hidden="true"></div><b>' + esc(s.name) + "</b><p>" + esc(s.t) + "</p></div>").join("") + "</div>" +
-        '<h2 class="h3">' + esc(P.compareLabel) + "</h2>" +
-        '<h2 class="sec-title sm" data-decode>' + esc(P.compareTitle) + '</h2><p class="sec-sub">' + esc(P.compareSub) + "</p>" +
-        '<table class="cmp"><thead><tr><th scope="col">' + P.cols[0] + '</th><th scope="col" class="sv">' + P.cols[1] + "</th><th scope=\"col\">" + P.cols[2] + "</th></tr></thead><tbody>" +
-        P.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td class="sv">' + esc(r[1]) + '</td><td class="ag">' + esc(r[2]) + "</td></tr>").join("") +
-        "</tbody></table>";
+          '<div class="step"><div class="ph">' + s.n + '</div><div class="node" aria-hidden="true"></div><b>' + esc(s.name) + "</b><p>" + esc(s.t) + "</p></div>").join("") + "</div>" +
+        '<h2 class="h3">' + esc(P.skillsLabel) + "</h2>" +
+        '<div class="skl">' + P.skills.map((g, i) => '<section><small>' + pad(i + 1) + "</small><h3>" + esc(g[0]) + "</h3><ul>" + g[1].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></section>").join("") + "</div>" +
+        '<h2 class="h3">' + esc(P.doneLabel) + "</h2>" +
+        '<div class="done">' + P.done.map(d => { const op = S.operations.list.find(x => x.lab.replace(/’/g, "'") === d[0]); const t = "<b>" + esc(d[0]) + "</b><span>" + esc(d[1]) + "</span>"; return op ? '<a href="#op-' + op.k + '">' + t + '<em aria-hidden="true">→</em></a>' : "<div>" + t + "</div>"; }).join("") + "</div>";
     },
 
     renseignement(m) {
       const R = S.renseignement;
       return head(m, R.title, R.sub) +
         R.articles.map((a, i) =>
-          '<details class="intel"><summary><span class="ic">INTERCEPTION ' + pad(i + 1) + " — <em>" + esc(a.cat) + "</em>" + (T(a.date) ? " — " + T(a.date) : "") + "</span>" +
+          '<details class="intel"><summary><span class="ic">' + pad(i + 1) + " — <em>" + esc(a.cat) + "</em>" + (T(a.date) ? " — " + T(a.date) : "") + "</span>" +
           '<span class="it">' + esc(a.title) + '</span><p class="ichap">' + esc(a.chapo) + '</p><span class="pm" aria-hidden="true"></span></summary>' +
           '<div class="ibody">' + a.body.map(p => "<p>" + T(p) + "</p>").join("") + "</div></details>").join("") +
         '<h2 class="h3">' + esc(R.faqLabel) + "</h2>" +
@@ -1235,9 +1251,9 @@
           '<input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           '<div class="fact"><button class="btn solid" type="submit">' + esc(F.send) + '</button><p class="fstat" id="fstat" role="status"></p></div>' +
         "</form>" +
-        '<aside class="direct"><div class="row"><small>' + esc(L.directLabel) + '</small><div class="wave" aria-hidden="true">' +
-          Array.from({ length: 24 }, (_, i) => '<i style="animation-delay:-' + ((i * 137) % 1100) + 'ms"></i>').join("") + "</div>" +
-          '<div class="freq"><a href="tel:' + L.phoneHref + '">' + L.phone + "</a></div></div>" +
+        '<aside class="direct v10">' + L.lines.map((l, i) =>
+            '<div class="ligne' + (l.img ? " im" : "") + '">' + (l.img ? '<div class="lvis" aria-hidden="true">' + l.img.map((x, k) => '<img src="' + S.media + x + '" alt="" style="animation-delay:-' + (k * 4) + 's">').join("") + "</div>" : "") +
+            '<small>' + esc(l.label) + '</small><a class="num" href="tel:' + l.href + '">' + esc(l.phone) + '</a><canvas class="porteuse" data-k="' + i + '" aria-hidden="true"></canvas></div>').join("") +
           '<div class="row"><small>EMAIL</small><a class="em" href="mailto:' + L.email + '">' + L.email + "</a></div>" +
           '<div class="row"><small>BASE</small><p>' + esc(L.place) + "</p></div>" +
           '<div class="row">' + oracleA("big") + "</div></aside></div>" +
@@ -1282,14 +1298,75 @@
       });
     },
     terrains(pin) {
-      const all = $$("[data-z]", pin);
-      const sel = i => { all.forEach(b => b.setAttribute("aria-pressed", +b.dataset.z === i)); };
-      all.forEach(b => {
-        b.addEventListener("click", () => { sel(+b.dataset.z); Sfx.select(); });
-        b.addEventListener("mouseenter", () => { sel(+b.dataset.z); Sfx.move(); });
+      const Z = S.terrains, map = $("#map", pin), W = $("#mapw", pin), pan = $("#mpan", pin), V = { x: 0, y: 0, k: 1 };
+      let zi = -1, moved = false;
+      const lim = () => { const r = map.getBoundingClientRect(), mx = r.width * (V.k - 1), my = r.height * (V.k - 1); V.x = Math.min(0, Math.max(-mx, V.x)); V.y = Math.min(V.k > 1.7 ? 64 : 0, Math.max(-my, V.y)); };
+      const put = anim => { lim(); W.style.transition = anim && !RM ? "transform .7s cubic-bezier(.2,.8,.2,1)" : "none"; W.style.transform = "translate(" + V.x.toFixed(1) + "px," + V.y.toFixed(1) + "px) scale(" + V.k.toFixed(3) + ")"; W.style.setProperty("--ik", (1 / V.k).toFixed(4)); map.classList.toggle("near", V.k > 1.7); };
+      const zoom = (k, cx, cy, anim) => { const r = map.getBoundingClientRect(); if (cx === undefined) { cx = r.width / 2; cy = r.height / 2; } k = Math.min(4, Math.max(1, k)); V.x = cx - (cx - V.x) * k / V.k; V.y = cy - (cy - V.y) * k / V.k; V.k = k; put(anim); };
+      const fly = (px, py, k) => { const r = map.getBoundingClientRect(); V.k = k; V.x = r.width / 2 - px / 100 * r.width * k; V.y = r.height * .6 - py / 100 * r.height * k; put(true); };      /* un peu bas : les missions sont au-dessus du losange */
+      const mark = (z, j) => { $$(".zone", W).forEach(b => b.classList.toggle("on", +b.dataset.z === z)); $$(".job", W).forEach(b => { const [a, c] = b.dataset.j.split(".").map(Number); b.classList.toggle("sib", a === z); b.classList.toggle("on", a === z && c === j); b.tabIndex = a === z ? 0 : -1; }); };
+      const overview = () => { zi = -1; mark(-1, -1);
+        pan.innerHTML = '<ul class="mz">' + Z.zones.map((z, i) => '<li><button type="button" data-z="' + i + '"><small>' + z.z + "</small><b>" + esc(z.name) + "</b><em>" + z.jobs.length + "</em></button></li>").join("") + "</ul>"; };
+      const zone = i => { const z = Z.zones[i]; zi = i; mark(i, -1);
+        pan.innerHTML = '<button type="button" class="mback" data-m="0">‹ ' + esc(Z.all) + '</button><p class="mk">' + z.z + '</p><h3>' + esc(z.name) + '</h3><p class="mt0">' + esc(z.t) + '</p><ul class="mz">' + z.jobs.map((j, k) => '<li><button type="button" data-j="' + i + "." + k + '"><b>' + esc(j[0]) + '</b><em aria-hidden="true">+</em></button></li>').join("") + "</ul>"; pan.scrollTop = 0; };
+      const job = (i, k) => { const z = Z.zones[i], j = z.jobs[k], n = z.jobs.length; zi = i; mark(i, k);
+        pan.innerHTML = '<button type="button" class="mback" data-z="' + i + '">‹ ' + esc(z.name) + '</button><p class="mk">' + z.z + pad(k + 1) + '</p><h3>' + esc(j[0]) + '</h3><p class="mt0">' + esc(j[1]) + '</p><div class="mact"><a class="btn solid" href="#liaison" data-talk="' + esc(j[0]) + '">' + esc(Z.talk) + '</a><button type="button" class="btn" data-j="' + i + "." + ((k + 1) % n) + '">' + esc("Suivante") + "</button></div>"; };
+      const goZ = i => { Sfx.vary(["turn1", "turn2", "turn3"], .22); zone(i); const z = Z.zones[i]; fly(z.x, z.y, innerWidth < 760 ? 2.3 : 2.5); };
+      const goJ = t => { const [i, k] = t.split(".").map(Number), b = $('.job[data-j="' + t + '"]', W); Sfx.cue("tone", { gain: .3 }); job(i, k); fly(parseFloat(b.style.left), parseFloat(b.style.top), 3); };
+      const all = () => { Sfx.back(); overview(); V.k = 1; V.x = V.y = 0; put(true); };
+      $(".terr", pin).addEventListener("click", e => {
+        if (moved) { moved = false; return; }
+        const t = e.target.closest("[data-talk]"); if (t) { ss.set("sv_mot", t.dataset.talk + " : "); return; }
+        const j = e.target.closest("[data-j]"); if (j) { goJ(j.dataset.j); return; }
+        const z = e.target.closest("[data-z]"); if (z) { goZ(+z.dataset.z); return; }
+        const m = e.target.closest("[data-m]"); if (m) { if (m.dataset.m === "0") all(); else { Sfx.move(); zoom(V.k * (m.dataset.m === "+" ? 1.5 : 1 / 1.5), undefined, undefined, true); } }
       });
+      /* glisser, pincer, molette */
+      const P = new Map(); let p0 = null;
+      map.addEventListener("pointerdown", e => { if (e.target.closest(".mapz")) return; P.set(e.pointerId, [e.clientX, e.clientY]); moved = false; if (P.size === 1) p0 = { x: e.clientX, y: e.clientY, vx: V.x, vy: V.y }; });
+      map.addEventListener("pointermove", e => {
+        if (!P.has(e.pointerId)) return;
+        const a = [...P.values()], d0 = P.size === 2 ? Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) : 0; P.set(e.pointerId, [e.clientX, e.clientY]);
+        if (P.size === 2) { const b = [...P.values()], r = map.getBoundingClientRect(), d = Math.hypot(b[0][0] - b[1][0], b[0][1] - b[1][1]); moved = true; zoom(V.k * d / (d0 || d), (b[0][0] + b[1][0]) / 2 - r.left, (b[0][1] + b[1][1]) / 2 - r.top); return; }
+        if (!p0) return;
+        const dx = e.clientX - p0.x, dy = e.clientY - p0.y; if (!moved && Math.hypot(dx, dy) < 6) return;
+        if (V.k <= 1.01) return;                      /* carte entière : le doigt fait défiler la page */
+        if (!moved) { moved = true; try { map.setPointerCapture(e.pointerId); } catch (x) {} }
+        V.x = p0.vx + dx; V.y = p0.vy + dy; put(false);
+      });
+      const up = e => { P.delete(e.pointerId); if (!P.size) { p0 = null; if (moved) setTimeout(() => { moved = false; }, 60); } else { const a = [...P.values()][0]; p0 = { x: a[0], y: a[1], vx: V.x, vy: V.y }; } };
+      ["pointerup", "pointercancel"].forEach(n => map.addEventListener(n, up)); map.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !moved) up(e); });
+      map.addEventListener("wheel", e => { if (V.k <= 1.01 && e.deltaY > 0) return; e.preventDefault(); const r = map.getBoundingClientRect(); zoom(V.k * Math.exp(-e.deltaY * .0016), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+      map.addEventListener("dblclick", e => { if (e.target.closest("button")) return; const r = map.getBoundingClientRect(); zoom(V.k * 1.7, e.clientX - r.left, e.clientY - r.top, true); });
+      overview(); put(false);
     },
     liaison(pin) {
+      /* la ligne porteuse : un vrai tracé, en fluo, qui suit la radio quand elle joue */
+      $$(".porteuse", pin).forEach(cv => {
+        const g = cv.getContext("2d"), k = +cv.dataset.k; let w = 0, h = 0, last = 0;
+        const size = () => { const d = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); };
+        size();
+        const draw = t => {
+          if (!cv.isConnected) return;
+          if (!RM) requestAnimationFrame(draw);
+          if (t - last < 30 || document.hidden) return; last = t;
+          if (cv.clientWidth !== w) size();
+          const lv = window.Radio ? window.Radio.level() : 0, T0 = t / 1000 + k * 7;
+          g.clearRect(0, 0, w, h);
+          for (const [al, lw, ph] of [[.16, 1, .5], [.34, 1, .25], [1, 1.6, 0]]) {
+            g.beginPath(); g.globalAlpha = al; g.lineWidth = lw; g.strokeStyle = S.fluo;
+            for (let x = 0; x <= w; x += 2) {
+              const u = x / w, e = Math.pow(Math.sin(Math.PI * u), 2), pk = Math.exp(-Math.pow((u - ((T0 * .16 + ph * .1) % 1.4) + .2) / .09, 2));
+              const y = h / 2 + (Math.sin(u * 38 - T0 * 5 + ph * 4) * (.10 + lv * .5) * e + Math.sin(u * 96 - T0 * 9) * pk * (.28 + lv * .35) * e) * h;
+              x ? g.lineTo(x, y) : g.moveTo(x, y);
+            }
+            g.stroke();
+          }
+          g.globalAlpha = 1;
+        };
+        if (RM) { last = -99; draw(1000); } else requestAnimationFrame(draw);
+      });
+      { const f = $("#f_what", pin), w = ss.get("sv_mot"); if (f && w) f.value = w; const m = ss.get("sv_mail"); if (m) $("#f_email", pin).value = m; }
       const form = $("#lform", pin), st = $("#fstat", pin), F = S.liaison.form;
       const say = (msg, cls) => { st.className = "fstat " + (cls || ""); st.innerHTML = T(msg); };
       form.addEventListener("submit", async e => {
@@ -1297,7 +1374,7 @@
         const d = Object.fromEntries(new FormData(form));
         if (!d.name.trim() || !d.what.trim() || !/^\S+@\S+\.\S+$/.test(d.email.trim())) { say(F.invalid, "err"); Sfx.back(); return; }
         say(F.sending, "busy"); Sfx.select(); $("#fready").textContent = "ÉMISSION";
-        const brief = "CONTACT — SITE v7\n\nNom : " + d.name + "\nEntreprise : " + (d.company || "-") + "\nBudget : " + (d.budget || "-") + "\nDélai : " + (d.delay || "-") + "\n\nCe que je veux faire :\n" + d.what;
+        const brief = "CONTACT, STUDIOVISIONS.IO\n\nNom : " + d.name + "\nEntreprise : " + (d.company || "-") + "\nBudget : " + (d.budget || "-") + "\nDélai : " + (d.delay || "-") + "\n\nCe que je veux faire :\n" + d.what;
         const payload = { from: d.email.trim(), phone: d.phone, note: [d.name, d.company].filter(Boolean).join(" — "), brief, subject: "Liaison site — " + d.name, total: "à chiffrer", page: location.href, hp: d.hp, session: { who: d.name, code: "" } };
         try {
           const r = await fetch("send.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
@@ -1371,7 +1448,7 @@
     const mf = $(".dk-mfds"); if (mf) mf.inert = false;
     if (!panel.hidden) {
       const had = panel.contains(document.activeElement);
-      panel.hidden = true; document.title = "Poste de pilotage — Studio Visions";
+      panel.hidden = true; document.title = "Studio Visions";
       const a = $(".mfd-nav .mi[aria-current]");     /* le clavier reprend là où il était : sur le cap choisi */
       if (had && a && a.offsetParent) a.focus({ preventScroll: true });
     }
@@ -1423,7 +1500,7 @@
                 : '<div class="wl-logo ph"><b>' + esc(m.code) + "</b><small>" + esc(S.v2.logoTodo) + "</small></div>") +
         (m.motto ? '<p class="wl-motto">' + esc(m.motto) + "</p>" : "") +
         '<p class="wl-tag">' + esc(m.tag) + "</p>" +
-        '<h1 class="wl-title" data-decode>' + esc(m.title) + "</h1>" +
+        '<h1 class="wl-title">' + m.title.split(/(?<=\.) /).map(x => "<span data-decode>" + esc(x) + "</span>").join(" ") + "</h1>" +      /* une phrase = une ligne */
         '<p class="wl-text">' + T(m.text) + "</p>" +
         '<p class="wl-inv">' + esc(m.invite) + "</p>" +
         '<div class="wl-acts">' + act + (S.eye.on ? '<a class="btn-oracle" data-oracle href="' + esc(eyeHref()) + '"><i></i>' + esc(S.v2.questions) + "</a>" : "") + "</div>" +
@@ -1490,7 +1567,7 @@
     document.body.classList.remove("worlded");
     const el = $("#world"); if (el) { el.hidden = true; el.innerHTML = ""; }   /* la vidéo de fond s'arrête avec la page */
     visPaint();
-    if (!quiet) document.title = "Poste de pilotage — Studio Visions";
+    if (!quiet) document.title = "Studio Visions";
   }
 
   /* ---------------------------------------------------------------- TRANSITIONS
@@ -1538,11 +1615,10 @@
         '<button class="btn" type="button" data-close>Retour <kbd>ÉCHAP</kbd></button></div>' +
       '<div class="dstage"><div class="frame brk"><img id="dimg" alt=""></div>' +
         '<div class="dnav"><button type="button" data-prev>PRÉCÉDENT</button><span id="dcount" aria-live="polite"></span><button type="button" data-next>SUIVANT</button></div></div>' +
-      '<div class="dinfo"><p class="code">OPÉRATION ' + pad(i + 1) + " — " + esc(p.year) + "</p>" +
+      '<div class="dinfo"><p class="code">OPÉRATION ' + pad(i + 1) + (p.year ? " — " + esc(p.year) : "") + "</p>" +
         '<h2 data-decode>' + esc(p.lab) + "</h2>" +
-        '<div class="tags"><span>' + esc(p.role) + "</span><span>" + esc(p.year) + "</span></div>" +
-        '<div class="sect"><h3>[01/02] — LE DOSSIER</h3><p>' + T(p.txt) + "</p></div>" +
-        '<div class="sect"><h3>[02/02] — STATUT</h3><p>' + T(S.operations.note) + "</p></div>" +
+        '<div class="tags">' + [p.role, p.year].filter(Boolean).map(x => "<span>" + esc(x) + "</span>").join("") + "</div>" +
+        (p.txt ? '<div class="sect"><p>' + T(p.txt) + "</p></div>" : "") +
         '<div class="acts"><a class="btn solid" href="#op-' + nx.k + '">Opération suivante — ' + esc(nx.lab) + "</a>" + oracleA() + "</div></div>";
     d.hidden = false;
     d.classList.remove("in"); void d.offsetWidth; d.classList.add("in");
@@ -1565,8 +1641,8 @@
     n = (n + imgs.length) % imgs.length;
     const img = $("#dimg"), key = imgs[n];
     const apply = () => {
-      img.src = S.img + key + ".jpg";
-      img.alt = S.operations.alts[key] || "";
+      img.src = pic(key);
+      img.alt = S.operations.alts[key] || dS.p.lab;
       $("#dcount").textContent = pad(n + 1) + " / " + pad(imgs.length);
       dS.n = n;
     };
@@ -1750,6 +1826,7 @@
     if (!$("#cmd").hidden) { if (k === "Escape") { e.preventDefault(); closeCmd(true); } return; }
     if (k === "m" || k === "M") { toggleSound(); return; }
     if (k === "n" || k === "N") { cycleVision(); return; }
+    if ((k === "r" || k === "R") && window.Radio && current === "hq") { window.Radio.step(1); return; }
     if ((k === "o" || k === "O") && S.eye.on && current !== "oracle" && current !== "boot") { e.preventDefault(); oracleGo(); return; }
     if ((k === "v" || k === "V") && (current === "hq" || current === "oracle")) { e.preventDefault(); if (Voice.listening) Voice.stop(); else talkStart(); return; }
 
@@ -1768,6 +1845,7 @@
       const ready = $("#oath .holdwrap.in");
       if (k === "Escape") { e.preventDefault(); store.set("sv7.seen", "1"); go("#vol"); return; }
       if (k === "Enter" || k === " ") {
+        if (!ready && tg && tg.closest && tg.closest(".obtn")) return;      /* Entrée sur une réponse : le navigateur clique */
         e.preventDefault();
         if (e.repeat) return;
         if (ready && hold) hold.start(); else if (oathAll) oathAll();

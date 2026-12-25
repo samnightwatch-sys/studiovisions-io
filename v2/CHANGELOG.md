@@ -1,5 +1,19 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v10.0.0 — 25.12.2026
+- Les mots « Poste de pilotage » retirés de l'écran, des titres et des messages.
+- Serment : une conversation avec la Nightwatch, en quatre langues, avec une musique qui monte. Le nom se signe, le sceau se tient.
+- 夜警 un peu plus gros au démarrage et dans le serment.
+- Tableau de bord rendu en 3D (outils/tableau-de-bord.py), menu revenu dessus. Le fauteuil dessiné est retiré.
+- Page Studio Visions : une phrase par ligne, signature « Further. Future. Now. ».
+- Opérations : tout vient de perso/, fabriqué depuis les dossiers de Sam (outils/site.py). Un dossier par client.
+- Terrain : carte à déplacer et à zoomer, sept zones, quarante missions.
+- Protocole : quatre étapes, huit métiers, ce qui est déjà fait. Plus de comparaison.
+- Renseignement devient Métier : le graphisme d'abord, l'IA en dernier.
+- Liaison : deuxième ligne, comptabilité et management ; onde fluo à la place de l'ancienne animation.
+- Radio Nightwatch Forces : quatre morceaux originaux (outils/radio-composition.py). Touche R : morceau suivant.
+- Sons variés (media/sfx2.mp3), ronronnement du vaisseau baissé.
+
 ## v9.4.0 — 25.12.2026
 - Briefing, références (demande de Sam) : Raskin, DIM Toiture et Ponomarov retirés ; Wood-up House gardé ; Land Rover, Fuse, Sushi World, Dealer d'Iode et Rêve Bivouac ajoutés.
 - Briefing, texte : « Plus de vingt ans de création » à la place de « Quarante ans » ; New Toys Robotics et Bastard Club ajoutés aux unités.

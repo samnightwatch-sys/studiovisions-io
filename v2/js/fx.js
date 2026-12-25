@@ -384,6 +384,18 @@
        Le fichier est demandé à l'avance, décodé au premier geste, et ne joue que si le son est actif. */
     const CUES = { beeps: [0.0, 5.9], startup: [6.3, 4.0], riser: [10.7, 5.0], tinnitus: [16.1, 2.5], impact: [19.0, 5.5], flyby: [24.9, 3.7], door: [29.0, 2.1], whale: [31.5, 9.0] };
     const BANK_URL = ((window.SV && window.SV.media) || "media/") + "sfx.mp3";
+    /* v10 : une deuxième banque, tirée des packs AMUSIA choisis par Sam. Elle varie les sons du poste. */
+    const CUES2 = { turn1: [0, 1], turn2: [1.25, 1.1], turn3: [2.6, 1.2], enter: [4.05, 3.2], page1: [7.5, .5], page2: [8.25, 1.1], page3: [9.6, 1.1], ok: [10.95, .5], tone: [11.7, .375], non: [12.325, 1.15], radio: [13.728, .8], off: [14.778, 1.6], braam: [16.628, 6.5], fly: [23.378, 2.6] };
+    const B2 = { buf: null, p: null }, seen = {};
+    const pick = l => { const k = l[0]; let i = Math.floor(Math.random() * l.length); if (l.length > 1 && l[i] === seen[k]) i = (i + 1) % l.length; seen[k] = l[i]; return l[i]; };
+    function loadB2() {
+      const c = ensure(); if (!c) return null;
+      if (!B2.p) B2.p = fetch("media/sfx2.mp3").then(r => (r.ok ? r.arrayBuffer() : null)).then(b => (b ? new Promise(res => c.decodeAudioData(b, res, () => res(null))) : null)).catch(() => null).then(b => (B2.buf = b));
+      return B2.p;
+    }
+    /* Le serment : trois couches jouées ensemble, ouvertes une à une */
+    let st = null;
+    const LAY = ["drone", "coeur", "choeur"];
     let bank = null, bytesP = null, bankP = null, live = {};
     function prefetch() {
       if (!on || bytesP) return;
@@ -408,21 +420,41 @@
       prefetch,
       /* joue un repère du fichier ; opt : { gain, delay } */
       cue(name, opt) {
-        const c = ensure(), q = CUES[name]; if (!c || !q) return;
+        const two = CUES2[name], c = ensure(), q = two || CUES[name]; if (!c || !q) return;
         const go = () => {
-          if (!bank || !on) return;
+          const src = two ? B2.buf : bank;
+          if (!src || !on) return;
           cut(name, .05);
           const sN = c.createBufferSource(), gN = c.createGain(), t = c.currentTime + ((opt && opt.delay) || 0);
-          sN.buffer = bank; gN.gain.value = (opt && opt.gain) || .8;
+          sN.buffer = src; gN.gain.value = (opt && opt.gain) || .8;
           sN.connect(gN); gN.connect(c.destination); sN.start(t, q[0], q[1]);
           const rec = live[name] = { s: sN, g: gN };
           sN.onended = () => { if (live[name] === rec) delete live[name]; };
         };
-        if (bank) go(); else { const pr = loadBank(); if (pr) pr.then(go); }
+        if (two ? B2.buf : bank) go(); else { const pr = two ? loadB2() : loadBank(); if (pr) pr.then(go); }
+      },
+      vary(l, gain, delay) { this.cue(pick(l), { gain: gain || .4, delay: delay || 0 }); },
+      warmUp() { loadBank(); loadB2(); },
+      /* musique du serment. n = 0 à 3 couches ouvertes ; stage(-1) éteint */
+      stage(n, fade) {
+        if (n < 0) { if (st && ctx) { const o = st; st = null; o.end = true; const t = ctx.currentTime; o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0, t, (fade || 1) / 3); setTimeout(() => (o.s || []).forEach(x => { try { x.stop(); } catch (e) {} }), (fade || 1) * 1000 + 300); } return; }
+        const c = ensure(); if (!c) return;
+        if (!st) {
+          const o = st = { n, g: c.createGain(), l: [], s: [], end: false }; o.g.gain.value = .9; o.g.connect(c.destination);
+          Promise.all(LAY.map(k => fetch("radio/serment-" + k + ".mp3").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => c.decodeAudioData(b, ok, no))))).then(B => {
+            if (o.end) return;
+            const t = c.currentTime + .06;
+            B.forEach((b, i) => { const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.loop = true; s.loopStart = .026; s.loopEnd = Math.min(b.duration, 16.026); g.gain.value = 0; s.connect(g); g.connect(o.g); s.start(t); o.s.push(s); o.l.push(g); });
+            this.stage(o.n);
+          }).catch(() => {});
+        }
+        st.n = n;
+        const lv = [[.55, 0, 0], [.8, .12, 0], [.85, .75, .1], [.9, 1.05, .85]][Math.min(3, n)];
+        st.l.forEach((g, i) => g.gain.setTargetAtTime(lv[i], c.currentTime, 1.1));
       },
       cut,
       cutAll(fade) { Object.keys(live).forEach(k => cut(k, fade)); },
-      toggle(v) { on = v === undefined ? !on : v; store.set("sv7.sound", on ? "1" : "0"); if (on) { ensure(); this.select(); } else { this.hum(false); this.cutAll(.1); } return on; },
+      toggle(v) { on = v === undefined ? !on : v; store.set("sv7.sound", on ? "1" : "0"); if (on) { ensure(); this.select(); } else { this.hum(false); this.cutAll(.1); this.stage(-1, .2); } return on; },
       unlock() { armed = true; ensure(); },
       move() { tone(1480, .03, "square", .07); },
       select() { tone(740, .045, "square", .1); tone(1110, .07, "square", .1, .05); },
@@ -432,12 +464,12 @@
       boot() { noise(.35, .1, 0, 900); tone(55, .5, "sine", .25, 0, 110); },
       engage() { noise(.75, .16, 0, 520); tone(85, .75, "sawtooth", .09, 0, 430); },
       /* --- poste de pilotage --- */
-      turn() { noise(.16, .07, 0, 700); tone(1320, .025, "square", .05); },                 /* changement de cap : souffle et clic */
+      turn() { this.vary(["turn1", "turn2", "turn3"], .3); },                 /* changement de cap : souffle et clic */
       lock() { tone(1568, .05, "sine", .09); tone(2093, .09, "sine", .09, .07); },          /* cap verrouillé */
       ping() { tone(1175, .28, "sine", .08); },                                             /* visuel en approche */
       sw() { noise(.03, .16, 0, 3200); tone(190, .05, "square", .06, .01); },               /* interrupteur */
       radio() { noise(.07, .06, 0, 2600); },                                                /* ouverture du canal du copilote */
-      arrive() { tone(70, .45, "sine", .3, 0, 38); noise(.4, .1, 0, 1400); tone(660, .12, "sine", .06, .05); },
+      arrive() { tone(70, .45, "sine", .3, 0, 38); this.vary(["page1", "page2", "page3"], .3); },
       /* accélération : une montée de moteur et un souffle qui grimpent pendant d secondes */
       warp(d) {
         const c = ensure(); if (!c) return;
@@ -474,7 +506,7 @@
         const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 900; bp.Q.value = .6;
         const ng = c.createGain(); ng.gain.value = .1; n.connect(bp); bp.connect(ng); ng.connect(g);
         o1.start(); o2.start(); n.start();
-        g.gain.setTargetAtTime(.5, c.currentTime, .9);
+        g.gain.setTargetAtTime(.09, c.currentTime, 1.2);          /* v10 : le grondement passe derrière la radio (il était à .5) */
         humN = { g, o1, o2, n, lp, ng };
       },
       /* le fond suit le vol : plus aigu et plus d'air quand ça accélère ou que ça vire */
