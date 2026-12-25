@@ -264,7 +264,13 @@ snd.addEventListener('click',function(){setSound(!sound)});
 document.getElementById('full').addEventListener('click',function(){try{var d=document,e=d.documentElement;
   if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
   else{var r=(e.requestFullscreen||e.webkitRequestFullscreen);if(r){var p=r.call(e);if(p&&p.catch)p.catch(function(){})}}}catch(_){}});
-film.play&&film.play().catch(function(){});
+/* le son part dès l'arrivée si le navigateur l'accepte ; sinon, au tout premier geste (clic, doigt ou touche) */
+var choisi=false,GESTES=['pointerup','touchend','click','keydown'];snd.addEventListener('click',function(){choisi=true},true);
+function geste(e){if(choisi||(e.target.closest&&e.target.closest('#snd'))||e.key==='m'||e.key==='M'){fini();return}setSound(true)}
+function fini(){GESTES.forEach(function(n){removeEventListener(n,geste,true)})}
+film.addEventListener('volumechange',function(){if(!film.muted&&!film.paused)fini()});
+if(film.play){film.muted=false;film.volume=.9;var p0=film.play();
+  if(p0&&p0.then)p0.then(function(){setSound(true);fini()},function(){film.muted=true;setSound(false);film.play().catch(function(){});GESTES.forEach(function(n){addEventListener(n,geste,true)})})}
 function noFilm(){B.classList.add('nofilm');sound=false}
 film.addEventListener('error',noFilm);if(film.error||film.networkState===3)noFilm();
 

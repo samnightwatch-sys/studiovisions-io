@@ -67,7 +67,7 @@
   au.addEventListener("ended", () => step(1, true));
   au.addEventListener("error", () => { if (au.src && R.tracks.length > 1) setTimeout(() => step(1, true), 800); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) { if (!au.paused) { au.pause(); au.volume = 0; } } else if (can()) sync(); });
-  document.addEventListener("pointerdown", () => { if (can() && au.paused) sync(); }, { capture: true });
+  ["pointerdown", "pointerup", "click", "keydown"].forEach(ev => document.addEventListener(ev, () => { if (can() && au.paused) sync(); else if (ctx && ctx.state === "suspended" && can()) ctx.resume(); }, { capture: true }));
   window.Radio = {
     screen(id) { scr = id; son = Sfx.on; el.hidden = id === "boot" || id === "oath" || id === "oracle"; sync(); },
     sound(on) { son = on; sync(); },

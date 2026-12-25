@@ -1,5 +1,10 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v10.1.0 — 25.12.2026
+- Les six logos chromés sont tous affichés dès l'arrivée, plus grands, en une rangée centrée (deux rangées de trois sur téléphone). Celui qu'on vise grandit sur place.
+- Les flèches encadrent le bouton « Entrer ». L'horizon descend, vitesse et altitude ne sont plus coupées.
+- Son : il part à l'arrivée quand le navigateur l'accepte (visiteur qui vient d'une autre page du site) ; sinon, au premier geste. Pareil sur /night-watch-forces/.
+
 ## v10.0.0 — 25.12.2026
 - Les mots « Poste de pilotage » retirés de l'écran, des titres et des messages.
 - Serment : une conversation avec la Nightwatch, en quatre langues, avec une musique qui monte. Le nom se signe, le sceau se tient.

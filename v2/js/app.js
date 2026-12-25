@@ -95,8 +95,19 @@
       '<button type="button" class="g-start" data-s="1"><i aria-hidden="true"></i>' + esc(G.start) + "</button>" +
       '<button type="button" class="g-quiet" data-s="0">' + esc(G.quiet) + "</button>" +
       '<p class="g-hint" aria-hidden="true">' + esc(touch ? G.hintTouch : G.hint) + "</p>";
-    gate.onclick = e => { const b = e.target.closest("[data-s]"); if (b) { e.stopPropagation(); gateGo(b.dataset.s === "1"); } };
+    gate.onclick = e => { const b = e.target.closest("[data-s]"); e.stopPropagation(); gateGo(!b || b.dataset.s === "1"); };      /* un clic n'importe où démarre avec le son */
     $(".g-start", gate).focus({ preventScroll: true });
+    /* si le navigateur accepte déjà le son (on vient d'une autre page du site), la porte s'ouvre seule, avec le son */
+    if (Sfx.on) sonPermis(() => { if (current === "boot" && !bootRun) gateGo(true); });
+  }
+  /* v10.1.0 : le son part dès l'arrivée quand le navigateur l'autorise ; sinon, au tout premier geste. */
+  function sonPermis(ok) {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    let c, n = 0; try { c = new AC(); } catch (e) { return; }
+    (function voir() {
+      if (c.state === "running") { c.close(); Sfx.unlock(); Voice.arm(); if (current === "hq") Sfx.hum(true); ok && ok(); }
+      else if (++n < 8) setTimeout(voir, 60); else c.close();
+    })();
   }
   /* 1 → 2 : la porte s'ouvre sur l'accueil */
   function gateGo(sound) {
@@ -497,7 +508,7 @@
         '<canvas id="hud" aria-hidden="true"></canvas>' +
         /* les six univers : chaque cap est un logo qui flotte à l'horizon */
         '<div class="dk-wps">' + S.worlds.map((m, i) =>
-          '<button type="button" class="wp' + (m.wide ? " wide" : "") + '" data-i="' + i + '" tabindex="-1" aria-label="' + esc(m.label) + '" hidden>' +
+          '<button type="button" class="wp" style="--o:' + (m.o || 1) + '" data-i="' + i + '" tabindex="-1" aria-label="' + esc(m.label) + '" hidden>' +
             (m.logo ? '<span class="lg"><img src="' + esc(m.logo) + '" alt="" draggable="false"><b class="sh" aria-hidden="true" style="-webkit-mask-image:url(' + esc(m.logo) + ');mask-image:url(' + esc(m.logo) + ')"></b></span>'
                     : '<span class="lg ph"><b>' + esc(m.code) + "</b><small>" + esc(S.v2.logoTodo) + "</small></span>") +
             '<span class="nm">' + esc(m.label) + "</span></button>").join("") + "</div>" +
@@ -973,10 +984,43 @@
     const r = w.getBoundingClientRect();
     D.dpr = Math.min(2, window.devicePixelRatio || 1);
     D.W = r.width; D.H = r.height; D.top = r.top;
-    D.hz = r.height < 300 ? .62 : .44;                 /* pare-brise bas : l'horizon descend pour laisser la place au ruban de cap */
+    D.tapes = r.width > 720 && r.height >= 700;       /* vitesse et altitude : seulement quand la fenêtre est assez haute */
+    D.hz = r.height < 300 ? .72 : r.width < 700 ? .63 : .57;   /* l'horizon est bas : le ciel est pour les logos */
+    logosFit();
     c.width = Math.round(r.width * D.dpr); c.height = Math.round(r.height * D.dpr);
     D.hud = c.getContext("2d");
     Holo.fit();
+  }
+  /* v10.1.0 : les six logos sont tous affichés, en une rangée centrée (deux rangées de trois sur téléphone).
+     Ordre : Studio Visions au milieu, puis les autres dans l'ordre des flèches. Celui qu'on vise grandit sur place. */
+  const L6 = { ord: S.worlds.map((_, i) => (i + NW - Math.floor((NW - 1) / 2)) % NW), k: S.worlds.map((_, i) => i ? 0 : 1), r: S.worlds.map(m => (m.ar || 1) * (m.o || 1)) };
+  function logosFit() {
+    const W = D.W, H = D.H, cy = H * D.hz, grid = W < 1000 && H > W * .75, box = $(".dk-wps");
+    L6.grid = grid; L6.rest = grid ? .84 : .74;
+    L6.top = H < 420 ? 44 : grid && W < 860 ? 112 : 84;
+    L6.bot = cy - (D.tapes ? 80 : grid ? 26 : 18);
+    const lab = grid ? 38 : 30, rows = grid ? 2 : 1, hMax = (L6.bot - L6.top) / rows - lab - (grid ? 8 : 26);
+    L6.gap = grid ? 0 : Math.max(18, Math.min(64, W * .034));
+    const sum = L6.r.reduce((a, x) => a + x, 0), mx = Math.max.apply(null, L6.r);
+    const wMax = grid ? (W - 24) / 3 / mx * .96 : (W - 2 * Math.max(20, W * .035) - L6.gap * (NW - 1)) / (sum * L6.rest + mx * (1 - L6.rest));
+    L6.h = Math.max(46, Math.min(hMax, wMax, 270)); L6.lab = lab;
+    box.style.setProperty("--lgh", L6.h.toFixed(1) + "px");
+    box.classList.toggle("grid", grid); box.classList.toggle("few", !grid && W < 1000);      /* pas la place : seul le logo visé garde son nom */
+  }
+  /* place de chaque logo : la rangée entière reste centrée pendant que le logo visé grandit */
+  function logosPlace(dt) {
+    const W = D.W, n = L6.ord.length, out = [];
+    for (let i = 0; i < n; i++) { const t = i === D.sel ? 1 : 0; L6.k[i] = RM || !dt ? t : L6.k[i] + (t - L6.k[i]) * Math.min(1, dt * 7); }
+    const sc = i => L6.rest + (1 - L6.rest) * L6.k[i], dx = RM || L6.grid ? 0 : -D.mx * 18;
+    if (L6.grid) {
+      const cw = (W - 24) / 3, rh = L6.h + L6.lab + 8, y0 = L6.top + Math.max(0, (L6.bot - L6.top - rh * 2) / 2);
+      L6.ord.forEach((i, q) => { const j = (q + n - 1) % n; out[i] = [12 + cw * (j % 3 + .5), y0 + rh * (Math.floor(j / 3) + 1) - 8, sc(i)]; });      /* Studio Visions au milieu de la première rangée */
+    } else {
+      const w = L6.ord.map(i => L6.r[i] * L6.h * sc(i)), tot = w.reduce((a, x) => a + x, 0) + L6.gap * (n - 1), h = L6.h + L6.lab;
+      let x = W / 2 - tot / 2 + dx; const y = L6.top + (L6.bot - L6.top + h) / 2 + 4;
+      L6.ord.forEach((i, j) => { out[i] = [x + w[j] / 2, y, sc(i)]; x += w[j] + L6.gap; });
+    }
+    return out;
   }
   addEventListener("resize", () => { if (current === "hq") { deckSize(); deckTick(0); } });
 
@@ -1037,7 +1081,6 @@
     g.setTransform(D.dpr, 0, 0, D.dpr, 0, 0);
     g.clearRect(0, 0, W, H);
     const cx = W / 2, my = H * (D.hz || .5), cy = my + D.pitch, ppd = W / 84, pd = H < 300 ? 4.5 : 8;
-    const lpd = W / (W < 700 ? 128 : 164);          /* les logos sont plus serrés que le ruban de cap : on voit les voisins arriver */
     g.lineWidth = 1; g.textBaseline = "middle";
 
     /* horizon et échelle de tangage, inclinés avec l'appareil */
@@ -1047,6 +1090,7 @@
     g.font = mono; g.fillStyle = c(.6);
     for (const p of [-10, -5, 5, 10]) {
       const y = -p * pd, l = p % 10 === 0 ? 62 : 32;
+      if (cy + y < L6.bot + 14) continue;                /* jamais sur les noms des logos */
       g.setLineDash(p < 0 ? [6, 5] : []);
       g.beginPath(); g.moveTo(-l - 44, y); g.lineTo(-44, y); g.moveTo(44, y); g.lineTo(l + 44, y); g.stroke();
       if (p % 10 === 0) { g.textAlign = "right"; g.fillText(String(Math.abs(p)), -l - 52, y); g.textAlign = "left"; g.fillText(String(Math.abs(p)), l + 52, y); }
@@ -1098,7 +1142,7 @@
     g.fillStyle = c(1); g.font = hudF(18); g.fillText(deg3(D.hdg), cx, 20);
 
     /* rubans de vitesse et d'altitude : valeurs du simulateur de vol, pas des chiffres du studio */
-    if (W > 720) {
+    if (D.tapes) {
       const tape = (x, label, val, unit, right) => {
         g.strokeStyle = c(.3); g.beginPath(); g.moveTo(x, my - 72); g.lineTo(x, my + 72); g.stroke();
         const off = (val % 10) / 10 * 14;
@@ -1110,22 +1154,23 @@
         g.fillStyle = c(1); g.font = hudF(19); g.textAlign = "center"; g.fillText(String(Math.round(val)), bx + 35, my + 1);
         g.font = mono; g.fillStyle = c(.55); g.fillText(label, bx + 35, my - 28); g.fillText(unit, bx + 35, my + 28);
       };
-      tape(Math.max(46, W * .07), "VIT", 190 + Terrain.speed * 140, "KT", false);
-      tape(W - Math.max(46, W * .07), "ALT", 220 + Terrain.alt * 120, "M", true);
+      tape(W * .15, "VIT", 190 + Terrain.speed * 140, "KT", false);
+      tape(W * .85, "ALT", 220 + Terrain.alt * 120, "M", true);
     }
 
     metTick(D.dt || 0, g, W, H, ink);
 
-    /* les logos des univers dans le pare-brise : celui qu'on vise au centre, ses voisins plus petits de chaque côté */
-    const wy = cy - (H < 300 ? 16 : 24);
+    /* les six logos des univers dans le pare-brise, tous visibles (logosPlace) */
+    const pos = logosPlace(D.dt || 0);
     for (let i = 0; i < D.wps.length; i++) {
-      const b = D.wps[i], dd = adiff(WPH[i], D.hdg), ad = Math.abs(dd), vis = ad < 96 && !D.world;
+      const b = D.wps[i], vis = !D.world;
       if (b.hidden === vis) b.hidden = !vis;
       if (vis) {
-        const go = i === D.sel && D.wpGo && D.warp > .02;     /* l'univers engagé grossit : on fonce dessus */
-        const k = 1 - Math.min(1, ad / 60) * .48;
-        b.style.transform = "translate(" + (cx + dd * lpd).toFixed(1) + "px," + wy.toFixed(1) + "px) translate(-50%,-100%) scale(" + (go ? k * (1 + D.warp * D.warp * 4) : k).toFixed(3) + ")";
-        b.style.opacity = go ? (1 - D.warp * .85).toFixed(2) : (1 - Math.min(1, ad / 60) * .55).toFixed(2);
+        const go = i === D.sel && D.wpGo && D.warp > .02, away = D.wpGo && i !== D.sel ? 1 - Math.min(1, D.warp * 1.6) : 1;     /* l'univers engagé grossit : on fonce dessus, les autres s'effacent */
+        const [x, y, k] = pos[i];
+        b.style.setProperty("--k", k.toFixed(3));
+        b.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-100%) scale(" + (go ? 1 + D.warp * D.warp * 4 : 1).toFixed(3) + ")";
+        b.style.opacity = go ? (1 - D.warp * .85).toFixed(2) : ((.8 + .2 * L6.k[i]) * away).toFixed(2);
       }
     }
   }
@@ -1895,7 +1940,8 @@
     if (current === "oath" && (e.key === "Enter" || e.key === " ") && hold) hold.stop();
     if (current === "hq" && e.key === " ") Voice.stop();
   });
-  document.addEventListener("pointerdown", () => { Sfx.unlock(); Voice.arm(); if (current === "hq") Sfx.hum(true); }, { capture: true });
+  /* pointerup et click : au doigt, c'est au relâchement que les navigateurs donnent l'accord pour le son */
+  ["pointerdown", "pointerup", "click"].forEach(ev => document.addEventListener(ev, () => { Sfx.unlock(); Voice.arm(); if (current === "hq") Sfx.hum(true); }, { capture: true }));
   document.addEventListener("visibilitychange", () => { Sfx.hum(!document.hidden && current === "hq"); });
 
   $("#skip").addEventListener("click", () => {
@@ -1951,4 +1997,5 @@
   }
   addEventListener("hashchange", route);
   route();
+  if (current !== "boot" && Sfx.on) sonPermis();
 })();

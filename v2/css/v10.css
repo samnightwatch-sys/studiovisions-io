@@ -210,3 +210,25 @@ body[data-screen="title"] .radio{bottom:calc(58px + env(safe-area-inset-bottom))
 @media (max-width:400px){.skl h3{font-size:15px}}
 @media (min-width:861px){body.worlded .radio{bottom:auto;top:62px;left:auto;right:var(--gut);height:42px}}
 .job{grid-template-columns:12px}
+
+/* ---------- v10.1.0 : les six logos, tous affichés ---------- */
+.dk-wps .wp{gap:12px;transform-origin:50% 45%;will-change:transform,opacity}
+.dk-wps .wp .lg{display:grid;place-items:center;height:var(--lgh);scale:var(--k,1)}
+.dk-wps .wp .lg img,.dk-wps .wp .lg .sh{grid-area:1/1;height:calc(var(--lgh)*var(--o,1))}
+.dk-wps .wp .lg .sh{position:relative;inset:auto;width:100%}
+.dk-wps .wp .nm{font-size:12px;font-weight:700;letter-spacing:.03em;line-height:1.15;height:16px;opacity:.72;text-align:center}
+.dk-wps .wp.sel .nm{opacity:1}
+.dk-wps.grid .wp{gap:8px}.dk-wps.grid .wp .nm{font-size:11px;letter-spacing:.01em;white-space:normal;max-width:104px;height:28px;text-wrap:balance}
+.dk-wps .wp.sel::before{left:-14px;right:-14px;top:-10px;bottom:20px}
+.dk-wps.grid .wp.sel::before{left:-4px;right:-4px;top:-4px;bottom:32px;--l:11px}
+.dk-wps.few .wp:not(.sel) .nm{opacity:0}
+/* les flèches encadrent le bouton « Entrer » : plus rien ne passe sur les logos */
+.dk-arrow{top:auto!important;bottom:calc(var(--seath) + 18px)!important;transform:none!important}
+.dk-arrow.l{left:calc(50% - 280px)!important;right:auto!important}.dk-arrow.r{right:calc(50% - 280px)!important;left:auto!important}
+@media (max-width:1000px){.dk-arrow.l{left:14px!important}.dk-arrow.r{right:14px!important}body:not(.paneled):not(.worlded) .dk-eye.off{display:none}}
+@media (max-height:520px){.dk-arrow{bottom:calc(var(--seath) + 6px)!important}.dk-arrow.l{left:calc(50% - 150px)!important}.dk-arrow.r{right:calc(50% - 150px)!important}
+  body[data-screen="hq"]:not(.paneled):not(.worlded) .radio{top:auto;bottom:calc(var(--seath) + 6px);right:auto;left:10px}
+  .dk-tgt{right:auto!important;left:50%!important;transform:translateX(-50%)!important;bottom:calc(var(--seath) + 10px)!important}}
+@media (min-width:861px) and (max-width:1280px){body.worlded .radio{top:62px}}
+@media (max-height:520px){.dk-arrow.l{left:calc(50% - 112px)!important}.dk-arrow.r{right:calc(50% - 112px)!important}}
+@media (min-width:1001px) and (max-width:1400px){.dk-eye .co{max-width:236px}}
