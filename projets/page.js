@@ -1,13 +1,11 @@
 /* La page des projets : questions, message, accès New Toys, vidéos, plongée. L'Œil est dans oeil.js. */
 {
 const $=i=>document.getElementById(i),X=JSON.parse($('textes').textContent),A='sam@studiovisions.io',RM=matchMedia('(prefers-reduced-motion:reduce)').matches,LIVE=/(^|\.)studiovisions\.io$/.test(location.hostname);
-const {L,Q1,Q2,Q3,N,M}=X;
+const {Q1,Q2,Q3,N,M}=X;
 let s={p:0,a:0,b:0,c:1,t:'',x:{}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* le laboratoire et les trois questions */
-$('labo').innerHTML=L.map(([n,t])=>`<li><h3>${esc(n)}</h3><p>${esc(t)}</p><button class="b" type="button" data-p="${esc(n)}">${esc(M.parler)}</button></li>`).join('');
-$('depart').innerHTML=Q1.map((x,i)=>`<button class="b" type="button" data-a="${i}">${esc(x)}</button>`).join('');
+/* les trois questions */
 $('projet').innerHTML=N.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');
 const puces=(id,k,l)=>{$(id).innerHTML=l.map((x,i)=>`<label class="puce"><input type="radio" name="${k}" id="${k}${i}" value="${i}"${s[k]===i?' checked':''}><span>${esc(x)}</span></label>`).join('')};
 const bas=t=>t.toLowerCase().replace(/\b(ia|ai)\b/g,m=>m.toUpperCase());
@@ -20,7 +18,7 @@ tout();
 $('form').addEventListener('change',e=>{const k=e.target.name;if(e.target.id==='projet')s.p=+e.target.value;else if(k){s[k]=+e.target.value;if(k==='a'){s.b=0;deux()}}maj()});
 $('mot').addEventListener('input',e=>{s.t=e.target.value;maj()});
 $('form').addEventListener('submit',e=>e.preventDefault());
-document.addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-a]');if(!b)return;if(b.dataset.p)s.p=Math.max(0,N.indexOf(b.dataset.p));else{s.a=+b.dataset.a;s.b=0}tout();$('questions').scrollIntoView();$('projet').focus({preventScroll:true})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;s.p=Math.max(0,N.indexOf(b.dataset.p));tout();$('questions').scrollIntoView();$('projet').focus({preventScroll:true})});
 const copier=async(b,t,ou)=>{try{await navigator.clipboard.writeText(t);b.textContent=M.copieOk}catch{if(ou)getSelection().selectAllChildren(ou);b.textContent=M.copieNon}setTimeout(()=>{b.textContent=M.copie},4000)};
 $('copie').addEventListener('click',()=>copier($('copie'),`${M.a} : ${A}\n\n${texte()}`,$('msg')));
 
@@ -34,8 +32,25 @@ const valide=()=>{const v=i=>$(i).value.trim(),bad=!v('anom')?['anom',M.eNom]:!/
 $('aform').addEventListener('submit',e=>{e.preventDefault();const t=valide();if(!t)return;const a=document.createElement('a');a.href=lien(M.objetAcces,t);document.body.append(a);a.click();a.remove()});
 $('acopie').addEventListener('click',()=>{const t=valide();if(t)copier($('acopie'),`${M.a} : ${A}\n\n${t}`)});
 
-/* les vidéos ne jouent qu'à l'écran */
-if(!RM){const vo=new IntersectionObserver(l=>l.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{rootMargin:'120px'});document.querySelectorAll('.vis video').forEach(v=>vo.observe(v))}
+/* les écrans : où on est, le compas, les vidéos de l'écran en cours et du suivant */
+const EC=[...document.querySelectorAll('.ecran')],AN=[...document.querySelectorAll('.ancre')],RU=$('ruban'),CP=[...RU.children],ASK=$('questions');let ici=-2,tk=0;
+function voir(){tk=0;const h=innerHeight,y=scrollY,tops=AN.map(a=>a.getBoundingClientRect().top+y),fin=ASK.getBoundingClientRect().top+y;
+  let p=(y-tops[0])/Math.max(1,tops[1]-tops[0]);if(y>tops[0])for(let i=0;i<tops.length;i++){const b=tops[i+1]??fin;if(y<b||i===tops.length-1){p=i+Math.min(1,(y-tops[i])/(b-tops[i]));break}}
+  const c=Math.max(-1,Math.min(EC.length,Math.floor(p+.5)));RU.style.transform=`translateX(${-Math.max(-1,Math.min(EC.length-1,p))*CP[0].offsetWidth}px)`;
+  EC.forEach((e,i)=>e.style.setProperty('--q',Math.max(0,Math.min(1,p-i)).toFixed(3)));
+  if(c!==ici){ici=c;CP.forEach((a,i)=>i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+    EC.forEach((e,i)=>{const v=e.querySelector('video');if(v&&!RM)i===c||i===c+1?v.play().catch(()=>{}):v.pause()});
+    document.dispatchEvent(new CustomEvent('ecran',{detail:c>=EC.length?'fin':EC[c]?.dataset.vu||''}))}}
+const redo=()=>{tk=tk||requestAnimationFrame(voir)};addEventListener('scroll',redo,{passive:true});addEventListener('resize',redo);voir();
+
+/* le sol LiDAR de l'accueil, celui du cockpit : des points, une perspective, il avance lentement */
+{const c=$('sol'),x=c.getContext('2d');let w=0,h=0,on=true,der=0;const taille=()=>{const d=Math.min(devicePixelRatio||1,1.5);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)};
+  const alt=(u,v)=>Math.sin(u*.55+v*.21)*.5+Math.sin(u*.23-v*.34)*.75+Math.sin(u*1.3+v*.9)*.16;
+  const dessin=t=>{x.clearRect(0,0,w,h);const hz=h*.56,nx=w<700?70:190,nz=58,pu=w<700?.62:.34,av=t*.0006,f=av%1,k=Math.floor(av);x.fillStyle='#fff';
+    for(let j=nz;j>0;j--){const z=(j-f)*.72+.5,s=1/z,y0=hz+h*.62*s*1.5,a=Math.min(1,(nz*.72-z)/14)*Math.min(1,z/3)*.85;if(y0>h+60)continue;const r=Math.max(1,3.2*s);x.globalAlpha=a;
+      for(let i=0;i<=nx;i++){const u=(i-nx/2)*pu,px=w/2+u*w*.34*s,py=y0-alt(u,(j+k)*.72)*h*.42*s;if(px>-2&&px<w+2&&py<h)x.fillRect(px,py,r,r)}}x.globalAlpha=1};
+  const tour=t=>{if(on&&!document.hidden){if(t-der>33){der=t;dessin(t)}requestAnimationFrame(tour)}};
+  new ResizeObserver(()=>{taille();dessin(der)}).observe(c);if(!RM)new IntersectionObserver(l=>{const v=l[0].isIntersecting;if(v&&!on||v&&!der){on=true;requestAnimationFrame(tour)}on=v}).observe(c);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on&&!RM)requestAnimationFrame(tour)})}
 
 /* la plongée : la caméra entre dans la pupille, l'Œil fait ses bruits de bouche de plus en plus vite */
 const PL=$('plonge'),V=PL.querySelector('video'),FIN=PL.querySelector('a'),PASS=PL.querySelector('button');let cours=0,suite=null,retour=null;

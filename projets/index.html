@@ -3,94 +3,85 @@
 <head>
 <meta charset="utf-8">
 <title>Studio Visions, les projets</title><meta property="og:type" content="website"><meta property="og:title" content="Studio Visions, les projets"><meta property="og:description" content="Un robot de bureau, une marque de vêtements, un film, un jeu."><meta property="og:url" content="https://studiovisions.io/projets/"><meta property="og:image" content="https://studiovisions.io/projets/images/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Page vitrine des projets de Studio Visions : New Toys Robotics sur invitation, Night Watch Forces, Bastard Club, Pretoria V bientôt, un jeu de Noël et le cockpit. Une boule jaune avec un œil en 3D suit le visiteur, répond aux questions et s’ennuie. On choisit un projet, on répond à trois questions et le message est prêt à envoyer. Fond noir, jaune vif, logos en métal, vidéos. Portfolio, page de contact.">
+<meta name="claude:search" content="Page vitrine des projets de Studio Visions : New Toys Robotics sur invitation, Night Watch Forces, Bastard Club, Pretoria V bientôt, un jeu de Noël et le cockpit. Une boule jaune avec un œil en 3D suit le visiteur, répond aux questions et s’ennuie. On choisit un projet, on répond à trois questions et le message est prêt à envoyer. Noir et blanc, un projet par écran, compas de cockpit, logos en métal, vidéos. Portfolio, page de contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Instrument+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="page.css">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="page.css?v=3">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body data-base="">
-<header><a class="logo" href="#accueil" aria-label="Studio Visions®"></a><nav><a href="#projets">Projets</a><a href="#questions">Ta demande</a><button type="button" id="son" aria-pressed="false" data-on="Son activé" data-off="Son">Son</button><a href="en/" hreflang="en" lang="en">English</a></nav></header>
+<header>
+<a class="logo" href="#accueil" aria-label="Studio Visions®"></a>
+<div class="outils"><a href="#questions">Ta demande</a><button type="button" id="son" aria-pressed="false" data-on="Son activé" data-off="Son">Son</button><a href="en/" hreflang="en" lang="en">English</a></div>
+<nav id="cap" aria-label="Projets"><div id="ruban"><a href="#s-newtoys">New Toys Robotics</a><a href="#s-nwf">Night Watch Forces</a><a href="#s-bastard">Bastard Club</a><a href="#s-pretoria">Pretoria V</a><a href="#s-jeu">Steel Vision Fight</a><a href="#s-cockpit">Le Cockpit</a></div><i></i></nav>
+</header>
 
 <div class="hero" id="accueil">
-<div class="mots">
+<canvas id="sol" aria-hidden="true"></canvas>
+<div id="place"></div>
 <h1>On imagine des mondes, et on les construit.</h1>
-<p>Un robot de bureau, une marque de vêtements, un film, un jeu. Voici les projets du studio. Le prochain peut être le tien.</p>
-<p class="q">Bon. Qu’est-ce que tu veux ?</p>
-<div class="rang" id="depart"></div>
-<form class="demande" data-ask><input id="ask1" autocomplete="off" maxlength="200" placeholder="Pose-moi une question" aria-label="Pose-moi une question"><button class="b">OK</button></form>
-<a class="b plein voir" href="#projets" data-plonge>Entrer dans les projets</a>
+<div class="bas">
+<a class="b pulse" href="#s-newtoys" data-plonge>Entrer</a>
+<form class="demande" data-ask><input id="ask1" autocomplete="off" maxlength="200" placeholder="Pose-moi une question" aria-label="Pose-moi une question"><button>OK</button></form>
 </div>
-<div class="scene"><div id="place"></div></div>
 </div>
 
 <div id="boule"><img src="images/oeil.jpg" width="1300" height="1050" alt=""><canvas id="gl" aria-hidden="true"></canvas><button type="button" id="toc" aria-label="Parler à l’Œil" aria-expanded="false" aria-controls="parle"></button></div>
 <div id="dit" role="status"><span></span><span aria-hidden="true"></span></div>
 <div id="parle" hidden>
-<form data-ask><label for="ask2">Pose-moi une question</label><div><input id="ask2" autocomplete="off" maxlength="200"><button class="b plein">OK</button></div></form>
+<form data-ask><label for="ask2">Pose-moi une question</label><div><input id="ask2" autocomplete="off" maxlength="200"><button>OK</button></div></form>
 <div class="rang"><button class="b" type="button" data-dis="vous faites quoi">Vous faites quoi ?</button><button class="b" type="button" data-dis="combien">Ça coûte combien ?</button><button class="b" type="button" data-dis="new toys">Et New Toys One ?</button><button class="b" type="button" data-dis="pretoria">Pretoria V, c’est quand ?</button></div>
 <button type="button" id="ferme" class="fermer">Fermer</button>
 </div>
 
-<section class="projets" id="projets">
-<h2>Les projets</h2>
-<p>Ouvre celui qui t’intrigue, ou parle-nous en directement.</p>
-<div class="grille">
+<main id="projets">
 
-<article class="large" data-vu="newtoys">
-<div class="vis"><img src="images/new-toys.jpg" width="1400" height="640" alt="Robot de bureau à pattes articulées, posé à côté d’une tasse"></div>
-<h3>New Toys Robotics</h3>
-<p>Des objets et des interfaces pour ceux qui créent. Notre première créature, The New Toys One, se visite sur invitation.</p>
-<div class="rang"><button class="b plein" type="button" data-ouvre="acces">Demander un accès prioritaire</button></div>
-</article>
-
-<article data-vu="nwf">
-<div class="vis"><video src="media/night-watch.mp4" poster="images/night-watch.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><img class="metal nwf" src="images/nwf.webp" width="496" height="720" alt="Logo Night Watch Forces en métal" loading="lazy"></div>
-<h3>Night Watch Forces</h3>
-<p>Un film plein écran, un serment, un univers dans lequel on s’enrôle.</p>
-<div class="rang"><a class="b plein" href="../night-watch-forces/">Entrer</a><button class="b" type="button" data-p="Night Watch Forces">En parler</button></div>
-</article>
-
-<article data-vu="bastard">
-<div class="vis"><img src="images/bastard.jpg" width="1200" height="849" alt="Homme chauve aux oreilles pointues, visière sur les yeux, en bomber Bastard Club" loading="lazy"></div>
-<h3>Bastard Club</h3>
-<p>Des pièces en édition limitée, numérotées une par une. Pas de date, pas de compte à rebours : elles sortent quand elles sont bonnes. T’inquiète pas, on sera prêt quand on sera prêt.</p>
-<div class="rang"><a class="b plein" href="../bastard-club/">Voir le Club</a><button class="b" type="button" data-p="Bastard Club">En parler</button></div>
-</article>
-
-<article class="large" data-vu="pretoria">
-<div class="vis film"><video src="media/pretoria.mp4" poster="images/pretoria.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="titre"><img src="images/pretoria.webp" width="676" height="720" alt="" loading="lazy"><b>Pretoria V</b></div><span class="bientot">Open soon</span></div>
-<ul class="plans" aria-label="Cinq plans du film"><li><img src="images/pv1.jpg" width="640" height="268" alt="Un être couché sur un scarabée géant, sous un rai de lumière" loading="lazy"></li><li><img src="images/pv2.jpg" width="640" height="268" alt="La Terre vue de l’espace, un continent en rouge" loading="lazy"></li><li><img src="images/pv3.jpg" width="640" height="268" alt="Une silhouette assise sur une araignée mécanique" loading="lazy"></li><li><img src="images/pv4.jpg" width="640" height="268" alt="Un trône entre deux cornes, une colonne de lumière" loading="lazy"></li><li><img src="images/pv5.jpg" width="640" height="268" alt="Visage pâle aux grandes oreilles" loading="lazy"></li></ul>
-<h3>Pretoria V</h3>
-<p>Dans 40 000 ans, on ne sait plus ce qui s’est passé sur Terre, et quelqu’un nous envoie des messages. C’est notre film, et il n’est pas encore ouvert. Le teaser est sur YouTube. Intéressé ? Écris ou appelle.</p>
-<div class="rang"><a class="b plein" href="https://www.youtube.com/watch?v=sPeE2HsF3kU" target="_blank" rel="noopener">Voir sur YouTube</a><a class="b" href="mailto:sam@studiovisions.io?subject=Pretoria%20V">Écrire un mail</a><a class="b" href="tel:+32494926600">+32 494 92 66 00</a></div>
-</article>
-
-<article data-vu="jeu">
-<div class="vis"><img src="images/jeu.jpg" width="1200" height="750" alt="Un renne musclé en veste rouge, prêt à frapper" loading="lazy"></div>
-<h3>Steel Vision Fight</h3>
-<p>Le jeu de combat de Noël du studio, sur téléphone et sur ordinateur.</p>
-<div class="rang"><a class="b plein" href="../christmas-game/">Jouer</a><button class="b" type="button" data-p="Steel Vision Fight">En parler</button></div>
-</article>
-
-<article data-vu="cockpit">
-<div class="vis"><video src="media/cockpit.mp4" poster="images/cockpit.jpg" muted loop playsinline preload="none" aria-label="Le blason S de Studio Visions en métal, qui tourne sur lui-même"></video></div>
-<h3>Le Cockpit</h3>
-<p>Le poste de pilotage de Studio Visions : tu navigues entre les univers.</p>
-<div class="rang"><a class="b plein" href="../v2/?lang=fr" data-plonge="Le cockpit est là. Entre.">Entrer dans le cockpit</a><button class="b" type="button" data-p="Le Cockpit">En parler</button></div>
-</article>
-
-</div>
+<span class="ancre" id="s-newtoys"></span>
+<section class="ecran" data-vu="newtoys">
+<picture><source media="(max-aspect-ratio:1/1)" srcset="images/new-toys-p.jpg"><img class="fond" src="images/new-toys.jpg" width="1600" height="732" alt="Robot de bureau à pattes articulées, posé à côté d’une tasse"></picture>
+<div class="titre"><img class="metal bas-logo" src="images/ntr.webp" width="780" height="414" alt=""><h2>New Toys Robotics</h2></div>
+<div class="mots"><p>Des objets et des interfaces pour ceux qui créent. Notre première créature, The New Toys One, se visite sur invitation.</p><div class="rang"><button class="b plein" type="button" data-ouvre="acces">Demander un accès prioritaire</button></div></div>
 </section>
 
-<section class="suite">
-<h2>Au laboratoire</h2>
-<ul id="labo"></ul>
+<span class="ancre" id="s-nwf"></span>
+<section class="ecran" data-vu="nwf">
+<video class="fond" src="media/night-watch.mp4" poster="images/night-watch.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+<div class="titre"><img class="metal" src="images/nwf.webp" width="496" height="720" alt=""><h2>Night Watch Forces</h2></div>
+<div class="mots"><p>Un film plein écran, un serment, un univers dans lequel on s’enrôle.</p><div class="rang"><a class="b plein" href="../night-watch-forces/">Entrer</a><button class="b" type="button" data-p="Night Watch Forces">En parler</button></div></div>
 </section>
+
+<span class="ancre" id="s-bastard"></span>
+<section class="ecran" data-vu="bastard">
+<img class="fond haut" src="images/bastard.jpg" width="1800" height="1274" alt="Homme chauve aux oreilles pointues, visière sur les yeux, en bomber Bastard Club" loading="lazy">
+<div class="titre"><h2>Bastard Club</h2></div>
+<div class="mots"><p>Des pièces en édition limitée, numérotées une par une. Pas de date, pas de compte à rebours : elles sortent quand elles sont bonnes. T’inquiète pas, on sera prêt quand on sera prêt.</p><div class="rang"><a class="b plein" href="../bastard-club/">Voir le Club</a><button class="b" type="button" data-p="Bastard Club">En parler</button></div></div>
+</section>
+
+<span class="ancre" id="s-pretoria"></span>
+<section class="ecran" data-vu="pretoria">
+<video class="fond" src="media/pretoria.mp4" poster="images/pretoria.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+<div class="titre"><img class="metal" src="images/pretoria.webp" width="676" height="720" alt=""><h2>Pretoria V <span>Open soon</span></h2></div>
+<div class="mots"><p>Dans 40 000 ans, on ne sait plus ce qui s’est passé sur Terre, et quelqu’un nous envoie des messages. C’est notre film, et il n’est pas encore ouvert. Le teaser est sur YouTube. Intéressé ? Écris ou appelle.</p><div class="rang"><a class="b plein" href="https://www.youtube.com/watch?v=sPeE2HsF3kU" target="_blank" rel="noopener">Voir sur YouTube</a><a class="b" href="mailto:sam@studiovisions.io?subject=Pretoria%20V">Écrire un mail</a><a class="b" href="tel:+32494926600">+32 494 92 66 00</a></div></div>
+</section>
+
+<span class="ancre" id="s-jeu"></span>
+<section class="ecran" data-vu="jeu">
+<img class="fond droite" src="images/jeu.jpg" width="1672" height="941" alt="Un renne musclé en veste rouge, prêt à frapper" loading="lazy">
+<div class="titre"><h2>Steel Vision Fight</h2></div>
+<div class="mots"><p>Le jeu de combat de Noël du studio, sur téléphone et sur ordinateur.</p><div class="rang"><a class="b plein" href="../christmas-game/">Jouer</a><button class="b" type="button" data-p="Steel Vision Fight">En parler</button></div></div>
+</section>
+
+<span class="ancre" id="s-cockpit"></span>
+<section class="ecran" data-vu="cockpit">
+<video class="fond" src="media/cockpit.mp4" poster="images/cockpit.jpg" muted loop playsinline preload="none" aria-label="Le blason S de Studio Visions en métal, qui tourne sur lui-même"></video>
+<div class="titre"><h2>Le Cockpit</h2></div>
+<div class="mots"><p>Le poste de pilotage de Studio Visions : tu navigues entre les univers.</p><div class="rang"><a class="b plein" href="../v2/?lang=fr" data-plonge="Le cockpit est là. Entre.">Entrer dans le cockpit</a><button class="b" type="button" data-p="Le Cockpit">En parler</button></div></div>
+</section>
+
+</main>
 
 <section class="ask" id="questions" data-vu="fin">
 <h2>Trois questions, et on se parle</h2>
-<p>Réponds, ton message s’écrit tout seul. Il ne reste qu’à l’envoyer.</p>
 <form id="form">
 <div>
 <fieldset><label class="lab" for="projet">Quel projet t’amène ?</label><select id="projet"></select></fieldset>
@@ -108,7 +99,7 @@
 </form>
 </section>
 
-<footer><span class="logo" role="img" aria-label="Studio Visions®"></span><a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a></footer>
+<footer><b>.future.now</b><span class="logo" role="img" aria-label="Studio Visions®"></span><a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a></footer>
 
 <dialog id="acces" aria-labelledby="accesT">
 <button type="button" class="fermer" data-ferme>Fermer</button>
@@ -129,8 +120,8 @@
 
 <div id="plonge" hidden><video src="media/plonge.mp4" muted playsinline preload="auto"></video><a class="b plein" hidden target="_blank" rel="noopener"></a><button type="button" class="b">Passer</button></div>
 
-<script id="textes" type="application/json">{"lang": "fr", "L": [["Ghostview", "Une app Mac qui range tes images et vidéos par contenu et par couleur, sans rien envoyer sur internet."], ["Singularité", "Des visuels transformés en particules autour d’un trou noir."], ["Night Watch Pro", "Un portail sécurisé, avec une assistante nommée Alabama."], ["FIXE", "Une app d’entraide locale, avec trois niveaux d’aide."]], "Q1": ["Créer", "Automatiser", "Être guidé"], "Q2": [["Créer quoi ?", ["Une identité", "Un site", "Un film ou des images", "Autre chose"]], ["Automatiser quoi ?", ["Un agent IA", "Des tâches répétitives", "Mon contenu", "Je sais pas encore"]], ["Guidé comment ?", ["Une formation", "Un accompagnement", "Juste un avis"]]], "Q3": ["Hier", "Ce mois-ci", "Un jour"], "M": {"parler": "En parler", "bonjour": "Bonjour Sam,", "projet": "Projet", "veux": "Je veux", "quand": "Pour quand", "fin": "À bientôt", "objet": "Demande Studio Visions", "copie": "Copier le message", "copieOk": "Message copié", "copieNon": "Texte sélectionné, copie-le", "a": "À", "fermer": "Fermer", "eNom": "Il me manque ton nom.", "eMail": "Cette adresse mail a l’air fausse.", "eNda": "Sans accord sur le NDA, pas de lien.", "acces": "Je demande un accès prioritaire à The New Toys One.", "nom": "Nom", "soc": "Société", "mail": "Mail", "nda": "Je suis d’accord de signer un accord de confidentialité avant de recevoir mon lien personnel.", "objetAcces": "Accès prioritaire à The New Toys One"}, "N": ["Un nouveau projet", "New Toys Robotics", "Night Watch Forces", "Bastard Club", "Pretoria V", "Steel Vision Fight", "Le Cockpit", "Ghostview", "Singularité", "Night Watch Pro", "FIXE"]}</script>
-<script src="page.js"></script>
-<script type="module" src="oeil.js"></script>
+<script id="textes" type="application/json">{"lang": "fr", "Q1": ["Créer", "Automatiser", "Être guidé"], "Q2": [["Créer quoi ?", ["Une identité", "Un site", "Un film ou des images", "Autre chose"]], ["Automatiser quoi ?", ["Un agent IA", "Des tâches répétitives", "Mon contenu", "Je sais pas encore"]], ["Guidé comment ?", ["Une formation", "Un accompagnement", "Juste un avis"]]], "Q3": ["Hier", "Ce mois-ci", "Un jour"], "M": {"parler": "En parler", "bonjour": "Bonjour Sam,", "projet": "Projet", "veux": "Je veux", "quand": "Pour quand", "fin": "À bientôt", "objet": "Demande Studio Visions", "copie": "Copier le message", "copieOk": "Message copié", "copieNon": "Texte sélectionné, copie-le", "a": "À", "fermer": "Fermer", "eNom": "Il me manque ton nom.", "eMail": "Cette adresse mail a l’air fausse.", "eNda": "Sans accord sur le NDA, pas de lien.", "acces": "Je demande un accès prioritaire à The New Toys One.", "nom": "Nom", "soc": "Société", "mail": "Mail", "nda": "Je suis d’accord de signer un accord de confidentialité avant de recevoir mon lien personnel.", "objetAcces": "Accès prioritaire à The New Toys One"}, "N": ["Un nouveau projet", "New Toys Robotics", "Night Watch Forces", "Bastard Club", "Pretoria V", "Steel Vision Fight", "Le Cockpit"]}</script>
+<script src="page.js?v=3"></script>
+<script type="module" src="oeil.js?v=3"></script>
 </body>
 </html>

@@ -216,11 +216,11 @@ let S0=400,D0=120,cx=0,cy=0,R=100,docked=false,bored=0,cache=false,k=0;
 let mode='track',modeEnd=0,blinkEnd=0,nextBlink=2,blinks=0,smileEnd=0,angryEnd=0,startleEnd=0,thinkEnd=0,nextThink=8,side=1,flinchCool=0,nextJ=0,jx=0,jy=0,pup=.125,bz=0,dizzy=0,nextBreath=0,clics=0,vu={},fini=false,bulleW=0;
 const touche=()=>{P.last=T()};
 function mesure(){S0=slot.clientWidth;D0=innerWidth<700?92:Math.round(clamp(innerWidth*.1,112,144));boule.style.width=boule.style.height=S0+'px'}
-function place(){const h=$('accueil').offsetHeight,p=clamp(scrollY/(h*.62),0,1),e=p*p*(3-2*p),r=slot.getBoundingClientRect(),m=innerWidth<700?8:18;
+function place(){const h=$('accueil').offsetHeight,p=clamp(scrollY/(h*.5),0,1),e=p*p*(3-2*p),r=slot.getBoundingClientRect(),m=innerWidth<700?8:18;
   const s=1+(D0/S0-1)*e,x0=r.left,y0=r.top,x1=innerWidth-(document.documentElement.scrollWidth>innerWidth?0:0)-D0-m,y1=innerHeight-D0-m,x=x0+(x1-x0)*e,y=y0+(y1-y0)*e;
   boule.style.transform=`translate3d(${x}px,${y}px,0) scale(${s})`;cx=x+S0*s/2;cy=y+S0*s/2;R=S0*s*.4;k=e;
   const d=e>.9;if(d!==docked){docked=d;document.body.classList.toggle('dock',d);if(d&&!vu.dock){vu.dock=1;say(TXT.dock,{force:true})}if(!d)fermer();taille()}
-  if(d){dit.style.left='auto';dit.style.right=(D0+m+6)+'px';dit.style.top='auto';dit.style.bottom=(m+D0*.3)+'px';dit.style.width=''}
+  if(d){const pc=innerWidth>900;dit.style.left='auto';dit.style.right=(pc?m:D0+m+6)+'px';dit.style.top='auto';dit.style.bottom=(pc?m+D0+8:m+D0*.3)+'px';dit.style.width=''}
   else{dit.style.right=dit.style.bottom='auto';dit.style.left=cx+'px';dit.style.top=(y+S0*s*.93)+'px';dit.style.width=Math.min(S0*1.1,innerWidth-32)+'px'}
   dit.style.opacity=!d&&e>.06?0:''}
 let buf=0;function taille(){const n=Math.round(Math.min(1100,(docked?D0*1.15:S0)*Math.min(devicePixelRatio||1,innerWidth<700?1.75:2)));if(n!==buf){buf=n;renderer.setPixelRatio(1);renderer.setSize(n,n,false)}}
@@ -250,8 +250,7 @@ document.querySelectorAll('form[data-ask]').forEach(f=>f.addEventListener('submi
 document.querySelectorAll('[data-dis]').forEach(b=>b.addEventListener('click',()=>{bored=0;repondre(b.dataset.dis)}));
 
 /* ---------- il commente ce qui passe ---------- */
-let der=-9;const io=new IntersectionObserver(l=>l.forEach(e=>{const n=e.target.dataset.vu;if(!e.isIntersecting||!docked||vu[n]||!(TXT.see[n]||n==='fin')||busy||T()-der<7||!parle.hidden||document.querySelector('dialog[open]'))return;vu[n]=1;der=T();say(TXT.see[n]||TXT.end);play('joy',.35)}),{threshold:.6});
-document.querySelectorAll('[data-vu]').forEach(e=>io.observe(e));
+let der=-9,att=0;document.addEventListener('ecran',e=>{clearTimeout(att);const n=e.detail,x=n==='fin'?TXT.end:TXT.see[n];if(!x||vu[n])return;att=setTimeout(()=>{if(!docked||busy||T()-der<6||!parle.hidden||document.querySelector('dialog[open]'))return;vu[n]=1;der=T();say(x);play('joy',.35)},1300)});
 let parti=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)parti=Date.now();else if(parti&&Date.now()-parti>5000&&!vu.tab){vu.tab=1;setTimeout(()=>say(pick(TXT.tab),{force:true}),500)}});
 
 /* ---------- boucle ---------- */
