@@ -256,6 +256,12 @@ kbd.lit{background:var(--gold);border-color:#fff2b6;color:var(--ink)}
 @media(orientation:portrait){.keyset.two{grid-template-columns:1fr;gap:12px}.story .route{grid-template-columns:repeat(5,1fr);gap:5px}.story .stop{font-size:10px;padding:2px}.story .stop span{font-size:10px}.story .stop canvas{width:90%}}
 .loadbar{height:14px;margin:18px auto;max-width:420px;border:2px solid #796490;background:#0d0b22;overflow:hidden}.loadbar i{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.12);transition:transform .25s ease-out}
 @media(prefers-reduced-motion:reduce){.loadbar i{transition:none}}
+.studio{display:inline-flex;align-items:center;justify-content:center;gap:.9em;min-height:44px;padding:4px 16px;color:var(--gold);font:900 clamp(11px,1.39cqw,22px)/1.2 var(--mono);text-decoration:none;text-transform:uppercase;letter-spacing:.04em;background:#100d29e6;border:1px solid var(--gold);white-space:nowrap;touch-action:manipulation}
+.studio img{display:block;width:clamp(112px,11cqw,190px);height:auto}
+.studio:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+@media(hover:hover){.studio:hover{background:#2c2350}}
+.card .studio{display:flex;margin:12px 0 0;white-space:normal}
+@media(orientation:portrait){.studio{font-size:clamp(12px,3.4vw,17px)}.studio img{width:clamp(130px,38vw,190px)}}
 </style></head>
 <body><main id="app">
 <div id="stage"><canvas id="game" width="960" height="540" aria-label="Steel Vision Fight"></canvas>
@@ -392,7 +398,7 @@ function consumeActions(){
 function toggleDebug(){debug=!debug;tapCount=0;}
 addEventListener('resize',()=>{fitStage();clearInput();});
 addEventListener('keydown',ev=>{
- if(ev.target.tagName==='INPUT')return;
+ if(ev.target.tagName==='INPUT'||ev.code==='Enter'&&ev.target.tagName==='A')return;
  if(actionCodes[ev.code]||/^(Arrow|Key[WASDZQ]$)/.test(ev.code))setDevice(false);
  if(screen==='keys'){const cap=panel.querySelector('[data-codes~="'+ev.code+'"]');if(cap){ev.preventDefault();cap.classList.add('lit');if(!ev.repeat){unlockAudio();hasStarted=true;sfx('ui');}return;}}
  if(ev.code==='Space'&&screen!=='fight'||ev.code==='Enter'&&ev.target.tagName==='BUTTON')return;
@@ -1769,6 +1775,7 @@ function cleanName(value){return (value||'').normalize('NFC').replace(/[^A-Za-z�
 const challenger=cleanName(query.get('nom')),points=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 let endWon=false,cardURL='',cardFile=null,playerName='',shareFallback=false;
 function releaseCard(){if(cardURL)URL.revokeObjectURL(cardURL);cardURL='';shareFallback=false;}
+function studioLink(){return '<a class="studio" href="'+CONFIG.URL_SITE+'" aria-label="Qui a fait ça ? Voir le site de Studio Visions"><span>Qui a fait ça ?</span><img src="'+ART_PATH+'studio-visions.svg" alt="" width="3868" height="540"></a>';}
 function showPanel(html,titleClass=false){
  panel.innerHTML='<section class="'+(titleClass?'home':'card')+'">'+html+'</section>';panel.classList.remove('hidden');panel.classList.toggle('title',titleClass);
  document.body.classList.add('menuOpen');clearInput();updateTools();
@@ -1812,7 +1819,7 @@ function showTitle(){
  const record=challenge===null?(best?'Record &nbsp;'+points(best):'Marre des mails et des retards ? Frappe.'):'Bats le score de '+safe(challenger)+' : '+points(challenge);
  showPanel('<h1>STEEL VISION FIGHT</h1><div class="launch">'+
  '<div class="headline">'+record+'</div><div class="go">'+button('ARCADE','arcade','hot')+button('DUEL 2P','duel','cool')+'</div>'+
- '<div class="smallrow">'+button('COMBAT RAPIDE','quick')+button('AIDE','help')+button('RÉGLAGES','settings')+button('UN PROJET ?','ask')+'</div></div>'+
+ '<div class="smallrow">'+button('COMBAT RAPIDE','quick')+button('AIDE','help')+button('RÉGLAGES','settings')+button('UN PROJET ?','ask')+'</div>'+studioLink()+'</div>'+
  '<span class="rotate">Tourne ton téléphone pour jouer en paysage.</span>',true);
 }
 /* ENTRÉE EN MATIÈRE — une fois par appareil, relisible depuis l'aide. */
@@ -1915,7 +1922,7 @@ function settingsMarkup(){
 function showSettings(){screen='settings';showPanel('<h1>RÉGLAGES</h1>'+settingsMarkup()+'<div class="menu">'+button('ENGLISH','lang')+button('RETOUR','title')+'</div>');}
 
 function showPause(){
- showPanel('<h1>PAUSE</h1><p>'+safe(stageTip())+'</p>'+settingsMarkup()+'<div class="menu">'+button('REPRENDRE','resume','primary')+button('ÉCRAN TITRE','title')+'</div>');
+ showPanel('<h1>PAUSE</h1><p>'+safe(stageTip())+'</p>'+settingsMarkup()+'<div class="menu">'+button('REPRENDRE','resume','primary')+button('ÉCRAN TITRE','title')+'</div>'+studioLink());
 }
 function togglePause(){
  if(screen!=='fight')return;paused=!paused;clearInput();
@@ -1935,7 +1942,7 @@ function showEnd(win){
  '<div class="stats"><span>Dégâts <b>'+points(stats.damage*s.damage)+'</b></span><span>Combo ×'+stats.combo+' <b>'+points(stats.combo*s.combo)+'</b></span><span>Temps <b>'+points(stats.time*s.time)+'</b></span><span>PERFECT ×'+stats.perfect+' <b>'+points(stats.perfect*s.perfect)+'</b></span></div>'+
  (finalCut?'<p>'+stars(earned)+' · '+medals(pathList())+' / 15 ★ '+(medals()>=8?' · FUTUR 2099 DISPONIBLE':'')+'</p>':'')+'<p class="tag">'+(wasRecord?'NOUVEAU RECORD':'RECORD')+' · '+points(best)+(msg?' · '+safe(msg):'')+'</p>'+
  (finalCut?'<p>'+CONFIG.VOEUX+'</p>':'')+
- '<div class="menu">'+button('REJOUER','replay','primary')+'<button data-ui="share" id="shareBtn" disabled>PARTAGER</button></div><div class="defi"><input type="text" id="name" aria-label="Ton pseudo" value="'+safe(playerName)+'" placeholder="Pseudo" maxlength="12" autocomplete="off" autocapitalize="characters">'+button('LIEN DE DÉFI','challenge')+button('ACCUEIL','title')+'</div><div class="menu">'+button('UN PROJET ? PARLONS-EN','ask')+'</div><div id="fallback"></div>');
+ '<div class="menu">'+button('REJOUER','replay','primary')+'<button data-ui="share" id="shareBtn" disabled>PARTAGER</button></div><div class="defi"><input type="text" id="name" aria-label="Ton pseudo" value="'+safe(playerName)+'" placeholder="Pseudo" maxlength="12" autocomplete="off" autocapitalize="characters">'+button('LIEN DE DÉFI','challenge')+button('ACCUEIL','title')+'</div><div class="menu">'+button('UN PROJET ? PARLONS-EN','ask')+'</div>'+studioLink()+'<div id="fallback"></div>');
  $('name').oninput=ev=>{playerName=ev.target.value;};
 }
 // Questions reprises de l'Œil (studiovisions.io) ; rien ne part sans l'envoi du joueur depuis son mail.
