@@ -12,10 +12,15 @@
 @font-face{font-family:Texte;src:url(../projets/fonts/instrument.woff2) format('woff2');font-weight:400 700;font-display:swap}
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
 body{margin:0;background:#000;color:#fff;font:17px/1.5 Texte,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:lining-nums;text-align:center;-webkit-font-smoothing:antialiased}
-main{min-height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
-picture{display:block;min-height:0;position:relative;overflow:hidden}
-picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:in 1.8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes in{from{transform:scale(1.06);opacity:0}}
+main{height:380svh}
+.scene{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.88) 62%);opacity:var(--t,1);pointer-events:none}
+.deb{margin:0;max-width:none;position:absolute;inset:auto 0 clamp(26px,5vh,54px);display:grid;justify-items:center;gap:14px;font-size:15px;opacity:calc(1 - var(--d,1));pointer-events:none}
+.deb i{width:1px;height:44px;background:linear-gradient(#fff,transparent);transform-origin:top;animation:fil 2s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes fil{0%{transform:scaleY(0)}60%,100%{transform:scaleY(1);opacity:0}}
+.scene section{position:absolute;inset:auto 0 0;z-index:1;opacity:var(--t,1);transform:translateY(calc((1 - var(--t,1))*18px))}
+.scene:not(.fin) section .b,.scene:not(.fin) section small a{pointer-events:none}
 section{padding:clamp(22px,3vw,44px) clamp(18px,3vw,48px) clamp(22px,2.6vw,36px);display:flex;flex-direction:column;align-items:center;gap:26px}
 h1{margin:0;font-weight:700;font-size:clamp(20px,5.4vw,28px);line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
 p{margin:14px 0 0;max-width:36em;color:#e4e4e8;text-wrap:balance}
@@ -28,14 +33,16 @@ small{font-size:15px;color:#c3cad0}small a{color:#fff}
 .l button{font:inherit;font-size:15px;color:#fff;background:none;border:0;min-width:44px;min-height:44px;cursor:pointer;opacity:.6}.l button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
 :focus-visible{outline:2px solid #fff;outline-offset:4px}
 [lang=fr] .en,[lang=en] .fr{display:none}
-@media(max-width:760px),(max-aspect-ratio:1/1){picture img{object-position:50% 60%}}
+@media(max-width:400px) and (max-height:700px){.scene p:not(.deb){font-size:15px}.scene section{gap:18px}}
 @media(max-width:400px){.b{letter-spacing:.02em;padding:0 10px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}main{height:100svh}.deb{display:none}}
 </style>
 </head>
 <body>
 <main>
-<picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="img/portrait.webp"><img src="img/desk.webp" alt="A small white robot with six legs, standing on a desk"></picture>
+<div class="scene fin">
+<canvas role="img" aria-label="A round screen lights up orange in the dark"></canvas>
+<p class="deb" aria-hidden="true"><b>New Toys Robotics</b><span class="en">Scroll</span><span class="fr">Défile</span><i></i></p>
 <section>
 <div><h1><span class="en">New toys.<br>By invitation.</span><span class="fr">De nouveaux jouets.<br>Sur invitation.</span></h1>
 <p><span class="en">We imagine next-generation objects and interfaces for people who create. Our first creature, The&nbsp;New&nbsp;Toys&nbsp;One, is still in development. You&nbsp;request access, you sign an&nbsp;NDA with Sam, and we send you your personal link.</span><span class="fr">On imagine des objets et des interfaces nouvelle génération pour ceux qui créent. Notre première créature, The&nbsp;New&nbsp;Toys&nbsp;One, est encore en développement. Tu&nbsp;demandes l’accès, tu&nbsp;signes un&nbsp;accord de confidentialité avec Sam, et&nbsp;on&nbsp;t’envoie ton lien personnel.</span></p></div>
@@ -44,6 +51,7 @@ small{font-size:15px;color:#c3cad0}small a{color:#fff}
 </section>
 <a class="k" href="../v2/#u-new-toys-robotics">‹ <span class="en">&nbsp;Back to the cockpit</span><span class="fr">&nbsp;Retour au cockpit</span></a>
 <div class="l" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button></div>
+</div>
 </main>
 <script>
 {const B=[...document.querySelectorAll('[data-l]')],set=l=>{document.documentElement.lang=l;B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.title=l==='fr'?'New Toys Robotics, sur invitation':'New Toys Robotics, by invitation';
@@ -51,6 +59,24 @@ const T=l==='fr'?['Accès prioritaire à The New Toys One','Bonjour Sam,\r\n\r\n
 document.getElementById('m').href='mailto:sam@studiovisions.io?subject='+encodeURIComponent(T[0])+'&body='+encodeURIComponent(T[1])};
 B.forEach(b=>b.onclick=()=>set(b.dataset.l));let q='';try{q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase()}catch(e){}
 set((q?q==='fr':/^fr/i.test(navigator.language))?'fr':'en')}
+
+/* Le début du film de The New Toys One, au défilement. Il s'arrête avant de montrer la créature :
+   seules les images 00 à 20 (paysage) et 00 à 19 (portrait) sont dans ce dossier. */
+{const c=document.querySelector('canvas'),x=c.getContext('2d'),S=document.querySelector('.scene'),M=document.querySelector('main'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let P,I=[],n=0,cur=-1,vu='',raf=0;
+const charge=()=>{const p=innerWidth/innerHeight<.86;if(p===P)return;P=p;n=p?20:21;I=Array.from({length:n},(_,k)=>{const m=new Image();m.src='film/'+(p?'p/':'l/')+String(k).padStart(2,'0')+'.webp';m.onload=()=>{vu='';va()};return m})},
+ok=k=>I[k]&&I[k].complete&&I[k].naturalWidth,
+pose=(m,a)=>{const W=c.width,H=c.height,r=Math.max(W/m.naturalWidth,H/m.naturalHeight),w=m.naturalWidth*r,h=m.naturalHeight*r;x.globalAlpha=a;x.drawImage(m,(W-w)/2,(H-h)*(P?0:.35),w,h)},
+taille=()=>{const d=Math.min(devicePixelRatio||1,1.5);c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);vu=''},
+but=()=>{const t=M.offsetHeight-innerHeight;return RM||t<9?1:Math.min(1,Math.max(0,scrollY/t))},
+pas=()=>{raf=0;const b=but();cur=cur<0?b:cur+(b-cur)*.14;if(Math.abs(b-cur)<.0008)cur=b;
+const f=Math.sqrt(Math.min(1,cur/.72))*(n-1),k=Math.floor(f),e=f-k,cle=k+'|'+e.toFixed(2);
+if(cle!==vu){let a=k;while(a>0&&!ok(a))a--;if(ok(a)){pose(I[a],1);if(a===k&&e>.01&&ok(k+1))pose(I[k+1],e);vu=cle}}
+const t=Math.min(1,Math.max(0,(cur-.66)/.16));S.style.setProperty('--t',t.toFixed(3));S.style.setProperty('--d',Math.min(1,cur/.1).toFixed(3));S.classList.toggle('fin',t>.6);
+if(cur!==b)va()},
+va=()=>{raf||(raf=requestAnimationFrame(pas))};
+charge();taille();va();addEventListener('scroll',va,{passive:true});addEventListener('resize',()=>{charge();taille();va()});
+document.querySelector('.scene section').addEventListener('focusin',()=>{if(!S.classList.contains('fin'))scrollTo(0,M.offsetHeight)})}
 </script>
 </body>
 </html>
