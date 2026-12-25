@@ -137,7 +137,7 @@ button.cool{border-color:#9cfff7;color:#eafaff;background:linear-gradient(180deg
 .card{--col:#73f9ee;background:linear-gradient(132deg,#261440fa,#10112af7 54%,#17102ffa);box-shadow:0 0 0 3px #08051c,0 8px 0 #09071a,inset 0 0 0 2px #613557,0 12px 48px #0a031ae3;border:2px solid #ffd585;padding:clamp(12px,2cqw,28px);width:min(94%,730px);scrollbar-width:thin}
 .card h1{font-size:clamp(19px,2.9cqw,41px);font-style:italic;letter-spacing:.025em;line-height:1.07}
 .card p,.description{font-size:clamp(13px,1.7cqw,21px)}
-:is([data-view=pick],[data-view=board],[data-view=arenas],[data-view=quick]) .card{width:93%}
+:is([data-view=story],[data-view=keys],[data-view=pick],[data-view=board],[data-view=arenas],[data-view=quick]) .card{width:93%}
 .card canvas{display:block;max-width:100%;object-fit:contain;image-rendering:pixelated}
 .selection{display:grid;grid-template-columns:29% 1fr;gap:2cqw}
 .pickhero,.tile,.stop{background:repeating-linear-gradient(130deg,#ffffff06 0 2px,transparent 2px 7px),linear-gradient(160deg,#212546,#11112a 70%);display:flex;flex-direction:column;justify-content:center;align-items:center}
@@ -243,6 +243,17 @@ button.cool{border-color:#9cfff7;color:#eafaff;background:linear-gradient(180deg
 @media(orientation:portrait){.touch.fighting.duo #paired{display:none!important}}
 @media(orientation:landscape) and (min-width:730px){.duo #tools{top:auto;bottom:1.75%;right:50%;transform:translateX(50%)}}
 
+
+.story .route{margin:1.1cqw 0;gap:.8cqw}.story .stop:after{display:none}.story .stop canvas{width:64%;margin:.2em auto}
+.story .stop span{font:600 clamp(10px,1.25cqw,20px)/1.2 system-ui,sans-serif;color:#ffefd0;margin-top:.25em}
+.card p.call{color:var(--gold);font-weight:800}.story .pickinfo p{margin:.55em 0}
+.keyset{display:grid;gap:clamp(8px,1.3cqw,18px);margin:clamp(8px,1.4cqw,20px) 0;text-align:left}.keyset.two{grid-template-columns:1fr 1fr;gap:3cqw}
+.keyset h3{margin:0 0 .6em;color:var(--aqua);font:900 clamp(12px,1.6cqw,24px) var(--mono);letter-spacing:.1em}
+.keyline{display:flex;align-items:center;gap:1em;margin:.4em 0;font-size:clamp(13px,1.6cqw,22px);line-height:1.3}
+.caps{display:flex;gap:6px;flex:none;min-width:6.4em}.caps b{color:var(--gold);font-family:var(--mono)}
+kbd{display:inline-grid;place-items:center;min-width:2.4em;height:2.3em;padding:0 .5em;border:2px solid #796490;border-bottom-width:5px;border-radius:5px;background:#211534;color:#fff4ea;font:900 1em var(--mono)}
+kbd.lit{background:var(--gold);border-color:#fff2b6;color:var(--ink)}
+@media(orientation:portrait){.keyset.two{grid-template-columns:1fr;gap:12px}.story .route{grid-template-columns:repeat(5,1fr);gap:5px}.story .stop{font-size:10px;padding:2px}.story .stop span{font-size:10px}.story .stop canvas{width:90%}}
 </style></head>
 <body><main id="app">
 <div id="stage"><canvas id="game" width="960" height="540" aria-label="Steel Vision Fight"></canvas>
@@ -304,7 +315,9 @@ const embedded=document.getElementById('embedded-art');const ART_DATA=JSON.parse
 const ART={};for(const key in ART_DATA){const im=new Image();im.src=ART_DATA[key];ART[key]=im;delete ART_DATA[key];}
 /* ENTRÉES — codes physiques, impulsions et multi-touch indépendant. */
 const $=id=>document.getElementById(id),canvas=$('game'),panel=$('panel');let ctx=canvas.getContext('2d',{alpha:false});ctx.imageSmoothingEnabled=false;
-const coarse=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0||matchMedia('(max-width:700px)').matches;
+let coarse=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&!matchMedia('(any-pointer:fine)').matches;
+let introSeen=false,duelSeen=false;try{introSeen=localStorage.getItem('sv-intro')==='1';duelSeen=localStorage.getItem('sv-duel')==='1';}catch(e){}
+function setDevice(t){if(t===coarse)return;coarse=t;fitStage();if(screen==='keys')showKeys();else if(screen==='help')showHelp();else if(screen==='fight')syncHints();}
 let prefs={lang:'fr',sound:true,music:true,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,assist:coarse,vibrate:false},best=0,unlocked=0;
 try{const saved=JSON.parse(localStorage.getItem('sv-christmas-v1')||'null');if(saved){best=Number(saved.best)||0;unlocked=Math.max(0,Math.min(4,Number(saved.unlocked)||0));if(saved.prefs)Object.assign(prefs,saved.prefs);if(!CONFIG.TEXTES[prefs.lang])prefs.lang='fr';}}catch(e){}
 prefs.lang='fr';const tr=k=>CONFIG.TEXTES[prefs.lang][k]||CONFIG.TEXTES.fr[k]||k;
@@ -323,7 +336,7 @@ const log=new Array(5).fill('');
 let cameraLeft=0,cameraRight=480,cameraX=0;
 let stickX=0,stickY=0,lastHeld='',logPos=0,queueSize=0;
 function fitStage(){
- const touchMode=coarse||innerWidth<=700,vertical=innerWidth<=innerHeight;
+ const touchMode=coarse,vertical=innerWidth<=innerHeight;
  document.body.classList.toggle('touch',touchMode);
  const cs=getComputedStyle($('app')),w=innerWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),h=innerHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
  const k=Math.floor(Math.min(w/480,h/270));
@@ -377,6 +390,8 @@ function toggleDebug(){debug=!debug;tapCount=0;}
 addEventListener('resize',()=>{fitStage();clearInput();});
 addEventListener('keydown',ev=>{
  if(ev.target.tagName==='INPUT')return;
+ if(actionCodes[ev.code]||/^(Arrow|Key[WASDZQ]$)/.test(ev.code))setDevice(false);
+ if(screen==='keys'){const cap=panel.querySelector('[data-codes~="'+ev.code+'"]');if(cap){ev.preventDefault();cap.classList.add('lit');if(!ev.repeat){unlockAudio();hasStarted=true;sfx('ui');}return;}}
  if(ev.code==='Space'&&screen!=='fight'||ev.code==='Enter'&&ev.target.tagName==='BUTTON')return;
  if(ev.code.startsWith('Arrow')||ev.code==='Space'||ev.code==='F3')ev.preventDefault();
  if(ev.repeat)return;
@@ -388,12 +403,13 @@ addEventListener('keydown',ev=>{
  if(actionCodes[ev.code]&&screen==='fight'&&!paused){edge[actionCodes[ev.code]]=true;}
  if(duel()&&screen==='fight'&&!paused&&secondKeys[ev.code])duelKey(1,secondKeys[ev.code]);
  if(ev.code==='Enter'){
-  if(screen==='title')pick('arcade');
-  else if(screen==='pick'||screen==='board')panel.querySelector('button.hot')?.click();
+  if(screen==='title')enter('arcade');
+  else if(['story','keys','pick','board'].includes(screen))panel.querySelector('button.hot')?.click();
  }
 });
 
 addEventListener('keyup',ev=>{
+  if(screen==='keys'&&ev.code==='Space')ev.preventDefault();
   keys[ev.code]=false;
 });
 addEventListener('blur',()=>{clearInput();if(screen==='fight'&&!paused)togglePause();});
@@ -403,7 +419,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(audio)unlockAudio();
 });
 addEventListener('pageshow',()=>{last=acc=0;if(audio)unlockAudio();});
-addEventListener('pointerdown',ev=>{hasStarted=true;unlockAudio();},{capture:true,passive:true});
+addEventListener('pointerdown',ev=>{if(ev.pointerType==='touch')setDevice(true);hasStarted=true;unlockAudio();},{capture:true,passive:true});
 function avoidGesture(ev){if(!ev.target.closest('input,.saveImage,.card'))ev.preventDefault();}
 for(const kind of ['contextmenu','gesturestart','gesturechange','dblclick','selectstart','dragstart'])document.addEventListener(kind,avoidGesture,{passive:false});
 function moveStick(ev){
@@ -891,7 +907,7 @@ let medley='',medleyTimer=0,finalImpact=0,bonus=0;
 function arenaIndex(){return story()?(gameMode==='future'&&stageIndex===4?5:stageIndex):chosenStage===5&&stageIndex===4?5:stageIndex;}
 function roofOpen(){return medals()>=CONFIG.FIGHT.unlock;}
 
-const secondKeys={KeyB:'punch',KeyN:'kick',KeyM:'special',ShiftRight:'dodge',Numpad1:'punch',Numpad2:'kick',Numpad3:'special',Numpad0:'dodge'};
+const secondKeys={KeyB:'punch',KeyN:'kick',KeyM:'special',Semicolon:'special',ShiftRight:'dodge',Numpad1:'punch',Numpad2:'kick',Numpad3:'special',Numpad0:'dodge'};
 const nextPad={punch:0,kick:0,special:0,dodge:0},pads=[{guard:false,direction:0},{guard:false,direction:0}];
 const moves=['punch','kick','special','dodge'];
 function medals(list=profile.stars){return list[0]+list[1]+list[2]+list[3]+list[4];}
@@ -1703,9 +1719,9 @@ function render(){
  if(superFx>10){
   box(192,91,96,23,'#16142c');rect(192,91,96,7,ivory);for(let i=0;i<8;i++)rect(192+i*13,91,6,7,'#16142c');txt('CLAP DE FIN',240,102,1,gold,'center');
  }
- if(phase==='active'&&!duel()&&activeTicks<340&&!medleyTimer&&!superFx&&!cutClock){
-  const first=story()&&stageIndex===0,tip=first?'POING  POING  PIED':bonus===1?'CAFÉ / +100 POW':bonus===2?'RACCORD / +0.2 S':null;
-  if(tip){rect(166,240,148,19,'#100821ea');txt(tip,240,245,1.14,ice,'center');}
+ if(phase==='active'&&!duel()&&activeTicks<(coarse||stageIndex?340:900)&&!medleyTimer&&!superFx&&!cutClock){
+  const first=story()&&stageIndex===0,tip=!coarse&&!stageIndex&&!bonus?'J POING   K PIED   L SPÉCIAL   ESPACE ESQUIVE':first?'POING  POING  PIED':bonus===1?'CAFÉ / +100 POW':bonus===2?'RACCORD / +0.2 S':null;
+  if(tip){const half=tip.length>24?186:74;rect(240-half,240,half*2,19,'#100821ea');txt(tip,240,245,1.14,ice,'center');}
  }
  if(cutClock&&cutFighter)cutIn();
  if(flash>0)rect(0,0,480,270,prefs.reduced?'#ffffff33':'#ffffff66');
@@ -1759,11 +1775,39 @@ function updateTools(){
 }
 function showTitle(){
  screen='title';paused=false;syncAudio();releaseCard();switchMusic(0);cutClock=0;
- const record=challenge===null?'Record &nbsp;'+points(best):'Bats le score de '+safe(challenger)+' : '+points(challenge);
+ const record=challenge===null?(best?'Record &nbsp;'+points(best):'Marre des mails et des retards ? Frappe.'):'Bats le score de '+safe(challenger)+' : '+points(challenge);
  showPanel('<h1>STEEL VISION FIGHT</h1><div class="launch">'+
  '<div class="headline">'+record+'</div><div class="go">'+button('ARCADE','arcade','hot')+button('DUEL 2P','duel','cool')+'</div>'+
  '<div class="smallrow">'+button('COMBAT RAPIDE','quick')+button('AIDE','help')+button('RÉGLAGES','settings')+button('UN PROJET ?','ask')+'</div></div>'+
  '<span class="rotate">Tourne ton téléphone pour jouer en paysage.</span>',true);
+}
+/* ENTRÉE EN MATIÈRE — une fois par appareil, relisible depuis l'aide. */
+let introMode='';
+function enter(mode){if(mode==='duel'?duelSeen:introSeen)return pick(mode);introMode=mode;if(mode==='duel')showKeys();else showStory();}
+function leaveIntro(){const two=introMode==='duel';if(two)duelSeen=true;else introSeen=true;try{localStorage.setItem(two?'sv-duel':'sv-intro','1');}catch(e){}if(introMode)pick(introMode);else showHelp();}
+function showStory(){
+ screen='story';
+ const gripes=['Il gâche ton plan.','« C’est pour hier. »','Il refuse de s’ouvrir.','Toujours pareil.','Il vole tes images.'];
+ let foes='';for(let k=1;k<6;k++)foes+='<div class="stop">'+mug(k,0)+'<strong>'+safe(['PIXEL','CLIENT','FICHIER','TEMPLATE','GRINCH'][k-1])+'</strong><span>'+safe(gripes[k-1])+'</span></div>';
+ showPanel('<div class="selection story"><div class="pickhero">'+mug(0,23)+'<strong>LE RENNE</strong><span>C’est toi.</span></div><div class="pickinfo"><h1>LE FILM PART À MINUIT</h1>'+
+ '<p>Tu es directeur artistique. T’en as marre des mails. Marre des retards. Marre du logo « plus grand, mais plus petit ».</p>'+
+ '<p class="call">Ils sont cinq entre toi et la livraison. Mets-les K.-O.</p>'+
+ '<div class="route">'+foes+'</div><div class="choices">'+button('PASSER','introskip')+button('JE ME BATS','introkeys','hot')+'</div></div></div>');
+}
+function cap(label,codes,cls=''){return '<kbd class="'+cls+'" data-codes="'+codes+'">'+safe(label)+'</kbd>';}
+function showKeys(){
+ screen='keys';const two=introMode==='duel';let body;
+ const line=(k,t)=>'<div class="keyline"><span class="caps">'+k+'</span><span>'+safe(t)+'</span></div>';
+ if(coarse)body='<p>Tiens ton téléphone à deux mains.</p><div class="keyset">'+
+  (two?line('<b>GARDE</b>','Maintiens pour bloquer, glisse pour bouger.')+line('<b>POING</b><b>PIED</b>','Chacun les siens, de son côté de l’écran.')+line('<b>POW</b>','Ton coup spécial, quand une barre est pleine.'):
+  line('<b>POUCE GAUCHE</b>','Glisse pour avancer. Recule pour bloquer. Vers le haut, tu sautes.')+line('<b>POING</b><b>PIED</b>','Pouce droit. Pour commencer : poing, poing, pied.')+line('<b>SPÉCIAL</b>','Ton gros coup, quand une barre POW est pleine.')+line('<b>ESQUIVE</b>','Pour passer à travers une attaque.'))+'</div>';
+ else if(two)body='<p>Essaie-les : elles s’allument.</p><div class="keyset two"><div><h3>JOUEUR 1</h3>'+
+  line(cap('Q','KeyA KeyQ')+cap('D','KeyD'),'Bouger. Reculer bloque.')+line(cap('Z','KeyW KeyZ'),'Sauter')+line(cap('J','KeyJ')+cap('K','KeyK'),'Poing, pied')+line(cap('L','KeyL'),'Spécial')+line(cap('ESPACE','Space','wide'),'Esquive')+
+  '</div><div><h3>JOUEUR 2</h3>'+line(cap('←','ArrowLeft')+cap('→','ArrowRight'),'Bouger. Reculer bloque.')+line(cap('↑','ArrowUp'),'Sauter')+line(cap('B','KeyB')+cap('N','KeyN'),'Poing, pied')+line(cap('M','KeyM Semicolon'),'Spécial')+line(cap('MAJ DROITE','ShiftRight','wide'),'Esquive')+'</div></div>';
+ else body='<p>Essaie-les : elles s’allument.</p><div class="keyset two"><div><h3>BOUGER</h3>'+
+  line(cap('←','ArrowLeft KeyA KeyQ')+cap('→','ArrowRight KeyD'),'Avancer, reculer. Reculer bloque les coups.')+line(cap('↑','ArrowUp KeyW KeyZ'),'Sauter')+line(cap('ESPACE','Space','wide'),'Esquiver')+line(cap('P','KeyP'),'Pause')+
+  '</div><div><h3>FRAPPER</h3>'+line(cap('J','KeyJ'),'Poing')+line(cap('K','KeyK'),'Pied')+line(cap('L','KeyL'),'Spécial, quand une barre POW est pleine')+'<p class="call">Pour commencer : J, J, K.</p></div></div>';
+ showPanel('<h1>'+(coarse?'TES POUCES':'TES TOUCHES')+'</h1>'+body+'<div class="choices">'+button('RETOUR',introMode?(two?'title':'introstory'):'help')+button(introMode?'C’EST PARTI':'COMPRIS','introskip','hot')+'</div>');
 }
 function pick(mode,side=0){
  chosenMode=mode;pickSide=side;screen='pick';
@@ -1817,12 +1861,12 @@ function showDuelEnd(){
 function showHelp(){
  screen='help';
  showPanel('<h1>LES RÈGLES DU RING</h1><div class="keys">'+
- '<b>BOUGER</b><span>Glisse le pouce gauche. Recule pour parer. Recule au dernier instant pour contrer. Haut pour sauter.</span>'+
+ '<b>BOUGER</b><span>'+(coarse?'Glisse le pouce gauche.':'Flèches gauche et droite.')+' Recule pour parer. Recule au dernier instant pour contrer. Haut pour sauter.</span>'+
  '<b>ATTAQUER</b><span>Poing, poing, pied. Avant + pied projette. Enchaîne vite avec poing en plein vol. De loin, esquive fonce vers la cible.</span>'+
- '<b>ÉVEIL</b><span>Une barre POW lance un spécial. À trois barres, touche ÉVEIL. Tu as 8 s pour reprendre de la vie en frappant ou lancer SUPER.</span>'+
+ '<b>ÉVEIL</b><span>Une barre POW lance un spécial. À trois barres, '+(coarse?'touche ÉVEIL':'appuie encore sur L')+'. Tu as 8 s pour reprendre de la vie en frappant ou lancer SUPER.</span>'+
  '<b>FINIR</b><span>En arcade, touche le coup indiqué quand le curseur est dans la zone dorée. Un raté rend 12 % de vie au rival. Entre deux plans, le raccord élargit la zone dorée et le café donne une barre POW.</span>'+
  '<b>DUEL</b><span>Deux joueurs, un seul écran horizontal. L’approche est automatique. Maintiens GARDE ou glisse dessus pour bouger.</span>'+
- '<b>CLAVIER</b><span>J1 · ZQSD ou WASD, J K L et Espace. J2 · flèches, B N M et Maj droite. P fait pause.</span></div>'+button('RETOUR','title'));
+ '<b>CLAVIER</b><span>J1 · ZQSD ou WASD, J K L et Espace. J2 · flèches, B N M et Maj droite. P fait pause.</span></div><div class="menu">'+button(coarse?'TES POUCES':'TES TOUCHES','mykeys')+button('L’HISTOIRE','mystory')+button('RETOUR','title')+'</div>');
 }
 
 function settingsMarkup(){
@@ -1953,7 +1997,8 @@ panel.addEventListener('click',ev=>{
  switch(b.dataset.ui){
   case'lang':location.href='en/'+location.search;break;
   case'ask':askFromEnd=screen==='end';askPath=[];showAsk();break;case'askback':askBack();break;case'askcopy':askCopy();break;
-  case'arcade':pick('arcade');break;case'quick':pick('quick');break;case'duel':pick('duel');break;
+  case'arcade':enter('arcade');break;case'quick':enter('quick');break;case'duel':enter('duel');break;
+  case'introstory':showStory();break;case'introkeys':showKeys();break;case'introskip':leaveIntro();break;case'mykeys':introMode='';showKeys();break;case'mystory':introMode='arcade';showStory();break;
   case'picked':if(chosenMode==='duel'){if(pickSide)arenas();else pick('duel',1);}else if(chosenMode==='quick')showQuick();else showBoard();break;
   case'backpick':if(chosenMode==='duel')pick('duel',1);else showQuick();break;
   case'future':if(medals()>=CONFIG.FIGHT.unlock){chosenMode=chosenMode==='future'?'arcade':'future';showBoard();}break;
