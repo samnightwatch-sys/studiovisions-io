@@ -6,7 +6,7 @@
 <meta name="claude:search" content="{{search}}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="{{base}}page.css?v=3">
+<link rel="stylesheet" href="{{base}}page.css?v=4">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body data-base="{{base}}">
@@ -19,11 +19,10 @@
 <div class="hero" id="accueil">
 <canvas id="sol" aria-hidden="true"></canvas>
 <div id="place"></div>
+<span class="logo grand" role="img" aria-label="Studio Visions®"></span>
 <h1>{{h1}}</h1>
-<div class="bas">
-<a class="b pulse" href="#s-newtoys" data-plonge>{{voir}}</a>
+<a class="b plein" href="#s-newtoys" data-plonge>{{voir}}</a>
 <form class="demande" data-ask><input id="ask1" autocomplete="off" maxlength="200" placeholder="{{askPh}}" aria-label="{{askPh}}"><button>{{askOk}}</button></form>
-</div>
 </div>
 
 <div id="boule"><img src="{{base}}images/oeil.jpg" width="1300" height="1050" alt=""><canvas id="gl" aria-hidden="true"></canvas><button type="button" id="toc" aria-label="{{tocLab}}" aria-expanded="false" aria-controls="parle"></button></div>
@@ -35,71 +34,58 @@
 </div>
 
 <main id="projets">
-
-<span class="ancre" id="s-newtoys"></span>
-<section class="ecran" data-vu="newtoys">
-<picture><source media="(max-aspect-ratio:1/1)" srcset="{{base}}images/new-toys-p.jpg"><img class="fond" src="{{base}}images/new-toys.jpg" width="1600" height="732" alt="{{ntrAlt}}"></picture>
-<div class="titre"><img class="metal bas-logo" src="{{base}}images/ntr.webp" width="780" height="414" alt=""><h2>New Toys Robotics</h2></div>
-<div class="mots"><p>{{ntrTxt}}</p><div class="rang"><button class="b plein" type="button" data-ouvre="acces">{{ntrBtn}}</button></div></div>
+<div class="scenes">
+<section class="ecran on" data-vu="newtoys" aria-label="New Toys Robotics">
+<picture><source media="(max-aspect-ratio:1/1)" srcset="{{base}}images/new-toys-p.jpg"><img class="fond mont" src="{{base}}images/new-toys.jpg" width="1600" height="732" alt="{{ntrAlt}}"></picture>
+<div class="carte"><img class="metal large" src="{{base}}images/ntr.webp" width="780" height="414" alt=""><h2>New Toys Robotics</h2><p class="sous">{{ntrSous}}</p><p class="txt">{{ntrTxt}}</p><div class="rang"><button class="b plein" type="button" data-ouvre="acces">{{ntrBtn}}</button></div></div>
 </section>
-
-<span class="ancre" id="s-nwf"></span>
-<section class="ecran" data-vu="nwf">
+<section class="ecran" data-vu="nwf" aria-label="Night Watch Forces">
 <video class="fond" src="{{base}}media/night-watch.mp4" poster="{{base}}images/night-watch.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-<div class="titre"><img class="metal" src="{{base}}images/nwf.webp" width="496" height="720" alt=""><h2>Night Watch Forces</h2></div>
-<div class="mots"><p>{{nwfTxt}}</p><div class="rang"><a class="b plein" href="{{site}}night-watch-forces/"{{ext}}>{{nwfBtn}}</a><button class="b" type="button" data-p="Night Watch Forces">{{parler}}</button></div></div>
+<div class="carte"><img class="metal" src="{{base}}images/nwf.webp" width="496" height="720" alt=""><h2>Night Watch Forces</h2><p class="sous">{{nwfSous}}</p><p class="txt">{{nwfTxt}}</p><div class="rang"><a class="b plein" href="{{site}}night-watch-forces/"{{ext}}>{{nwfBtn}}</a><button class="b" type="button" data-p="Night Watch Forces">{{parler}}</button></div></div>
 </section>
-
-<span class="ancre" id="s-bastard"></span>
-<section class="ecran" data-vu="bastard">
+<section class="ecran" data-vu="bastard" aria-label="Bastard Club">
 <img class="fond haut" src="{{base}}images/bastard.jpg" width="1800" height="1274" alt="{{bcAlt}}" loading="lazy">
-<div class="titre"><h2>Bastard Club</h2></div>
-<div class="mots"><p>{{bcTxt}}</p><div class="rang"><a class="b plein" href="{{site}}bastard-club/"{{ext}}>{{bcBtn}}</a><button class="b" type="button" data-p="Bastard Club">{{parler}}</button></div></div>
+<div class="carte"><h2>Bastard Club</h2><p class="sous">{{bcSous}}</p><p class="txt">{{bcTxt}}</p><div class="rang"><a class="b plein" href="{{site}}bastard-club/"{{ext}}>{{bcBtn}}</a><button class="b" type="button" data-p="Bastard Club">{{parler}}</button></div></div>
 </section>
-
-<span class="ancre" id="s-pretoria"></span>
-<section class="ecran" data-vu="pretoria">
+<section class="ecran" data-vu="pretoria" aria-label="Pretoria V">
 <video class="fond" src="{{base}}media/pretoria.mp4" poster="{{base}}images/pretoria.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-<div class="titre"><img class="metal" src="{{base}}images/pretoria.webp" width="676" height="720" alt=""><h2>Pretoria V <span>Open soon</span></h2></div>
-<div class="mots"><p>{{pvTxt}}</p><div class="rang"><a class="b plein" href="https://www.youtube.com/watch?v=sPeE2HsF3kU" target="_blank" rel="noopener">{{pvYt}}</a><a class="b" href="mailto:sam@studiovisions.io?subject=Pretoria%20V">{{pvMail}}</a><a class="b" href="tel:+32494926600">+32 494 92 66 00</a></div></div>
+<div class="carte"><img class="metal" src="{{base}}images/pretoria.webp" width="676" height="720" alt=""><h2>Pretoria V</h2><p class="sous">{{pvSous}}</p><p class="txt">{{pvTxt}}</p><div class="rang"><a class="b plein" href="https://www.youtube.com/watch?v=sPeE2HsF3kU" target="_blank" rel="noopener">{{pvYt}}</a><a class="b" href="mailto:sam@studiovisions.io?subject=Pretoria%20V">{{pvMail}}</a><a class="b" href="tel:+32494926600">+32&nbsp;494&nbsp;92&nbsp;66&nbsp;00</a></div></div>
 </section>
-
-<span class="ancre" id="s-jeu"></span>
-<section class="ecran" data-vu="jeu">
+<section class="ecran" data-vu="jeu" aria-label="Steel Vision Fight">
 <img class="fond droite" src="{{base}}images/jeu.jpg" width="1672" height="941" alt="{{jeuAlt}}" loading="lazy">
-<div class="titre"><h2>Steel Vision Fight</h2></div>
-<div class="mots"><p>{{jeuTxt}}</p><div class="rang"><a class="b plein" href="{{site}}christmas-game/{{jeuL}}"{{ext}}>{{jeuBtn}}</a><button class="b" type="button" data-p="Steel Vision Fight">{{parler}}</button></div></div>
+<div class="carte"><h2>Steel Vision Fight</h2><p class="sous">{{jeuSous}}</p><p class="txt">{{jeuTxt}}</p><div class="rang"><a class="b plein" href="{{site}}christmas-game/{{jeuL}}"{{ext}}>{{jeuBtn}}</a><button class="b" type="button" data-p="Steel Vision Fight">{{parler}}</button></div></div>
 </section>
-
+<section class="ecran" data-vu="cockpit" aria-label="{{ck}}">
+<video class="fond blason" src="{{base}}media/cockpit.mp4" poster="{{base}}images/cockpit.jpg" muted loop playsinline preload="none" aria-label="{{ckAlt}}"></video>
+<div class="carte"><h2>{{ck}}</h2><p class="sous">{{ckSous}}</p><p class="txt">{{ckTxt}}</p><div class="rang"><a class="b plein" href="{{site}}v2/?lang={{lang}}"{{ext}} data-plonge="{{ckFin}}">{{ckBtn}}</a><button class="b" type="button" data-p="{{ck}}">{{parler}}</button></div></div>
+</section>
+</div>
+<span class="ancre" id="s-newtoys"></span>
+<span class="ancre" id="s-nwf"></span>
+<span class="ancre" id="s-bastard"></span>
+<span class="ancre" id="s-pretoria"></span>
+<span class="ancre" id="s-jeu"></span>
 <span class="ancre" id="s-cockpit"></span>
-<section class="ecran" data-vu="cockpit">
-<video class="fond" src="{{base}}media/cockpit.mp4" poster="{{base}}images/cockpit.jpg" muted loop playsinline preload="none" aria-label="{{ckAlt}}"></video>
-<div class="titre"><h2>{{ck}}</h2></div>
-<div class="mots"><p>{{ckTxt}}</p><div class="rang"><a class="b plein" href="{{site}}v2/?lang={{lang}}"{{ext}} data-plonge="{{ckFin}}">{{ckBtn}}</a><button class="b" type="button" data-p="{{ck}}">{{parler}}</button></div></div>
-</section>
-
 </main>
 
 <section class="ask" id="questions" data-vu="fin">
 <h2>{{qH}}</h2>
 <form id="form">
-<div>
 <fieldset><label class="lab" for="projet">{{f1}}</label><select id="projet"></select></fieldset>
 <fieldset><legend>{{f2}}</legend><div class="rang" id="q1"></div></fieldset>
 <fieldset><legend id="l2"></legend><div class="rang" id="q2"></div></fieldset>
 <fieldset><legend>{{f3}}</legend><div class="rang" id="q3"></div></fieldset>
 <label class="lab" for="mot">{{f4}}</label><textarea id="mot" placeholder="{{f4ph}}"></textarea>
-</div>
 <div class="lettre">
 <p class="lab">{{msgT}}</p>
 <pre id="msg" aria-live="polite"></pre>
 <div class="rang"><a class="b plein" id="mail" href="mailto:sam@studiovisions.io">{{ouvreMail}}</a><button class="b" type="button" id="copie">{{copie}}</button></div>
-<small>{{rien}} <a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a>.</small>
+<small>{{rien}}&nbsp;<a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a>.</small>
 </div>
 </form>
 </section>
 
-<footer><b>.future.now</b><span class="logo" role="img" aria-label="Studio Visions®"></span><a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a></footer>
+<footer><span class="logo grand" role="img" aria-label="Studio Visions®"></span><b>.future.now</b><a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a></footer>
 
 <dialog id="acces" aria-labelledby="accesT">
 <button type="button" class="fermer" data-ferme>{{fermer}}</button>
@@ -114,14 +100,14 @@
 <label class="coche"><input type="checkbox" id="anda"><span>{{aNda}}</span></label>
 <p class="err" id="aerr" role="alert"></p>
 <div class="rang"><button class="b plein">{{aGo}}</button><button class="b" type="button" id="acopie">{{copie}}</button></div>
-<small>{{aRien}} <a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a>.</small>
+<small>{{aRien}}&nbsp;<a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a>.</small>
 </form>
 </dialog>
 
 <div id="plonge" hidden><video src="{{base}}media/plonge.mp4" muted playsinline preload="auto"></video><a class="b plein" hidden target="_blank" rel="noopener"></a><button type="button" class="b">{{passer}}</button></div>
 
 <script id="textes" type="application/json">{{json}}</script>
-<script src="{{base}}page.js?v=3"></script>
-<script type="module" src="{{base}}oeil.js?v=3"></script>
+<script src="{{base}}page.js?v=4"></script>
+<script type="module" src="{{base}}oeil.js?v=4"></script>
 </body>
 </html>

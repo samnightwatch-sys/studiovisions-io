@@ -9,19 +9,18 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#10161b">
 <style>
-@font-face{font-family:SV;src:url(fonts/InstrumentSans-Regular.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:SV;src:url(fonts/InstrumentSans-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Texte;src:url(../projets/fonts/texte.woff2) format('woff2');font-weight:400 700;font-display:swap}
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#0b0f12;color:#fff;font:17px/1.5 SV,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#000;color:#fff;font:18px/1.5 Texte,Baskerville,"Times New Roman",serif;font-variant-numeric:lining-nums;text-align:center;-webkit-font-smoothing:antialiased}
 main{min-height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
 picture{display:block;min-height:0;position:relative;overflow:hidden}
 picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:in 1.8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes in{from{transform:scale(1.06);opacity:0}}
-section{padding:clamp(22px,3vw,44px) clamp(18px,3vw,48px) clamp(22px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end}
-h1{margin:0;font-size:clamp(34px,5vw,76px);line-height:1.03;letter-spacing:-.045em}
-p{margin:14px 0 0;max-width:60ch;color:#c3cad0}
-.r{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.b{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:#fff;color:#0b0f12;font-weight:700;text-decoration:none}
+section{padding:clamp(22px,3vw,44px) clamp(18px,3vw,48px) clamp(22px,2.6vw,36px);display:flex;flex-direction:column;align-items:center;gap:26px}
+h1{margin:0;font-weight:400;font-size:clamp(16px,4.6vw,30px);line-height:1.4;letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;text-wrap:balance}
+p{margin:14px 0 0;max-width:36em;color:#e4e4e8;text-wrap:balance}
+.r{display:flex;flex-direction:column;align-items:center;gap:8px}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:#fff;color:#000;font-size:13px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
 .b:hover{background:#dfe6ea}.b:active{transform:scale(.98)}
 small{font-size:15px;color:#c3cad0}small a{color:#fff}
 .l{position:absolute;top:10px;right:clamp(10px,2vw,32px);display:flex}
@@ -29,7 +28,8 @@ small{font-size:15px;color:#c3cad0}small a{color:#fff}
 .l button{font:inherit;font-size:15px;color:#fff;background:none;border:0;min-width:44px;min-height:44px;cursor:pointer;opacity:.6}.l button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
 :focus-visible{outline:2px solid #fff;outline-offset:4px}
 [lang=fr] .en,[lang=en] .fr{display:none}
-@media(max-width:760px),(max-aspect-ratio:1/1){section{grid-template-columns:minmax(0,1fr)}picture img{object-position:50% 60%}}
+@media(max-width:760px),(max-aspect-ratio:1/1){picture img{object-position:50% 60%}}
+@media(max-width:400px){.b{letter-spacing:.02em;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -38,7 +38,7 @@ small{font-size:15px;color:#c3cad0}small a{color:#fff}
 <picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="img/portrait.webp"><img src="img/desk.webp" alt="A small white robot with six legs, standing on a desk"></picture>
 <section>
 <div><h1><span class="en">New toys.<br>By invitation.</span><span class="fr">De nouveaux jouets.<br>Sur invitation.</span></h1>
-<p><span class="en">We imagine next-generation objects and interfaces for people who create. Our first creature, The New Toys One, is still in development. You request access, you sign an NDA with Sam, and we send you your personal link.</span><span class="fr">On imagine des objets et des interfaces nouvelle génération pour ceux qui créent. Notre première créature, The New Toys One, est encore en développement. Tu demandes l’accès, tu signes un accord de confidentialité avec Sam, et on t’envoie ton lien personnel.</span></p></div>
+<p><span class="en">We imagine next-generation objects and interfaces for people who create. Our first creature, The&nbsp;New&nbsp;Toys&nbsp;One, is still in development. You&nbsp;request access, you sign an&nbsp;NDA with Sam, and we send you your personal link.</span><span class="fr">On imagine des objets et des interfaces nouvelle génération pour ceux qui créent. Notre première créature, The&nbsp;New&nbsp;Toys&nbsp;One, est encore en développement. Tu&nbsp;demandes l’accès, tu&nbsp;signes un&nbsp;accord de confidentialité avec Sam, et&nbsp;on&nbsp;t’envoie ton lien personnel.</span></p></div>
 <div class="r"><a class="b" id="m" href="mailto:sam@studiovisions.io?subject=The%20New%20Toys%20One"><span class="en">Request priority access</span><span class="fr">Demander un accès prioritaire</span></a>
 <small><a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a></small></div>
 </section>

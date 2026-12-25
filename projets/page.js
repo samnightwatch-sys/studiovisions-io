@@ -33,15 +33,23 @@ $('aform').addEventListener('submit',e=>{e.preventDefault();const t=valide();if(
 $('acopie').addEventListener('click',()=>{const t=valide();if(t)copier($('acopie'),`${M.a} : ${A}\n\n${t}`)});
 
 /* les écrans : où on est, le compas, les vidéos de l'écran en cours et du suivant */
-const EC=[...document.querySelectorAll('.ecran')],AN=[...document.querySelectorAll('.ancre')],RU=$('ruban'),CP=[...RU.children],ASK=$('questions');let ici=-2,tk=0;
+const EC=[...document.querySelectorAll('.ecran')],AN=[...document.querySelectorAll('.ancre')],RU=$('ruban'),CP=[...RU.children],ASK=$('questions');let ici=-2,tk=0,tenu=0;
 function voir(){tk=0;const h=innerHeight,y=scrollY,tops=AN.map(a=>a.getBoundingClientRect().top+y),fin=ASK.getBoundingClientRect().top+y;
   let p=(y-tops[0])/Math.max(1,tops[1]-tops[0]);if(y>tops[0])for(let i=0;i<tops.length;i++){const b=tops[i+1]??fin;if(y<b||i===tops.length-1){p=i+Math.min(1,(y-tops[i])/(b-tops[i]));break}}
   const c=Math.max(-1,Math.min(EC.length,Math.floor(p+.5)));RU.style.transform=`translateX(${-Math.max(-1,Math.min(EC.length-1,p))*CP[0].offsetWidth}px)`;
-  EC.forEach((e,i)=>e.style.setProperty('--q',Math.max(0,Math.min(1,p-i)).toFixed(3)));
-  if(c!==ici){ici=c;CP.forEach((a,i)=>i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  if(c!==ici){ici=c;const m=Math.max(0,Math.min(EC.length-1,c));EC.forEach((e,i)=>e.classList.toggle('on',i===m));document.body.classList.toggle('fin',c>=EC.length);CP.forEach((a,i)=>i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
     EC.forEach((e,i)=>{const v=e.querySelector('video');if(v&&!RM)i===c||i===c+1?v.play().catch(()=>{}):v.pause()});
     document.dispatchEvent(new CustomEvent('ecran',{detail:c>=EC.length?'fin':EC[c]?.dataset.vu||''}))}}
 const redo=()=>{tk=tk||requestAnimationFrame(voir)};addEventListener('scroll',redo,{passive:true});addEventListener('resize',redo);voir();
+/* Le temps de lire. Un geste = un projet. À la molette et au trackpad, la page passe au suivant puis retient l'élan
+   le temps que le carton soit posé (principe de scroll-rests, noté par Casper). Au doigt et au clavier, l'aimantation du navigateur fait le travail. */
+let avant=0,quand=0;
+addEventListener('wheel',e=>{if(e.ctrlKey||!e.cancelable||e.target.closest?.('dialog,#parle')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const y=scrollY,ST=[0,...AN.map(a=>a.getBoundingClientRect().top+y),ASK.getBoundingClientRect().top+y].map(Math.round),fin=ST.at(-1),d=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?innerHeight:1),bas=d>0;
+  if(y>fin+2||(bas&&y>=fin-2)){if(performance.now()<tenu)e.preventDefault();return}
+  e.preventDefault();const t=performance.now(),a=Math.abs(d),elan=t-quand<140&&a<=avant&&a<60;quand=t;avant=a;if(t<tenu||elan||a<4)return;
+  let k=0;ST.forEach((v,n)=>{if(Math.abs(v-y)<Math.abs(ST[k]-y))k=n});const n=Math.max(0,Math.min(ST.length-1,k+(bas?1:-1)));if(n===k)return;
+  tenu=t+1300;scrollTo({top:ST[n],behavior:RM?'auto':'smooth'})},{passive:false});
 
 /* le sol LiDAR de l'accueil, celui du cockpit : des points, une perspective, il avance lentement */
 {const c=$('sol'),x=c.getContext('2d');let w=0,h=0,on=true,der=0;const taille=()=>{const d=Math.min(devicePixelRatio||1,1.5);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)};

@@ -12,12 +12,13 @@
 <meta name="description" content="Studio Visions, agence de pub complète : print de luxe, sites, campagnes, pitchs, et l'IA pour aller plus vite. La Roche-en-Ardenne et Bruxelles.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08080a">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
+@font-face{font-family:Texte;src:url(/projets/fonts/texte.woff2) format('woff2');font-weight:400 700;font-display:swap}
 :root{--bg:#FFC800;--ink:#111318;--halo:rgba(255,236,150,.9)}
-html.noir{--bg:#08080a;--ink:#FFC800;--halo:rgba(255,200,0,.10)}
+html.noir{--bg:#000;--ink:#fff;--halo:rgba(255,255,255,.07)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"JetBrains Mono",ui-monospace,monospace;overflow:hidden;transition:background .5s}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Texte,Baskerville,"Times New Roman",serif;font-variant-numeric:lining-nums;overflow:hidden;transition:background .5s}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #trans{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(2,3,4,.3);opacity:0;transition:opacity .22s;cursor:pointer;font-family:ui-monospace,Menlo,monospace;color:#fff}
@@ -26,56 +27,57 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (orientation:portrait){#trans .bx{width:min(72vw,calc(72vh*9/16));aspect-ratio:9/16}}
 #trans p{margin:0}#trans .k{font:700 clamp(26px,5vw,62px)/1 system-ui,sans-serif;letter-spacing:.04em}
 #trans .id{justify-self:center;padding:3px 12px;background:#ffe14d;color:#000;font-size:13px;font-weight:700;letter-spacing:.2em}
-#trans .n{font-size:12px;letter-spacing:.2em;text-transform:uppercase}#trans .s{font-size:10px;letter-spacing:.2em;opacity:.6}
+#trans .n{font-size:12px;letter-spacing:.2em;text-transform:uppercase}#trans .s{font-size:12px;letter-spacing:.2em;opacity:.6}
 </style>
 </head>
 <body>
 <style>
 .halo{position:fixed;inset:0;background:radial-gradient(ellipse 46% 50% at 50% 40%,var(--halo),transparent 70%);pointer-events:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
-.logo{position:fixed;left:24px;top:24px;height:30px;aspect-ratio:959/127;background:var(--ink);-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;z-index:4;transition:background .5s}
-#cap{position:fixed;left:0;right:0;margin:0 auto;top:var(--capy,58vh);width:min(720px,88vw);text-align:center;text-wrap:balance;font:800 clamp(18px,2.2vw,28px)/1.22 "Archivo",sans-serif;letter-spacing:-.01em;min-height:2.5em;z-index:3;pointer-events:none;transition:opacity .6s}
+.logo{position:fixed;left:24px;top:24px;height:30px;aspect-ratio:6267/751;background:var(--ink);-webkit-mask:url(/projets/images/logo.svg) center/contain no-repeat;mask:url(/projets/images/logo.svg) center/contain no-repeat;z-index:4;transition:background .5s}
+#cap{position:fixed;left:0;right:0;margin:0 auto;top:var(--capy,58vh);width:min(720px,88vw);text-align:center;text-wrap:balance;font:400 clamp(18px,1.7vw,23px)/1.35 Texte,Baskerville,serif;min-height:2.5em;z-index:3;pointer-events:none;transition:opacity .6s}
 #cap.fade{opacity:0}
 #qs,#gate{position:fixed;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:4;width:min(760px,92vw)}
 #qs{top:calc(var(--capy,58vh) + 92px)}
 #skip{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:5;display:none}#skip.on{display:block}
-#code{position:fixed;right:24px;top:28px;z-index:4;font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:none}#code.on{display:block}#code b{border:1px solid var(--ink);padding:4px 7px;margin-left:6px;letter-spacing:.1em}
+#code{position:fixed;right:24px;top:28px;z-index:4;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:none}#code.on{display:block}#code b{border:1px solid var(--ink);padding:4px 7px;margin-left:6px;letter-spacing:.1em}
 .hl{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink);animation:hl .5s ease-in-out infinite alternate}@keyframes hl{to{box-shadow:0 0 0 3px var(--bg),0 0 0 11px var(--ink)}}
 #talk{position:fixed;left:50%;bottom:18px;transform:translate(-50%,10px);width:min(760px,92vw);z-index:4;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
 #talk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#askf{display:flex;gap:8px}#ask{flex:1;min-width:0;background:transparent;border:2px solid var(--ink);color:var(--ink);font:500 15px "JetBrains Mono",monospace;padding:11px 14px;outline:0}
+#askf{display:flex;gap:8px}#ask{flex:1;min-width:0;background:transparent;border:1px solid var(--ink);color:var(--ink);font:400 15px Texte,Baskerville,serif;padding:11px 14px;outline:0}
 #ask::placeholder{color:var(--ink);opacity:.5}#ask:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
-#acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#acts .act{opacity:1;transform:none;pointer-events:auto;border-width:1px;padding:7px 10px;font-size:10px}
+#acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#acts .act{opacity:1;transform:none;pointer-events:auto;border-width:1px;padding:7px 10px;font-size:12px}
 #enter.pulse{background:var(--ink);color:var(--bg);animation:pl .7s ease-in-out infinite alternate}@keyframes pl{to{transform:scale(1.12)}}
-#hint{text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.5}#gate{top:50%;transform:translate(-50%,-50%)}
-.act{border:2px solid var(--ink);padding:10px 16px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s,background .15s,color .15s;pointer-events:none}
+#hint{text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.5}#gate{top:50%;transform:translate(-50%,-50%)}
+.act{border:1px solid var(--ink);padding:10px 16px;font:400 13px Texte,Baskerville,serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s,background .15s,color .15s;pointer-events:none}
 .act.on{opacity:1;transform:none;pointer-events:auto}.act.go{background:var(--ink);color:var(--bg)}@media (hover:hover){.act:hover{background:var(--ink);color:var(--bg)}.act.go:hover{opacity:.8}}
-.act:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.act:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 #qs .act{padding:9px 14px}
 #gate{flex-direction:column;align-items:center;gap:18px}#gate .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-#gate .act{font-size:13px;padding:14px 20px}#gate small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;cursor:pointer;border-bottom:1px solid currentColor;padding-bottom:2px}
+#gate .act{font-size:13px;padding:14px 20px}#gate small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;cursor:pointer;border-bottom:1px solid currentColor;padding-bottom:2px}
 #form{position:fixed;left:50%;bottom:36px;transform:translate(-50%,12px);width:min(520px,92vw);z-index:5;display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s}
 #form.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#form:not(.on) *{pointer-events:none!important}
-#form input{width:100%;background:transparent;border:0;border-bottom:2px solid var(--ink);color:var(--ink);font:500 16px "JetBrains Mono",monospace;padding:10px 2px;outline:0}
-#form input::placeholder{color:var(--ink);opacity:.45}#form input:focus-visible{border-bottom-width:3px}
-#form .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#form .lab{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;width:100%}
+#form input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);color:var(--ink);font:400 16px Texte,Baskerville,serif;padding:10px 2px;outline:0}
+#form input::placeholder{color:var(--ink);opacity:.45}#form input:focus-visible{border-bottom-width:2px}
+#form .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#form .lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;width:100%}
 #form .act{opacity:1;transform:none;pointer-events:auto;padding:8px 12px;border-width:1px}#form .act[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #form .send{border-width:2px;margin-left:auto}
 .only-m{display:none!important}
 .ctl>div{opacity:0;transform:translateX(-12px);transition:opacity .45s,transform .45s;pointer-events:none}.ctl>div.on{opacity:1;transform:none;pointer-events:auto}
-.ctl .ttl{font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;letter-spacing:.02em;text-transform:none;margin-bottom:2px}
-.ctl{position:fixed;left:24px;top:84px;max-width:270px;z-index:3;display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.ctl .ttl{font-family:Texte,Baskerville,serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
+.ctl{position:fixed;left:24px;top:84px;max-width:270px;z-index:3;display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .ctl div{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .ctl span{opacity:.55;width:44px}
-.chip{border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);padding:5px 8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.chip{border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);padding:5px 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 .chip[aria-pressed=true]{opacity:1;background:var(--ink);color:var(--bg)}@media (hover:hover){.chip:hover{opacity:1;background:var(--ink);color:var(--bg)}}
-.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-#state{position:fixed;right:18px;bottom:18px;z-index:3;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.chip:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+#state{position:fixed;right:18px;bottom:18px;z-index:3;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
 @media (max-width:700px){.logo{height:22px;left:16px;top:18px}#state{display:none}
-  #cap{font-size:19px}#code{right:14px;top:18px;font-size:9px}#code span{display:none}#talk{bottom:10px}#hint{display:none}#ask{font-size:16px}
+  #cap{font-size:19px}#code{right:14px;top:18px;font-size:12px}#code span{display:none}#talk{bottom:10px}#hint{display:none}#ask{font-size:16px}
   .only-m{display:inline-block!important}#form{bottom:18px}
-  .ctl{display:none;left:0;right:0;top:auto;max-width:none;bottom:0;padding:14px 14px 18px;background:var(--bg);border-top:2px solid var(--ink);z-index:10;max-height:56vh;overflow-y:auto}
+  .ctl{display:none;left:0;right:0;top:auto;max-width:none;bottom:0;padding:14px 14px 18px;background:var(--bg);border-top:1px solid var(--ink);z-index:10;max-height:56vh;overflow-y:auto}
   .ctl.open{display:flex}.ctl>div{opacity:1;transform:none;pointer-events:auto;transition:none}.ctl>div{flex-wrap:wrap}.ctl span{width:100%}}
+.ctl .ttl{font-weight:400}#form .lab,#hint,.ttl{text-wrap:balance}
 </style>
 <div class="halo"></div>
 <canvas id="gl" aria-label="L'œil de Studio Visions : il te suit du regard"></canvas>

@@ -202,9 +202,9 @@ const DRUM=[['kiss',.75],['blink',.6],['shot',.65],['blink',.6]],hit=n=>play(...
 let sayId=0,busy=false,talking=false,sq=0,sqv=0;
 function say(l,o={}){if(busy&&!o.force)return false;const id=++sayId,L=[].concat(l);let n=0;busy=true;
   const next=()=>{if(id!==sayId)return;if(n>=L.length){busy=talking=false;setTimeout(()=>{if(id===sayId)dit.classList.remove('on')},docked?2600:5200);return}
-    const x=L[n++];dit.classList.add('on');talking=true;let i=0;dit.firstElementChild.textContent=x;const v=dit.lastElementChild;v.textContent='';
+    const x=L[n++].replace(/ ([?!;»])/g,'\u202f$1').replace(/ :/g,'\u00a0:');dit.classList.add('on');talking=true;let i=0;dit.firstElementChild.textContent=x;const v=dit.lastElementChild,f1=document.createElement('span'),f2=document.createElement('span');f2.style.opacity=0;f2.textContent=x;v.replaceChildren(f1,f2);
     if(RM){v.textContent=x;talking=false;setTimeout(next,1200+x.length*45);return}
-    (function pas(){if(id!==sayId)return;v.textContent=x.slice(0,++i);if(i%8===1)play('think',.22);if(i%4===0)sqv+=.12;
+    (function pas(){if(id!==sayId)return;f1.textContent=x.slice(0,++i);f2.textContent=x.slice(i);if(i%8===1)play('think',.22);if(i%4===0)sqv+=.12;
       if(i<x.length)setTimeout(pas,26);else{talking=false;setTimeout(next,Math.min(3000,1000+x.length*32))}})()};
   next();return true}
 function repondre(q){const r=TXT.rules.find(r=>r[0].test(q));if(!r)play('deny',.4);thinkEnd=T()+.7;setTimeout(()=>say(r?r[1].concat(DO.test(q)&&r[1].length<2?[TXT.yes]:[]):TXT.unk,{force:true}),350)}
