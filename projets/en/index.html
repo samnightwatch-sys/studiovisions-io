@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio Visions projects</title><meta property="og:type" content="website"><meta property="og:title" content="Studio Visions projects"><meta property="og:description" content="A desk robot, a clothing brand, a film, a game."><meta property="og:url" content="https://studiovisions.io/projets/en/"><meta property="og:image" content="https://studiovisions.io/projets/images/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Showcase of Studio Visions projects: New Toys, Night Watch Forces, Bastard Club, Pretoria V, a Christmas game and the cockpit. Visitors pick a project, answer three questions and get a message ready to send to the studio. Black ground, bright yellow, a large ball covered in marker drawings. Portfolio, contact page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+
+:root{color-scheme:dark;--noir:#08080a;--jaune:#ffc800;--encre:#111318;--blanc:#fff;--gris:#c9c9d0;--g:max(20px,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noir);color:var(--blanc);font:17px/1.5 'Instrument Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,legend{font-family:Archivo,Arial,sans-serif;font-weight:800;margin:0;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,68px)}h2{font-size:clamp(32px,4vw,50px)}h3{font-size:clamp(25px,2.6vw,34px)}
+p{margin:0;max-width:60ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--g);color:var(--jaune)}
+header b{font-size:22px;letter-spacing:-.04em}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 22px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:24px;min-height:min(94vh,820px);padding:84px var(--g) 40px;color:var(--jaune)}
+.hero img{width:100%;height:auto;display:block;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
+.hero p{margin:20px 0 26px;font-size:19px;color:var(--blanc);max-width:38ch}
+.q{font-weight:700;margin-bottom:12px;color:var(--jaune)}
+.hero .q{margin:0 0 12px;color:var(--jaune)}
+.rang{display:flex;flex-wrap:wrap;gap:10px}
+.b,.puce span{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:2px solid currentColor;font:600 16px/1.2 'Instrument Sans',Arial,sans-serif;background:none;color:inherit;text-decoration:none;cursor:pointer;transition:background-color .16s ease-out,color .16s ease-out,transform .16s ease-out}
+.b:active,.puce:active span{transform:scale(.97)}
+.b.plein{background:var(--jaune);border-color:var(--jaune);color:var(--encre)}
+section{padding:clamp(56px,7vw,96px) var(--g)}
+.projets>p{margin:14px 0 40px;color:var(--gris);font-size:19px}
+.grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:52px 28px}
+article{grid-column:span 6;display:flex;flex-direction:column}
+article.large{grid-column:span 12}
+article img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#15161a}
+article.large img{aspect-ratio:2.18}
+article h3{margin:20px 0 8px}
+article p{color:var(--gris);margin-bottom:18px}
+article .rang{margin-top:auto}
+.suite{border-top:1px solid #34353b}
+.suite ul{list-style:none;margin:30px 0 0;padding:0}
+.suite li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto;gap:8px 28px;align-items:center;padding:18px 0;border-bottom:1px solid #34353b}
+.suite li p{color:var(--gris)}
+.ask{background:var(--jaune);color:var(--encre)}
+.ask>p{font-size:19px;margin:14px 0 36px}
+.ask form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 30px}
+legend,.lab{padding:0;margin-bottom:14px;font-size:24px;display:block;font-family:Archivo,Arial,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.puce input{position:absolute;opacity:0;width:1px;height:1px}
+.puce{position:relative}
+.puce input:checked+span{background:var(--encre);border-color:var(--encre);color:var(--jaune)}
+.puce input:focus-visible+span{outline:3px solid var(--encre);outline-offset:3px}
+select,textarea{width:100%;min-height:50px;padding:12px 14px;border:2px solid var(--encre);border-radius:0;background:#fff;color:var(--encre);font:16px/1.45 'Instrument Sans',Arial,sans-serif}
+textarea{min-height:104px;resize:vertical;display:block}
+.lettre{background:var(--encre);color:var(--blanc);padding:clamp(22px,3vw,34px)}
+.lettre pre{margin:0 0 22px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 'Instrument Sans',Arial,sans-serif;min-height:12em}
+.lettre .lab{color:var(--jaune)}
+.lettre .b:not(.plein){color:var(--blanc)}
+.lettre small{display:block;margin-top:18px;font-size:15px;color:var(--gris)}
+footer a,small a{display:inline-flex;align-items:center;min-height:44px}footer{align-items:center;padding:24px var(--g);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;color:var(--gris);font-size:16px}
+@media(hover:hover) and (pointer:fine){.b:hover{background:var(--blanc);border-color:var(--blanc);color:var(--encre)}.puce:hover input:not(:checked)+span{background:rgba(17,19,24,.12)}}
+@media(max-width:480px){header b{font-size:19px;white-space:nowrap}nav{gap:0 14px}nav a{font-size:15px}nav a:first-child{display:none}}
+@media(max-width:820px){
+.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:70px;gap:8px}.hero img{order:-1;max-width:min(400px,84vw);margin:auto}
+article,article.large{grid-column:span 12}article.large img{aspect-ratio:16/10}
+.ask form,.suite li{grid-template-columns:minmax(0,1fr)}.suite .b{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b,.puce span{transition:none}}
+</style>
+</head>
+<body>
+<header><b>Studio Visions</b><nav><a href="#projets">Projects</a><a href="#questions">Your request</a><a href="../" hreflang="fr" lang="fr">Français</a></nav></header>
+
+<div class="hero">
+<div>
+<h1>We imagine worlds, then we build them.</h1>
+<p>A desk robot, a clothing brand, a film, a game. These are the studio’s projects. The next one could be yours.</p>
+<p class="q">So. What do you want?</p>
+<div class="rang" id="depart"></div>
+</div>
+<img src="../images/oeil.jpg" width="1300" height="1050" alt="The Studio Visions Eye: a yellow ball covered in black marker drawings">
+</div>
+
+<section class="projets" id="projets">
+<h2>The projects</h2>
+<p>Open the one that intrigues you, or talk to us about it.</p>
+<div class="grille" id="grille"></div>
+</section>
+
+<section class="suite">
+<h2>In the lab</h2>
+<ul id="labo"></ul>
+</section>
+
+<section class="ask" id="questions">
+<h2>Three questions, then we talk</h2>
+<p>Answer, and your message writes itself. All you do is send it.</p>
+<form id="form">
+<div>
+<fieldset><label class="lab" for="projet">Which project brings you here?</label><select id="projet"></select></fieldset>
+<fieldset><legend>What do you want?</legend><div class="rang" id="q1"></div></fieldset>
+<fieldset><legend id="l2"></legend><div class="rang" id="q2"></div></fieldset>
+<fieldset><legend>And when do you need it?</legend><div class="rang" id="q3"></div></fieldset>
+<label class="lab" for="mot">Anything to add?</label><textarea id="mot" placeholder="Your idea in two sentences"></textarea>
+</div>
+<div class="lettre">
+<p class="lab">Your message</p>
+<pre id="msg" aria-live="polite"></pre>
+<div class="rang"><a class="b plein" id="mail" href="mailto:sam@studiovisions.io">Open in my email</a><button class="b" type="button" id="copie">Copy the message</button></div>
+<small>Nothing is sent by itself. You send it, to <a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a>.</small>
+</div>
+</form>
+</section>
+
+<footer><span>Studio Visions</span><a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),A='sam@studiovisions.io';
+// Projects: [name, image, alt text, text, link]
+const P=[
+['The New Toys One','new-toys','Desk robot with jointed legs, standing next to a mug','A mechanical creature for your desk, dressed the way you like. Visual concept, product in development.','https://newtoysrobotic.com/'],
+['Night Watch Forces','night-watch','A dark hill, a flag, a green sky','A full-screen film, an oath, a world you enlist in.','https://studiovisions.io/night-watch-forces/'],
+['Bastard Club','bastard','Portrait of a bald man with pointed ears, in a Bastard Club jacket','Limited edition pieces, numbered one by one. Drop 01 is in pre-launch.','https://studiovisions.io/bastard-club/'],
+['Pretoria V','pretoria','Black screen with the words Play the music and enjoy the moment','An experience made for sound. Put on headphones and let it come.','https://studiovisions.io/pretoria-v/'],
+['Steel Vision Fight','jeu','A muscular reindeer in a red jacket, ready to punch','The studio’s Christmas fighting game, on phone and computer.','https://studiovisions.io/christmas-game/en/'],
+['The Cockpit','cockpit','Mosaic: a spaceship, the Earth, two humanoids, a tower and an old computer','The Studio Visions control room: you fly between worlds.','https://studiovisions.io/v2/?lang=en']];
+const L=[
+['Ghostview','A Mac app that sorts your images and videos by content and colour, without sending anything online.'],
+['Singularity','Images turned into particles around a black hole.'],
+['Night Watch Pro','A secure portal, with an assistant named Alabama.'],
+['FIXE','A local mutual-aid app, with three levels of help.']];
+// Questions: same as the Eye
+const Q1=['Create','Automate','Be guided'],Q2=[['Create what?',['A brand identity','A website','A film or images','Something else']],['Automate what?',['An AI agent','Repetitive tasks','My content','Not sure yet']],['Guided how?',['Training','Ongoing support','Just an opinion']]],Q3=['Yesterday','This month','Someday'];
+const N=['A new project',...P.map(p=>p[0]),...L.map(p=>p[0])];
+let s={p:0,a:0,b:0,c:1,t:''};
+const parler=(n,c)=>`<button class="b ${c}" type="button" data-p="${N.indexOf(n)}" aria-label="Talk about ${n}">Talk about it</button>`;
+$('grille').innerHTML=P.map(([n,i,d,t,u],k)=>`<article${k?'':' class="large"'}><img src="../images/${i==="jeu"?"jeu-en":i}.jpg" alt="${d}"${k?' loading="lazy"':''}><h3>${n}</h3><p>${t}</p><div class="rang"><a class="b plein" href="${u}" target="_blank" rel="noopener" aria-label="Open ${n}">Open</a>${parler(n,'')}</div></article>`).join('').replace(/<article>(?![\s\S]*<article>)/,'<article class="large">');
+$('labo').innerHTML=L.map(([n,t])=>`<li><h3>${n}</h3><p>${t}</p>${parler(n,'')}</li>`).join('');
+$('depart').innerHTML=Q1.map((x,i)=>`<button class="b ${i?'':'plein'}" type="button" data-a="${i}">${x}</button>`).join('');
+$('projet').innerHTML=N.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+const puces=(id,k,l)=>{$(id).innerHTML=l.map((x,i)=>`<label class="puce"><input type="radio" name="${k}" id="${k}${i}" value="${i}"${s[k]===i?' checked':''}><span>${x}</span></label>`).join('')};
+const texte=()=>`Hi Sam,\n\nProject: ${N[s.p]}\nWhat I want: ${Q1[s.a].toLowerCase()}, ${Q2[s.a][1][s.b].toLowerCase().replace(/\bai\b/,'AI')}\nWhen: ${Q3[s.c].toLowerCase()}${s.t.trim()?'\n\n'+s.t.trim():''}\n\nTalk soon`;
+const maj=()=>{const m=texte();$('msg').textContent=m;$('mail').href=`mailto:${A}?subject=${encodeURIComponent('Studio Visions request: '+N[s.p])}&body=${encodeURIComponent(m.replace(/\n/g,'\r\n'))}`;$('copie').textContent='Copy the message'};
+const deux=()=>{$('l2').textContent=Q2[s.a][0];puces('q2','b',Q2[s.a][1])};
+const tout=()=>{$('projet').value=s.p;$('mot').value=s.t;puces('q1','a',Q1);deux();puces('q3','c',Q3);maj()};
+tout();
+$('form').addEventListener('change',e=>{const k=e.target.name;if(e.target.id==='projet')s.p=+e.target.value;else if(k){s[k]=+e.target.value;if(k==='a'){s.b=0;deux()}}maj()});
+$('mot').addEventListener('input',e=>{s.t=e.target.value;maj()});
+$('form').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-a]');if(!b)return;if(b.dataset.p)s.p=+b.dataset.p;else{s.a=+b.dataset.a;s.b=0}tout();$('questions').scrollIntoView();$('projet').focus({preventScroll:true})});
+$('copie').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(`To: ${A}\n\n${texte()}`);$('copie').textContent='Message copied'}catch{getSelection().selectAllChildren($('msg'));$('copie').textContent='Text selected, copy it'}});
+window.claude?.hot?.snapshot?.(()=>s);
+window.claude?.hot?.ready?.(d=>{if(d&&d.p!==undefined){s={...s,...d};tout()}});
+}
+</script>
+</body>
+</html>

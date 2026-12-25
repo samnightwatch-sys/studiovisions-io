@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Studio Visions"><meta name="theme-color" content="#160e2b"><title>Steel Vision Fight · Studio Visions</title><meta property="og:type" content="website"><meta property="og:title" content="Steel Vision Fight"><meta property="og:description" content="Go home. Your mom made pancakes. A Christmas fighting game by Studio Visions."><meta property="og:url" content="https://studiovisions.io/christmas-game/"><meta property="og:image" content="https://studiovisions.io/christmas-game/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Studio Visions"><meta name="theme-color" content="#160e2b"><script>try{if(!/^fr/i.test(navigator.language)&&localStorage.getItem('sv-lang')!=='fr')location.replace('en/'+location.search)}catch(e){}</script><title>Steel Vision Fight · Studio Visions</title><meta property="og:type" content="website"><meta property="og:title" content="Steel Vision Fight"><meta property="og:description" content="Go home. Your mom made pancakes. A Christmas fighting game by Studio Visions."><meta property="og:url" content="https://studiovisions.io/christmas-game/"><meta property="og:image" content="https://studiovisions.io/christmas-game/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
  --safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);
@@ -1834,7 +1834,7 @@ function settingsMarkup(){
  }
  return html+'</div>';
 }
-function showSettings(){screen='settings';showPanel('<h1>RÉGLAGES</h1>'+settingsMarkup()+button('RETOUR','title'));}
+function showSettings(){screen='settings';showPanel('<h1>RÉGLAGES</h1>'+settingsMarkup()+'<div class="menu">'+button('ENGLISH','lang')+button('RETOUR','title')+'</div>');}
 
 function showPause(){
  showPanel('<h1>PAUSE</h1><p>'+safe(stageTip())+'</p>'+settingsMarkup()+'<div class="menu">'+button('REPRENDRE','resume','primary')+button('ÉCRAN TITRE','title')+'</div>');
@@ -1951,6 +1951,7 @@ panel.addEventListener('click',ev=>{
  if(b.dataset.map!==undefined){chosenStage=+b.dataset.map;startGame(chosenMode,Math.min(4,chosenStage));return;}
  if(b.dataset.ask!==undefined){askPath.push(+b.dataset.ask);showAsk();return;}
  switch(b.dataset.ui){
+  case'lang':location.href='en/'+location.search;break;
   case'ask':askFromEnd=screen==='end';askPath=[];showAsk();break;case'askback':askBack();break;case'askcopy':askCopy();break;
   case'arcade':pick('arcade');break;case'quick':pick('quick');break;case'duel':pick('duel');break;
   case'picked':if(chosenMode==='duel'){if(pickSide)arenas();else pick('duel',1);}else if(chosenMode==='quick')showQuick();else showBoard();break;
