@@ -1,616 +1,117 @@
 <!DOCTYPE html>
-<html lang="fr" class="noir">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<!-- STUDIO VISIONS, PAGE D'ENTRÉE DU SITE : L'ŒIL (v0.15.1, 22.12.2026).
-     Ce fichier est servi à la racine, studiovisions.io. Ses images, ses sons et ses vidéos restent dans le dossier oeil-v12/ :
-     la ligne <base> ci-dessous fait partir de ce dossier toutes les adresses relatives de la page (logo.png, snd/, tr/, ../v2/).
-     L'ancien cockpit v8.7.2 est gardé à l'adresse /cockpit-v8.html. -->
-<base href="oeil-v12/">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- STUDIO VISIONS, L'ENTRÉE DU SITE (v1.0.0, 25.12.2026).
+     1. Le film part tout seul (2,4 s). 2. L'Œil demande : la langue, le mail, une phrase. 3. On entre dans /projets/.
+     L'ancienne page de l'Œil est gardée à l'adresse /oeil-v12/, l'ancien cockpit à /cockpit-v8.html.
+     Pour recevoir les messages sans passer par le mail du visiteur : remplir ENVOI, plus bas. -->
 <title>Studio Visions</title>
-<meta name="description" content="Studio Visions, agence de pub complète : print de luxe, sites, campagnes, pitchs, et l'IA pour aller plus vite. La Roche-en-Ardenne et Bruxelles.">
+<meta name="description" content="Studio Visions. On imagine des mondes, et on les construit.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#08080a">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Studio Visions"><meta property="og:type" content="website"><meta property="og:url" content="https://studiovisions.io/"><meta property="og:image" content="https://studiovisions.io/projets/images/partage.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="projets/images/plonge.jpg">
 <style>
-@font-face{font-family:Texte;src:url(/projets/fonts/texte.woff2) format('woff2');font-weight:400 700;font-display:swap}
-:root{--bg:#FFC800;--ink:#111318;--halo:rgba(255,236,150,.9)}
-html.noir{--bg:#000;--ink:#fff;--halo:rgba(255,255,255,.07)}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Texte,Baskerville,"Times New Roman",serif;font-variant-numeric:lining-nums;overflow:hidden;transition:background .5s}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#trans{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(2,3,4,.3);opacity:0;transition:opacity .22s;cursor:pointer;font-family:ui-monospace,Menlo,monospace;color:#fff}
-#trans[hidden]{display:none}#trans.on{opacity:1}#trans.vid{background:#000}#trans video{width:100%;height:100%;object-fit:cover}
-#trans .bx{position:relative;width:min(74vw,calc(70vh*16/9));aspect-ratio:16/9;display:grid;place-content:center;gap:8px;text-align:center;border:1px dashed rgba(255,255,255,.5);background:rgba(2,3,4,.3)}
-@media (orientation:portrait){#trans .bx{width:min(72vw,calc(72vh*9/16));aspect-ratio:9/16}}
-#trans p{margin:0}#trans .k{font:700 clamp(26px,5vw,62px)/1 system-ui,sans-serif;letter-spacing:.04em}
-#trans .id{justify-self:center;padding:3px 12px;background:#ffe14d;color:#000;font-size:13px;font-weight:700;letter-spacing:.2em}
-#trans .n{font-size:12px;letter-spacing:.2em;text-transform:uppercase}#trans .s{font-size:12px;letter-spacing:.2em;opacity:.6}
+@font-face{font-family:Texte;src:url(projets/fonts/instrument.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--g:#b4b4ba;--fil:rgba(255,255,255,.46)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;background:#000;color:#fff;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.45 Texte,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:center;overflow-x:clip}
+button,input,a{font:inherit;color:inherit}:focus-visible{outline:1px solid #fff;outline-offset:4px}
+#film{position:fixed;inset:0;z-index:20;background:#000 url(projets/images/plonge.jpg) center/cover no-repeat;transition:opacity .35s;cursor:pointer}
+#film.fin{opacity:0;pointer-events:none}#film video{width:100%;height:100%;object-fit:cover;display:block}
+#film button{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom))}
+#son{position:absolute;right:18px;top:10px;z-index:5;min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+#son,.b,.lab,.liens{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 20px 20px}
+.logo{width:min(440px,74vw);aspect-ratio:6310/790;background:#fff;-webkit-mask:url(projets/images/logo.svg) center/contain no-repeat;mask:url(projets/images/logo.svg) center/contain no-repeat;flex:none}
+#place{width:clamp(120px,27svh,280px);aspect-ratio:1;flex:none;margin:clamp(0px,1svh,12px) 0 0}
+#boule{position:fixed;left:0;top:0;z-index:3;transform-origin:0 0;pointer-events:none;transition:opacity .2s}
+#boule img,#boule canvas{position:absolute;inset:0;width:100%;height:100%}
+#boule img{object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent 90%);mask:radial-gradient(closest-side,#000 82%,transparent 90%)}
+#boule canvas{opacity:0}.vivant #boule canvas{opacity:1}.vivant #boule img{opacity:0}
+#toc{position:absolute;inset:10%;border:0;border-radius:50%;background:none;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#dit,#parle{display:none}
+form,#pret{width:min(460px,100%)}
+fieldset{border:0;margin:0 0 clamp(14px,2.6svh,26px);padding:0}
+legend,.q{display:block;width:100%;padding:0;margin:0 0 10px;font-weight:700;font-size:17px;text-wrap:balance}
+.lg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--fil)}
+.lg label{position:relative;cursor:pointer}.lg label+label{border-left:1px solid var(--fil)}.lg input{position:absolute;opacity:0;width:1px;height:1px}
+.lg span{display:grid;place-items:center;min-height:46px;font-size:15px;transition:background-color .2s,color .2s}
+.lg input:checked+span{background:#fff;color:#000}.lg input:focus-visible+span{outline:1px solid #fff;outline-offset:4px}
+.ch{display:block;margin-bottom:clamp(12px,2.2svh,22px)}
+.ch input{width:100%;min-height:46px;padding:8px 0;border:0;border-bottom:1px solid var(--fil);border-radius:0;background:none;text-align:center;outline:0}
+.ch .q{margin:0}.ch input:focus{border-color:#fff;box-shadow:0 1px 0 #fff}input::placeholder{color:#8d8d94;opacity:1}
+.err{margin:0 0 12px}.err:empty{display:none}
+.rang{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--fil);background:rgba(0,0,0,.4);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s}
+.b.plein{background:#fff;border-color:#fff;color:#000}.b:active{opacity:.7}
+#pret p{white-space:pre-line;margin:0 0 22px;text-wrap:balance}#pret p:first-child{font-weight:700;margin-bottom:6px}
+.liens{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:clamp(12px,2.4svh,26px)}
+.liens a{display:inline-flex;align-items:center;min-height:44px;color:var(--g);text-decoration:none}
+@media(hover:hover) and (pointer:fine){.b:hover{background:#fff;color:#000}.b.plein:hover{background:#000;color:#fff}.liens a:hover,#son:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}.lg label:hover input:not(:checked)+span{background:#1c1c1f}}
+@media(max-width:560px){.lg span{font-size:14px}.b{padding:0 14px;letter-spacing:.04em}.liens{gap:0 16px;letter-spacing:.04em}#place{width:clamp(110px,23svh,210px)}main{padding-top:54px}}
+@media(max-width:379px){.lg span{font-size:13px}.b{padding:0 9px;letter-spacing:0}.liens{gap:0 12px;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body>
-<style>
-.halo{position:fixed;inset:0;background:radial-gradient(ellipse 46% 50% at 50% 40%,var(--halo),transparent 70%);pointer-events:none}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
-.logo{position:fixed;left:24px;top:24px;height:30px;aspect-ratio:6267/751;background:var(--ink);-webkit-mask:url(/projets/images/logo.svg) center/contain no-repeat;mask:url(/projets/images/logo.svg) center/contain no-repeat;z-index:4;transition:background .5s}
-#cap{position:fixed;left:0;right:0;margin:0 auto;top:var(--capy,58vh);width:min(720px,88vw);text-align:center;text-wrap:balance;font:400 clamp(18px,1.7vw,23px)/1.35 Texte,Baskerville,serif;min-height:2.5em;z-index:3;pointer-events:none;transition:opacity .6s}
-#cap.fade{opacity:0}
-#qs,#gate{position:fixed;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:4;width:min(760px,92vw)}
-#qs{top:calc(var(--capy,58vh) + 92px)}
-#skip{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:5;display:none}#skip.on{display:block}
-#code{position:fixed;right:24px;top:28px;z-index:4;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:none}#code.on{display:block}#code b{border:1px solid var(--ink);padding:4px 7px;margin-left:6px;letter-spacing:.1em}
-.hl{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink);animation:hl .5s ease-in-out infinite alternate}@keyframes hl{to{box-shadow:0 0 0 3px var(--bg),0 0 0 11px var(--ink)}}
-#talk{position:fixed;left:50%;bottom:18px;transform:translate(-50%,10px);width:min(760px,92vw);z-index:4;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
-#talk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#askf{display:flex;gap:8px}#ask{flex:1;min-width:0;background:transparent;border:1px solid var(--ink);color:var(--ink);font:400 15px Texte,Baskerville,serif;padding:11px 14px;outline:0}
-#ask::placeholder{color:var(--ink);opacity:.5}#ask:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
-#acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#acts .act{opacity:1;transform:none;pointer-events:auto;border-width:1px;padding:7px 10px;font-size:12px}
-#enter.pulse{background:var(--ink);color:var(--bg);animation:pl .7s ease-in-out infinite alternate}@keyframes pl{to{transform:scale(1.12)}}
-#hint{text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.5}#gate{top:50%;transform:translate(-50%,-50%)}
-.act{border:1px solid var(--ink);padding:10px 16px;font:400 13px Texte,Baskerville,serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s,background .15s,color .15s;pointer-events:none}
-.act.on{opacity:1;transform:none;pointer-events:auto}.act.go{background:var(--ink);color:var(--bg)}@media (hover:hover){.act:hover{background:var(--ink);color:var(--bg)}.act.go:hover{opacity:.8}}
-.act:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
-#qs .act{padding:9px 14px}
-#gate{flex-direction:column;align-items:center;gap:18px}#gate .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-#gate .act{font-size:13px;padding:14px 20px}#gate small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;cursor:pointer;border-bottom:1px solid currentColor;padding-bottom:2px}
-#form{position:fixed;left:50%;bottom:36px;transform:translate(-50%,12px);width:min(520px,92vw);z-index:5;display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s}
-#form.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#form:not(.on) *{pointer-events:none!important}
-#form input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);color:var(--ink);font:400 16px Texte,Baskerville,serif;padding:10px 2px;outline:0}
-#form input::placeholder{color:var(--ink);opacity:.45}#form input:focus-visible{border-bottom-width:2px}
-#form .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#form .lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;width:100%}
-#form .act{opacity:1;transform:none;pointer-events:auto;padding:8px 12px;border-width:1px}#form .act[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#form .send{border-width:2px;margin-left:auto}
-.only-m{display:none!important}
-.ctl>div{opacity:0;transform:translateX(-12px);transition:opacity .45s,transform .45s;pointer-events:none}.ctl>div.on{opacity:1;transform:none;pointer-events:auto}
-.ctl .ttl{font-family:Texte,Baskerville,serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
-.ctl{position:fixed;left:24px;top:84px;max-width:270px;z-index:3;display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.ctl div{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
-.ctl span{opacity:.55;width:44px}
-.chip{border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);padding:5px 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
-.chip[aria-pressed=true]{opacity:1;background:var(--ink);color:var(--bg)}@media (hover:hover){.chip:hover{opacity:1;background:var(--ink);color:var(--bg)}}
-.chip:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
-#state{position:fixed;right:18px;bottom:18px;z-index:3;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
-@media (max-width:700px){.logo{height:22px;left:16px;top:18px}#state{display:none}
-  #cap{font-size:19px}#code{right:14px;top:18px;font-size:12px}#code span{display:none}#talk{bottom:10px}#hint{display:none}#ask{font-size:16px}
-  .only-m{display:inline-block!important}#form{bottom:18px}
-  .ctl{display:none;left:0;right:0;top:auto;max-width:none;bottom:0;padding:14px 14px 18px;background:var(--bg);border-top:1px solid var(--ink);z-index:10;max-height:56vh;overflow-y:auto}
-  .ctl.open{display:flex}.ctl>div{opacity:1;transform:none;pointer-events:auto;transition:none}.ctl>div{flex-wrap:wrap}.ctl span{width:100%}}
-.ctl .ttl{font-weight:400}#form .lab,#hint,.ttl{text-wrap:balance}
-</style>
-<div class="halo"></div>
-<canvas id="gl" aria-label="L'œil de Studio Visions : il te suit du regard"></canvas>
-<div class="logo" id="logo" role="img" aria-label="Studio Visions"></div>
-<div class="ctl" id="ctl">
-  <div class="ttl"><b data-i="ttl"></b><button class="chip only-m" id="ctlClose" style="margin-left:auto">×</button></div>
-  <div><span data-i="peau"></span><button class="chip" data-skin="tags" aria-pressed="true">Tags</button><button class="chip" data-skin="logo">Logo</button><button class="chip" data-skin="jaune" data-i="sJ"></button><button class="chip" data-skin="nuit" data-i="sN"></button><button class="chip" data-skin="humain" data-i="sH"></button><label class="chip" style="cursor:pointer"><b data-i="drop" style="font-weight:400"></b><input id="file" type="file" accept="image/*" hidden></label></div>
-  <div id="rowTone"><span data-i="teint"></span><button class="chip" data-tone="clair" data-i="t0"></button><button class="chip" data-tone="hale" aria-pressed="true" data-i="t1"></button><button class="chip" data-tone="fonce" data-i="t2"></button></div>
-  <div><span data-i="poils"></span><button class="chip" data-fur="1" data-i="avec"></button><button class="chip" data-fur="0" aria-pressed="true" data-i="sans"></button></div>
-  <div><span data-i="son"></span><button class="chip" data-son="1" data-i="on"></button><button class="chip" data-son="0" aria-pressed="true" data-i="off"></button></div>
-  <div><span data-i="fond"></span><button class="chip" data-bg="noir" aria-pressed="true" data-i="bn"></button><button class="chip" data-bg="jaune" data-i="bj"></button></div>
-</div>
-<div id="state"></div>
-<p id="cap" aria-live="polite"></p>
-<button id="skip" class="chip" data-i="skip"></button>
-<div id="code"><span data-i="code"></span> <b id="codev"></b></div>
-<div id="trans" hidden></div>
-<div id="gate"><div class="row"><button class="act on go" data-lang="fr">Français</button><button class="act on" data-lang="nl">Nederlands</button><button class="act on" data-lang="en">English</button><button class="act on" data-lang="es">Español</button></div><small id="gateSnd" role="button" tabindex="0">Son · Geluid · Sound · Sonido : ON</small></div>
-<form id="form" novalidate>
-  <input id="mail" type="email" autocomplete="email" data-ip="ph" aria-label="e-mail">
-  <div class="row"><div class="lab" data-i="why"></div><button type="button" class="act" data-r="0" data-i="r0"></button><button type="button" class="act" data-r="1" data-i="r1"></button><button type="button" class="act" data-r="2" data-i="r2"></button><button type="button" class="act" data-r="3" data-i="r3"></button></div>
-  <div class="lab" data-i="priv" style="opacity:.55"></div>
-  <div class="row"><a class="act" id="insta" href="https://www.instagram.com/" target="_blank" rel="noopener" data-i="insta"></a><button class="act go send" data-i="ok"></button></div>
-</form>
-<div id="qs"></div>
-<div id="talk">
-  <form id="askf"><input id="ask" data-ip="ask_ph" autocomplete="off" maxlength="200" aria-label="question"><button class="act on go" aria-label="OK">OK</button></form>
-  <div id="acts"><button class="act go only-m" data-act="dress" data-i="dress"></button><button class="act go" data-act="tri" data-i="tri"></button><button class="act" data-q="0" data-i="q0"></button><button class="act" data-act="how" data-i="how"></button><button class="act" data-q="2" data-i="q2"></button><button class="act" data-q="3" data-i="q3"></button><a class="act" id="enter" href="../v2/#u-studio-visions" data-i="enter"></a></div>
-  <div id="hint" data-i="hint"></div>
-</div>
-
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const g=x=>Math.exp(-x*x),rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),clamp=THREE.MathUtils.clamp;
+</head>
+<body data-base="projets/" data-entree>
+<div id="film"><video autoplay muted playsinline preload="auto"><source src="projets/media/plonge-m.mp4" type="video/mp4" media="(max-width:900px)"><source src="projets/media/plonge.mp4" type="video/mp4"></video><button type="button" class="b" id="passer" data-t="passer">Passer</button></div>
+<button type="button" id="son" aria-pressed="false" data-on="Son activé" data-off="Son">Son</button>
+<main id="accueil">
+<h1 class="logo" role="img" aria-label="Studio Visions®" style="margin:0"></h1>
+<div id="place"></div>
+<form id="f" novalidate>
+<fieldset><legend data-t="langue">Quelle langue tu parles ?</legend><div class="lg" id="lg"></div></fieldset>
+<label class="ch"><span class="q" data-t="mail">Ton adresse mail</span><input id="mail" type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="err"></label>
+<label class="ch"><span class="q" data-t="cherche">Qu’est-ce que tu cherches ?</span><input id="mot" name="message" autocomplete="off" maxlength="300" placeholder="En une phrase" data-p="phrase" aria-describedby="err"></label>
+<p class="err" id="err" role="alert"></p>
+<div class="rang"><button class="b plein" data-t="envoyer">Envoyer</button><a class="b" data-entrer data-t="sans" href="projets/#s-newtoys">Entrer sans message</a></div>
+</form>
+<div id="pret" hidden tabindex="-1"><p data-t="pret1">Merci. Ton mail est prêt.</p><p data-t="pret2">Appuie sur envoyer dans ta messagerie, et il arrive chez nous.</p><div class="rang"><a class="b plein" data-entrer data-t="entrer" href="projets/#s-newtoys">Entrer</a><button type="button" class="b" id="copie" data-t="copier">Copier le message</button></div></div>
+<nav class="liens" aria-label="Instagram, Facebook, LinkedIn, YouTube"><a href="https://www.instagram.com/blacktintinworld/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61593044596356" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/in/sam-nightwatch-b7abb939b" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@NightwatchForces" target="_blank" rel="noopener">YouTube</a></nav>
+</main>
+<div id="boule"><img src="projets/images/oeil.jpg" width="1300" height="1050" alt=""><canvas id="gl" aria-hidden="true"></canvas><button type="button" id="toc" aria-label="L’Œil"></button></div>
+<div id="dit" aria-hidden="true"><span></span><span></span></div><div id="parle" hidden><button type="button" id="ferme"></button></div>
+<script>
+{
+const ENVOI=''; // adresse du service qui livre les messages. Vide : le message s'ouvre dans le mail du visiteur.
+const A='sam@studiovisions.io',$=i=>document.getElementById(i),N='\u202f';
+const T={
+fr:{n:'Français',c:'',passer:'Passer',langue:`Quelle langue tu parles${N}?`,mail:'Ton adresse mail',cherche:`Qu’est-ce que tu cherches${N}?`,phrase:'En une phrase',envoyer:ENVOI?'Envoyer et entrer':'Envoyer',sans:'Entrer sans message',pret1:'Merci. Ton mail est prêt.',pret2:'Appuie sur envoyer dans ta messagerie,\net il arrive chez nous.',entrer:'Entrer',copier:'Copier le message',copie:'Message copié',on:'Son activé',off:'Son',e1:'Cette adresse mail a l’air fausse.',e2:'Il me manque ta phrase.',e3:'L’envoi a échoué. Ton mail s’ouvre à la place.',objet:'Message depuis studiovisions.io',l1:'Ce que je cherche :',l2:'Mon mail :',l3:'Langue :'},
+nl:{n:'Nederlands',c:'nl/',passer:'Overslaan',langue:'Welke taal spreek je?',mail:'Je mailadres',cherche:'Wat zoek je?',phrase:'In één zin',envoyer:ENVOI?'Verstuur en ga binnen':'Versturen',sans:'Binnen zonder bericht',pret1:'Bedankt. Je mail staat klaar.',pret2:'Druk op verzenden in je mailprogramma,\nen hij komt bij ons aan.',entrer:'Binnen',copier:'Kopieer het bericht',copie:'Bericht gekopieerd',on:'Geluid aan',off:'Geluid',e1:'Dat mailadres lijkt niet te kloppen.',e2:'Ik mis je zin nog.',e3:'Versturen is mislukt. Je mail opent in de plaats.',objet:'Bericht via studiovisions.io',l1:'Wat ik zoek:',l2:'Mijn mail:',l3:'Taal:'},
+en:{n:'English',c:'en/',passer:'Skip',langue:'Which language do you speak?',mail:'Your email address',cherche:'What are you looking for?',phrase:'In one sentence',envoyer:ENVOI?'Send and enter':'Send',sans:'Enter without a message',pret1:'Thanks. Your email is ready.',pret2:'Press send in your mail app,\nand it reaches us.',entrer:'Enter',copier:'Copy the message',copie:'Message copied',on:'Sound on',off:'Sound',e1:'That email address looks wrong.',e2:'I’m missing your sentence.',e3:'Sending failed. Your email opens instead.',objet:'Message from studiovisions.io',l1:'What I’m looking for:',l2:'My email:',l3:'Language:'},
+es:{n:'Español',c:'es/',passer:'Saltar',langue:'¿Qué idioma hablas?',mail:'Tu correo',cherche:'¿Qué buscas?',phrase:'En una frase',envoyer:ENVOI?'Enviar y entrar':'Enviar',sans:'Entrar sin mensaje',pret1:'Gracias. Tu correo está listo.',pret2:'Pulsa enviar en tu aplicación de correo,\ny nos llega.',entrer:'Entrar',copier:'Copiar el mensaje',copie:'Mensaje copiado',on:'Sonido activado',off:'Sonido',e1:'Ese correo parece incorrecto.',e2:'Me falta tu frase.',e3:'El envío ha fallado. Se abre tu correo en su lugar.',objet:'Mensaje desde studiovisions.io',l1:'Lo que busco:',l2:'Mi correo:',l3:'Idioma:'}};
+const range=(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}};
+let L='en';try{const q=[new URLSearchParams(location.search).get('lang'),localStorage.getItem('sv_lang'),...(navigator.languages||[navigator.language])].map(x=>(x||'').slice(0,2).toLowerCase());L=q.find(x=>T[x])||'en'}catch{}
+$('lg').innerHTML=Object.keys(T).map(k=>`<label lang="${k}"><input type="radio" name="langue" value="${k}"${k===L?' checked':''}><span>${T[k].n}</span></label>`).join('');
+function langue(k,choix){L=k;const t=T[k];document.documentElement.lang=k;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});$('mot').placeholder=t.phrase;$('err').textContent='';
+  document.querySelectorAll('[data-entrer]').forEach(a=>{a.href='projets/'+t.c+'#s-newtoys'});const s=$('son');s.dataset.on=t.on;s.dataset.off=t.off;s.textContent=s.getAttribute('aria-pressed')==='true'?t.on:t.off;
+  if(choix)try{localStorage.setItem('sv_lang',k)}catch{}}
+langue(L);$('lg').addEventListener('change',e=>langue(e.target.value,true));
 
-/* ============ rendu ============ */
-const canvas=document.getElementById('gl');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:1.75));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();
-scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.03).texture;
-const cam=new THREE.PerspectiveCamera(30,1,.1,50);
-const key=new THREE.DirectionalLight(0xfff2e2,2.4);key.position.set(-1.6,3.4,4.2);key.castShadow=true;
-key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-1.5,right:1.5,top:1.5,bottom:-1.5,near:1,far:10});
-key.shadow.bias=-.0012;key.shadow.normalBias=.03;key.shadow.radius=7;scene.add(key);scene.add(key.target);
-scene.add(new THREE.HemisphereLight(0xfff6e6,0x7a3f20,.34));
-const back=new THREE.PointLight(0xff7a45,26,10);back.position.set(2.4,.8,-2.2);scene.add(back);
-const back2=new THREE.PointLight(0xffd9a0,14,10);back2.position.set(-2.6,1.6,-1.8);scene.add(back2);
+/* le film : il part seul, un clic ou une touche le passe. S'il ne démarre pas, on ne fait attendre personne. */
+const F=$('film'),V=F.querySelector('video');let fait=false;
+const fin=()=>{if(fait)return;fait=true;F.classList.add('fin');setTimeout(()=>{F.hidden=true;V.pause()},400)};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){fait=true;F.hidden=true;V.pause()}
+else{V.addEventListener('ended',fin);V.querySelectorAll('source').forEach(s=>s.addEventListener('error',()=>{if(s===V.lastElementChild)fin()}));F.addEventListener('click',fin);addEventListener('keydown',e=>{if(!fait&&/^(Escape|Enter| )$/.test(e.key)){e.preventDefault();fin()}});
+  V.play()?.catch(fin);setTimeout(()=>{if(V.currentTime<.05)fin()},3000);setTimeout(fin,7000)}
 
-/* ============ textures de peau (procédurales) ============ */
-const TW=2048,TH=1024,WID=.86,UW=WID/(2*Math.PI);
-const TONES={clair:['#e9bfa2','#b65a4c'],hale:['#c98f66','#8f3f34'],fonce:['#7d4c31','#4a1e1a']};
-function skinColor(tone){
-  const [base,red]=TONES[tone],c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');
-  x.fillStyle=base;x.fillRect(0,0,TW,TH);
-  const blob=(cx,cy,r,col)=>{const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(cx-r,cy-r,r*2,r*2)};
-  for(let i=0;i<1100;i++){const k=Math.random();blob(rnd(TW),rnd(TH),rnd(18,95),k<.4?'rgba(190,60,50,.05)':k<.7?'rgba(235,185,95,.05)':'rgba(40,15,5,.045)')}
-  // zone périorbitaire, plus sombre et plus rouge
-  x.save();x.translate(TW/2,TH/2);x.scale(1,.62);blob(0,0,430,'rgba(110,35,35,.30)');blob(0,60,300,'rgba(70,40,90,.12)');x.restore();
-  // marge des paupières puis ligne d'eau
-  for(let px=0;px<TW;px+=2){const u=px/TW,f=clamp(1-Math.pow((u-.5)/UW,2),0,1);if(f<=0)continue;
-    const gr=x.createLinearGradient(0,TH/2-34,0,TH/2+34);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,`rgba(170,55,60,${.42*f})`);gr.addColorStop(1,'rgba(0,0,0,0)');
-    x.fillStyle=gr;x.fillRect(px,TH/2-34,2,68);x.fillStyle=`rgba(236,150,150,${Math.min(1,f*3)})`;x.fillRect(px,TH/2-4,2,8)}
-  // taches de rousseur, grains de beauté
-  for(let i=0;i<1500;i++){const top=i>900,u=.5+(Math.random()-.5)*(top?.8:.55),v=top?.62+Math.random()*.33:.47-Math.random()*.3;x.fillStyle=`rgba(90,45,20,${rnd(.08,.3)})`;x.beginPath();x.arc(u*TW,(1-v)*TH,rnd(.8,2.6),0,7);x.fill()}
-  [[.585,.33],[.41,.71],[.66,.62],[.47,.86],[.56,.8]].forEach(([u,v])=>{x.fillStyle='rgba(55,25,15,.8)';x.beginPath();x.arc(u*TW,(1-v)*TH,rnd(3,5),0,7);x.fill()});
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;return t;
+/* le message */
+const corps=()=>{const t=T[L];return `${t.l1} ${$('mot').value.trim()}\n${t.l2} ${$('mail').value.trim()}\n${t.l3} ${t.n}`};
+const ouvreMail=()=>{const a=document.createElement('a');a.href=`mailto:${A}?subject=${encodeURIComponent(T[L].objet)}&body=${encodeURIComponent(corps().replace(/\n/g,'\r\n'))}`;document.body.append(a);a.click();a.remove();range('sv_mot',$('mot').value.trim());range('sv_mail',$('mail').value.trim());$('f').hidden=true;$('pret').hidden=false;$('pret').focus({preventScroll:true})};
+$('f').addEventListener('input',()=>{$('err').textContent=''});
+$('f').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],m=$('mail').value.trim(),q=$('mot').value.trim(),bad=!/^\S+@\S+\.\S{2,}$/.test(m)?['mail',t.e1]:!q?['mot',t.e2]:null;
+  if(bad){$('err').textContent=bad[1];$(bad[0]).focus();return}
+  if(ENVOI){try{const r=await fetch(ENVOI,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:m,message:q,langue:t.n,_subject:t.objet})});if(!r.ok)throw 0;location.href='projets/'+t.c+'#s-newtoys';return}catch{$('pret').firstElementChild.textContent=t.e3}}
+  ouvreMail()});
+$('copie').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(`${A}\n\n${corps()}`);$('copie').textContent=T[L].copie}catch{}});
+document.querySelectorAll('[data-entrer]').forEach(a=>a.addEventListener('click',()=>{range('sv_mot',$('mot').value.trim());const m=$('mail').value.trim();if(/^\S+@\S+\.\S{2,}$/.test(m))range('sv_mail',m)}));
 }
-function skinNormal(){
-  const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');
-  x.fillStyle='#808080';x.fillRect(0,0,TW,TH);
-  for(let i=0;i<34000;i++){x.fillStyle=`rgba(0,0,0,${rnd(.1,.28)})`;x.beginPath();x.arc(rnd(TW),rnd(TH),rnd(.7,1.9),0,7);x.fill()}
-  for(let i=0;i<7000;i++){x.fillStyle=`rgba(255,255,255,${rnd(.05,.14)})`;x.beginPath();x.arc(rnd(TW),rnd(TH),rnd(1,3),0,7);x.fill()}
-  x.lineCap='round';
-  for(let i=0;i<12000;i++){const a=(Math.random()<.5?.6:-.7)+rnd(-.35,.35),l=rnd(6,22),px=rnd(TW),py=rnd(TH);x.strokeStyle=`rgba(0,0,0,${rnd(.05,.13)})`;x.lineWidth=rnd(.6,1.4);x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}
-  const cx=TW/2,cy=TH/2,hw=UW*TW;
-  const arc=(dy,span,sag,w,a)=>{x.strokeStyle=`rgba(0,0,0,${a})`;x.lineWidth=w;x.beginPath();for(let k=0;k<=40;k++){const s=k/40*2-1,px=cx+s*span,py=cy+dy+sag*(1-s*s);k?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()};
-  arc(8,hw*.8,26,2.2,.5);arc(14,hw*.7,44,2,.42);arc(22,hw*.62,64,1.8,.32);arc(40,hw*.5,90,1.6,.22);   // rides sous l'œil
-  arc(-300,420,-22,2.4,.22);arc(-345,360,-18,2,.16);                                                  // front
-  for(let k=0;k<7;k++){const a=-.75+k*.25;x.strokeStyle=`rgba(0,0,0,${rnd(.3,.5)})`;x.lineWidth=rnd(1.4,2.4);x.beginPath();x.moveTo(cx+hw*.98,cy+rnd(-6,6));x.quadraticCurveTo(cx+hw+50,cy+a*30,cx+hw+rnd(70,150),cy+a*rnd(70,110));x.stroke()} // pattes d'oie
-  for(let k=0;k<3;k++){x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=1.6;x.beginPath();x.moveTo(cx-hw*.98,cy);x.lineTo(cx-hw-rnd(40,80),cy+(k-1)*30);x.stroke()}
-  const src=x.getImageData(0,0,TW,TH).data,out=x.createImageData(TW,TH),o=out.data,H=(px,py)=>src[((py<0?0:py>=TH?TH-1:py)*TW+((px+TW)%TW))*4];
-  for(let py=0;py<TH;py++)for(let px=0;px<TW;px++){const dx=(H(px+1,py)-H(px-1,py))/255*3.2,dy=(H(px,py+1)-H(px,py-1))/255*3.2,n=1/Math.hypot(dx,dy,1),i=(py*TW+px)*4;
-    o[i]=(-dx*n*.5+.5)*255;o[i+1]=(dy*n*.5+.5)*255;o[i+2]=(n*.5+.5)*255;o[i+3]=255}
-  x.putImageData(out,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;return t;
-}
-function toyColor(kind){
-  const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');
-  const P={jaune:['#FFC800','#111318'],tags:['#C8F03C','#111318'],nuit:['#16181d','#FFC800']}[kind];
-  x.fillStyle=P[0];x.fillRect(0,0,TW,TH);
-  for(let i=0;i<3000;i++){x.fillStyle=`rgba(0,0,0,${rnd(.02,.07)})`;x.fillRect(rnd(TW),rnd(TH),2,2)}
-  if(kind==='tags'){
-    for(let i=0;i<26;i++){x.fillStyle=`rgba(255,255,255,${rnd(.18,.45)})`;x.save();x.translate(rnd(TW),rnd(TH));x.rotate(rnd(-.3,.3));x.fillRect(0,0,rnd(60,260),rnd(160,520));x.restore()}
-    x.strokeStyle=P[1];x.lineCap='round';x.lineJoin='round';
-    const sc=(cx,cy,z)=>{const k=Math.floor(rnd(7));x.lineWidth=rnd(4,8);x.beginPath();
-      if(k===0){for(let a=0;a<rnd(9,22);a+=.25){const r=z*(.25+a*.035);a?x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.7):x.moveTo(cx+r,cy)}}
-      else if(k===1){let px=cx-z,py=cy;x.moveTo(px,py);for(let n=0;n<rnd(8,18);n++){px+=z*.16;py=cy+(n%2?-1:1)*rnd(.3,1)*z*.6;x.lineTo(px,py)}}
-      else if(k===2){x.moveTo(cx,cy+z*.5);x.bezierCurveTo(cx-z*1.2,cy-z*.3,cx-z*.4,cy-z,cx,cy-z*.3);x.bezierCurveTo(cx+z*.4,cy-z,cx+z*1.2,cy-z*.3,cx,cy+z*.5)}
-      else if(k===3){x.moveTo(cx-z,cy+z*.4);x.lineTo(cx-z,cy-z*.4);x.lineTo(cx-z*.5,cy);x.lineTo(cx,cy-z*.6);x.lineTo(cx+z*.5,cy);x.lineTo(cx+z,cy-z*.4);x.lineTo(cx+z,cy+z*.4);x.closePath()}
-      else if(k===4){x.arc(cx,cy,z*.7,0,7);x.moveTo(cx-z*.28,cy-z*.15);x.lineTo(cx-z*.28,cy-z*.3);x.moveTo(cx+z*.28,cy-z*.15);x.lineTo(cx+z*.28,cy-z*.3);x.moveTo(cx-z*.4,cy+z*.15);x.quadraticCurveTo(cx,cy+z*.6,cx+z*.4,cy+z*.15)}
-      else if(k===5){for(let n=0;n<5;n++){const a=n*2.513-1.57;n?x.lineTo(cx+Math.cos(a)*z,cy+Math.sin(a)*z):x.moveTo(cx+Math.cos(a)*z,cy+Math.sin(a)*z)}x.closePath()}
-      else{let px=cx-z,py=cy;x.moveTo(px,py);for(let n=0;n<rnd(4,9);n++){x.bezierCurveTo(px+rnd(-z,z),py+rnd(-z,z),px+rnd(-z,z)+z*.5,py+rnd(-z,z),px+z*.45,py+rnd(-.3,.3)*z);px+=z*.45}}
-      x.stroke()};
-    for(let i=0;i<230;i++)sc(rnd(TW),rnd(TH),rnd(28,80));
-  }else{
-    x.fillStyle=P[1];const N=24;[.29,.71].forEach(v=>{const th=Math.abs(v-.5)*Math.PI,ry=.085/Math.PI*TH,rx=.085/(2*Math.PI*Math.cos(th))*TW;for(let k=0;k<=N;k++){x.beginPath();x.ellipse(k/N*TW,v*TH,rx,ry,0,0,7);x.fill()}});
-    x.fillRect(0,.20*TH-3,TW,6);x.fillRect(0,.80*TH-3,TW,6);
-  }
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;return t;
-}
-const skin=new THREE.MeshPhysicalMaterial({roughness:.66,normalMap:skinNormal(),normalScale:new THREE.Vector2(1.3,1.3),sheen:.5,sheenRoughness:.6,sheenColor:new THREE.Color(0xff8a66),clearcoat:0,clearcoatRoughness:.5,envMapIntensity:.3,specularIntensity:.38,emissive:0x1a0503});
-
-/* ============ paupières : deux nappes de peau déformées à chaque image ============ */
-const B=1.25,NI=148,NJ=42,LIP=4;
-const S={ou:0,ol:0,smile:0,brow:0,browSide:1,pitch:0,yaw:0},G=new THREE.Vector3(0,0,1);
-const mask=lon=>{const x=(lon+.04)/WID;return x*x>=1?0:Math.pow(1-x*x,1.05)};
-function edgesAt(lon,o){const m=mask(lon),Cl=-.10*m;
-  let U=Cl+(.42*Math.pow(m,.8)+S.pitch*.5*m-Cl)*S.ou,L=Cl+(-.30*Math.pow(m,1.1)+S.pitch*.55*m-Cl)*S.ol+S.smile*.13*m*Math.min(1,S.ol+.3);
-  if(U<L){U=L=(U+L)/2}o.m=m;o.U=U;o.L=L;return o}
-function deform(lon,l,sign,K,E,o){
-  const m=E.m;let lat,r=1;
-  if(sign>0){lat=l<B?E.U+l*(B-E.U)/B:l;const oc=clamp(S.ou,0,1);
-    r+=-.03*oc*m*g((l-.2)/.05)+.034*m*(.35+.65*oc)*g((l-.37)/.11)+.03*g((l-.64)/.15)*g(lon/1.15)+(.005+.02*Math.max(0,S.brow))*g(lon/.85)*Math.cos((l-.86)*24)*g((l-.98)/.2);
-    lat+=S.brow*.08*g((l-.6)/.26)*g((lon-S.browSide*.35)/.85);
-  }else{lat=l>-B?E.L+l*(B+E.L)/B:l;r+=.016*m*g((l+.085)/.06)-.022*m*g((l+.2)/.045)+.01*m*g((l+.34)/.1)+S.smile*.03*m*g((l+.14)/.09)-.01*m*g((l+.5)/.07)}
-  const cl=Math.cos(lat),x=cl*Math.sin(lon),y=Math.sin(lat),z=cl*Math.cos(lon),d=x*G.x+y*G.y+z*G.z;
-  if(d>.6)r+=.034*g(Math.acos(Math.min(1,d))/.34)*g(l/.45);
-  if(K>0)r-=.078*Math.pow(K,1.3)*Math.min(1,m*8);
-  o.x=x*r;o.y=y*r;o.z=z*r;o.lat=lat;return o}
-const body=new THREE.Group();scene.add(body);window.__b=body;
-function makeLid(sign){
-  const rows=LIP+NJ+1,n=(NI+1)*rows,pos=new Float32Array(n*3),uv=new Float32Array(n*2),lA=new Float32Array(rows),kA=new Float32Array(rows),idx=[];
-  for(let r=0;r<rows;r++){if(r<LIP){kA[r]=1-r/LIP;lA[r]=0}else{lA[r]=sign*Math.pow((r-LIP)/NJ,1.4)*Math.PI/2}
-    for(let i=0;i<=NI;i++){const k=(r*(NI+1)+i)*2;uv[k]=i/NI;uv[k+1]=.5+lA[r]/Math.PI}}
-  for(let r=0;r<rows-1;r++)for(let i=0;i<NI;i++){const a=r*(NI+1)+i,b=a+1,c=a+NI+1,d=c+1;sign>0?idx.push(a,b,c,b,d,c):idx.push(a,c,b,b,c,d)}
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(idx);
-  const mesh=new THREE.Mesh(geo,skin);mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;body.add(mesh);
-  return {sign,geo,pos,lA,kA,rows};
-}
-const lids=[makeLid(1),makeLid(-1)],EC=Array.from({length:NI+1},()=>({})),LON=Array.from({length:NI+1},(_,i)=>-Math.PI+i/NI*2*Math.PI),tmp={};
-function updateLids(){
-  for(let i=0;i<=NI;i++)edgesAt(LON[i],EC[i]);
-  for(const L of lids){const p=L.pos;let k=0;
-    for(let r=0;r<L.rows;r++)for(let i=0;i<=NI;i++){deform(LON[i],L.lA[r],L.sign,L.kA[r],EC[i],tmp);p[k++]=tmp.x;p[k++]=tmp.y;p[k++]=tmp.z}
-    L.geo.attributes.position.needsUpdate=true;L.geo.computeVertexNormals();
-    const nr=L.geo.attributes.normal.array;k=0;
-    for(let r=0;r<L.rows;r++)for(let i=0;i<=NI;i++,k+=3)if(EC[i].m<.04){const q=1/Math.hypot(p[k],p[k+1],p[k+2]);nr[k]=p[k]*q;nr[k+1]=p[k+1]*q;nr[k+2]=p[k+2]*q}
-  }
-}
-
-/* ============ cils et sourcil ============ */
-const hairGeo=new THREE.CylinderGeometry(.0012,.0075,1,5,7);hairGeo.translate(0,.5,0);
-{const p=hairGeo.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);p.setZ(i,p.getZ(i)+.42*y*y)}}
-const hairMat=new THREE.MeshStandardMaterial({color:0x140c08,roughness:.45});
-const HAIRS=[];
-for(let i=0;i<120;i++)HAIRS.push({t:'u',lon:(i/119*2-1)*WID*.9+rnd(-.006,.006),len:rnd(.15,.21),j:rnd(-.2,.2)});
-for(let i=0;i<64;i++)HAIRS.push({t:'l',lon:(i/63*2-1)*WID*.82+rnd(-.008,.008),len:rnd(.06,.095),j:rnd(-.25,.25)});
-for(let i=0;i<760;i++){const s=Math.random(),lon=-.7+s*1.6;HAIRS.push({t:'b',lon,l:.60+.085*Math.sin(s*Math.PI*.8)+rnd(-.085,.085)*(1-.7*s),len:rnd(.13,.21)*(1-.35*s),j:rnd(-.3,.3),s})}
-for(let i=0;i<5;i++)HAIRS.push({t:'h',lon:rnd(-3,3),l:rnd(1.25,1.45),len:rnd(.16,.3),j:rnd(6.28)});
-const hairs=new THREE.InstancedMesh(hairGeo,hairMat,HAIRS.length);hairs.frustumCulled=false;hairs.castShadow=true;body.add(hairs);
-const M=new THREE.Matrix4(),vX=new THREE.Vector3(),vY=new THREE.Vector3(),vZ=new THREE.Vector3(),vP=new THREE.Vector3(),T=new THREE.Vector3(),Up=new THREE.Vector3(),N=new THREE.Vector3(),E1={},D1={};
-function updateHairs(){
-  HAIRS.forEach((h,i)=>{
-    edgesAt(h.lon,E1);const top=h.t==='h',br=h.t==='b'||top;
-    deform(h.lon,br?h.l:0,h.t==='l'?-1:1,br?0:.18,E1,D1);vP.set(D1.x,D1.y,D1.z);N.copy(vP).normalize();
-    const lat=D1.lat;T.set(Math.cos(h.lon),0,-Math.sin(h.lon));Up.set(-Math.sin(lat)*Math.sin(h.lon),Math.cos(lat),-Math.sin(lat)*Math.cos(h.lon));
-    let len=h.len;
-    if(top){vY.copy(N).addScaledVector(T,Math.sin(TNOW*2.2+h.j)*.12-gz.vx*.06).addScaledVector(Up,Math.cos(TNOW*1.7+h.j)*.1);vZ.copy(T)}
-    else if(br){const inner=1-clamp(h.s*3,0,1);vY.copy(T).multiplyScalar(.9-inner*.7).addScaledVector(Up,.32+inner*.75+h.j*.3).addScaledVector(N,.2);vZ.copy(N).multiplyScalar(-1)}
-    else if(h.t==='u'){vY.copy(N).multiplyScalar(.85).addScaledVector(Up,-.42).addScaledVector(T,h.lon/WID*.55+h.j*.25);vZ.copy(Up);len*=.45+.55*Math.pow(E1.m,.35)}
-    else{vY.copy(N).multiplyScalar(.85).addScaledVector(Up,.3).addScaledVector(T,h.lon/WID*.5+h.j*.3);vZ.copy(Up).multiplyScalar(-1);len*=.4+.6*Math.pow(E1.m,.35)}
-    if(!br&&E1.m<.06)len=0;
-    vY.normalize();vX.crossVectors(vY,vZ).normalize();vZ.crossVectors(vX,vY);
-    M.makeBasis(vX,vY,vZ).scale(vP.set(top?.22:br?.34:len*1.1,len,top?len*2.2:len)).setPosition(D1.x,D1.y,D1.z);hairs.setMatrixAt(i,M);
-  });hairs.instanceMatrix.needsUpdate=true;
-}
-
-/* ============ globe oculaire ============ */
-const eye=new THREE.Group();eye.rotation.order='YXZ';body.add(eye);
-function scleraTex(){
-  const W=1024,H=512,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#cfc9c6');gr.addColorStop(.035,'#f1ece6');gr.addColorStop(.3,'#f0e6df');gr.addColorStop(.6,'#e8c2ba');gr.addColorStop(1,'#d99a94');x.fillStyle=gr;x.fillRect(0,0,W,H);
-  x.lineCap='round';
-  const vein=(px,py,w,a,dep)=>{let ang=-Math.PI/2+rnd(-.5,.5);x.strokeStyle=`rgba(185,40,45,${a})`;x.lineWidth=w;x.beginPath();x.moveTo(px,py);
-    for(let s=0;s<rnd(14,34);s++){ang+=rnd(-.5,.5);ang=clamp(ang,-2.6,-.5);px+=Math.cos(ang)*7;py+=Math.sin(ang)*7;if(py<H*.05)break;x.lineTo(px,py);if(dep<2&&Math.random()<.12){x.stroke();vein(px,py,w*.6,a*.8,dep+1);x.strokeStyle=`rgba(185,40,45,${a})`;x.lineWidth=w;x.beginPath();x.moveTo(px,py)}}x.stroke()};
-  for(let i=0;i<70;i++)vein(rnd(W),rnd(H*.3,H*.75),rnd(.8,2.2),rnd(.18,.45),0);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;return t;
-}
-function irisTex(C=['#f2b21a','#c9860f','#7a5a16']){
-  const Z=1024,c=document.createElement('canvas');c.width=c.height=Z;const x=c.getContext('2d'),R=Z/2;x.translate(R,R);
-  const gr=x.createRadialGradient(0,0,R*.25,0,0,R);gr.addColorStop(0,C[0]);gr.addColorStop(.45,C[1]);gr.addColorStop(.8,C[2]);gr.addColorStop(1,'#2a1c08');x.fillStyle=gr;x.beginPath();x.arc(0,0,R,0,7);x.fill();
-  x.lineCap='round';
-  for(let i=0;i<1500;i++){const a=rnd(Math.PI*2),r0=R*rnd(.26,.5),r1=R*rnd(.6,.97),w=rnd(.6,3),k=Math.random();
-    x.strokeStyle=k<.4?`rgba(255,226,120,${rnd(.1,.4)})`:k<.7?`rgba(70,36,6,${rnd(.1,.4)})`:k<.9?`rgba(255,160,30,${rnd(.1,.35)})`:`rgba(120,140,60,${rnd(.08,.25)})`;x.lineWidth=w;
-    const b=a+rnd(-.05,.05);x.beginPath();x.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);x.quadraticCurveTo(Math.cos(b)*(r0+r1)/2,Math.sin(b)*(r0+r1)/2,Math.cos(a+rnd(-.02,.02))*r1,Math.sin(a)*r1);x.stroke()}
-  // collerette, cryptes, anneau limbique
-  x.strokeStyle='rgba(255,236,170,.55)';x.lineWidth=5;x.beginPath();for(let k=0;k<=180;k++){const a=k/180*Math.PI*2,r=R*(.44+.03*Math.sin(a*9)+.018*Math.sin(a*23+1));k?x.lineTo(Math.cos(a)*r,Math.sin(a)*r):x.moveTo(Math.cos(a)*r,Math.sin(a)*r)}x.stroke();
-  for(let i=0;i<46;i++){const a=rnd(Math.PI*2),r=R*rnd(.5,.82);x.fillStyle=`rgba(40,20,4,${rnd(.15,.4)})`;x.beginPath();x.ellipse(Math.cos(a)*r,Math.sin(a)*r,rnd(4,12),rnd(8,22),a+Math.PI/2,0,7);x.fill()}
-  const lg=x.createRadialGradient(0,0,R*.8,0,0,R);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(.75,'rgba(15,8,2,.75)');lg.addColorStop(1,'rgba(10,6,2,1)');x.fillStyle=lg;x.beginPath();x.arc(0,0,R,0,7);x.fill();
-  const pg=x.createRadialGradient(0,0,0,0,0,R*.34);pg.addColorStop(.6,'rgba(20,8,0,.8)');pg.addColorStop(1,'rgba(20,8,0,0)');x.fillStyle=pg;x.beginPath();x.arc(0,0,R*.34,0,7);x.fill();
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
-}
-const TH0=.34,ER=.92;
-const sclera=new THREE.Mesh(new THREE.SphereGeometry(ER,96,64,0,Math.PI*2,TH0,Math.PI-TH0).rotateX(Math.PI/2),new THREE.MeshPhysicalMaterial({map:scleraTex(),roughness:.16,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:.9}));
-sclera.receiveShadow=true;eye.add(sclera);
-const IR=ER*Math.sin(TH0)+.004,IZ=ER*Math.cos(TH0)-.004;
-const irisGeo=new THREE.CircleGeometry(IR,96);{const p=irisGeo.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,-(1-Math.hypot(p.getX(i),p.getY(i))/IR)*.045)}irisGeo.computeVertexNormals();
-const itx=irisTex();/* remplacé par applySkin */
-const iris=new THREE.Mesh(irisGeo,new THREE.MeshPhysicalMaterial({map:itx,roughness:.5,emissive:0xffffff,emissiveMap:itx,emissiveIntensity:.22}));iris.position.z=IZ;iris.receiveShadow=true;eye.add(iris);
-const pupil=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshBasicMaterial({color:0x020101}));pupil.position.z=IZ-.04;eye.add(pupil);
-const cornea=new THREE.Mesh(new THREE.SphereGeometry(.46,64,32,0,Math.PI*2,0,.74).rotateX(Math.PI/2),new THREE.MeshPhysicalMaterial({color:0x000000,roughness:.03,clearcoat:1,clearcoatRoughness:0,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,envMapIntensity:1.5}));
-cornea.position.z=.522;eye.add(cornea);
-const car=new THREE.Mesh(new THREE.SphereGeometry(.055,24,16),new THREE.MeshPhysicalMaterial({color:0xe58f8c,roughness:.2,clearcoat:1}));car.scale.set(1,.8,.6);body.add(car);
-// ombre au sol
-{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(0,0,0,.78)');gr.addColorStop(.45,'rgba(0,0,0,.34)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);
- var floor=new THREE.Mesh(new THREE.PlaneGeometry(2.5,2.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.scale.y=.5;scene.add(floor)}
-{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,20,128,128,128);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.55,'rgba(255,255,255,.95)');gr.addColorStop(.75,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);
- var ring=new THREE.Mesh(new THREE.PlaneGeometry(4.6,4.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,opacity:0}));ring.rotation.x=-Math.PI/2;ring.scale.y=.5;ring.renderOrder=-1;scene.add(ring)}
-const MOOD={calm:new THREE.Color('#fff3c4'),bored:new THREE.Color('#ff8a00'),imp:new THREE.Color('#ff5a00'),angry:new THREE.Color('#e3101a'),sleep:new THREE.Color('#2d50e6'),dance:new THREE.Color('#ff2fb0'),talk:new THREE.Color('#ffffff')},haloC=MOOD.calm.clone();let haloT=MOOD.calm,frameN=0;
-
-/* ============ réglages ============ */
-let SKIN='tags',TONE='hale',customTex=null;
-const TEX={};['tags','logo'].forEach(k=>{TEX[k]=new THREE.TextureLoader().load('skin_'+k+'.jpg',()=>{if(SKIN===k){skin.needsUpdate=true}});TEX[k].colorSpace=THREE.SRGBColorSpace;TEX[k].wrapS=THREE.RepeatWrapping;TEX[k].anisotropy=8});
-const AMB=['#f2b21a','#c9860f','#7a5a16'];const IRIS={logo:AMB,humain:['#f2b21a','#c9860f','#7a5a16'],jaune:['#6b5a3a','#33271a','#120c08'],tags:AMB,nuit:['#ffd84a','#FFC800','#8a6a00'],custom:['#f2b21a','#c9860f','#7a5a16']};
-const press=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',fn(b)));
-function setFur(on){hairs.visible=on;press('[data-fur]',b=>(b.dataset.fur==='1')===on)}
-function applySkin(){
-  const human=SKIN==='humain';if(skin.map&&skin.map.userData.gen)skin.map.dispose();
-  skin.map=human?skinColor(TONE):SKIN==='custom'?customTex:TEX[SKIN]||toyColor(SKIN);if(!TEX[SKIN]&&SKIN!=='custom')skin.map.userData.gen=true;
-  Object.assign(skin,{roughness:human?.66:.26,clearcoat:human?0:1,clearcoatRoughness:human?.5:.12,sheen:human?.5:0,envMapIntensity:human?.3:.9,specularIntensity:human?.38:1});
-  skin.normalScale.setScalar(human?1.3:.35);skin.emissive.set(human?0x1a0503:0x000000);skin.needsUpdate=true;
-  const it=irisTex(IRIS[SKIN]);iris.material.map?.dispose();iris.material.map=iris.material.emissiveMap=it;iris.material.needsUpdate=true;
-  document.getElementById('rowTone').style.display=human?'':'none';
-  press('[data-skin]',b=>b.dataset.skin===SKIN);press('[data-tone]',b=>b.dataset.tone===TONE);
-}
-applySkin();hairs.visible=false;
-document.querySelectorAll('[data-tone]').forEach(b=>b.addEventListener('click',()=>{TONE=b.dataset.tone;applySkin();play('whoosh',.5);sqv+=1.2}));
-document.querySelectorAll('[data-skin]').forEach(b=>b.addEventListener('click',()=>{SKIN=b.dataset.skin;applySkin();setFur(SKIN==='humain');play('squish',.6);sqv+=1.6;if(Math.random()<.6)say(pick(TXT.skin))}));
-document.querySelectorAll('[data-fur]').forEach(b=>b.addEventListener('click',()=>{setFur(b.dataset.fur==='1');play('whoosh',.5)}));
-function loadSkin(f){if(!f||!f.type.startsWith('image/'))return;new THREE.TextureLoader().load(URL.createObjectURL(f),t=>{t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;customTex?.dispose();customTex=t;SKIN='custom';applySkin();setFur(false);play('squish',.6);sqv+=1.6})}
-document.getElementById('file').addEventListener('change',e=>loadSkin(e.target.files[0]));
-addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();loadSkin(e.dataTransfer.files[0])});
-document.querySelectorAll('[data-bg]').forEach(b=>b.addEventListener('click',()=>{document.documentElement.classList.toggle('noir',b.dataset.bg==='noir');NOIR=b.dataset.bg==='noir';document.querySelectorAll('[data-bg]').forEach(o=>o.setAttribute('aria-pressed',o===b))}));
-
-/* ============ sons : bouche et gorge (pack The Mouth), une prise au hasard par réaction ============ */
-const MAN={"blink":["blink01","blink02","blink03","blink04","blink05","blink06","blink07","blink08","blink09","blink10","blink11","blink12","blink13","blink14","blink15","blink16"],"kiss":["kiss01","kiss02","kiss03","kiss04","kiss05","kiss06","kiss07","kiss08","kiss09"],"gag":["gag01","gag02","gag03","gag04","gag05","gag06","gag07"],"gasp":["gasp01","gasp02","gasp03","gasp04","gasp05","gasp06"],"think":["think01","think02","think03","think04","think05","think06","think07","think08","think09","think10"],"breath":["breath01","breath02","breath03","breath04","breath05","breath06","breath07","breath08"],"monster":["monster01","monster02","monster03"],"dizzy":["dizzy01","dizzy02","dizzy03","dizzy04","dizzy05","dizzy06"],"joy":["joy01","joy02","joy03","joy04","joy05","joy06","joy07","joy08","joy09"],"squish":["squish01","squish02","squish03","squish04","squish05","squish06","squish07","squish08"],"whoosh":["whoosh01","whoosh02","whoosh03","whoosh04","whoosh05","whoosh06","whoosh07"],"body":["body01","body02","body03","body04","body05","body06","body07","body08","body09","body10","body11","body12","body13","body14","body15"],"shot":["shot01","shot02","shot03","shot04","shot05","shot06","shot07"],"beat":["beat01","beat02","beat03","beat04"],"grant":["grant01"],"ui":["ui01"],"deny":["deny01"],"sent":["sent01"],"glitch":["glitch01"],"fly":["fly01"],"rewind":["rewind01"],"riser":["riser01"],"heart":["heart01"],"tick":["tick01"],"braam":["braam01"],"whisper":["whisper01"],"growl":["growl01","growl02","growl03","growl04","growl05","growl06","growl07","growl08","growl09"]},BPM=[122,140,172,96],BUF={},LASTP={};let AC=null,master=null,sndOn=false;
-function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
-  master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);
-  for(const k in MAN){BUF[k]=[];MAN[k].forEach((f,i)=>fetch('snd/'+f+'.mp3').then(r=>r.arrayBuffer()).then(d=>AC.decodeAudioData(d)).then(x=>{BUF[k][i]=x}).catch(()=>{}))}}
-function play(k,vol=1,o={}){if(!sndOn||!AC)return null;const L=(BUF[k]||[]).map((b,i)=>b?i:-1).filter(i=>i>=0);if(!L.length)return null;
-  let i=o.i??L[Math.floor(Math.random()*L.length)];if(o.i===undefined&&L.length>1&&i===LASTP[k])i=L[(L.indexOf(i)+1)%L.length];LASTP[k]=i;if(!BUF[k][i])return null;
-  const src=AC.createBufferSource(),gn=AC.createGain();src.buffer=BUF[k][i];src.loop=!!o.loop;src.playbackRate.value=o.loop?1:rnd(.93,1.07);gn.gain.value=vol;src.connect(gn).connect(master);src.start();return src}
-document.querySelectorAll('[data-son]').forEach(b=>b.addEventListener('click',()=>{sndOn=b.dataset.son==='1';if(sndOn){initAudio();AC?.resume?.();setTimeout(()=>play('kiss',.6),500)}else stopDance();press('[data-son]',x=>(x.dataset.son==='1')===sndOn)}));
-let dance=null;function stopDance(){if(dance){try{dance.src?.stop()}catch(e){}dance=null}}
-/* ============ parole ============ */
-const cap=document.getElementById('cap');let sayBusy=false,sayId=0,talking=false,NOIR=true;
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-let sayLock=false;
-function say(lines,o={}){if(sayLock&&!o.lock)return false;if(sayBusy&&!o.force)return false;sayLock=!!o.lock;if(!o.hl)document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));const id=++sayId,L=[].concat(lines);let li=0;sayBusy=true;
-  const next=()=>{if(id!==sayId)return;if(li>=L.length){sayBusy=false;talking=false;sayLock=false;o.then&&o.then();setTimeout(()=>{if(id===sayId)cap.classList.add('fade')},3200);return}
-    const txt=L[li++];cap.classList.remove('fade');cap.textContent='';let i=0;talking=true;
-    (function step(){if(id!==sayId)return;cap.textContent=txt.slice(0,++i);if(i%9===1)play('think',.2,{i:3+Math.floor(Math.random()*7)});if(i%4===0)sqv+=.12;
-      if(i<txt.length)setTimeout(step,28);else{talking=false;setTimeout(next,Math.min(2800,1000+txt.length*30))}})()};
-  next();return true}
-const FAR=["Hey. Where do you think you're going?","What the hell are you doing over there?","Who's running this show, pal? You or me?","I'm talking to you. Get back here."];
-const I18N={"fr":{"greet":["Ah. Un humain.","Bienvenue chez Studio Visions. Moi, je garde la porte.","Trente secondes de mode d'emploi. Regarde."],"bad":"Ça, c'est pas une adresse.","ok":["Noté. C'est parti chez mon art director.","Maintenant tu peux me parler. Me toucher aussi. Pas l'œil.","Et m'habiller comme tu me vois."],"ask":"Vas-y. Mais fais court.","bored":["Bon. Tu fais quoi, là ?","Tu comptes bouger, ou je pose pour un portrait ?","On dit bonjour, d'habitude."],"imp":["J'ai pas toute la journée. Enfin si. Mais pas pour toi.","Qu'est-ce que t'attends ? Le site est juste derrière moi.","Tu veux quoi ? Un logo ? Un site ? Un film ? Parle."],"angry":["C'est quoi ton problème ? Tu es venu jusqu'ici pour me fixer ?","Hé. Studio Visions, ça se visite. Clique sur Entrer ou explique-toi.","Pourquoi t'es là, exactement ?"],"sleep":["Réveille-moi quand tu sais ce que tu veux."],"back":["Ah. T'es de retour.","Tiens. Un revenant.","Tu m'as réveillé pour ça ?"],"soft":["Enfin.","Tu vois, quand tu veux."],"skin":["Pas mal.","Sérieusement ?","Ça, c'est moi.","Là, tu me respectes.","Continue, je te dirai quand c'est bon."],"poke":["Pas l'œil.","Touche encore et je ferme.","Tu fais ça à tout le monde ?"],"how":["Derrière moi, un cockpit. Tu pilotes entre des logos.","Chaque logo, un univers : Studio Visions, Night Watch Forces, Bastard Club, Pretoria V, New Toys Robotics. Et les archives de Blacktintin World.","Tu vises un logo, tu cliques, il t'ouvre sa page. Nuit ou clair, c'est toi qui vois.","Perdu ? Tu m'appelles. Je réponds dans ta langue, partout sur le site."],"q":[["Identité, storytelling, sites, films, images, agents IA, automatisation, formation.","Trois familles : Create, Automate, Guide. Retiens ça, il y aura une interro."],["PME, grandes boîtes, Horeca. Et toi, si tu arrêtes de fixer ma pupille.","Technology for everyone. Même pour toi."],["Pas de prix ici. Chaque projet est chiffré à la main.","Tu laisses ton mail, mon art director te répond avec un vrai chiffre."],["Là, tu parles à mon art director. Directeur de création, artiste digital.","Il crée. Je surveille. Chacun son métier."]],"ui":{"ttl":"Ton agent. Habille-le comme tu le vois.","peau":"Peau","teint":"Teint","poils":"Poils","son":"Son","fond":"Fond","avec":"Avec","sans":"Sans","on":"Ouvert","off":"Coupé","bj":"Jaune","bn":"Noir","drop":"Déposer une image","how":"Comment ça marche","q":"Questions","enter":"Entrer dans le site","q0":"Vous faites quoi ?","q1":"C'est pour qui ?","q2":"Ça coûte combien ?","q3":"C'est qui derrière ?","ph":"ton adresse mail","why":"Pourquoi t'es là ? Plusieurs choix possibles.","r0":"Un logo","r1":"Un site","r2":"Un film","r3":"Autre chose","insta":"Suivre sur Instagram","ok":"C'est moi","dress":"Habiller","sH":"Humain","sJ":"Jaune","sN":"Nuit","t0":"Clair","t1":"Hâlé","t2":"Foncé","ask_ph":"Pose-moi une question","tri":"Trier ma demande","hint":"Clique-le. Parle-lui. Tape-lui un rythme. Vise pas l'œil.","skip":"Passer le mode d'emploi","code":"Ton code","priv":"Ce que tu me dis part au studio, pour mieux te répondre."},"st":{},"tri":{"q1":"Bon. Qu'est-ce que tu veux ?","a1":["Créer","Automatiser","Être guidé","Je regarde"],"q2c":"Créer quoi ?","a2c":["Une identité","Un site","Un film ou des images","Autre chose"],"q2a":"Automatiser quoi ?","a2a":["Un agent IA","Des tâches répétitives","Mon contenu","Je sais pas encore"],"q2g":"Guidé comment ?","a2g":["Une formation","Un accompagnement","Juste un avis"],"q3":"Et c'est pour quand ?","a3":["Hier","Ce mois-ci","Un jour"],"tour":["Touriste. Très bien.","Entre, regarde, et reviens quand tu sais."],"end":["Bien. C'est clair.","Je transmets à mon art director. Lui, il répond pour de vrai.","En attendant, entre. Regarde ce qu'on sait faire."],"stop":"Pas si vite. Trois questions d'abord."},"unk":["Ça, je sais pas. Je vais demander à mon art director.","Laisse-moi trier ta demande, il te répondra."],"yes":["Oui, on fait ça.","Laisse-moi trier ta demande, qu'on parle de la tienne."],"wait":"Deux secondes, je réfléchis.","bgo":"Pas mal. Je la garde.","bend":["Bon. On a assez rigolé.","Maintenant, entre dans le site."],"called":"Oui. Chez nous ça s'appelle : ","t1":"Un : je te suis du regard. Bouge ta souris.","t1m":"Un : je te suis du regard. Glisse ton doigt sur l'écran.","t1ok":"Voilà.","t2":"Deux : clique sur moi.","t2m":"Deux : touche-moi.","t2ok":"Ça, c'est un clin d'œil.","t3":"Trois : si tu t'ennuies, tape-moi un rythme. Quatre coups au moins, et je le rejoue.","t3no":"Plus tard, alors.","t4":"Quatre : ma pupille, tu la laisses tranquille.","t5":"Cinq : tu peux me poser des questions. Mais d'abord : t'es qui, et tu veux quoi ?","tour":["Ici, tu m'écris une question. Je réponds.","Ici, je trie ta demande en trois questions.","Ici, tu m'habilles comme tu me vois.","Et ici, tu entres dans le site. Voilà. Tu sais tout."],"fake":"Cette adresse-là, j'y crois pas. Donne la vraie.","typo":"Tu voulais dire ","codel":"Ton code personnel : ","codek":". Garde-le.","no":{"fake":["Non. On ne fabrique pas de faux avis. Jamais.","Du vrai travail, ça, on sait faire."],"copy":["Non. On ne copie pas la marque d'un autre.","On fait la tienne. Elle sera mieux."],"seo":["Personne d'honnête ne te garantit la première place sur Google.","Nous non plus. Par contre, un site qui donne envie, oui."],"free":["Gratuit ? Non.","Mais te dire vers quoi aller, ça, c'est offert. Pose ta question."],"hack":["Non. Pirater, espionner, contourner : pas chez nous.","Question suivante."],"repair":["Réparer ton vieux matériel ? Non.","On choisit, on installe et on règle du matériel neuf. C'est tout."]},"rem":["Trois minutes que t'es là. Tu cherches quelque chose ou tu visites ?","Six minutes. Soit tu m'écris, soit tu entres. Bouge-toi.","Dix minutes. Je commence à croire que tu m'aimes bien.","Quinze minutes. Laisse ton mail à mon art director et va vivre ta vie."],"tab":["T'es allé voir ailleurs. Je t'ai vu.","Alors ? C'était mieux chez les autres ?","Tu reviens toujours. Ils reviennent tous."],"hr":{"n":"Il est {h}. Les gens normaux dorment. Toi, tu visites une agence. J'aime bien.","m":"Il est {h}. Café d'abord, idées ensuite.","d":"Il est {h}. Tu devrais pas être en train de bosser, là ?","e":"Il est {h}. C'est le soir que les bonnes idées sortent."},"squeeze":["Arrête de me serrer.","Tu rétrécis la fenêtre ? Je suis toujours là.","Plus petit, je rentre plus."],"rclick":["Clic droit ? Tu veux voler quoi, exactement ?","Y a rien à prendre. Tout est à commander."],"copytxt":["Tu copies ? Copie plutôt ton code d'entrée."],"mash":["Calme ton clavier.","Tu tapes sur quoi, là ? Sur moi ?"],"wheel":["Ça défile pas, ici. T'es dans mon bureau.","Tu scrolles dans le vide. Fascinant."],"offline":["Tu as perdu le réseau. Moi, je reste."],"online":["Te revoilà connecté. On reprend."],"go":"Langue réglée pour tout le site.","direct":"Je t'écoute. Pose ta question, ou laisse-moi trier ta demande."},"en":{"greet":["Oh. A human.","Welcome to Studio Visions. I guard the door.","Thirty seconds of instructions. Watch."],"bad":"That is not an email address.","ok":["Noted. Sent to my art director.","Now you can talk to me. Touch me too. Not the eye.","And dress me the way you see me."],"ask":"Go on. Keep it short.","bored":["So. What exactly are you doing?","Are you going to move, or am I posing for a portrait?","People usually say hello."],"imp":["I don't have all day. Well, I do. Just not for you.","What are you waiting for? The site is right behind me.","What do you want? A logo? A site? A film? Speak."],"angry":["What's your problem? You came all this way to stare at me?","Hey. Studio Visions is meant to be visited. Click Enter or explain yourself.","Why are you here, exactly?"],"sleep":["Wake me up when you know what you want."],"back":["Oh. You're back.","Look who's alive.","You woke me up for this?"],"soft":["Finally.","See? You can do it."],"skin":["Not bad.","Seriously?","Now that's me.","Now you're showing respect.","Keep going, I'll tell you when it's good."],"poke":["Not the eye.","Touch it again and I close.","Do you do that to everyone?"],"how":["Behind me, a cockpit. You fly between logos.","Each logo is a world: Studio Visions, Night Watch Forces, Bastard Club, Pretoria V, New Toys Robotics. And the Blacktintin World archives.","Aim at a logo, click, it opens its page. Night or light, your call.","Lost? Call me. I answer in your language, everywhere on the site."],"q":[["Identity, storytelling, websites, films, images, AI agents, automation, training.","Three families: Create, Automate, Guide. Remember that, there will be a test."],["Small businesses, big companies, hotels and restaurants. And you, if you stop staring at my pupil.","Technology for everyone. Even you."],["No prices here. Every project is quoted by hand.","Leave your email, my art director comes back with a real number."],["That would be my art director. Creative director, digital artist.","He creates. I watch. To each his job."]],"ui":{"ttl":"Your agent. Dress it the way you see it.","peau":"Skin","teint":"Tone","poils":"Hair","son":"Sound","fond":"Backdrop","avec":"With","sans":"Without","on":"On","off":"Off","bj":"Yellow","bn":"Black","drop":"Drop an image","how":"How it works","q":"Questions","enter":"Enter the site","q0":"What do you do?","q1":"Who is it for?","q2":"How much?","q3":"Who's behind it?","ph":"your email address","why":"Why are you here? Pick as many as you like.","r0":"A logo","r1":"A website","r2":"A film","r3":"Something else","insta":"Follow on Instagram","ok":"That's me","dress":"Dress it","sH":"Human","sJ":"Yellow","sN":"Night","t0":"Light","t1":"Tan","t2":"Dark","ask_ph":"Ask me a question","tri":"Sort my request","hint":"Click it. Talk to it. Tap it a rhythm. Not the eye.","skip":"Skip the instructions","code":"Your code","priv":"What you tell me goes to the studio, so we can answer you better."},"st":{"Suit":"Tracking","S'ennuie":"Bored","S'impatiente":"Impatient","En colère":"Angry","Dort":"Asleep","Pense":"Thinking","Vertige":"Dizzy","Pas l'œil":"Not the eye","Clin":"Wink","Sursaut":"Startled","Danse":"Dancing","Cherche":"Searching","Rythme":"Rhythm"},"tri":{"q1":"Right. What do you want?","a1":["Create","Automate","Be guided","Just looking"],"q2c":"Create what?","a2c":["An identity","A website","A film or images","Something else"],"q2a":"Automate what?","a2a":["An AI agent","Repetitive tasks","My content","Not sure yet"],"q2g":"Guided how?","a2g":["Training","Ongoing support","Just an opinion"],"q3":"And when is it for?","a3":["Yesterday","This month","Someday"],"tour":["A tourist. Fine.","Go in, look around, come back when you know."],"end":["Good. That's clear.","I'm passing it to my art director. He actually answers.","Meanwhile, go in. See what we can do."],"stop":"Not so fast. Three questions first."},"unk":["That, I don't know. I'll ask my art director.","Let me sort your request, he'll answer you."],"yes":["Yes, we do that.","Let me sort your request so we can talk about yours."],"wait":"Two seconds, I'm thinking.","bgo":"Not bad. I'll keep it.","bend":["Right. Enough fun.","Now go into the site."],"called":"Yes. Here we call it: ","t1":"One: I follow you with my eye. Move your mouse.","t1m":"One: I follow you with my eye. Slide your finger on the screen.","t1ok":"There.","t2":"Two: click on me.","t2m":"Two: tap me.","t2ok":"That was a wink.","t3":"Three: if you get bored, tap me a rhythm. At least four hits, and I play it back.","t3no":"Later, then.","t4":"Four: my pupil, you leave it alone.","t5":"Five: you can ask me questions. But first: who are you, and what do you want?","tour":["Here, you type me a question. I answer.","Here, I sort your request in three questions.","Here, you dress me the way you see me.","And here, you enter the site. There. You know everything."],"fake":"That address, I don't buy it. Give me the real one.","typo":"Did you mean ","codel":"Your personal code: ","codek":". Keep it.","no":{"fake":["No. We don't make fake reviews. Ever.","Real work, that we do."],"copy":["No. We don't copy somebody else's brand.","We make yours. It'll be better."],"seo":["Nobody honest guarantees you the top spot on Google.","Neither do we. A site people want to stay on, that we do."],"free":["Free? No.","But telling you where to go, that's on the house. Ask."],"hack":["No. Hacking, spying, getting around things: not here.","Next question."],"repair":["Fix your old gear? No.","We pick, install and tune new hardware. That's it."]},"rem":["Three minutes in. Looking for something, or just visiting?","Six minutes. Either you write to me, or you go in. Move.","Ten minutes. I'm starting to think you like me.","Fifteen minutes. Leave your email for my art director and go live your life."],"tab":["You went somewhere else. I saw you.","So? Was it better over there?","You always come back. They all do."],"hr":{"n":"It's {h}. Normal people are asleep. You're visiting an agency. I like that.","m":"It's {h}. Coffee first, ideas later.","d":"It's {h}. Shouldn't you be working right now?","e":"It's {h}. Good ideas come out at night."},"squeeze":["Stop squeezing me.","Shrinking the window? Still here.","Any smaller and I won't fit."],"rclick":["Right click? What are you trying to steal, exactly?","Nothing to take. Everything's to order."],"copytxt":["Copying? Copy your access code instead."],"mash":["Easy on the keyboard.","What are you hitting? Me?"],"wheel":["Nothing scrolls here. You're in my office.","Scrolling into the void. Fascinating."],"offline":["You lost the network. I'm staying."],"online":["Back online. Let's go on."],"go":"Language set for the whole site.","direct":"I'm listening. Ask your question, or let me sort your request."},"nl":{"greet":["Ah. Een mens.","Welkom bij Studio Visions. Ik bewaak de deur.","Dertig seconden handleiding. Kijk."],"bad":"Dat is geen e-mailadres.","ok":["Genoteerd. Het is onderweg naar mijn art director.","Nu mag je met me praten. Me aanraken ook. Niet het oog.","En me aankleden zoals jij me ziet."],"ask":"Vooruit. Maar hou het kort.","bored":["Zo. Wat ben je eigenlijk aan het doen?","Ga je nog bewegen, of poseer ik voor een portret?","Normaal zeggen mensen hallo."],"imp":["Ik heb niet de hele dag. Nou ja, wel. Maar niet voor jou.","Waar wacht je op? De site ligt vlak achter mij.","Wat wil je? Een logo? Een site? Een film? Zeg het."],"angry":["Wat is jouw probleem? Ben je helemaal hierheen gekomen om me aan te staren?","Hé. Studio Visions is er om te bezoeken. Klik op Binnen of leg het uit.","Waarom ben je hier, precies?"],"sleep":["Maak me wakker als je weet wat je wil."],"back":["Ah. Je bent terug.","Kijk eens wie er leeft.","Heb je me hiervoor wakker gemaakt?"],"soft":["Eindelijk.","Zie je wel, als je wil."],"skin":["Niet slecht.","Serieus?","Dat ben ik.","Nu toon je respect.","Ga door, ik zeg wel wanneer het goed is."],"poke":["Niet het oog.","Nog één keer en ik ga dicht.","Doe je dat bij iedereen?"],"how":["Achter mij zit een cockpit. Je vliegt tussen logo's.","Elk logo is een wereld: Studio Visions, Night Watch Forces, Bastard Club, Pretoria V, New Toys Robotics. En de archieven van Blacktintin World.","Richt op een logo, klik, en de pagina gaat open. Nacht of licht, jij kiest.","Verdwaald? Roep mij. Ik antwoord in jouw taal, overal op de site."],"q":[["Identiteit, storytelling, websites, films, beelden, AI-agenten, automatisering, opleiding.","Drie families: Create, Automate, Guide. Onthoud dat, er komt een toets."],["Kmo's, grote bedrijven, horeca. En jij, als je stopt met naar mijn pupil te staren.","Technology for everyone. Zelfs voor jou."],["Geen prijzen hier. Elk project wordt met de hand berekend.","Laat je mail achter, mijn art director komt terug met een echt bedrag."],["Dan heb je het over mijn art director. Creatief directeur, digitaal kunstenaar.","Hij maakt. Ik waak. Ieder zijn vak."]],"ui":{"ttl":"Jouw agent. Kleed hem aan zoals jij hem ziet.","peau":"Huid","teint":"Tint","poils":"Haar","son":"Geluid","fond":"Achtergrond","avec":"Met","sans":"Zonder","on":"Aan","off":"Uit","bj":"Geel","bn":"Zwart","drop":"Sleep een beeld","how":"Hoe het werkt","q":"Vragen","enter":"Naar de site","q0":"Wat doen jullie?","q1":"Voor wie?","q2":"Wat kost het?","q3":"Wie zit erachter?","ph":"je e-mailadres","why":"Waarom ben je hier? Meerdere keuzes mogelijk.","r0":"Een logo","r1":"Een site","r2":"Een film","r3":"Iets anders","insta":"Volg op Instagram","ok":"Dat ben ik","dress":"Aankleden","sH":"Mens","sJ":"Geel","sN":"Nacht","t0":"Licht","t1":"Getint","t2":"Donker","ask_ph":"Stel me een vraag","tri":"Sorteer mijn vraag","hint":"Klik erop. Praat ermee. Tik een ritme. Niet het oog.","skip":"Handleiding overslaan","code":"Je code","priv":"Wat je me vertelt, gaat naar de studio, om je beter te antwoorden."},"st":{"Suit":"Volgt","S'ennuie":"Verveelt zich","S'impatiente":"Ongeduldig","En colère":"Boos","Dort":"Slaapt","Pense":"Denkt","Vertige":"Duizelig","Pas l'œil":"Niet het oog","Clin":"Knipoog","Sursaut":"Schrikt","Danse":"Danst","Cherche":"Zoekt","Rythme":"Ritme"},"tri":{"q1":"Goed. Wat wil je?","a1":["Creëren","Automatiseren","Begeleid worden","Ik kijk alleen"],"q2c":"Wat creëren?","a2c":["Een identiteit","Een site","Een film of beelden","Iets anders"],"q2a":"Wat automatiseren?","a2a":["Een AI-agent","Repetitieve taken","Mijn content","Weet ik nog niet"],"q2g":"Hoe begeleid?","a2g":["Een opleiding","Een traject","Gewoon een mening"],"q3":"En tegen wanneer?","a3":["Gisteren","Deze maand","Ooit"],"tour":["Een toerist. Prima.","Ga binnen, kijk rond, kom terug als je het weet."],"end":["Goed. Dat is duidelijk.","Ik geef het door aan mijn art director. Hij antwoordt echt.","Ga ondertussen binnen. Kijk wat we kunnen."],"stop":"Niet zo snel. Eerst drie vragen."},"unk":["Dat weet ik niet. Ik vraag het aan mijn art director.","Laat me je vraag sorteren, hij antwoordt je."],"yes":["Ja, dat doen we.","Laat me je vraag sorteren, dan hebben we het over de jouwe."],"wait":"Twee seconden, ik denk na.","bgo":"Niet slecht. Die hou ik.","bend":["Goed. Genoeg gelachen.","Ga nu de site binnen."],"called":"Ja. Bij ons heet dat: ","t1":"Eén: ik volg je met mijn oog. Beweeg je muis.","t1m":"Eén: ik volg je met mijn oog. Schuif je vinger over het scherm.","t1ok":"Zo.","t2":"Twee: klik op mij.","t2m":"Twee: tik op mij.","t2ok":"Dat was een knipoog.","t3":"Drie: verveel je je, tik me dan een ritme. Minstens vier tikken, en ik speel het na.","t3no":"Later dan.","t4":"Vier: mijn pupil laat je met rust.","t5":"Vijf: je mag me vragen stellen. Maar eerst: wie ben je, en wat wil je?","tour":["Hier typ je me een vraag. Ik antwoord.","Hier sorteer ik je vraag in drie vragen.","Hier kleed je me aan zoals jij me ziet.","En hier ga je de site binnen. Zo. Nu weet je alles."],"fake":"Dat adres geloof ik niet. Geef het echte.","typo":"Bedoelde je ","codel":"Je persoonlijke code: ","codek":". Hou die bij.","no":{"fake":["Nee. Wij maken geen valse reviews. Nooit.","Echt werk, dat kunnen we."],"copy":["Nee. Wij kopiëren geen merk van een ander.","We maken het jouwe. Het wordt beter."],"seo":["Niemand die eerlijk is, garandeert je de eerste plek op Google.","Wij ook niet. Een site waar mensen willen blijven, dat wel."],"free":["Gratis? Nee.","Maar zeggen waar je heen moet, dat is van het huis. Vraag maar."],"hack":["Nee. Hacken, bespioneren, omzeilen: niet bij ons.","Volgende vraag."],"repair":["Je oude materiaal herstellen? Nee.","Wij kiezen, installeren en stellen nieuw materiaal af. Dat is het."]},"rem":["Drie minuten al. Zoek je iets, of kijk je rond?","Zes minuten. Of je schrijft me, of je gaat binnen. Beweeg.","Tien minuten. Ik begin te denken dat je me leuk vindt.","Vijftien minuten. Laat je mail achter voor mijn art director en ga leven."],"tab":["Je ging ergens anders kijken. Ik zag je.","En? Was het daar beter?","Je komt altijd terug. Ze komen allemaal terug."],"hr":{"n":"Het is {h}. Normale mensen slapen. Jij bezoekt een bureau. Dat vind ik goed.","m":"Het is {h}. Eerst koffie, dan ideeën.","d":"Het is {h}. Moet jij nu niet aan het werk zijn?","e":"Het is {h}. 's Avonds komen de goede ideeën."},"squeeze":["Stop met me te knijpen.","Maak je het venster kleiner? Ik ben er nog.","Nog kleiner en ik pas er niet meer in."],"rclick":["Rechtsklik? Wat wil je precies stelen?","Niets te pakken. Alles is te bestellen."],"copytxt":["Kopieer je iets? Kopieer liever je toegangscode."],"mash":["Rustig met dat toetsenbord.","Waar sla je op? Op mij?"],"wheel":["Hier scrolt niets. Je zit in mijn bureau.","Scrollen in het niets. Boeiend."],"offline":["Je bent je netwerk kwijt. Ik blijf."],"online":["Weer verbonden. We gaan verder."],"go":"Taal ingesteld voor de hele site.","direct":"Ik luister. Stel je vraag, of laat me je vraag sorteren."},"es":{"greet":["Ah. Un humano.","Bienvenido a Studio Visions. Yo vigilo la puerta.","Treinta segundos de instrucciones. Mira."],"bad":"Eso no es un correo.","ok":["Anotado. Ya está en manos de mi art director.","Ahora puedes hablarme. Tocarme también. El ojo no.","Y vestirme como tú me ves."],"ask":"Venga. Pero sé breve.","bored":["Bueno. ¿Qué haces exactamente?","¿Piensas moverte, o estoy posando para un retrato?","Normalmente la gente saluda."],"imp":["No tengo todo el día. Bueno, sí. Pero no para ti.","¿A qué esperas? El sitio está justo detrás de mí.","¿Qué quieres? ¿Un logo? ¿Una web? ¿Una película? Habla."],"angry":["¿Cuál es tu problema? ¿Has venido hasta aquí para mirarme fijamente?","Eh. Studio Visions se visita. Haz clic en Entrar o explícate.","¿Por qué estás aquí, exactamente?"],"sleep":["Despiértame cuando sepas lo que quieres."],"back":["Ah. Has vuelto.","Mira quién sigue vivo.","¿Me has despertado para esto?"],"soft":["Por fin.","¿Ves? Cuando quieres, puedes."],"skin":["No está mal.","¿En serio?","Ese soy yo.","Ahora me respetas.","Sigue, ya te diré cuando esté bien."],"poke":["El ojo no.","Tócalo otra vez y cierro.","¿Le haces eso a todo el mundo?"],"how":["Detrás de mí, una cabina. Pilotas entre logos.","Cada logo es un mundo: Studio Visions, Night Watch Forces, Bastard Club, Pretoria V, New Toys Robotics. Y los archivos de Blacktintin World.","Apuntas a un logo, haces clic y abre su página. Noche o claro, tú decides.","¿Perdido? Llámame. Respondo en tu idioma, en todo el sitio."],"q":[["Identidad, storytelling, webs, películas, imágenes, agentes de IA, automatización, formación.","Tres familias: Create, Automate, Guide. Apúntalo, habrá examen."],["Pymes, grandes empresas, hostelería. Y tú, si dejas de mirarme la pupila.","Technology for everyone. Incluso para ti."],["Aquí no hay precios. Cada proyecto se presupuesta a mano.","Deja tu correo y mi art director te responde con una cifra real."],["Ese es mi art director. Director creativo, artista digital.","Él crea. Yo vigilo. Cada uno a lo suyo."]],"ui":{"ttl":"Tu agente. Vístelo como tú lo ves.","peau":"Piel","teint":"Tono","poils":"Pelo","son":"Sonido","fond":"Fondo","avec":"Con","sans":"Sin","on":"Activado","off":"Apagado","bj":"Amarillo","bn":"Negro","drop":"Suelta una imagen","how":"Cómo funciona","q":"Preguntas","enter":"Entrar en el sitio","q0":"¿Qué hacéis?","q1":"¿Para quién es?","q2":"¿Cuánto cuesta?","q3":"¿Quién está detrás?","ph":"tu correo electrónico","why":"¿Por qué estás aquí? Puedes elegir varias.","r0":"Un logo","r1":"Una web","r2":"Una película","r3":"Otra cosa","insta":"Seguir en Instagram","ok":"Soy yo","dress":"Vestir","sH":"Humano","sJ":"Amarillo","sN":"Noche","t0":"Claro","t1":"Moreno","t2":"Oscuro","ask_ph":"Hazme una pregunta","tri":"Clasificar mi petición","hint":"Haz clic. Háblale. Márcale un ritmo. El ojo no.","skip":"Saltar las instrucciones","code":"Tu código","priv":"Lo que me dices va al estudio, para responderte mejor."},"st":{"Suit":"Sigue","S'ennuie":"Se aburre","S'impatiente":"Impaciente","En colère":"Enfadado","Dort":"Duerme","Pense":"Piensa","Vertige":"Mareado","Pas l'œil":"El ojo no","Clin":"Guiño","Sursaut":"Sobresalto","Danse":"Baila","Cherche":"Busca","Rythme":"Ritmo"},"tri":{"q1":"Bien. ¿Qué quieres?","a1":["Crear","Automatizar","Que me guíen","Solo miro"],"q2c":"¿Crear qué?","a2c":["Una identidad","Una web","Una película o imágenes","Otra cosa"],"q2a":"¿Automatizar qué?","a2a":["Un agente de IA","Tareas repetitivas","Mi contenido","Aún no lo sé"],"q2g":"¿Guiado cómo?","a2g":["Una formación","Un acompañamiento","Solo una opinión"],"q3":"¿Y para cuándo?","a3":["Ayer","Este mes","Algún día"],"tour":["Un turista. Muy bien.","Entra, mira, y vuelve cuando lo sepas."],"end":["Bien. Está claro.","Se lo paso a mi art director. Él responde de verdad.","Mientras tanto, entra. Mira lo que sabemos hacer."],"stop":"No tan rápido. Primero tres preguntas."},"unk":["Eso no lo sé. Se lo preguntaré a mi art director.","Déjame clasificar tu petición y él te responderá."],"yes":["Sí, hacemos eso.","Déjame clasificar tu petición y hablamos de la tuya."],"wait":"Dos segundos, estoy pensando.","bgo":"No está mal. Me lo quedo.","bend":["Bueno. Ya nos hemos reído bastante.","Ahora entra en el sitio."],"called":"Sí. Aquí se llama: ","t1":"Uno: te sigo con el ojo. Mueve el ratón.","t1m":"Uno: te sigo con el ojo. Desliza el dedo por la pantalla.","t1ok":"Eso es.","t2":"Dos: haz clic en mí.","t2m":"Dos: tócame.","t2ok":"Eso ha sido un guiño.","t3":"Tres: si te aburres, márcame un ritmo. Cuatro golpes como mínimo, y lo repito.","t3no":"Más tarde, entonces.","t4":"Cuatro: mi pupila, la dejas en paz.","t5":"Cinco: puedes hacerme preguntas. Pero antes: ¿quién eres y qué quieres?","tour":["Aquí me escribes una pregunta. Yo respondo.","Aquí clasifico tu petición en tres preguntas.","Aquí me vistes como tú me ves.","Y aquí entras en el sitio. Ya está. Lo sabes todo."],"fake":"Esa dirección no me la creo. Dame la de verdad.","typo":"¿Querías decir ","codel":"Tu código personal: ","codek":". Guárdalo.","no":{"fake":["No. No fabricamos reseñas falsas. Nunca.","Trabajo de verdad, eso sí."],"copy":["No. No copiamos la marca de otro.","Hacemos la tuya. Será mejor."],"seo":["Nadie honesto te garantiza el primer puesto en Google.","Nosotros tampoco. Un sitio que da ganas de quedarse, eso sí."],"free":["¿Gratis? No.","Pero decirte hacia dónde ir, eso invita la casa. Pregunta."],"hack":["No. Piratear, espiar, saltarse cosas: aquí no.","Siguiente pregunta."],"repair":["¿Reparar tu equipo viejo? No.","Elegimos, instalamos y ajustamos material nuevo. Y punto."]},"rem":["Tres minutos aquí. ¿Buscas algo o solo miras?","Seis minutos. O me escribes, o entras. Muévete.","Diez minutos. Empiezo a pensar que te caigo bien.","Quince minutos. Deja tu correo a mi art director y vete a vivir."],"tab":["Te fuiste a mirar otra cosa. Te vi.","¿Y? ¿Era mejor allí?","Siempre vuelves. Todos vuelven."],"hr":{"n":"Son las {h}. La gente normal duerme. Tú visitas una agencia. Me gusta.","m":"Son las {h}. Primero café, luego ideas.","d":"Son las {h}. ¿No deberías estar trabajando?","e":"Son las {h}. Las buenas ideas salen de noche."},"squeeze":["Deja de apretarme.","¿Achicas la ventana? Sigo aquí.","Más pequeño y no quepo."],"rclick":["¿Clic derecho? ¿Qué quieres robar, exactamente?","No hay nada que llevarse. Todo se encarga."],"copytxt":["¿Copias? Copia mejor tu código de acceso."],"mash":["Tranquilo con el teclado.","¿Qué golpeas? ¿A mí?"],"wheel":["Aquí nada se desplaza. Estás en mi despacho.","Desplazándote en el vacío. Fascinante."],"offline":["Perdiste la red. Yo me quedo."],"online":["Conectado de nuevo. Seguimos."],"go":"Idioma fijado para todo el sitio.","direct":"Te escucho. Haz tu pregunta, o deja que ordene tu petición."}};
-let LANG='fr',TXT=I18N.fr;
-function setLang(l){LANG=l;TXT=I18N[l];TXT.far=FAR;document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=TXT.ui[e.dataset.i]??''});document.querySelectorAll('[data-ip]').forEach(e=>{e.placeholder=TXT.ui[e.dataset.ip]})}
-setLang('fr');
-{let pre=null;try{pre=new URLSearchParams(location.search).get('lang')||localStorage.getItem('sv_lang')}catch(e){}
- if(pre&&I18N[pre])document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('go',b.dataset.lang===pre))}
-const SITE='../v2/',ENTER_TO='#u-studio-visions',TRSHOW=/[?&]tr=1\b/.test(location.search);   /* ENTER_TO : où mène « Entrer dans le site ». v0.15.0 : la page Studio Visions (flèche posée par Sam sur le plan du site). Le cockpit : '#vol'. La porte : ''. */
-/* ?tr=1 dans l'adresse : les cadres « TRANSITION » vides se montrent */
-function setEnter(){const e=document.getElementById('enter');if(e)e.href=SITE+'?lang='+LANG+'&from=oeil'+(TRSHOW?'&tr=1':'')+ENTER_TO;try{if(VIS&&VIS.code)localStorage.setItem('sv_code',VIS.code)}catch(e){}}
-let STAGE='gate',introT=0,bored=0,farCool=0,gasped=false,gulped=false;
-function reveal(){const rows=[...document.querySelectorAll('.ctl>div')];rows.forEach((r,i)=>setTimeout(()=>{r.classList.add('on');play('blink',.4);sqv+=.4},i*380));
-  setTimeout(()=>{document.getElementById('talk').classList.add('on');play('whoosh',.3);setTimeout(tour,700)},rows.length*380+300)}
-let gateSnd=true;const gs=document.getElementById('gateSnd');gs.addEventListener('click',()=>{gateSnd=!gateSnd;gs.textContent='Son · Geluid · Sound · Sonido : '+(gateSnd?'ON':'OFF')});
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.lang);try{localStorage.setItem('sv_lang',LANG)}catch(e){}setEnter();setTimeout(()=>play('grant',.7),650);if(gateSnd){sndOn=true;initAudio();AC?.resume?.()}press('[data-son]',x=>(x.dataset.son==='1')===sndOn);
-  askTilt();document.getElementById('gate').remove();trans('T2',()=>{STAGE='intro';introT=clock.getElapsedTime()+.5})}));
-// Adresse de réception : sam@studiovisions.io. ENDPOINT = URL du point d'envoi (webhook Make ou script du site) ; vide = rien ne part.
-const ENDPOINT='',DEST='sam@studiovisions.io';
-// Journal de la session : chaque question et réponse, envoyé au même point d'envoi (scénario Make vers Notion) quand la page se ferme, même sans clic sur Envoyer.
-const SESSION={id:Math.random().toString(36).slice(2,10),t0:new Date().toISOString(),log:[]};
-function logS(k,v){SESSION.log.push({k,v:String(v).slice(0,400),t:Math.round(performance.now()/1000)})}
-function flushS(){if(!ENDPOINT||!SESSION.log.length)return;try{navigator.sendBeacon(ENDPOINT,new Blob([JSON.stringify({type:'session',to:DEST,lang:LANG,code:VIS.code,mail:VIS.mail,tri:TRI.a,...SESSION})],{type:'application/json'}));SESSION.log=[]}catch(e){}}
-addEventListener('pagehide',flushS);
-function sendLead(){if(!ENDPOINT)return;try{fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:DEST,tri:TRI.a,mail:VIS.mail,why:[...VIS.why].map(k=>I18N.fr.ui['r'+k]),code:VIS.code,insta:VIS.insta,lang:LANG,skin:SKIN,at:new Date().toISOString()})}).catch(()=>{})}catch(e){}}
-const form=document.getElementById('form'),VIS={mail:'',why:new Set(),insta:false,code:''};
-const skipB=document.getElementById('skip');
-function showForm(){skipB.classList.remove('on');form.classList.add('on');STAGE='form'}
-function waitFor(test,ms,cb){const t0=performance.now();(function ck(){if(STAGE!=='tuto')return;const ok=test();if(ok||performance.now()-t0>ms)cb(ok);else setTimeout(ck,120)})()}
-function tuto(){STAGE='tuto';skipB.classList.add('on');const mob=innerWidth<700,fin=()=>{if(STAGE==='tuto')say([TXT.t4,TXT.t5],{force:true,lock:true,then:()=>{if(STAGE==='tuto')showForm()}})};
-  say(mob?TXT.t1m:TXT.t1,{force:true,lock:true,then:()=>{const m0=MOVES;waitFor(()=>MOVES>m0+8,9000,ok=>{
-    say(ok?[TXT.t1ok,mob?TXT.t2m:TXT.t2]:(mob?TXT.t2m:TXT.t2),{force:true,lock:true,then:()=>{const c0=CLK;waitFor(()=>CLK>c0,9000,ok2=>{
-      say(ok2?[TXT.t2ok,TXT.t3]:TXT.t3,{force:true,lock:true,then:()=>{TAP.length=0;waitFor(()=>!!dance,13000,ok3=>{
-        if(ok3){dance.end=Math.min(dance.end,clock.getElapsedTime()+7);waitFor(()=>!dance,9000,fin)}else say(TXT.t3no,{force:true,lock:true,then:fin})})}})})}})})}})}
-skipB.addEventListener('click',()=>{if(STAGE!=='tuto')return;sayId++;sayBusy=false;sayLock=false;stopDance();showForm();say(TXT.t5,{force:true})});
-function tour(){const mob=innerWidth<700,st=['#askf','[data-act=tri]',mob?'[data-act=dress]':'#ctl','#enter'];let i=0;
-  (function nx(){if(i>=st.length)return;const el=document.querySelector(st[i]),id=sayId+1;setTimeout(()=>{if(sayId===id)el.classList.add('hl')},0);say(TXT.tour[i],{force:true,hl:true,then:()=>{el.classList.remove('hl');i++;setTimeout(nx,250)}})})()}
-form.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.r;VIS.why.has(k)?VIS.why.delete(k):VIS.why.add(k);b.setAttribute('aria-pressed',VIS.why.has(k));play('blink',.4);sqv+=.5}));
-document.getElementById('insta').addEventListener('click',()=>{VIS.insta=true;smileHold=clock.getElapsedTime()+1.2;play('joy',.5)});
-const TYPO={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmail.co':'gmail.com','gmail.fr':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','outlok.com':'outlook.com','outloo.com':'outlook.com','yaho.com':'yahoo.com','yahooo.com':'yahoo.com','iclou.com':'icloud.com','skynet.com':'skynet.be','telenet.com':'telenet.be','proximus.com':'proximus.be'};
-const FAKE_D=/^(example|exemple|test|tests|domain|domaine|email|mail|site|abc|xyz|aaa|asdf|qwerty|azerty)\.|mailinator|yopmail|tempmail|temp-mail|guerrillamail|10minutemail|trashmail|sharklasers|throwaway|getnada|maildrop|fakeinbox|dispostable/;
-const FAKE_L=/^(test|tests|aaa+|abc|asdf+|qwerty|azerty|fake|faux|none|nobody|personne|null|no|non|x+|a+|toto|titi|blabla|nope|noreply|no-reply)$/;
-function mkCode(m){let h=2166136261;for(const c of m+Date.now())h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<7;i++){o+=A[h%32];h=Math.imul(h,1103515245)+12345>>>0}return 'SV-'+o.slice(0,3)+'-'+o.slice(3)}
-form.addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('mail'),m=inp.value.trim().toLowerCase();
-  const no=line=>{say(line,{force:true});play('deny',.6);play('growl',.4);sqv-=1.5};
-  if(!/^[a-z0-9._%+-]{2,}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(m)||/\.\.|^\.|\.@/.test(m)){no(TXT.bad);return}
-  const [loc,dom]=m.split('@');
-  if(TYPO[dom]){no(TXT.typo+loc+'@'+TYPO[dom]+' ?');inp.value=loc+'@'+TYPO[dom];return}
-  if(FAKE_D.test(dom)||FAKE_L.test(loc)){no(TXT.fake);return}
-  VIS.mail=m;VIS.code=mkCode(m);sendLead();play('sent',.6);inp.blur();form.classList.remove('on');setTimeout(()=>{form.hidden=true},500);STAGE='ready';P.last=clock.getElapsedTime();play('kiss',.6);
-  document.getElementById('codev').textContent=VIS.code;document.getElementById('code').classList.add('on');setEnter();
-  say([TXT.ok[0],TXT.codel+VIS.code+TXT.codek],{force:true,lock:true,then:reveal})});
-/* --- tri de la demande --- */
-const TRI={a:[],done:false},qsEl=document.getElementById('qs');
-function chips(list,cb){qsEl.textContent='';list.forEach((txt,i)=>{const b=document.createElement('button');b.className='act';b.textContent=txt;
-  b.addEventListener('click',()=>{play('blink',.4);sqv+=.6;qsEl.textContent='';bored=0;cb(i,txt)});qsEl.appendChild(b);setTimeout(()=>b.classList.add('on'),60+i*90)})}
-function triage(pre){TRI.a=[];qsEl.textContent='';bored=0;const R=TXT.tri;
-  say(pre?[pre,R.q1]:R.q1,{force:true,then:()=>chips(R.a1,(i,x)=>{TRI.a.push(x);
-    if(i===3){TRI.done=true;sendLead();say(R.tour,{force:true});return}
-    const k='cag'[i];say(R['q2'+k],{force:true,then:()=>chips(R['a2'+k],(j,y)=>{TRI.a.push(y);
-      say(R.q3,{force:true,then:()=>chips(R.a3,(m,z)=>{TRI.a.push(z);TRI.done=true;sendLead();smileHold=clock.getElapsedTime()+2.5;play('joy',.5);say(R.end,{force:true})})})})})})})}
-document.querySelector('[data-act=tri]').addEventListener('click',()=>triage());
-document.getElementById('enter').addEventListener('click',e=>{if(!TRI.done){e.preventDefault();play('deny',.5);play('growl',.4);sqv-=1.5;triage(TXT.tri.stop);return}play('fly',.8);logS('enter','')});
-/* --- questions libres : Claude si la page y a accès, sinon réponses locales --- */
-let ASK=null,thinkHold=0;try{window.claude?.use?.('sample').then(x=>{ASK=x}).catch(()=>{})}catch(e){}
-const KB="Tu es l'agent de Studio Visions : une boule avec un seul œil qui garde la porte du site. Tu es aussi l'Oracle du studio : la mission « Questions ». Tu expliques simplement ce que le studio fait, ce qu'il peut faire et ce qu'il ne fait pas, et tu approfondis selon les questions. Tu ne commences jamais par demander si la personne est une PME ou une entreprise. Tu sais dire non, franchement, quand une demande sort du catalogue ou n'est pas honnête (faux avis, copie d'une marque, piratage, première place Google garantie, gratuit, réparation de vieux matériel). Pour un prix : pas de chiffre, la personne laisse son mail et l'art director répond. Tu guides aussi dans l'interface : derrière toi, un cockpit où l'on pilote entre des logos (Studio Visions, Night Watch Forces, Bastard Club, Pretoria V, New Toys Robotics, archives Blacktintin World), on vise un logo, on clique, sa page s'ouvre ; modes nuit et clair ; tu réponds dans la langue choisie partout sur le site. Ton : rentre-dedans, impatient, drôle, jamais insultant. Caractère : sec, arrogant, drôle, jamais méchant. Ton rôle : aider le visiteur à savoir vers quoi se diriger dans ce que fait le studio. Tu ne donnes jamais de prix, de chiffre, de délai, de nom de client ni de détail technique. Catalogue du studio, seule source autorisée, n'invente rien d'autre : Réseaux sociaux : Pack réseaux, dix visuels (De quoi tenir un mois sans réfléchir.), Contenu et rédaction (Les mots qui vendent, écrits pour être lus.) ; Logo : Reprise ou animation de logo (Votre logo, redessiné propre et vivant.) ; Imprimé : Affiche, flyer, bannière (Un visuel qui tient debout de loin.), Packaging et étiquette (La matière vend. L'étiquette raconte.) ; Web et interfaces : Site vitrine Framer (Pensé pour convertir, pas pour décorer.), E-commerce ou réservation (Vous encaissez pendant la nuit.), UX / UI et prototype Figma (Écrans d'app ou de plateforme, testables avant de coder.) ; Identité : Identité visuelle complète (La base de tout le reste.) ; Vidéo : Teaser ou reel, 15 à 30 s (Vos images plus des plans générés. Montage cinéma.), Campagne vidéo IA (Cinq à dix films, personnages constants.), Motion design (Ce qui bouge se retient. Titres, logos, explications.) ; Voix : Voix off IA multilingue (Spot, vidéo, répondeur. Toutes les langues.) ; Image : Série de dix visuels générés (Produit, lieu ou ambiance. Sans shooting.), Prise de vue photo et vidéo (Un vrai tournage, chez vous. Retouche cinéma.) ; Lancement et campagne : Lancement complet (Identité, site, reel, pack social. D'un seul coup.), Campagne publicitaire (Une idée, tous les supports, une saison entière.) ; Automatisation : Automatisation de l'activité (Commandes, devis, relances, publication.) ; Accompagnement mensuel : Direction créative mensuelle (Quatre à huit livrables par mois.), Maintenance site et social (Le site vit, les réseaux tournent.), Studio IA en marque blanche (Notre production, sous votre nom.) ; Univers et fiction (Pretoria V) : Univers original sur mesure (Un monde à vous, avec ses règles, ses lieux, ses signes.), Storytelling et scénario (L'histoire avant l'image. Toujours.), Personnages et concept art (Des figures constantes, reconnaissables sous tous les angles.), Court-métrage et film de fiction (Cinéma généré, monté comme du cinéma.), Musique et design sonore (Un thème qu'on reconnaît à la première note.), Art et mode, capsule (L'univers qui se porte, s'accroche, s'offre.), Jeu et expérience interactive (On n'assiste pas. On entre.), Licence Pretoria V (Les mondes, les figures, les signes de Pretoria V, chez vous.) ; NWF Lab : Assistant IA sur mesure (Un cerveau connecté à vos outils, qui répond, trie, prépare.), Interface et installation interactive (Un écran, un capteur, un lieu qui réagit.), Robotique et objets connectés (Des choses qui ne devraient pas exister. Avec New Toys.), Expérience immersive 3D et XR (Votre lieu, votre produit, en volume, avant d'exister.), Prototype et recherche (Une idée testée en deux semaines, avec un rapport clair.), Veille et R&D mensuelle (Ce qui sort, testé pour vous, avec un avis tranché.) ; Formation et équipement : Formation IA et création (Vos outils, vos mains. Claude, images, vidéos, voix, automatisation.), Formation logiciels de création (Premiere, After Effects, DaVinci, Photoshop, Figma, Framer. Pour de vrai.), Installation de nouveaux programmes (On installe, on configure, on relie. Vous ouvrez et ça marche.), Matériel nouvelle génération (Station de travail IA, écrans, capture, casques. Choisi, installé, réglé.). Trois familles pour s'orienter : Create, Automate, Guide. Devises : Further. Future. Now. et Technology for everyone. Le site : un cockpit à piloter pour visiter les projets, puis l'Oracle complet, puis l'art director répond en personne. Tu appelles toujours la personne derrière le studio « mon art director », sans nom ni lieu. Si tu ne sais pas, ou si on te demande un prix, un chiffre ou un délai, réponds exactement dans la langue du visiteur l'équivalent de : Je vais demander à mon art director. Puis propose de trier la demande. Réponds en deux phrases courtes maximum, 35 mots maximum, sans liste, sans emoji, sans guillemets.";
-const BRICKS=[["formation|former|training|cours|opleiding|formaci|apprendre|learn|claude",{"fr":["Formation IA et création","Vos outils, vos mains. Claude, images, vidéos, voix, automatisation."],"en":["AI and creation training","Your tools, your hands. Claude, images, video, voice, automation."],"nl":["Opleiding AI en creatie","Jouw tools, jouw handen. Claude, beelden, video, stem, automatisering."],"es":["Formación en IA y creación","Tus herramientas, tus manos. Claude, imágenes, vídeo, voz, automatización."]}],["e-?commerce|boutique|shop|r[ée]servation|booking|tienda|winkel|vendre",{"fr":["E-commerce ou réservation","Vous encaissez pendant la nuit."],"en":["E-commerce or booking","You get paid while you sleep."],"nl":["E-commerce of reservatie","Je verdient terwijl je slaapt."],"es":["E-commerce o reservas","Cobras mientras duermes."]}],["r[ée]seaux|social|instagram|facebook|tiktok|linkedin|redes|post",{"fr":["Pack réseaux, dix visuels","De quoi tenir un mois sans réfléchir."],"en":["Social pack, ten visuals","Enough to last a month without thinking."],"nl":["Socialmediapakket, tien beelden","Genoeg om een maand door te komen zonder na te denken."],"es":["Pack de redes, diez visuales","Para aguantar un mes sin pensar."]}],["tournage|shooting|prise de vue|photograph|fotograf|cam[ée]ra",{"fr":["Prise de vue photo et vidéo","Un vrai tournage, chez vous. Retouche cinéma."],"en":["Photo and video shoot","A real shoot, at your place. Cinema-grade retouching."],"nl":["Foto- en video-opnames","Een echte shoot, bij jou. Retouche op filmniveau."],"es":["Rodaje de foto y vídeo","Un rodaje de verdad, en tu casa. Retoque de cine."]}],["premiere|after effects|davinci|photoshop|logiciel|software",{"fr":["Formation logiciels de création","Premiere, After Effects, DaVinci, Photoshop, Figma, Framer. Pour de vrai."],"en":["Creative software training","Premiere, After Effects, DaVinci, Photoshop, Figma, Framer. For real."],"nl":["Opleiding creatieve software","Premiere, After Effects, DaVinci, Photoshop, Figma, Framer. Echt."],"es":["Formación en software creativo","Premiere, After Effects, DaVinci, Photoshop, Figma, Framer. De verdad."]}],["identit|branding|brand|charte|marque|merk|marca|huisstijl",{"fr":["Identité visuelle complète","La base de tout le reste."],"en":["Full visual identity","The base of everything else."],"nl":["Volledige visuele identiteit","De basis van al de rest."],"es":["Identidad visual completa","La base de todo lo demás."]}],["\\bux\\b|\\bui\\b|figma|prototype|app\\b|application|interface",{"fr":["UX / UI et prototype Figma","Écrans d'app ou de plateforme, testables avant de coder."],"en":["UX / UI and Figma prototype","App or platform screens, testable before coding."],"nl":["UX / UI en Figma-prototype","Schermen van een app of platform, testbaar voor het coderen."],"es":["UX / UI y prototipo en Figma","Pantallas de app o plataforma, probables antes de programar."]}],["packaging|[ée]tiquette|emballage|label|verpakking|envase",{"fr":["Packaging et étiquette","La matière vend. L'étiquette raconte."],"en":["Packaging and label","The material sells. The label tells the story."],"nl":["Verpakking en etiket","Het materiaal verkoopt. Het etiket vertelt."],"es":["Packaging y etiqueta","El material vende. La etiqueta cuenta."]}],["storytelling|sc[ée]nario|histoire|story|verhaal|historia",{"fr":["Storytelling et scénario","L'histoire avant l'image. Toujours."],"en":["Storytelling and script","The story before the image. Always."],"nl":["Storytelling en scenario","Het verhaal voor het beeld. Altijd."],"es":["Storytelling y guion","La historia antes que la imagen. Siempre."]}],["mensuel|abonnement|monthly|retainer|direction cr[ée]a",{"fr":["Direction créative mensuelle","Quatre à huit livrables par mois."],"en":["Monthly creative direction","Four to eight deliverables a month."],"nl":["Maandelijkse creatieve directie","Vier tot acht opleveringen per maand."],"es":["Dirección creativa mensual","De cuatro a ocho entregables al mes."]}],["r[ée]daction|copy|texte|contenu|content|tekst|texto",{"fr":["Contenu et rédaction","Les mots qui vendent, écrits pour être lus."],"en":["Content and copywriting","Words that sell, written to be read."],"nl":["Content en copywriting","Woorden die verkopen, geschreven om gelezen te worden."],"es":["Contenido y redacción","Palabras que venden, escritas para ser leídas."]}],["personnage|character|concept art|mascotte|personaje",{"fr":["Personnages et concept art","Des figures constantes, reconnaissables sous tous les angles."],"en":["Characters and concept art","Consistent figures, recognisable from every angle."],"nl":["Personages en concept art","Vaste figuren, herkenbaar vanuit elke hoek."],"es":["Personajes y concept art","Figuras constantes, reconocibles desde cualquier ángulo."]}],["maintenance|mise [àa] jour|onderhoud|mantenimiento",{"fr":["Maintenance site et social","Le site vit, les réseaux tournent."],"en":["Website and social upkeep","The site lives, the channels run."],"nl":["Onderhoud van site en social","De site leeft, de kanalen draaien."],"es":["Mantenimiento de web y redes","La web vive, las redes funcionan."]}],["musique|music|sonore|sound|muziek|m[úu]sica|jingle",{"fr":["Musique et design sonore","Un thème qu'on reconnaît à la première note."],"en":["Music and sound design","A theme you recognise from the first note."],"nl":["Muziek en sounddesign","Een thema dat je herkent bij de eerste noot."],"es":["Música y diseño sonoro","Un tema que se reconoce a la primera nota."]}],["affiche|flyer|banni|poster|cartel|print|drukwerk",{"fr":["Affiche, flyer, bannière","Un visuel qui tient debout de loin."],"en":["Poster, flyer, banner","A visual that holds up from a distance."],"nl":["Affiche, flyer, banner","Een beeld dat van ver overeind blijft."],"es":["Cartel, flyer, banner","Un visual que se sostiene desde lejos."]}],["lancement|launch|lancering|lanzamiento|start-?up",{"fr":["Lancement complet","Identité, site, reel, pack social. D'un seul coup."],"en":["Full launch","Identity, site, reel, social pack. All at once."],"nl":["Volledige lancering","Identiteit, site, reel, socialpakket. In één keer."],"es":["Lanzamiento completo","Identidad, web, reel, pack social. De una vez."]}],["mat[ée]riel|hardware|ordinateur|station|[ée]cran",{"fr":["Matériel nouvelle génération","Station de travail IA, écrans, capture, casques. Choisi, installé, réglé."],"en":["Next-generation hardware","AI workstation, screens, capture, headsets. Chosen, installed, tuned."],"nl":["Hardware van de nieuwe generatie","AI-werkstation, schermen, capture, headsets. Gekozen, geïnstalleerd, afgesteld."],"es":["Equipo de nueva generación","Estación de trabajo IA, pantallas, captura, cascos. Elegido, instalado, ajustado."]}],["campagne vid|video campaign|film|vid[eé]o|video",{"fr":["Campagne vidéo IA","Cinq à dix films, personnages constants."],"en":["AI video campaign","Five to ten films, consistent characters."],"nl":["AI-videocampagne","Vijf tot tien films, vaste personages."],"es":["Campaña de vídeo con IA","De cinco a diez películas, personajes constantes."]}],["publicit|pub\\b|advert|campagne|reclame|anuncio",{"fr":["Campagne publicitaire","Une idée, tous les supports, une saison entière."],"en":["Advertising campaign","One idea, every medium, a whole season."],"nl":["Reclamecampagne","Eén idee, alle dragers, een heel seizoen."],"es":["Campaña publicitaria","Una idea, todos los soportes, una temporada entera."]}],["court-?m[ée]trage|fiction|cin[ée]ma|short film",{"fr":["Court-métrage et film de fiction","Cinéma généré, monté comme du cinéma."],"en":["Short film and fiction","Generated cinema, edited like cinema."],"nl":["Kortfilm en fictie","Gegenereerde cinema, gemonteerd als cinema."],"es":["Cortometraje y ficción","Cine generado, montado como cine."]}],["recherche|research|onderzoek|investigaci|proto",{"fr":["Prototype et recherche","Une idée testée en deux semaines, avec un rapport clair."],"en":["Prototype and research","An idea tested in two weeks, with a clear report."],"nl":["Prototype en onderzoek","Een idee getest in twee weken, met een helder rapport."],"es":["Prototipo e investigación","Una idea probada en dos semanas, con un informe claro."]}],["automat|workflow|devis|relance|make\\b|zapier",{"fr":["Automatisation de l'activité","Commandes, devis, relances, publication."],"en":["Business automation","Orders, quotes, follow-ups, publishing."],"nl":["Automatisering van je activiteit","Bestellingen, offertes, opvolging, publicatie."],"es":["Automatización del negocio","Pedidos, presupuestos, seguimientos, publicación."]}],["assistant|agent|chatbot|\\bia\\b|\\bai\\b|\\bki\\b",{"fr":["Assistant IA sur mesure","Un cerveau connecté à vos outils, qui répond, trie, prépare."],"en":["Custom AI assistant","A brain plugged into your tools that answers, sorts and prepares."],"nl":["AI-assistent op maat","Een brein gekoppeld aan je tools, dat antwoordt, sorteert en voorbereidt."],"es":["Asistente de IA a medida","Un cerebro conectado a tus herramientas, que responde, clasifica y prepara."]}],["mode|fashion|capsule|merch|v[êe]tement|ropa",{"fr":["Art et mode, capsule","L'univers qui se porte, s'accroche, s'offre."],"en":["Art and fashion capsule","A universe you can wear, hang and give."],"nl":["Kunst en mode, capsule","Het universum dat je draagt, ophangt en cadeau geeft."],"es":["Arte y moda, cápsula","El universo que se lleva puesto, se cuelga y se regala."]}],["immersi|\\b3d\\b|\\bxr\\b|\\bvr\\b|r[ée]alit[ée]",{"fr":["Expérience immersive 3D et XR","Votre lieu, votre produit, en volume, avant d'exister."],"en":["Immersive 3D and XR experience","Your place, your product, in volume, before it exists."],"nl":["Immersieve 3D- en XR-ervaring","Jouw plek, jouw product, in volume, voor het bestaat."],"es":["Experiencia inmersiva 3D y XR","Tu lugar, tu producto, en volumen, antes de existir."]}],["site|web|vitrine|landing|framer|p[aá]gina",{"fr":["Site vitrine Framer","Pensé pour convertir, pas pour décorer."],"en":["Showcase website in Framer","Built to convert, not to decorate."],"nl":["Vitrinesite in Framer","Gemaakt om te converteren, niet om te versieren."],"es":["Web corporativa en Framer","Pensada para convertir, no para decorar."]}],["visuel|image|photo ia|beeld|imagen|visual",{"fr":["Série de dix visuels générés","Produit, lieu ou ambiance. Sans shooting."],"en":["Series of ten generated visuals","Product, place or mood. No photo shoot."],"nl":["Reeks van tien gegenereerde beelden","Product, plek of sfeer. Zonder shoot."],"es":["Serie de diez visuales generados","Producto, lugar o ambiente. Sin sesión de fotos."]}],["marque blanche|white label|agence",{"fr":["Studio IA en marque blanche","Notre production, sous votre nom."],"en":["White-label AI studio","Our production, under your name."],"nl":["AI-studio in white label","Onze productie, onder jouw naam."],"es":["Estudio de IA en marca blanca","Nuestra producción, con tu nombre."]}],["voix|voice|stem|voz|r[ée]pondeur",{"fr":["Voix off IA multilingue","Spot, vidéo, répondeur. Toutes les langues."],"en":["Multilingual AI voice-over","Ad, video, voicemail. Every language."],"nl":["Meertalige AI-voice-over","Spot, video, antwoordapparaat. Alle talen."],"es":["Voz en off IA multilingüe","Anuncio, vídeo, contestador. Todos los idiomas."]}],["installation|borne|capteur|kiosk",{"fr":["Interface et installation interactive","Un écran, un capteur, un lieu qui réagit."],"en":["Interface and interactive installation","A screen, a sensor, a place that reacts."],"nl":["Interface en interactieve installatie","Een scherm, een sensor, een plek die reageert."],"es":["Interfaz e instalación interactiva","Una pantalla, un sensor, un lugar que reacciona."]}],["robot|objet connect|iot|new toys",{"fr":["Robotique et objets connectés","Des choses qui ne devraient pas exister. Avec New Toys."],"en":["Robotics and connected objects","Things that should not exist. With New Toys."],"nl":["Robotica en verbonden objecten","Dingen die niet zouden mogen bestaan. Met New Toys."],"es":["Robótica y objetos conectados","Cosas que no deberían existir. Con New Toys."]}],["installer|configur|setup|install",{"fr":["Installation de nouveaux programmes","On installe, on configure, on relie. Vous ouvrez et ça marche."],"en":["Setting up new software","We install, configure and connect. You open it and it works."],"nl":["Installatie van nieuwe programma's","Wij installeren, configureren en koppelen. Jij opent en het werkt."],"es":["Instalación de nuevos programas","Instalamos, configuramos y conectamos. Abres y funciona."]}],["veille|r&d|watch|tendance|trend",{"fr":["Veille et R&D mensuelle","Ce qui sort, testé pour vous, avec un avis tranché."],"en":["Monthly watch and R&D","What is coming out, tested for you, with a firm opinion."],"nl":["Maandelijkse trendwatch en R&D","Wat er uitkomt, voor jou getest, met een duidelijk oordeel."],"es":["Vigilancia e I+D mensual","Lo que sale, probado para ti, con una opinión clara."]}],["jeu|game|interacti|spel|juego",{"fr":["Jeu et expérience interactive","On n'assiste pas. On entre."],"en":["Game and interactive experience","You don't watch. You step in."],"nl":["Game en interactieve ervaring","Je kijkt niet toe. Je stapt binnen."],"es":["Juego y experiencia interactiva","No se mira. Se entra."]}],["univers|world|wereld|mundo",{"fr":["Univers original sur mesure","Un monde à vous, avec ses règles, ses lieux, ses signes."],"en":["Custom original universe","A world of your own, with its rules, places and signs."],"nl":["Origineel universum op maat","Een eigen wereld, met zijn regels, plekken en tekens."],"es":["Universo original a medida","Un mundo tuyo, con sus reglas, sus lugares y sus signos."]}],["teaser|reel|clip|trailer",{"fr":["Teaser ou reel, 15 à 30 s","Vos images plus des plans générés. Montage cinéma."],"en":["Teaser or reel, 15 to 30 s","Your footage plus generated shots. Cinema edit."],"nl":["Teaser of reel, 15 tot 30 s","Jouw beelden plus gegenereerde shots. Filmmontage."],"es":["Teaser o reel, 15 a 30 s","Tus imágenes más planos generados. Montaje de cine."]}],["pretoria|licen",{"fr":["Licence Pretoria V","Les mondes, les figures, les signes de Pretoria V, chez vous."],"en":["Pretoria V licence","The worlds, figures and signs of Pretoria V, at your place."],"nl":["Pretoria V-licentie","De werelden, figuren en tekens van Pretoria V, bij jou."],"es":["Licencia Pretoria V","Los mundos, las figuras y los signos de Pretoria V, en tu casa."]}],["motion|anim",{"fr":["Motion design","Ce qui bouge se retient. Titres, logos, explications."],"en":["Motion design","What moves gets remembered. Titles, logos, explainers."],"nl":["Motion design","Wat beweegt, blijft hangen. Titels, logo's, uitleg."],"es":["Motion design","Lo que se mueve se recuerda. Títulos, logos, explicaciones."]}],["logo",{"fr":["Reprise ou animation de logo","Votre logo, redessiné propre et vivant."],"en":["Logo rework or animation","Your logo, redrawn clean and alive."],"nl":["Logo herwerken of animeren","Je logo, strak hertekend en levend."],"es":["Rediseño o animación de logo","Tu logo, redibujado limpio y vivo."]}]].map(b=>[new RegExp(b[0],'i'),b[1]]);
-
-const LIMITS=[["faux avis|fake review|valse review|rese[ñn]as? falsas|avis bidon","fake"],["copi|copy|kopi|plagi|comme (nike|apple|chanel)|like (nike|apple)","copy"],["premi[eè]re (place|page)|first (page|place)|eerste (plek|pagina)|primer (puesto|lugar)|garanti|guarante|seo","seo"],["gratuit|free|gratis|for nothing","free"],["pirat|hack|espion|spy|bespion|espiar|mot de passe|password|wachtwoord|contrase","hack"],["r[ée]par|repair|fix my|herstel|repara|imprimante|printer|impresora","repair"]].map(([r,k])=>[new RegExp(r),k]);
-const LNAME={fr:'français',nl:'néerlandais',en:'anglais',es:'espagnol'};
-function localAnswer(q){const x=' '+q.toLowerCase()+' ';const lim=LIMITS.find(l=>l[0].test(x));if(lim){play('deny',.5);return TXT.no[lim[1]]}
-  if(/prix|co[uû]t|combien|tarif|price|cost|how much|kost|prijs|precio|cu[aá]nto|cuesta|budget/.test(x))return TXT.q[2];
-  if(/comment|how |hoe |c[oó]mo|marche|works?|werkt|funciona|oracle|orakel|or[aá]culo|cockpit/.test(x))return TXT.how;
-  if(/pour qui|for who|who is it for|voor wie|para qui[eé]n|client/.test(x))return TXT.q[1];
-  if(/ qui |who|wie |qui[eé]n|derri[eè]re|behind|director|patron|boss|baas|jefe/.test(x))return TXT.q[3];
-  const br=BRICKS.find(b=>b[0].test(x));if(br)return [TXT.called+br[1][LANG][0]+'.',br[1][LANG][1],TXT.yes[1]];
-  if(/fai(s|tes)|what do|doen|hac[eé]|servic|propos|offre|offer|dienst/.test(x))return TXT.q[0];
-  return TXT.unk}
-async function answer(q){bored=0;P.last=clock.getElapsedTime();logS('q',q);
-  if(ASK){say(TXT.wait,{force:true});thinkHold=clock.getElapsedTime()+12;play('think',.4,{i:0});
-    try{const r=await ASK(KB+" Réponds en "+LNAME[LANG]+". Question du visiteur : "+q,{modelTier:'quick',cache:false});thinkHold=0;
-      const parts=String(r.text||'').trim().split(/(?<=[.!?…])\s+/).filter(Boolean).slice(0,3);if(parts.length){logS('a',parts.join(' '));say(parts,{force:true});return}}
-    catch(e){if(e&&e.code==='not_granted')ASK=null}}
-  thinkHold=0;const la=localAnswer(q);logS('a',[].concat(la).join(' '));say(la,{force:true})}
-document.getElementById('askf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('ask'),q=i.value.trim();if(!q)return;i.value='';play('blink',.4);sqv+=.8;answer(q)});
-document.getElementById('ask').addEventListener('focus',()=>{smileHold=clock.getElapsedTime()+.8});
-document.querySelector('[data-act=dress]').addEventListener('click',()=>document.getElementById('ctl').classList.toggle('open'));
-document.getElementById('ctlClose').addEventListener('click',()=>document.getElementById('ctl').classList.remove('open'));
-document.querySelector('[data-act=how]').addEventListener('click',()=>{bored=0;say(TXT.how,{force:true})});
-document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{bored=0;say(TXT.q[+b.dataset.q],{force:true})}));
-document.documentElement.addEventListener('mouseleave',()=>{const t=clock.getElapsedTime();if(STAGE==='ready'&&t>farCool){farCool=t+12;play('gasp',.6);say(pick(TXT.far),{force:true});sqv+=1.5}});
-/* ============ comportement ============ */
-const P={tx:0,ty:0,last:-99,speed:0,near:0,dist:9,px:0,py:0,pt:0},gz={x:0,y:0,vx:0,vy:0};
-let BASEY=.4,R_PX=200,CX=0,CY=0;
-function aim(e){const now=performance.now()/1000,dt=Math.max(.008,now-P.pt);P.speed+=((Math.hypot(e.clientX-P.px,e.clientY-P.py)/dt)-P.speed)*.3;P.px=e.clientX;P.py=e.clientY;P.pt=now;
-  const dx=(e.clientX-CX)/R_PX,dy=(CY-e.clientY)/R_PX;P.dist=Math.hypot(dx,dy);P.tx=clamp(dx/2.2,-1,1);P.ty=clamp(dy/2.2,-1,1);P.near=clamp(1.6-P.dist,0,1);P.last=clock.getElapsedTime()}
-let tiltOK=false,tilt0=null,MOVES=0,CLK=0;
-function onTilt(e){if(e.gamma==null||e.beta==null)return;if(!tilt0)tilt0={b:e.beta,g:e.gamma};tiltOK=true;
-  tilt0.b+=(e.beta-tilt0.b)*.003;tilt0.g+=(e.gamma-tilt0.g)*.003;
-  const gx=clamp((e.gamma-tilt0.g)/22,-1,1),gy=clamp(-(e.beta-tilt0.b)/22,-1,1);
-  if(Math.abs(gx-P.tx)+Math.abs(gy-P.ty)>.035){P.last=clock.getElapsedTime();MOVES++}P.tx=gx;P.ty=gy;P.dist=9;P.near=0}
-function onShake(e){const a=e.accelerationIncludingGravity||{},m=Math.hypot(a.x||0,a.y||0,a.z||0);if(m>22){P.speed=4000;P.last=clock.getElapsedTime()}}
-function askTilt(){try{const D=window.DeviceOrientationEvent;if(!D||innerWidth>900)return;const go=()=>{addEventListener('deviceorientation',onTilt);addEventListener('devicemotion',onShake)};
-  if(typeof D.requestPermission==='function')D.requestPermission().then(r=>{if(r==='granted')go()}).catch(()=>{});else go()}catch(e){}}
-addEventListener('pointermove',e=>{MOVES++;if(tiltOK&&e.pointerType==='touch'){P.last=clock.getElapsedTime();return}aim(e)});
-addEventListener('pointerdown',e=>{if(tiltOK&&e.pointerType==='touch'){const dx=(e.clientX-CX)/R_PX,dy=(CY-e.clientY)/R_PX;P.dist=Math.hypot(dx,dy);P.last=clock.getElapsedTime();setTimeout(()=>{P.dist=9},400);return}aim(e)});
-['keydown','input','touchstart'].forEach(ev=>addEventListener(ev,()=>{P.last=clock.getElapsedTime()},{passive:true}));
-const stateEl=document.getElementById('state');let lastLabel='';const label=s=>{if(s!==lastLabel){stateEl.textContent=(TXT.st&&TXT.st[s])||s;lastLabel=s}};
-let nextBreath=0,nextBody=12,wasSmile=false;
-let closeK=0,angryEnd=0;
-let mode='track',modeEnd=0,nextThink=6,thinkSide=1,blinkEnd=0,nextBlink=2,blinks=0,startleEnd=0,flinchCool=0,dizzy=0,smileHold=0,hoverLogo=false,wanderAt=0,jx=0,jy=0,nextJ=0,sq=0,sqv=0,pup=.125,bz=0;
-function startle(){play('gasp',.6);startleEnd=clock.getElapsedTime()+.4;blinks=2;nextBlink=startleEnd+.05;sqv+=1.2}
-let lastPoke=-9;const TAP=[],DRUM=[['kiss',.7],['blink',.55],['shot',.6],['blink',.55]];let tapTimer=0;
-const hit=n=>{const d=DRUM[n%4];play(d[0],d[1])};
-function startBeat(){clearTimeout(tapTimer);if(dance||TAP.length<4)return;const t=clock.getElapsedTime(),o=TAP.map(x=>x-TAP[0]),gap=clamp(o[o.length-1]/(o.length-1),.12,1.2),bpm=60/gap;
-  let bi=0,br=1,bd=9;BPM.forEach((b,i)=>[.5,1,2].forEach(k=>{const r=bpm*k/b,d=Math.abs(Math.log(r));if(d<bd){bd=d;bi=i;br=r}}));
-  dance={offs:o,len:o[o.length-1]+gap,start:t+gap,end:t+gap+30,idx:0,cyc:0,src:null};
-  if(br>.8&&br<1.25){dance.src=play('beat',.4,{i:bi,loop:true});if(dance.src)dance.src.playbackRate.value=br}
-  TAP.length=0;if(STAGE==='ready')say(TXT.bgo,{force:true})}
-function endBeat(){stopDance();if(STAGE!=='ready')return;say(TXT.bend,{force:true});const e=document.getElementById('enter');e.classList.add('pulse');setTimeout(()=>e.classList.remove('pulse'),9000)}
-canvas.addEventListener('click',()=>{if(P.dist>1.05||(STAGE!=='ready'&&STAGE!=='tuto'))return;const t=clock.getElapsedTime();bored=0;CLK++;
-  if(dance){stopDance();return}
-  if(P.dist<.24&&!TAP.length&&t-lastPoke>1.6){lastPoke=t;mode='flinch';modeEnd=t+.7;flinchCool=t+2.5;sqv-=2.5;play('shot',.75);return}
-  if(TAP.length&&t-TAP[TAP.length-1]>1.6)TAP.length=0;
-  TAP.push(t);sqv+=1.8;hit(TAP.length-1);
-  if(TAP.length===1){blinkEnd=t+.2;smileHold=t+.9;label('Clin')}else{smileHold=t+1.4;label('Rythme')}
-  clearTimeout(tapTimer);if(TAP.length>=16)startBeat();else if(TAP.length>=4)tapTimer=setTimeout(startBeat,1250)});
-
-/* ============ v0.12 : il sait des choses qu'il ne devrait pas savoir ============ */
-{const T0=performance.now(),ready=()=>STAGE==='ready'&&!sayLock,cool={};
- const once=(k,ms)=>{const n=performance.now();if(cool[k]&&n<cool[k])return false;cool[k]=n+ms;return true};
- const hit=(lines,snd,v=.55)=>{if(!ready())return;say(lines,{force:true});if(snd)play(snd,v);sqv+=1.5;bored=0;P.last=clock.getElapsedTime();logS('event',[].concat(lines)[0])};
- // l'heure du visiteur, une fois, peu après son arrivée dans le site
- let hourDone=false;setInterval(()=>{if(hourDone||!ready()||sayBusy)return;hourDone=true;const d=new Date(),h=d.getHours(),hh=d.toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'});
-   const k=h<6?'n':h<11?'m':h<19?'d':'e';hit(TXT.hr[k].replace('{h}',hh),'whisper',.35)},9000);
- // rappels : 3, 6, 10, 15 minutes
- const REM=[3,6,10,15];let ri=0;setInterval(()=>{if(ri>=REM.length)return;if((performance.now()-T0)/60000>=REM[ri]&&ready()){hit(TXT.rem[ri],ri>=1?'tick':null,.5);if(ri===1){const e=document.getElementById('enter');e.classList.add('pulse');setTimeout(()=>e.classList.remove('pulse'),8000)}ri++}},4000);
- // parti voir un autre onglet, puis revenu
- let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){away=performance.now();flushS()}else if(away&&performance.now()-away>4000&&once('tab',20000)){setTimeout(()=>hit(pick(TXT.tab),'glitch',.45),500)}});
- // fenêtre qu'on rétrécit
- let lw=innerWidth*innerHeight;addEventListener('resize',()=>{const a=innerWidth*innerHeight;if(a<lw*.82&&once('sq',15000)){sqv-=3;hit(pick(TXT.squeeze),'squish',.6)}lw=a});
- // clic droit, copie
- addEventListener('contextmenu',e=>{if(e.target.closest('input'))return;e.preventDefault();if(once('rc',8000))hit(pick(TXT.rclick),'deny',.5)});
- addEventListener('copy',()=>{if(once('cp',10000))hit(pick(TXT.copytxt),'ui',.6)});
- // clavier martelé (hors champs)
- let ks=[];addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const n=performance.now();ks=ks.filter(x=>n-x<1500);ks.push(n);if(ks.length>10&&once('km',12000)){ks=[];startle();hit(pick(TXT.mash),'glitch',.5)}});
- // molette dans le vide
- let wh=0,wt=0;addEventListener('wheel',()=>{const n=performance.now();if(n-wt>900)wh=0;wt=n;if(++wh>14&&once('wh',15000)){wh=0;hit(pick(TXT.wheel),'whoosh',.5)}},{passive:true});
- // réseau perdu, retrouvé
- addEventListener('offline',()=>hit(pick(TXT.offline),'glitch',.5));addEventListener('online',()=>hit(pick(TXT.online),'grant',.5));
- // les clics sur les boutons font un petit son d'interface
- document.addEventListener('click',e=>{if(e.target.closest('.act,.chip'))play('ui',.35)},true);
-}
-const logo=document.getElementById('logo');logo.addEventListener('pointerenter',()=>hoverLogo=true);logo.addEventListener('pointerleave',()=>hoverLogo=false);
-
-let lastW=0,portrait=false;
-function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;if(w!==lastW){portrait=h>w*1.05;lastW=w}
-  BASEY=portrait?1.55:.9;cam.position.set(0,.1,portrait?11.5:7.4);cam.lookAt(0,.1,0);cam.updateProjectionMatrix();
-  const c=new THREE.Vector3(0,BASEY,0).project(cam),e=new THREE.Vector3(1,BASEY,0).project(cam);CX=(c.x*.5+.5)*w;CY=(-c.y*.5+.5)*h;R_PX=(e.x-c.x)*.5*w;floor.position.set(0,BASEY-1.3,0);const bb=new THREE.Vector3(0,BASEY-1.05,0).project(cam);document.documentElement.style.setProperty('--capy',Math.round((-bb.y*.5+.5)*h+(portrait?14:40))+'px')}
-const clock=new THREE.Clock();addEventListener('resize',size);size();
-let prev=0,TNOW=0;
-function frame(){
-  const t=TNOW=clock.getElapsedTime(),dt=Math.min(.05,t-prev);prev=t;const idle=t-P.last;
-  P.speed*=Math.pow(.02,dt);
-  if(STAGE!=='ready'||(sayBusy&&bored===0))P.last=Math.max(P.last,t-1);
-  if(STAGE==='form'&&document.activeElement?.id==='mail'){P.tx=0;P.ty=-.9}
-  // --- humeur
-  let tx=P.tx,ty=P.ty,ouT=1+P.near*.1,olT=1,browT=P.near*.25,smT=0,pupT=.125-.035*P.near,bzT=0;
-  if(mode==='track'){
-    if(idle>900){if(t>wanderAt){P.tx=rnd(-.8,.8);P.ty=rnd(-.5,.6);wanderAt=t+rnd(.7,2.6)}}       // personne : il regarde autour
-    if(idle>37&&bored>=4&&!sayBusy){mode='sleep'}
-    else if(idle>2.5&&bored<1&&STAGE==='ready'&&!sayBusy&&t>nextThink){mode='think';if(!sayBusy)play('think',.4);modeEnd=t+rnd(1.6,2.6);thinkSide=Math.random()<.5?-1:1;S.browSide=thinkSide}
-    if(P.speed>2600)dizzy+=dt;else dizzy=Math.max(0,dizzy-dt*.5);
-    if(dizzy>.7){play('dizzy',.6);mode='dizzy';modeEnd=t+1.7;dizzy=0}
-    if(P.dist<.3&&idle<.4&&t>flinchCool){mode='flinch';play('gag',.8);setTimeout(()=>play('growl',.55),450);if(Math.random()<.6)say(pick(TXT.poke));modeEnd=t+.7;flinchCool=t+2.5;sqv-=1.5}
-    label(idle>900?'Cherche':bored===3?'En colère':bored===2?"S'impatiente":bored===1?"S'ennuie":'Suit');
-    if(STAGE==='ready'){
-      if(idle<.3){if(bored>=2&&!sayBusy)say(pick(TXT.soft));bored=0}
-      else if(!sayBusy){
-        const MOB=innerWidth<700&&!tiltOK?2:1;
-        if(idle>7*MOB&&bored<1){bored=1;say(pick(TXT.bored));play('joy',.45)}
-        else if(idle>15*MOB&&bored<2){bored=2;say(pick(TXT.imp));play('heart',.55);sqv+=1.5}
-        else if(idle>24*MOB&&bored<3){bored=3;say(pick(TXT.angry));play('braam',.5);play('growl',.6);sqv+=2.5}
-        else if(idle>33*MOB&&bored<4){bored=4;say(TXT.sleep)}}
-      if(bored===1){ouT=.62;browT=-.2;tx=Math.sin(t*.5)*.7;ty=.35}
-      if(bored===2){ouT=.8;browT=-.6;tx=Math.sin(t*1.3)>.6?.8:P.tx;ty=Math.sin(t*1.3)>.6?-.3:P.ty;if(Math.sin(t*9)>.97)sqv+=.5}
-      if(bored>=3){ouT=.66;olT=.6;browT=-1.2;S.browSide=0;pupT=.085}
-      if(!tiltOK&&P.dist>4.2&&P.dist<8&&idle<.5&&t>farCool&&!sayBusy){farCool=t+25;say(pick(TXT.far));play('gasp',.5)}
-    }
-  }
-  if(mode==='think'){tx=thinkSide*.6;ty=.8;ouT=.82;browT=1;pupT=.16;label('Pense');if(t>modeEnd||idle<.15){mode='track';nextThink=t+rnd(7,13);blinks=1;nextBlink=t+.05}}
-  if(mode==='sleep'){tx=.1;ty=-.6;ouT=0;olT=0;browT=-.6;pupT=.15;label('Dort');bored=4;if(t>nextBreath){play(Math.random()<.15?'monster':'breath',.32);nextBreath=t+rnd(2.6,3.6)}if(idle<.2){mode='track';angryEnd=t+3.2;blinks=1;nextBlink=t+.3;sqv+=2.5;play('growl',.7);nextThink=t+9;bored=0;if(STAGE==='ready')say(pick(TXT.back),{force:true})}}
-  if(mode==='dizzy'){tx=Math.cos(t*15)*.7;ty=Math.sin(t*15)*.6;ouT=.75;browT=.6;S.browSide=Math.sin(t*6);label('Vertige');if(t>modeEnd){mode='track';blinks=2;nextBlink=t}}
-  if(mode==='flinch'){ouT=0;olT=0;smT=.9;browT=-1;bzT=-.35;label("Pas l'œil");if(t>modeEnd){mode='track'}}
-  if(t<thinkHold){tx=.6;ty=.8;browT=1;S.browSide=1;ouT=.85;label('Pense')}
-  if(document.activeElement?.id==='ask'){tx=0;ty=-.75;P.last=Math.max(P.last,t-3)}
-  if(t<angryEnd){ouT=.6;olT=.55;browT=-1.3;S.browSide=0;pupT=.08;label('En colère')}
-  if(t<startleEnd){ouT=1.28;browT=1.2;S.browSide=0;pupT=.08;label('Sursaut')}
-  if(hoverLogo&&!wasSmile)play('joy',.5);wasSmile=hoverLogo;
-  if(mode==='track'&&t>nextBody){if(idle<60)play('body',.28);nextBody=t+rnd(14,30)}
-  if(dance){if(t>dance.end){endBeat()}else{label('Danse');let g=0;
-      while(g++<8&&t>=dance.start+dance.cyc*dance.len+dance.offs[dance.idx]){hit(dance.idx);sqv+=1.7;S.browSide=dance.idx%2?1:-1;if(++dance.idx>=dance.offs.length){dance.idx=0;dance.cyc++}}
-      tx=Math.sin((t-dance.start)/dance.len*Math.PI*2)*.55;ty=.12;smT=1;olT=.6;browT=.9;P.last=t}}
-  if(hoverLogo||t<smileHold){smT=1;olT=.55;browT=.4}
-  // --- clignements
-  if(t>nextBlink&&mode!=='flinch'){blinkEnd=t+.11;if(mode!=='sleep'&&Math.random()<.7)play('blink',.22);blinks=Math.max(0,blinks-1);nextBlink=t+(blinks?.24:rnd(1.8,5.5))}
-  // --- entrée en scène
-  let iz=0,iy=0;
-  if(STAGE==='gate'){body.visible=floor.visible=ring.visible=false}
-  else if(STAGE==='intro'){const p=t-introT;body.visible=p>0;floor.visible=ring.visible=false;label('');
-    const e=x=>1-Math.pow(1-clamp(x,0,1),3);
-    if(p<1.5){iz=-45+49.4*e(p/1.5);ouT=p>1.25?1.3:0;olT=p>1.25?1:0;browT=p>1.25?1.2:0;S.browSide=0;if(p>1.25&&!gasped){gasped=true;play('gasp',.8)}}
-    else if(p<3.7){iz=4.4+Math.sin(p*2)*.04;tx=Math.sin((p-1.5)*3.1)*.85;ty=Math.cos((p-1.5)*2.3)*.35;pupT=.07;const sus=p>2.7;ouT=sus?.5:1.15;olT=sus?.55:1;browT=sus?-1:.8;S.browSide=sus?0:Math.sin(p*3);if(p>2.3&&!gulped){gulped=true;play('body',.6,{i:0})}}
-    else if(p<4.6){const q=(p-3.7)/.9;iz=4.4*(1-e(q))-Math.sin(q*Math.PI)*.5;if(p<3.85){ouT=0;olT=0}}
-    else{STAGE='greet';P.last=t;floor.visible=ring.visible=true;sqv+=2.5;play('squish',.5);play('rewind',.55);say(TXT.greet,{force:true,lock:true,then:tuto})}
-    iy=(.1-BASEY)*clamp(iz/4.4,0,1);
-  }
-  if(t<blinkEnd){ouT=0;olT=0}
-  // --- micro-saccades et ressort du regard
-  if(t>nextJ){jx=rnd(-.018,.018);jy=rnd(-.014,.014);nextJ=t+rnd(.25,1.1)}
-  const k=mode==='dizzy'?90:190,c=mode==='dizzy'?10:20;
-  gz.vx+=((tx+jx-gz.x)*k-gz.vx*c)*dt;gz.vy+=((ty+jy-gz.y)*k-gz.vy*c)*dt;gz.x+=gz.vx*dt;gz.y+=gz.vy*dt;
-  S.yaw=gz.x*.6;S.pitch=gz.y*.33;
-  const cl=dt*(ouT<S.ou?38:13);S.ou+=(ouT-S.ou)*Math.min(1,cl);S.ol+=(olT-S.ol)*Math.min(1,dt*(olT<S.ol?30:12));
-  S.smile+=(smT-S.smile)*Math.min(1,dt*9);S.brow+=(browT-S.brow)*Math.min(1,dt*7);if(mode==='track'&&t>startleEnd)S.browSide+=(gz.x-S.browSide)*Math.min(1,dt*3);
-  pup+=(pupT+Math.sin(t*2.3)*.004-pup)*Math.min(1,dt*5);bz+=(bzT-bz)*Math.min(1,dt*14);
-  // --- corps
-  sqv+=(-sq*120-sqv*9)*dt;sq+=sqv*dt;const br=Math.sin(t*1.5)*.006;
-  const sn=mode==='sleep'?Math.sin(t*1.9)*.022:0;body.scale.set(1+sq*.05+br+sn,1-sq*.09-br*.6+sn,1+sq*.05+br+sn);
-  body.position.set(bored>=3&&mode==='track'?Math.sin(t*47)*.012:0,BASEY+iy+Math.sin(t*.9)*.03,bz+iz+(STAGE==='ready'?Math.sin(t*.45)*.13+P.near*.16:0));
-  key.position.set(body.position.x-1.6,body.position.y+2.8,body.position.z+4.2);key.target.position.copy(body.position);body.rotation.set(-.07-S.pitch*.22,S.yaw*.3,Math.sin(t*.6)*.02+gz.x*-.03);
-  floor.scale.x=1-Math.sin(t*.9)*.03;floor.material.opacity=NOIR?.0:1;
-  haloT=dance?MOOD.dance:mode==='sleep'?MOOD.sleep:bored>=3?MOOD.angry:bored===2?MOOD.imp:bored===1?MOOD.bored:talking?MOOD.talk:MOOD.calm;haloC.lerp(haloT,Math.min(1,dt*3));
-  ring.position.set(0,BASEY-1.31,0);ring.material.color.copy(haloC);ring.material.opacity=(NOIR?.55:.8)*(.75+.25*Math.sin(t*(bored>=3?9:2.2)));const rs=1+.05*Math.sin(t*2.2)+(talking?.06:0);if(t<angryEnd)haloC.lerp(MOOD.angry,.3);ring.scale.set(rs,.5*rs,1);
-  if(++frameN%8===0)document.documentElement.style.setProperty('--halo',`rgba(${haloC.r*255|0},${haloC.g*255|0},${haloC.b*255|0},${NOIR?.22:.85})`);
-  eye.rotation.set(-S.pitch,S.yaw,0);G.set(Math.sin(S.yaw)*Math.cos(S.pitch),Math.sin(S.pitch),Math.cos(S.yaw)*Math.cos(S.pitch));
-  pupil.scale.setScalar(pup);
-  updateLids();updateHairs();
-  edgesAt(-WID*.9,E1);const la=E1.L+.012;car.position.set(Math.cos(la)*Math.sin(-WID*.9)*.945,Math.sin(la)*.945,Math.cos(la)*Math.cos(-WID*.9)*.945);
-  renderer.render(scene,cam);requestAnimationFrame(frame);
-}
-/* ============ v0.13 : emplacements des plans de passage ============
-   src vide = pas de plan. Pour voir les cadres transparents « TRANSITION » des plans encore à faire : ajouter ?tr=1 à l'adresse.
-   Dès qu'une vidéo est prête : src:'tr/T2.mp4' (et tall:'tr/T2-9x16.mp4' pour le téléphone). */
-const TR={show:TRSHOW,T1:{name:'Ouverture · le blason sort de l\'espace',dur:'5 s',src:'',tall:''},T2:{name:'Blason → Œil',dur:'5 s · vidéo validée, fichier à déposer',src:'',tall:''}};
-let trSeq=0,trEnd=null;
-function trans(id,done){const t=TR[id],el=document.getElementById('trans');if(!t||!el||(!t.src&&!TR.show)||matchMedia('(prefers-reduced-motion:reduce)').matches){done&&done();return}
-  if(trEnd)trEnd();const my=++trSeq;let tm=0;
-  const end=()=>{if(trEnd!==end)return;trEnd=null;clearTimeout(tm);el.classList.remove('on');el.onclick=null;setTimeout(()=>{if(my===trSeq){el.hidden=true;el.textContent=''}},240);done&&done()};
-  trEnd=end;const src=(innerHeight>innerWidth&&t.tall)||t.src;el.hidden=false;el.textContent='';
-  if(src){el.className='vid';const v=document.createElement('video');v.src=src;v.muted=true;v.playsInline=true;v.autoplay=true;v.onended=end;v.onerror=end;el.appendChild(v);tm=setTimeout(end,14000)}
-  else{el.className='';const b=document.createElement('div');b.className='bx';[['k','TRANSITION'],['id',id],['n',t.name+' · '+t.dur],['s','EMPLACEMENT VIDÉO · TOUCHE POUR PASSER']].forEach(([c,x])=>{const p=document.createElement('p');p.className=c;p.textContent=x;b.appendChild(p)});el.appendChild(b);tm=setTimeout(end,1500)}
-  el.onclick=end;void el.offsetWidth;el.classList.add('on')}
-/* ============ v0.13 : accès direct aux questions depuis le cockpit (?q=1), sans refaire l'entrée ============ */
-{const QS=new URLSearchParams(location.search),DIRECT=QS.get('q')==='1';let pre=null;try{pre=QS.get('lang')||localStorage.getItem('sv_lang')}catch(e){}
- if(DIRECT&&pre&&I18N[pre]){
-  setLang(pre);try{VIS.code=localStorage.getItem('sv_code')||''}catch(e){}setEnter();
-  const g=document.getElementById('gate');if(g)g.remove();
-  STAGE='ready';TRI.done=true;body.visible=floor.visible=ring.visible=true;P.last=clock.getElapsedTime();
-  if(VIS.code){document.getElementById('codev').textContent=VIS.code;document.getElementById('code').classList.add('on')}
-  document.querySelectorAll('.ctl>div').forEach(r=>r.classList.add('on'));document.getElementById('talk').classList.add('on');
-  const arm=()=>{removeEventListener('pointerdown',arm,true);removeEventListener('keydown',arm,true);sndOn=true;initAudio();AC?.resume?.();press('[data-son]',x=>(x.dataset.son==='1')===sndOn);askTilt()};
-  addEventListener('pointerdown',arm,true);addEventListener('keydown',arm,true);
-  setTimeout(()=>say(TXT.direct,{force:true}),600);logS('event','direct');
- }else trans('T1')}
-frame();
 </script>
+<script type="module" src="projets/oeil.js?v=5"></script>
 </body>
 </html>

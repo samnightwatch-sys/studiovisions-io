@@ -6,7 +6,7 @@
 <meta name="claude:search" content="{{search}}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="{{base}}page.css?v=4">
+<link rel="stylesheet" href="{{base}}page.css?v=5">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body data-base="{{base}}">
@@ -41,11 +41,11 @@
 </section>
 <section class="ecran" data-vu="nwf" aria-label="Night Watch Forces">
 <video class="fond" src="{{base}}media/night-watch.mp4" poster="{{base}}images/night-watch.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-<div class="carte"><img class="metal" src="{{base}}images/nwf.webp" width="496" height="720" alt=""><h2>Night Watch Forces</h2><p class="sous">{{nwfSous}}</p><p class="txt">{{nwfTxt}}</p><div class="rang"><a class="b plein" href="{{site}}night-watch-forces/"{{ext}}>{{nwfBtn}}</a><button class="b" type="button" data-p="Night Watch Forces">{{parler}}</button></div></div>
+<div class="carte"><img class="metal" src="{{base}}images/nwf.webp" width="496" height="720" alt=""><h2>Night Watch Forces</h2><p class="sous">{{nwfSous}}</p><p class="txt">{{nwfTxt}}</p><div class="rang"><a class="b plein" href="{{site}}night-watch-forces/?lang={{lang}}"{{ext}}>{{nwfBtn}}</a><button class="b" type="button" data-p="Night Watch Forces">{{parler}}</button></div></div>
 </section>
 <section class="ecran" data-vu="bastard" aria-label="Bastard Club">
 <img class="fond haut" src="{{base}}images/bastard.jpg" width="1800" height="1274" alt="{{bcAlt}}" loading="lazy">
-<div class="carte"><h2>Bastard Club</h2><p class="sous">{{bcSous}}</p><p class="txt">{{bcTxt}}</p><div class="rang"><a class="b plein" href="{{site}}bastard-club/"{{ext}}>{{bcBtn}}</a><button class="b" type="button" data-p="Bastard Club">{{parler}}</button></div></div>
+<div class="carte"><h2>Bastard Club</h2><p class="sous">{{bcSous}}</p><p class="txt">{{bcTxt}}</p><div class="rang"><a class="b plein" href="{{site}}bastard-club/?lang={{lang}}"{{ext}}>{{bcBtn}}</a><button class="b" type="button" data-p="Bastard Club">{{parler}}</button></div></div>
 </section>
 <section class="ecran" data-vu="pretoria" aria-label="Pretoria V">
 <video class="fond" src="{{base}}media/pretoria.mp4" poster="{{base}}images/pretoria.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -85,7 +85,7 @@
 </form>
 </section>
 
-<footer><span class="logo grand" role="img" aria-label="Studio Visions®"></span><b>.future.now</b><a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a></footer>
+<footer><span class="logo grand" role="img" aria-label="Studio Visions®"></span><b>.future.now</b><div class="liens">{{reseaux}}</div><a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a></footer>
 
 <dialog id="acces" aria-labelledby="accesT">
 <button type="button" class="fermer" data-ferme>{{fermer}}</button>
@@ -104,10 +104,10 @@
 </form>
 </dialog>
 
-<div id="plonge" hidden><video src="{{base}}media/plonge.mp4" muted playsinline preload="auto"></video><a class="b plein" hidden target="_blank" rel="noopener"></a><button type="button" class="b">{{passer}}</button></div>
+<div id="plonge" hidden><video src="{{base}}media/plonge-m.mp4" muted playsinline preload="auto"></video><a class="b plein" hidden target="_blank" rel="noopener"></a><button type="button" class="b">{{passer}}</button></div>
 
 <script id="textes" type="application/json">{{json}}</script>
-<script src="{{base}}page.js?v=4"></script>
-<script type="module" src="{{base}}oeil.js?v=4"></script>
+<script src="{{base}}page.js?v=5"></script>
+<script type="module" src="{{base}}oeil.js?v=5"></script>
 </body>
 </html>

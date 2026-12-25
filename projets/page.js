@@ -3,13 +3,15 @@
 const $=i=>document.getElementById(i),X=JSON.parse($('textes').textContent),A='sam@studiovisions.io',RM=matchMedia('(prefers-reduced-motion:reduce)').matches,LIVE=/(^|\.)studiovisions\.io$/.test(location.hostname);
 const {Q1,Q2,Q3,N,M}=X;
 let s={p:0,a:0,b:0,c:1,t:'',x:{}};
+/* la phrase laissée à l'entrée du site (index.html à la racine) attend dans « un mot de plus » */
+try{localStorage.setItem('sv_lang',X.lang);s.t=sessionStorage.getItem('sv_mot')||'';const m=sessionStorage.getItem('sv_mail');if(m){s.x.amail=m;$('amail').value=m}}catch{}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* les trois questions */
 $('projet').innerHTML=N.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');
 const puces=(id,k,l)=>{$(id).innerHTML=l.map((x,i)=>`<label class="puce"><input type="radio" name="${k}" id="${k}${i}" value="${i}"${s[k]===i?' checked':''}><span>${esc(x)}</span></label>`).join('')};
 const bas=t=>t.toLowerCase().replace(/\b(ia|ai)\b/g,m=>m.toUpperCase());
-const texte=()=>`${M.bonjour}\n\n${M.projet} : ${N[s.p]}\n${M.veux} : ${bas(Q1[s.a])}, ${bas(Q2[s.a][1][s.b])}\n${M.quand} : ${bas(Q3[s.c])}${s.t.trim()?'\n\n'+s.t.trim():''}\n\n${M.fin}`.replace(/ :/g,X.lang==='en'?':':' :');
+const texte=()=>`${M.bonjour}\n\n${M.projet} : ${N[s.p]}\n${M.veux} : ${bas(Q1[s.a])}, ${bas(Q2[s.a][1][s.b])}\n${M.quand} : ${bas(Q3[s.c])}${s.t.trim()?'\n\n'+s.t.trim():''}\n\n${M.fin}`.replace(/ :/g,X.lang!=='fr'?':':' :');
 const lien=(o,t)=>`mailto:${A}?subject=${encodeURIComponent(o)}&body=${encodeURIComponent(t.replace(/\n/g,'\r\n'))}`;
 const maj=()=>{const m=texte();$('msg').textContent=m;$('mail').href=lien(M.objet+' : '+N[s.p],m);$('copie').textContent=M.copie};
 const deux=()=>{$('l2').textContent=Q2[s.a][0];puces('q2','b',Q2[s.a][1])};
@@ -28,7 +30,7 @@ document.querySelectorAll('[data-ouvre]').forEach(b=>b.addEventListener('click',
 D.addEventListener('click',e=>{if(e.target===D||e.target.closest('[data-ferme]'))D.close()});
 F.forEach(i=>$(i).addEventListener('input',()=>{s.x[i]=$(i).value;$('aerr').textContent=''}));$('anda').addEventListener('change',()=>{s.x.anda=$('anda').checked;$('aerr').textContent=''});
 const valide=()=>{const v=i=>$(i).value.trim(),bad=!v('anom')?['anom',M.eNom]:!/^\S+@\S+\.\S{2,}$/.test(v('amail'))?['amail',M.eMail]:!$('anda').checked?['anda',M.eNda]:null;$('aerr').textContent=bad?bad[1]:'';if(bad){$(bad[0]).focus();return null}
-  return `${M.bonjour}\n\n${M.acces}\n\n${M.nom} : ${v('anom')}${v('asoc')?`\n${M.soc} : ${v('asoc')}`:''}\n${M.mail} : ${v('amail')}${v('apq')?`\n\n${v('apq')}`:''}\n\n${M.nda}\n\n${M.fin}`.replace(/ :/g,X.lang==='en'?':':' :')};
+  return `${M.bonjour}\n\n${M.acces}\n\n${M.nom} : ${v('anom')}${v('asoc')?`\n${M.soc} : ${v('asoc')}`:''}\n${M.mail} : ${v('amail')}${v('apq')?`\n\n${v('apq')}`:''}\n\n${M.nda}\n\n${M.fin}`.replace(/ :/g,X.lang!=='fr'?':':' :')};
 $('aform').addEventListener('submit',e=>{e.preventDefault();const t=valide();if(!t)return;const a=document.createElement('a');a.href=lien(M.objetAcces,t);document.body.append(a);a.click();a.remove()});
 $('acopie').addEventListener('click',()=>{const t=valide();if(t)copier($('acopie'),`${M.a} : ${A}\n\n${t}`)});
 
@@ -65,7 +67,7 @@ const PL=$('plonge'),V=PL.querySelector('video'),FIN=PL.querySelector('a'),PASS=
 const BEAT=[0,.3,.58,.84,1.07,1.27,1.44,1.59,1.72,1.84,1.95,2.05,2.14,2.22];
 function plonge(fin){if(RM){fin();return}const id=++cours,O=window.OEIL;retour=document.activeElement;PL.hidden=false;FIN.hidden=true;PASS.hidden=false;O?.cacher(true);void PL.offsetWidth;PL.classList.add('on');V.currentTime=0;V.play().catch(()=>{});
   if(O?.son())BEAT.forEach((t,i)=>setTimeout(()=>{if(id===cours&&suite)O.hit(i)},120+t*1000));
-  suite=()=>{if(id!==cours)return;suite=null;V.pause();fin()};const garde=setTimeout(()=>suite&&suite(),4200);V.onended=()=>{clearTimeout(garde);suite&&suite()}}
+  suite=()=>{if(id!==cours)return;suite=null;V.pause();fin()};const garde=setTimeout(()=>suite&&suite(),3600);V.onended=()=>{clearTimeout(garde);suite&&suite()}}
 function sors(){cours++;suite=null;PL.classList.remove('on');window.OEIL?.cacher(false);setTimeout(()=>{if(!PL.classList.contains('on'))PL.hidden=true},200);retour?.focus?.({preventScroll:true})}
 PASS.addEventListener('click',()=>{if(suite)suite();else sors()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!PL.hidden)sors()});
 document.querySelectorAll('[data-plonge]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const u=a.getAttribute('href');

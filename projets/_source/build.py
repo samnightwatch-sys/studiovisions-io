@@ -1,6 +1,6 @@
-"""Construit la page des projets en français et en anglais.
-   python3 projets/_source/build.py            -> projets/index.html et projets/en/index.html
-   python3 projets/_source/build.py <dossier>  -> <dossier>/fr et <dossier>/en, pages autonomes (aperçu Claude)"""
+"""Construit la page des projets en français, néerlandais, anglais et espagnol.
+   python3 projets/_source/build.py            -> projets/index.html, projets/nl, projets/en, projets/es
+   python3 projets/_source/build.py <dossier>  -> <dossier>/fr, nl, en, es, pages autonomes (aperçu Claude)"""
 import json,sys,os,shutil,html
 H=os.path.dirname(os.path.abspath(__file__));P=os.path.dirname(H)
 MAIL='sam@studiovisions.io'
@@ -50,10 +50,52 @@ aNom='Your name',aSoc='Your company (optional)',aMail='Your email',aPq='Why you 
 L=[['Ghostview','A Mac app that sorts your images and videos by content and colour, without sending anything online.'],['Singularity','Images turned into particles around a black hole.'],['Night Watch Pro','A secure portal, with an assistant named Alabama.'],['FIXE','A local mutual-aid app, with three levels of help.']],
 Q1=['Create','Automate','Be guided'],Q2=[['Create what?',['A brand identity','A website','A film or images','Something else']],['Automate what?',['An AI agent','Repetitive tasks','My content','Not sure yet']],['Guided how?',['Training','Ongoing support','Just an opinion']]],Q3=['Yesterday','This month','Someday'],N0='A new project',
 M=dict(parler='Talk about it',bonjour='Hi Sam,',projet='Project',veux='What I want',quand='When',fin='Talk soon',objet='Studio Visions request',copie='Copy the message',copieOk='Message copied',copieNon='Text selected, copy it',a='To',fermer='Close',eNom='I’m missing your name.',eMail='That email address looks wrong.',eNda='No agreement on the NDA, no link.',acces='I would like priority access to The New Toys One.',nom='Name',soc='Company',mail='Email',nda='I agree to sign a non-disclosure agreement before I receive my personal link.',objetAcces='Priority access to The New Toys One'))
+NL=dict(lang='nl',title='Studio Visions, de projecten',ogd='Een bureaurobot, een kledingmerk, een film, een game.',
+search='Overzicht van de projecten van Studio Visions: New Toys Robotics op uitnodiging, Night Watch Forces, Bastard Club, Pretoria V binnenkort, een kerstgame en de cockpit. Portfolio, contactpagina.',
+nav1='Projecten',nav2='Je vraag',sonOn='Geluid aan',sonOff='Geluid',h1='We verzinnen werelden,|en we bouwen ze.',
+intro='',veux='',askPh='Stel me een vraag',askOk='OK',voir='Binnen',tocLab='Praat met het Oog',fermer='Sluiten',
+puces=[('Wat doen jullie?','wat doen jullie'),('Wat kost het?','hoeveel'),('En New Toys One?','new toys'),('Pretoria V, wanneer?','pretoria')],
+h2='De projecten',sousH2='',
+ntrAlt='Bureaurobot met gewrichten in de poten, naast een kop koffie',ntrSous='Objecten en interfaces',ntrTxt='Ons eerste wezen heet The New Toys One.|Je bezoekt het op uitnodiging.',ntrBtn='Vraag voorrang aan',
+nwfAlt='Logo van Night Watch Forces in metaal',nwfSous='Onderzoek en ontwikkeling',nwfTxt='Een film op volledig scherm, een eed,|een wereld waarvoor je tekent.',nwfBtn='Binnen',
+bcAlt='Kale man met puntige oren en een vizier voor de ogen, in een bomber van Bastard Club',bcSous='Beperkte oplage',bcTxt='Stuks, één voor één genummerd.|Geen zorgen, we zijn klaar als we klaar zijn.',bcBtn='Bekijk de Club',
+plans='',pvA=[],pvSous='Open soon',pvTxt='Over 40.000 jaar weet niemand nog wat er op aarde gebeurd is.|Iemand stuurt ons berichten.',
+pvYt='Bekijk op YouTube',pvMail='Stuur een mail',jeuImg='jeu-en.jpg',jeuL='en/',jeuAlt='Een gespierd rendier in een rode jas, klaar om te slaan',jeuSous='Kerstgame',jeuTxt='Een vechtgame van de studio,|op telefoon en computer.',jeuBtn='Spelen',
+ck='De Cockpit',ckAlt='Het S-schild van Studio Visions in metaal, draaiend',ckSous='Stuurpost',ckTxt='Jij neemt het stuur over|en vliegt tussen onze werelden.',ckBtn='Binnen',ckFin='De cockpit staat klaar. Kom binnen.',parler='Praat erover',
+labo='',qH='Drie vragen,|en we praten',qP='',
+f1='Welk project brengt je hier?',f2='Wat wil je?',f3='En tegen wanneer?',f4='Nog iets toe te voegen?',f4ph='Je idee in twee zinnen',
+msgT='Je bericht',ouvreMail='Open in mijn mail',copie='Kopieer het bericht',rien='Er vertrekt niets vanzelf: jij verstuurt het, naar',
+aH='The New Toys One|bezoek je op uitnodiging',aP='New Toys Robotics bedenkt objecten en interfaces van de volgende generatie voor makers.|The New Toys One is een mechanisch wezen voor op je bureau.|Het is nog in ontwikkeling, dus we weten altijd wie ernaar kijkt.',
+steps=['Je vraagt hier toegang aan.','Je tekent een geheimhoudingsovereenkomst (NDA) met Sam.','Wij sturen je je persoonlijke link.'],
+aNom='Je naam',aSoc='Je bedrijf (optioneel)',aMail='Je mailadres',aPq='Waarom wil je het zien (optioneel)',aNda='Ik ga akkoord om de NDA te tekenen voor ik mijn link krijg.',aGo='Vraag voorrang aan',aRien='Je aanvraag opent in je mail en jij verstuurt ze, naar',passer='Overslaan',
+L=[],Q1=['Maken','Automatiseren','Begeleid worden'],Q2=[['Wat maken?',['Een huisstijl','Een website','Een film of beelden','Iets anders']],['Wat automatiseren?',['Een AI-agent','Taken die terugkomen','Mijn content','Weet ik nog niet']],['Hoe begeleiden?',['Een opleiding','Vaste begeleiding','Gewoon een mening']]],Q3=['Gisteren','Deze maand','Ooit'],N0='Een nieuw project',
+M=dict(parler='Praat erover',bonjour='Dag Sam,',projet='Project',veux='Ik wil',quand='Tegen wanneer',fin='Tot binnenkort',objet='Aanvraag Studio Visions',copie='Kopieer het bericht',copieOk='Bericht gekopieerd',copieNon='Tekst geselecteerd, kopieer hem',a='Aan',fermer='Sluiten',eNom='Ik mis je naam nog.',eMail='Dat mailadres lijkt niet te kloppen.',eNda='Geen akkoord over de NDA, geen link.',acces='Ik vraag voorrang aan voor The New Toys One.',nom='Naam',soc='Bedrijf',mail='Mail',nda='Ik ga akkoord om een geheimhoudingsovereenkomst te tekenen voor ik mijn persoonlijke link krijg.',objetAcces='Voorrang voor The New Toys One'))
+ES=dict(lang='es',title='Studio Visions, los proyectos',ogd='Un robot de escritorio, una marca de ropa, una película, un juego.',
+search='Escaparate de los proyectos de Studio Visions: New Toys Robotics con invitación, Night Watch Forces, Bastard Club, Pretoria V pronto, un juego de Navidad y la cabina. Portfolio, página de contacto.',
+nav1='Proyectos',nav2='Tu petición',sonOn='Sonido activado',sonOff='Sonido',h1='Imaginamos mundos,|y los construimos.',
+intro='',veux='',askPh='Hazme una pregunta',askOk='OK',voir='Entrar',tocLab='Hablar con el Ojo',fermer='Cerrar',
+puces=[('¿Qué hacéis?','qué hacéis'),('¿Cuánto cuesta?','cuánto'),('¿Y New Toys One?','new toys'),('Pretoria V, ¿cuándo?','pretoria')],
+h2='Los proyectos',sousH2='',
+ntrAlt='Robot de escritorio con patas articuladas, junto a una taza',ntrSous='Objetos e interfaces',ntrTxt='Nuestra primera criatura se llama The New Toys One.|Se visita con invitación.',ntrBtn='Pedir acceso prioritario',
+nwfAlt='Logo de Night Watch Forces en metal',nwfSous='Investigación y desarrollo',nwfTxt='Una película a pantalla completa, un juramento,|un universo en el que te alistas.',nwfBtn='Entrar',
+bcAlt='Hombre calvo con orejas puntiagudas y visera sobre los ojos, con una bomber de Bastard Club',bcSous='Ediciones limitadas',bcTxt='Prendas numeradas una a una.|Tranquilo, estaremos listos cuando estemos listos.',bcBtn='Ver el Club',
+plans='',pvA=[],pvSous='Open soon',pvTxt='Dentro de 40 000 años, ya nadie sabe qué pasó en la Tierra.|Alguien nos envía mensajes.',
+pvYt='Ver en YouTube',pvMail='Escribir un mail',jeuImg='jeu-en.jpg',jeuL='en/',jeuAlt='Un reno musculoso con chaqueta roja, listo para pegar',jeuSous='Juego de Navidad',jeuTxt='Un juego de lucha creado por el estudio,|en el móvil y en el ordenador.',jeuBtn='Jugar',
+ck='La Cabina',ckAlt='El emblema S de Studio Visions en metal, girando',ckSous='Puesto de mando',ckTxt='Tú tomas los mandos|y navegas entre nuestros universos.',ckBtn='Entrar',ckFin='La cabina está aquí. Entra.',parler='Hablar de ello',
+labo='',qH='Tres preguntas,|y hablamos',qP='',
+f1='¿Qué proyecto te trae?',f2='¿Qué quieres?',f3='¿Y para cuándo?',f4='¿Algo que añadir?',f4ph='Tu idea en dos frases',
+msgT='Tu mensaje',ouvreMail='Abrir en mi correo',copie='Copiar el mensaje',rien='Nada sale solo: lo envías tú, a',
+aH='The New Toys One|se visita con invitación',aP='New Toys Robotics imagina objetos e interfaces de nueva generación para quienes crean.|The New Toys One es una criatura mecánica para tu escritorio.|Está en desarrollo, así que siempre sabemos quién la mira.',
+steps=['Pides el acceso, aquí.','Firmas un acuerdo de confidencialidad (NDA) con Sam.','Te enviamos tu enlace personal.'],
+aNom='Tu nombre',aSoc='Tu empresa (opcional)',aMail='Tu correo',aPq='Por qué quieres verla (opcional)',aNda='Acepto firmar el NDA antes de recibir mi enlace.',aGo='Pedir acceso prioritario',aRien='Tu petición se abre en tu correo y la envías tú, a',passer='Saltar',
+L=[],Q1=['Crear','Automatizar','Que me guíen'],Q2=[['¿Crear qué?',['Una identidad','Un sitio web','Una película o imágenes','Otra cosa']],['¿Automatizar qué?',['Un agente de IA','Tareas repetitivas','Mi contenido','Aún no lo sé']],['¿Guiarte cómo?',['Una formación','Un acompañamiento','Solo una opinión']]],Q3=['Ayer','Este mes','Algún día'],N0='Un proyecto nuevo',
+M=dict(parler='Hablar de ello',bonjour='Hola Sam:',projet='Proyecto',veux='Quiero',quand='Para cuándo',fin='Hasta pronto',objet='Petición Studio Visions',copie='Copiar el mensaje',copieOk='Mensaje copiado',copieNon='Texto seleccionado, cópialo',a='Para',fermer='Cerrar',eNom='Me falta tu nombre.',eMail='Ese correo parece incorrecto.',eNda='Sin acuerdo sobre el NDA, no hay enlace.',acces='Pido acceso prioritario a The New Toys One.',nom='Nombre',soc='Empresa',mail='Correo',nda='Acepto firmar un acuerdo de confidencialidad antes de recibir mi enlace personal.',objetAcces='Acceso prioritario a The New Toys One'))
+RESEAUX=(('Instagram','https://www.instagram.com/blacktintinworld/'),('Facebook','https://www.facebook.com/profile.php?id=61593044596356'),('LinkedIn','https://www.linkedin.com/in/sam-nightwatch-b7abb939b'),('YouTube','https://www.youtube.com/@NightwatchForces'))
+LANGUES=(('fr','Français',FR,''),('nl','Nederlands',NL,'nl/'),('en','English',EN,'en/'),('es','Español',ES,'es/'))
 # Les césures. Un titre ne se coupe qu'au « | », là où le sens respire. Un mot d'une ou deux lettres ne finit
 # jamais une ligne, la ponctuation double ne commence jamais une ligne, un nom propre et un nombre ne se coupent pas.
 import re
-NOMS=('The New Toys One','New Toys One','New Toys Robotics','Night Watch Forces','Bastard Club','Pretoria V','Steel Vision Fight','Studio Visions','Le Cockpit','The Cockpit')
+NOMS=('The New Toys One','New Toys One','New Toys Robotics','Night Watch Forces','Bastard Club','Pretoria V','Steel Vision Fight','Studio Visions','Le Cockpit','The Cockpit','De Cockpit','La Cabina')
 def typo(x,l):
     if isinstance(x,(list,tuple)):return type(x)(typo(y,l) for y in x)
     if isinstance(x,dict):return {k:typo(y,l) for k,y in x.items()}
@@ -67,27 +109,30 @@ def page(d,base,site,ext,autre,og):
     e=lambda t:html.escape(t,quote=True)
     brut={k:d[k] for k in('lang','jeuL','jeuImg','search','title','ogd')};d={**typo(d,d['lang']),**brut,'puces':[(typo(t,d['lang']),q) for t,q in d['puces']],'M':d['M'],'ck':d['ck']}
     v={k:coupe(e(x)) for k,x in d.items() if isinstance(x,str)}
-    v.update(base=base,site=site,ext=ext,autre=autre,
+    v.update(reseaux=''.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{n}</a>' for n,u in RESEAUX),base=base,site=site,ext=ext,autre=autre,
      puces=''.join(f'<button class="b" type="button" data-dis="{e(q)}">{e(t)}</button>' for t,q in d['puces']),
      aSteps=''.join(f'<li>{e(x)}</li>' for x in d['steps']),
      caps=''.join(f'<a href="#s-{i}">{e(n)}</a>' for i,n in (('newtoys','New Toys Robotics'),('nwf','Night Watch Forces'),('bastard','Bastard Club'),('pretoria','Pretoria V'),('jeu','Steel Vision Fight'),('cockpit',d['ck']))),
      json=json.dumps(dict(lang=d['lang'],Q1=d['Q1'],Q2=d['Q2'],Q3=d['Q3'],M=d['M'],N=[d['N0'],'New Toys Robotics','Night Watch Forces','Bastard Club','Pretoria V','Steel Vision Fight',d['ck']]),ensure_ascii=False).replace('</','<\\/'),
-     og=(f'<meta property="og:type" content="website"><meta property="og:title" content="{e(d["title"])}"><meta property="og:description" content="{e(d["ogd"])}"><meta property="og:url" content="https://studiovisions.io/projets/{"en/" if d["lang"]=="en" else ""}"><meta property="og:image" content="https://studiovisions.io/projets/images/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og else ''))
+     og=(f'<meta property="og:type" content="website"><meta property="og:title" content="{e(d["title"])}"><meta property="og:description" content="{e(d["ogd"])}"><meta property="og:url" content="https://studiovisions.io/projets/{dict((a,x) for a,_,_,x in LANGUES)[d["lang"]]}"><meta property="og:image" content="https://studiovisions.io/projets/images/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og else ''))
     t=open(H+'/gabarit.html',encoding='utf8').read()
     for k,x in v.items(): t=t.replace('{{'+k+'}}',x)
     assert '{{' not in t,t[t.index('{{'):][:40]
     return t
 def w(p,t): os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf8').write(t)
+def langues(ici,adr,ext=''):
+    return '<nav class="langues" aria-label="Langue, taal, language, idioma">'+''.join(f'<a href="{adr(x)}" hreflang="{a}" lang="{a}" aria-label="{n}"'+(' aria-current="true"' if a==ici else ext)+f'>{a.upper()}</a>' for a,n,_,x in LANGUES)+'</nav>'
 if len(sys.argv)<2:
-    w(P+'/index.html',page(FR,'','../','','<a href="en/" hreflang="en" lang="en">English</a>',True))
-    w(P+'/en/index.html',page(EN,'../','../../','','<a href="../" hreflang="fr" lang="fr">Français</a>',True))
+    for a,n,d,x in LANGUES:
+        b='../' if x else ''
+        w(P+'/'+x+'index.html',page(d,b,b+'../','',langues(a,lambda y:(b+y) or './'),True))
 else:
     X=' target="_blank" rel="noopener"';S='https://studiovisions.io/'
-    for d,o,l,n in((FR,'fr','projets/en/','English'),(EN,'en','projets/','Français')):
-        D=sys.argv[1]+'/'+o;shutil.rmtree(D,ignore_errors=True)
+    for a,n,d,x in LANGUES:
+        D=sys.argv[1]+'/'+a;shutil.rmtree(D,ignore_errors=True)
         for f in('images','media','snd','fonts'):shutil.copytree(P+'/'+f,D+'/'+f)
         for f in('page.css','page.js','oeil.js'):shutil.copy(P+'/'+f,D)
         for f in('partage.jpg','bastard.webp'):
             if os.path.exists(D+'/images/'+f):os.remove(D+'/images/'+f)
-        w(D+'/index.html',page(d,'',S,X,f'<a href="{S+l}"{X}>{n}</a>',False))
+        w(D+'/index.html',page(d,'',S,X,langues(a,lambda y:S+'projets/'+y,X),False))
 print('ok')

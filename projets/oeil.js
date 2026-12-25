@@ -1,10 +1,11 @@
-/* L'Œil de Studio Visions, version compagnon de page (v1.0.0, 25.12.2026).
+/* L'Œil de Studio Visions, version compagnon de page (v1.1.0, 25.12.2026).
    La forme, les paupières, l'œil et les sons viennent de la page d'entrée (index.html à la racine).
    Ici il vit dans la page : grand dans l'accueil, puis petit en bas à droite. Il suit, il s'ennuie, il répond.
-   Les textes sont dans TXT (fr, en). La page l'appelle par window.OEIL. */
+   Les textes sont dans TXT (fr, en, nl, es). La page l'appelle par window.OEIL. */
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const $=i=>document.getElementById(i),LANG=document.documentElement.lang==='en'?'en':'fr',BASE=document.body.dataset.base||'';
+const $=i=>document.getElementById(i),LANG=['fr','nl','en','es'].includes(document.documentElement.lang)?document.documentElement.lang:'fr',BASE=document.body.dataset.base||'';
+const FIXE='entree' in document.body.dataset; // sur la page d'entrée il reste à sa place, sans bulle
 const g=x=>Math.exp(-x*x),rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),clamp=THREE.MathUtils.clamp,pick=a=>a[Math.floor(Math.random()*a.length)];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,WID=.86;
 
@@ -93,6 +94,90 @@ en:{
   ['who|boss|director|sam\\b',['I keep watch. The one who creates is Sam, my art director.']],
   ['hello|\\bhi\\b|\\bhey\\b',['Hello. See, when you want to.']],
   ['what do|do you do|service|offer',['Identity, sites, films, images, AI agents, automation, training.','And you, what do you want?']]]
+},
+nl:{
+ hello:['Ah. Een mens.','Beweeg je muis, ik volg. Klik, en ik antwoord.'],
+ helloM:['Ah. Een mens.','Raak me aan, en ik antwoord.'],
+ want:['Wat wil je?'],
+ more:['Wat nu weer?','Ja. Ik ben er. Stel je vraag.','Doe je dat bij iedereen?','Blijf eens van me af.','Schrijf me, in plaats van op me te kloppen.'],
+ poke:['Niet het oog.','Nog één keer en ik ga dicht.','Laat die pupil met rust.'],
+ dock:['Ik kom mee naar beneden.'],
+ bored:['Goed. Wat doe je daar eigenlijk?','Lees je echt alles?','Mensen zeggen meestal eerst dag.'],
+ imp:['Ja, trouwens, waarom ben je hier?','Een logo? Een site? Een film? Zeg het.','Ik heb niet de hele dag. Nou ja, wel. Maar niet voor jou.'],
+ angry:['Hé. Schiet je wortel?','Wat is jouw probleem? Klik of leg het uit.'],
+ sleep:['Maak me wakker als je weet wat je wilt.'],
+ back:['Ah. Je bent terug.','Heb je me daarvoor wakker gemaakt?'],
+ soft:['Eindelijk.','Zie je, als je wilt.'],
+ beat:['Niet slecht. Die hou ik.'],bend:['Goed. Genoeg gelachen.'],
+ tab:['Je bent elders gaan kijken. Ik heb je gezien.','En? Was het daar beter?'],
+ end:['Je hebt alles gezien. Ik mis alleen je bericht nog.'],
+ see:{newtoys:'Die moet je verdienen.',bastard:'Geen zorgen. We zijn klaar als we klaar zijn.',pretoria:'Nog niet. Geduld.',cockpit:'Dat is mijn plek.'},
+ unk:['Dat weet ik niet. Ik vraag het aan mijn art director.','Schrijf hem onderaan de pagina, hij antwoordt echt.'],
+ yes:'Ja, dat doen we. Zeg het ons onderaan de pagina.',
+ rules:[
+  ['valse? review|nepreview',['Nee. Wij maken geen valse reviews. Nooit.']],
+  ['kopi|plagi|zoals (nike|apple|chanel)',['Nee. Wij kopiëren geen merk van een ander.','Wij maken het jouwe. Dat wordt beter.']],
+  ['hack|wachtwoord',['Nee. Volgende vraag.']],
+  ['gratis',['Gratis? Nee.','Maar zeggen waar je naartoe moet, dat krijg je cadeau.']],
+  ['prijs|kost|hoeveel|tarief|budget|duur',['Geen prijzen hier. Elk project wordt apart berekend.','Laat je bericht achter, mijn art director antwoordt met een echt bedrag.']],
+  ['new ?toys|robot|nda|geheim|toegang|uitnodiging',['The New Toys One bezoek je op uitnodiging.','Je vraagt toegang, je tekent een NDA, wij sturen je link.']],
+  ['pretoria|film|teaser|serie|cinema',['Pretoria V is onze film. Nog niet open.','Bekijk de teaser. En wil je er zelf een, dat kunnen we.']],
+  ['bastard|kled|kleren|t-?shirt|drop',['Bastard Club. Genummerde stuks.','Wanneer? Als we klaar zijn.']],
+  ['night ?watch|nwf|eed\\b',['Night Watch Forces. Het moederhuis. Ga binnen, leg de eed af, we zien wel.']],
+  ['game|spel|rendier|kerst|fight',['De kerstgame? Een rendier dat templates neerslaat. Leef je uit.']],
+  ['cockpit|vlieg',['In de cockpit vlieg je tussen onze werelden. De draaiende S is de ingang.']],
+  ['logo|huisstijl|merk|branding',['Een volledige huisstijl: teken, kleuren, letters, regels.']],
+  ['site|web|shop|landing',['Een site? Graag. Snel, mooi op je telefoon, en mensen krijgen zin om te schrijven.']],
+  ['foto|beeld|affiche|poster|print|verpakking|flyer|video|clip|motion',['Beelden, affiches, films. Met of zonder AI, maar altijd geregisseerd.']],
+  ['automat|agent|\\bai\\b|make|chatgpt|claude',['Agents en automatiseringen die werken terwijl jij slaapt.']],
+  ['opleid|leren|cursus|begeleid',['We leiden je op. Of we begeleiden je. Of allebei.']],
+  ['voor wie|klant',['Kleine zaken, grote bedrijven, horeca. En jij, als je stopt met naar mijn pupil te staren.']],
+  ['contact|mail|telefoon|bel',['Helemaal onderaan: drie vragen, en je bericht schrijft zichzelf.']],
+  ['wie (ben|is|zijn)|baas|directeur|sam\\b',['Ik hou de wacht. Wie maakt, dat is Sam, mijn art director.']],
+  ['hallo|\\bdag\\b|goeiedag|\\bhoi\\b|\\bhey\\b',['Dag. Zie je, als je wilt.']],
+  ['doen jullie|doe je|dienst|aanbod',['Huisstijl, sites, films, beelden, AI-agents, automatisering, opleiding.','En jij, wat wil jij?']]]
+},
+es:{
+ hello:['Ah. Un humano.','Mueve el ratón, te sigo. Haz clic, y respondo.'],
+ helloM:['Ah. Un humano.','Tócame, y respondo.'],
+ want:['¿Qué quieres?'],
+ more:['¿Y ahora qué?','Sí. Aquí estoy. Haz tu pregunta.','¿Le haces eso a todo el mundo?','Deja de toquetearme.','Escríbeme, en vez de darme golpes.'],
+ poke:['El ojo, no.','Tócalo otra vez y cierro.','La pupila, déjala tranquila.'],
+ dock:['Bajo contigo.'],
+ bored:['Bueno. ¿Y tú qué haces?','¿De verdad lo lees todo?','Normalmente se dice hola.'],
+ imp:['Oye, en realidad, ¿por qué estás aquí?','¿Un logo? ¿Un sitio? ¿Una película? Habla.','No tengo todo el día. Bueno, sí. Pero no para ti.'],
+ angry:['Eh. ¿Estás echando raíces?','¿Cuál es tu problema? Haz clic o explícate.'],
+ sleep:['Despiértame cuando sepas lo que quieres.'],
+ back:['Ah. Has vuelto.','¿Me has despertado para eso?'],
+ soft:['Por fin.','¿Ves? Cuando quieres.'],
+ beat:['No está mal. Me la quedo.'],bend:['Bueno. Ya nos hemos reído bastante.'],
+ tab:['Has ido a mirar a otro sitio. Te he visto.','¿Y? ¿Era mejor allí?'],
+ end:['Ya lo has visto todo. Solo me falta tu mensaje.'],
+ see:{newtoys:'Ese hay que ganárselo.',bastard:'Tranquilo. Estaremos listos cuando estemos listos.',pretoria:'Todavía no. Paciencia.',cockpit:'Esa es mi casa.'},
+ unk:['Eso no lo sé. Se lo pregunto a mi director de arte.','Escríbele al final de la página, él responde de verdad.'],
+ yes:'Sí, lo hacemos. Cuéntanoslo al final de la página.',
+ rules:[
+  ['reseñas? falsa',['No. No fabricamos reseñas falsas. Nunca.']],
+  ['copi|plagi|como (nike|apple|chanel)',['No. No copiamos la marca de otro.','Hacemos la tuya. Será mejor.']],
+  ['pirat|hack|contraseña',['No. Siguiente pregunta.']],
+  ['gratis',['¿Gratis? No.','Pero decirte hacia dónde ir, eso va de regalo.']],
+  ['precio|cuesta|cu[aá]nto|tarifa|presupuesto|caro',['Aquí no hay precios. Cada proyecto se calcula a mano.','Deja tu mensaje, mi director de arte te responde con una cifra real.']],
+  ['new ?toys|robot|nda|confidencial|acceso|invitaci',['The New Toys One se visita con invitación.','Pides acceso, firmas un NDA, te enviamos tu enlace.']],
+  ['pretoria|pel[ií]cula|teaser|serie|cine',['Pretoria V es nuestra película. Aún no está abierta.','Mira el teaser. Y si quieres la tuya, sabemos hacerla.']],
+  ['bastard|ropa|camiseta|drop',['Bastard Club. Prendas numeradas.','¿Cuándo? Cuando estemos listos.']],
+  ['night ?watch|nwf|juramento',['Night Watch Forces. La casa madre. Entra, presta juramento, ya veremos.']],
+  ['juego|reno\\b|navidad|fight',['¿El juego de Navidad? Un reno que golpea plantillas. Disfruta.']],
+  ['cabina|cockpit|pilotar',['En la cabina navegas entre nuestros universos. La S que gira es la entrada.']],
+  ['logo|identidad|marca|branding',['Una identidad completa: signo, colores, tipografías, reglas.']],
+  ['sitio|web|tienda|landing',['¿Un sitio? Nos encanta. Rápido, bonito en el móvil, y que da ganas de escribir.']],
+  ['foto|imagen|cartel|p[oó]ster|impres|packaging|flyer|v[ií]deo|clip|motion',['Imágenes, carteles, películas. Con o sin IA, pero siempre dirigidas.']],
+  ['automat|agente|\\bia\\b|make|chatgpt|claude',['Agentes y automatizaciones que trabajan mientras duermes.']],
+  ['formaci|aprender|curso|acompañ',['Te formamos. O te acompañamos. O las dos cosas.']],
+  ['para qui[eé]n|cliente',['Pymes, grandes empresas, hostelería. Y tú, si dejas de mirarme la pupila.']],
+  ['contact|correo|mail|tel[eé]fono|llamar',['Abajo del todo: tres preguntas, y tu mensaje se escribe solo.']],
+  ['qui[eé]n (eres|es|sois)|jefe|director|sam\\b',['Yo vigilo. El que crea es Sam, mi director de arte.']],
+  ['hola|buenas|buenos',['Hola. ¿Ves? Cuando quieres.']],
+  ['hac[eé]is|haces|servicio|oferta',['Identidad, sitios, películas, imágenes, agentes de IA, automatización, formación.','¿Y tú, qué quieres?']]]
 }}[LANG];
 TXT.rules=TXT.rules.map(([r,a])=>[new RegExp(r,'i'),a]);
 const DO=/logo|identit|marque|brand|site|web|photo|image|visu|affiche|poster|print|packag|flyer|vid[ée]o|clip|motion|automat|agent|form|train|learn/i;
@@ -216,7 +301,7 @@ let S0=400,D0=120,cx=0,cy=0,R=100,docked=false,bored=0,cache=false,k=0;
 let mode='track',modeEnd=0,blinkEnd=0,nextBlink=2,blinks=0,smileEnd=0,angryEnd=0,startleEnd=0,thinkEnd=0,nextThink=8,side=1,flinchCool=0,nextJ=0,jx=0,jy=0,pup=.125,bz=0,dizzy=0,nextBreath=0,clics=0,vu={},fini=false,bulleW=0;
 const touche=()=>{P.last=T()};
 function mesure(){S0=slot.clientWidth;D0=innerWidth<700?92:Math.round(clamp(innerWidth*.1,112,144));boule.style.width=boule.style.height=S0+'px'}
-function place(){const h=$('accueil').offsetHeight,p=clamp(scrollY/(h*.5),0,1),e=p*p*(3-2*p),r=slot.getBoundingClientRect(),m=innerWidth<700?8:18;
+function place(){const h=$('accueil').offsetHeight,p=FIXE?0:clamp(scrollY/(h*.5),0,1),e=p*p*(3-2*p),r=slot.getBoundingClientRect(),m=innerWidth<700?8:18;
   const s=1+(D0/S0-1)*e,x0=r.left,y0=r.top,x1=innerWidth-(document.documentElement.scrollWidth>innerWidth?0:0)-D0-m,y1=innerHeight-D0-m,x=x0+(x1-x0)*e,y=y0+(y1-y0)*e;
   boule.style.transform=`translate3d(${x}px,${y}px,0) scale(${s})`;cx=x+S0*s/2;cy=y+S0*s/2;R=S0*s*.4;k=e;
   const d=e>.9;if(d!==docked){docked=d;document.body.classList.toggle('dock',d);if(d&&!vu.dock){vu.dock=1;say(TXT.dock,{force:true})}if(!d)fermer();taille()}
@@ -255,7 +340,7 @@ let parti=0;document.addEventListener('visibilitychange',()=>{if(document.hidden
 
 /* ---------- boucle ---------- */
 let prev=0,fr=0,vivant=false;
-function frame(){requestAnimationFrame(frame);if(document.hidden||cache)return;if(docked&&++fr%2)return;
+function frame(){requestAnimationFrame(frame);if(document.hidden||cache)return;if(docked&&++fr%2)return;if(FIXE)place();
   const t=T(),dt=Math.min(.05,t-prev);prev=t;const idle=t-P.last;P.speed*=Math.pow(.02,dt);if(busy&&!bored)P.last=Math.max(P.last,t-1);
   const ecrit=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');if(ecrit||document.querySelector('dialog[open]')||!parle.hidden)P.last=Math.max(P.last,t-3);
   let tx=P.tx,ty=P.ty,ou=1+P.near*.1,ol=1,br=P.near*.25,sm=0,pu=.125-.035*P.near,z=0;
@@ -272,7 +357,7 @@ function frame(){requestAnimationFrame(frame);if(document.hidden||cache)return;i
     if(bored===2){ou=.8;br=-.6;tx=Math.sin(t*1.3)>.6?.8:P.tx;if(Math.sin(t*9)>.97)sqv+=.5}
     if(bored>=3){ou=.66;ol=.6;br=-1.2;S.browSide=0;pu=.085}
     if(!bored&&idle>4&&t>nextThink&&!busy){thinkEnd=t+rnd(1.2,2);side=Math.random()<.5?-1:1;nextThink=t+rnd(9,16);play('think',.25)}
-    if(ecrit){tx=docked?-.7:-.75;ty=docked?.35:-.1}
+    if(ecrit){tx=FIXE?0:docked?-.7:-.75;ty=FIXE?-.8:docked?.35:-.1}
   }
   if(mode==='sleep'){tx=.1;ty=-.6;ou=ol=0;br=-.6;if(t>nextBreath){play('breath',.3);nextBreath=t+3.2}if(idle<.2){mode='track';angryEnd=t+2.4;sqv+=2.5;play('growl',.6);bored=0;say(pick(TXT.back),{force:true})}}
   if(mode==='dizzy'){tx=Math.cos(t*15)*.7;ty=Math.sin(t*15)*.6;ou=.75;br=.6;if(t>modeEnd)mode='track'}
