@@ -20,7 +20,7 @@
   const S = window.SV;
 
   /* ---------- RÉGLAGES DU PARCOURS ---------- */
-  S.version = "v9.3.2";
+  S.version = "v9.4.0";
   S.draft = false;                        /* true : les balises jaunes [À VALIDER] reviennent à l'écran */
   /* L'Œil : sorti du site pour l'instant (décision du 22.12). Son adresse à mettre sur Instagram : studiovisions.io/eye/
      on: true le remet partout (bouton flottant, entrées « Questions »). */
@@ -37,8 +37,7 @@
     nwf: "../night-watch-forces/",        /* le seuil Night Watch Forces : film, serment, fiche d'enrôlement */
     bastard: "../bastard-club/",          /* la page Bastard Club : Drop 01, ambassadeurs, liste d'attente */
     ntr: "../new-toys-robotics/",         /* la page d'attente New Toys Robotics (à venir : levée de fonds, explication) */
-    pretoria: "../pretoria-v/",           /* adresse courte : mène au site Framer de Pretoria V */
-    archives: "../archives/",             /* adresse courte : mène aux archives (Framer pour l'instant, à déplacer) */
+    pretoria: "https://www.youtube.com/watch?v=sPeE2HsF3kU",   /* le teaser sur la chaîne YouTube Nightwatch Forces (25.12) ; le site Framer n'est plus lié */
     bastardInsta: "https://www.instagram.com/bastardclub_studio/"
   };
   const U = "img/u/";                     /* les photos des univers : img/u/<univers>/02.jpg, 03.jpg… */
@@ -70,12 +69,12 @@
       links: [{ label: "Instagram", url: SITE.bastardInsta }],
       photos: ["img/bastard.jpg"].concat(serie("bastard-club", 2, 8)) },
     { id: "pretoria-v", code: "PV", label: "PRETORIA V", logo: "logos/pretoria.webp", say: "Pretoria V",
-      tag: "NWF Originals",
+      tag: "NWF Originals · Open soon",
       title: "Pretoria V",
       text: "[À VALIDER] Dans 40 000 ans, nous sommes des reliques. Ils nous parlent, à nous, dans le passé. Il y a des choses qu'on ne comprend pas, et c'est voulu.",
       invite: "They are not like you. We are them.",
-      cta: "Entrer dans Pretoria V", url: SITE.pretoria,
-      links: [],                                                       /* à brancher : { label: "YouTube", url: "https://…" } */
+      cta: "Voir le teaser sur YouTube", url: SITE.pretoria,
+      links: [{ label: "Ça t'intéresse ? Contact", go: "#liaison" }],
       photos: serie("pretoria-v", 1, 7) },                              /* images du teaser v3, puis Novice */
     { id: "new-toys-robotics", code: "NTR", label: "NEW TOYS ROBOTICS", logo: "logos/ntr.webp", wide: true, say: "New Toys Robotics",
       tag: "Things that shouldn't exist yet",
@@ -88,9 +87,9 @@
     { id: "black-tintin-world", code: "BTW", label: "BLACKTINTIN WORLD", logo: "logos/btw.webp", say: "le Bureau des Archives",
       tag: "Bureau des Archives",
       title: "Blacktintin World",
-      text: "[À VALIDER] Blacktintin World, c'est Sam. Des années de créations restées dans les tiroirs. Les archives s'ouvrent.",
+      text: "[À VALIDER] Blacktintin World, c'est Sam. Des années de créations restées dans les tiroirs. Les archives s'ouvriront bientôt.",
       invite: "Bureau des Archives.",
-      cta: "Ouvrir le dossier", url: SITE.archives,
+      cta: "Opening soon", soonOnly: true,                             /* fermé le 25.12 : plus de lien vers Framer. Pour rouvrir : url: "…" et une vraie phrase de bouton */
       video: "media/btw.mp4", photo: "media/btw.jpg", tr: "T7" }       /* une vidéo à la place de la photo ; photo = image d'attente */
   ];
 
@@ -195,9 +194,9 @@
         { tag: "The creative studio", title: "Create the future. Solve the present.", text: "[À VALIDER] Identity, design, sites, films, campaigns, automation. You come in with an idea, you leave with something that exists.", cta: "Enter the studio", say: "Studio Visions" },
         { tag: "Research and development", text: "[À VALIDER] The lab. We test, we search, we dig into what's coming. What holds up moves on to Studio Visions.", cta: "More about the Guard", say: "Night Watch Forces" },
         { tag: "Clothing and private club", text: "[À VALIDER] A clothing brand and a private club. For fun, and for the nights out.", cta: "Enter the Club", say: "the Bastard Club" },
-        { tag: "NWF Originals", text: "[À VALIDER] In 40,000 years, we are relics. They speak to us, here, in the past. Some things can't be understood, and that's on purpose.", cta: "Enter Pretoria V", say: "Pretoria V" },
+        { tag: "NWF Originals · Open soon", links: [{ label: "Interested? Contact" }], text: "[À VALIDER] In 40,000 years, we are relics. They speak to us, here, in the past. Some things can't be understood, and that's on purpose.", cta: "Watch the teaser on YouTube", say: "Pretoria V" },
         { tag: "Things that shouldn't exist yet", text: "[À VALIDER] Next-generation interfaces for creatives. And a companion, private access for now.", cta: "See the interfaces", say: "New Toys Robotics" },
-        { tag: "Archives Bureau", text: "[À VALIDER] Blacktintin World is Sam. Years of work kept in drawers. The archives are opening.", invite: "Archives Bureau.", cta: "Open the file", say: "the Archives Bureau" }
+        { tag: "Archives Bureau", text: "[À VALIDER] Blacktintin World is Sam. Years of work kept in drawers. The archives open soon.", invite: "Archives Bureau.", cta: "Opening soon", say: "the Archives Bureau" }
       ]
     },
     nl: {
@@ -244,9 +243,9 @@
         { tag: "De creatieve studio", title: "De toekomst maken. Het heden oplossen.", text: "[À VALIDER] Identiteit, design, sites, films, campagnes, automatisering. Je komt met een idee, je vertrekt met iets dat bestaat.", cta: "Stap de studio binnen", say: "Studio Visions" },
         { tag: "Onderzoek en ontwikkeling", text: "[À VALIDER] Het lab. We testen, we zoeken, we graven in wat eraan komt. Wat standhoudt, gaat daarna naar Studio Visions.", cta: "Meer over de Garde", say: "Night Watch Forces" },
         { tag: "Kleding en privéclub", text: "[À VALIDER] Een kledingmerk en een privéclub. Voor de fun, en voor de avonden.", cta: "Stap de Club binnen", say: "de Bastard Club" },
-        { tag: "NWF Originals", text: "[À VALIDER] Over 40.000 jaar zijn wij relikwieën. Ze spreken tot ons, hier, in het verleden. Sommige dingen begrijp je niet, en dat is de bedoeling.", cta: "Stap Pretoria V binnen", say: "Pretoria V" },
+        { tag: "NWF Originals · Binnenkort open", links: [{ label: "Interesse? Contact" }], text: "[À VALIDER] Over 40.000 jaar zijn wij relikwieën. Ze spreken tot ons, hier, in het verleden. Sommige dingen begrijp je niet, en dat is de bedoeling.", cta: "Bekijk de teaser op YouTube", say: "Pretoria V" },
         { tag: "Things that shouldn't exist yet", text: "[À VALIDER] Interfaces van de nieuwe generatie voor creatieven. En een compagnon, voorlopig met privétoegang.", cta: "Bekijk de interfaces", say: "New Toys Robotics" },
-        { tag: "Bureau van de Archieven", text: "[À VALIDER] Blacktintin World, dat is Sam. Jaren aan werk dat in de lade bleef. De archieven gaan open.", invite: "Bureau van de Archieven.", cta: "Open het dossier", say: "het Bureau van de Archieven" }
+        { tag: "Bureau van de Archieven", text: "[À VALIDER] Blacktintin World, dat is Sam. Jaren aan werk dat in de lade bleef. De archieven gaan binnenkort open.", invite: "Bureau van de Archieven.", cta: "Binnenkort open", say: "het Bureau van de Archieven" }
       ]
     },
     es: {
@@ -293,9 +292,9 @@
         { tag: "El estudio creativo", title: "Crear el futuro. Resolver el presente.", text: "[À VALIDER] Identidad, diseño, sitios, películas, campañas, automatización. Llegas con una idea, te vas con algo que existe.", cta: "Entrar en el estudio", say: "Studio Visions" },
         { tag: "Investigación y desarrollo", text: "[À VALIDER] El laboratorio. Probamos, buscamos, profundizamos en lo que viene. Lo que aguanta pasa después a Studio Visions.", cta: "Saber más sobre la Guardia", say: "Night Watch Forces" },
         { tag: "Ropa y club privado", text: "[À VALIDER] Una marca de ropa y un club privado. Por diversión, y por las noches.", cta: "Entrar en el Club", say: "el Bastard Club" },
-        { tag: "NWF Originals", text: "[À VALIDER] Dentro de 40 000 años, somos reliquias. Nos hablan a nosotros, aquí, en el pasado. Hay cosas que no se entienden, y es a propósito.", cta: "Entrar en Pretoria V", say: "Pretoria V" },
+        { tag: "NWF Originals · Abre pronto", links: [{ label: "¿Te interesa? Contacto" }], text: "[À VALIDER] Dentro de 40 000 años, somos reliquias. Nos hablan a nosotros, aquí, en el pasado. Hay cosas que no se entienden, y es a propósito.", cta: "Ver el teaser en YouTube", say: "Pretoria V" },
         { tag: "Things that shouldn't exist yet", text: "[À VALIDER] Interfaces de nueva generación para creativos. Y un compañero, de momento con acceso privado.", cta: "Ver las interfaces", say: "New Toys Robotics" },
-        { tag: "Oficina de Archivos", text: "[À VALIDER] Blacktintin World es Sam. Años de creaciones guardadas en cajones. Los archivos se abren.", invite: "Oficina de Archivos.", cta: "Abrir el expediente", say: "la Oficina de Archivos" }
+        { tag: "Oficina de Archivos", text: "[À VALIDER] Blacktintin World es Sam. Años de creaciones guardadas en cajones. Los archivos se abren pronto.", invite: "Oficina de Archivos.", cta: "Abre pronto", say: "la Oficina de Archivos" }
       ]
     }
   };

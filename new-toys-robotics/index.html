@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%23eaf2ff'/%3E%3C/svg%3E">
-<title>New Toys Robotic, opening soon</title>
-<meta name="description" content="New interfaces for people who create. Opening soon.">
+<title>New Toys Robotics, by invitation</title>
+<meta name="description" content="Next-generation objects and interfaces for people who create. By invitation.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#10161b">
 <style>
@@ -19,7 +19,7 @@ picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;ob
 @keyframes in{from{transform:scale(1.06);opacity:0}}
 section{padding:clamp(22px,3vw,44px) clamp(18px,3vw,48px) clamp(22px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end}
 h1{margin:0;font-size:clamp(34px,5vw,76px);line-height:1.03;letter-spacing:-.045em}
-p{margin:14px 0 0;max-width:46ch;color:#c3cad0}
+p{margin:14px 0 0;max-width:60ch;color:#c3cad0}
 .r{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .b{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:#fff;color:#0b0f12;font-weight:700;text-decoration:none}
 .b:hover{background:#dfe6ea}.b:active{transform:scale(.98)}
@@ -37,18 +37,20 @@ small{font-size:15px;color:#c3cad0}small a{color:#fff}
 <main>
 <picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="img/portrait.webp"><img src="img/desk.webp" alt="A small white robot with six legs, standing on a desk"></picture>
 <section>
-<div><h1><span class="en">New toys.<br>Opening soon.</span><span class="fr">De nouveaux jouets.<br>Ouverture bientôt.</span></h1>
-<p><span class="en">Next generation interfaces for creatives. And a small companion, in private access.</span><span class="fr">Des interfaces nouvelle génération pour les créatifs. Et un petit compagnon, en accès privé.</span></p></div>
-<div class="r"><a class="b" id="m" href="mailto:contact@newtoysrobotic.com?subject=New%20Toys"><span class="en">Ask for access</span><span class="fr">Demander l'accès</span></a>
-<small><a href="mailto:contact@newtoysrobotic.com">contact@newtoysrobotic.com</a></small></div>
+<div><h1><span class="en">New toys.<br>By invitation.</span><span class="fr">De nouveaux jouets.<br>Sur invitation.</span></h1>
+<p><span class="en">We imagine next-generation objects and interfaces for people who create. Our first creature, The New Toys One, is still in development. You request access, you sign an NDA with Sam, and we send you your personal link.</span><span class="fr">On imagine des objets et des interfaces nouvelle génération pour ceux qui créent. Notre première créature, The New Toys One, est encore en développement. Tu demandes l’accès, tu signes un accord de confidentialité avec Sam, et on t’envoie ton lien personnel.</span></p></div>
+<div class="r"><a class="b" id="m" href="mailto:sam@studiovisions.io?subject=The%20New%20Toys%20One"><span class="en">Request priority access</span><span class="fr">Demander un accès prioritaire</span></a>
+<small><a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a></small></div>
 </section>
 <a class="k" href="../v2/#u-new-toys-robotics">‹ <span class="en">&nbsp;Back to the cockpit</span><span class="fr">&nbsp;Retour au cockpit</span></a>
 <div class="l" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button></div>
 </main>
 <script>
-{const B=[...document.querySelectorAll('[data-l]')],set=l=>{document.documentElement.lang=l;B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.title=l==='fr'?'New Toys Robotic, ouverture bientôt':'New Toys Robotic, opening soon'};
+{const B=[...document.querySelectorAll('[data-l]')],set=l=>{document.documentElement.lang=l;B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.title=l==='fr'?'New Toys Robotics, sur invitation':'New Toys Robotics, by invitation';
+const T=l==='fr'?['Accès prioritaire à The New Toys One','Bonjour Sam,\r\n\r\nJe demande un accès prioritaire à The New Toys One.\r\n\r\nNom : \r\nSociété : \r\nPourquoi : \r\n\r\nJe suis d’accord de signer un accord de confidentialité avant de recevoir mon lien personnel.']:['Priority access to The New Toys One','Hi Sam,\r\n\r\nI would like priority access to The New Toys One.\r\n\r\nName: \r\nCompany: \r\nWhy: \r\n\r\nI agree to sign a non-disclosure agreement before I receive my personal link.'];
+document.getElementById('m').href='mailto:sam@studiovisions.io?subject='+encodeURIComponent(T[0])+'&body='+encodeURIComponent(T[1])};
 B.forEach(b=>b.onclick=()=>set(b.dataset.l));let q='';try{q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase()}catch(e){}
-if(q?q==='fr':/^fr/i.test(navigator.language))set('fr')}
+set((q?q==='fr':/^fr/i.test(navigator.language))?'fr':'en')}
 </script>
 </body>
 </html>

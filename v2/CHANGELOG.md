@@ -1,5 +1,13 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v9.4.0 — 25.12.2026
+- Briefing, références (demande de Sam) : Raskin, DIM Toiture et Ponomarov retirés ; Wood-up House gardé ; Land Rover, Fuse, Sushi World, Dealer d'Iode et Rêve Bivouac ajoutés.
+- Briefing, texte : « Plus de vingt ans de création » à la place de « Quarante ans » ; New Toys Robotics et Bastard Club ajoutés aux unités.
+- Opérations : trois dossiers ajoutés (Sushi World, Dealer d'Iode, Rêve Bivouac), images prises dans les archives de Sam. Ils passent aussi dans les visuels qui traversent le pare-brise.
+- Pretoria V : pas encore ouvert. Le bouton mène au teaser YouTube (chaîne Nightwatch Forces), un petit lien mène au contact. Plus de lien vers Framer.
+- Blacktintin World : fermé, « Opening soon ». /archives/ devient une page d'attente.
+- Visuels en vol : ordre tiré au sort à chaque visite. Les anciennes images restent en attendant.
+
 ## v9.3.2 — 22.12.2026
 - Les textes du studio ne parlent plus de restaurant, ils parlent de print pour tout le monde (demande de Sam). Renseignement : l'article « Le menu est ta première publicité » devient « Le print est ta première publicité », réécrit ; titre du cinégraphisme, exemples des deux autres articles et de la FAQ. Arsenal (Design & print), Terrains (zone E), comparatif du Protocole.
 - Renseignement : plus de tiret orphelin après la catégorie quand la date n'est pas encore remplie.

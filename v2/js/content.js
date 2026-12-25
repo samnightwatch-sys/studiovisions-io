@@ -232,7 +232,7 @@ window.SV = {
   /* ---------- 01 BRIEFING ---------- */
   briefing: {
     title: "L'IA, dirigée comme du cinéma.",
-    text: "Commerces, PME et agences veulent l'IA, l'image et l'automatisation. Rares sont ceux qui ont un studio capable de faire les trois. Studio Visions les réunit sous un même toit : des images de niveau cinéma, des process qui tournent seuls, des équipes formées aux outils qui arrivent. Quarante ans de création derrière, une chaîne d'outils IA déjà en production devant.",
+    text: "Commerces, PME et agences veulent l'IA, l'image et l'automatisation. Rares sont ceux qui ont un studio capable de faire les trois. Studio Visions les réunit sous un même toit : des images de niveau cinéma, des process qui tournent seuls, des équipes formées aux outils qui arrivent. Plus de vingt ans de création derrière, une chaîne d'outils IA déjà en production devant.",
     quote: "[À VALIDER] « Une image qui ne fait rien ressentir ne vend rien. »",
     sign: "Samuel Ahodikpe, Partner & Art Director",
     stats: [
@@ -245,18 +245,20 @@ window.SV = {
       code: "AGENT RÉFÉRENT",
       name: "Samuel Ahodikpe",
       role: "Partner & Art Director",
-      text: "Quarante ans de création sur tous les supports, du print au cinéma, et aujourd'hui à la direction des outils d'IA.",
+      text: "Plus de vingt ans de création sur tous les supports, du print au cinéma, et aujourd'hui à la direction des outils d'IA.",
       img: "credit.jpg",
       alt: "Buste noir de profil, contour éclairé en rouge"
     },
     units: [
       { n: "SV", name: "Studio Visions", l: "Le studio créatif de Night Watch Forces." },
       { n: "PV", name: "Pretoria V", l: "Le pôle cinéma et univers de film." },
-      { n: "LAB", name: "NWF Lab", l: "La recherche, la formation et l'installation d'outils de nouvelle génération." }
+      { n: "LAB", name: "NWF Lab", l: "La recherche, la formation et l'installation d'outils de nouvelle génération." },
+      { n: "NTR", name: "New Toys Robotics", l: "Les objets et les interfaces nouvelle génération. Accès sur demande." },
+      { n: "BC", name: "Bastard Club", l: "La marque de vêtements, en pièces numérotées." }
     ],
     alliesLabel: "ILS NOUS ONT FAIT CONFIANCE",
-    alliesLine: "Des artisans, des marques et des entrepreneurs qui voulaient mieux que « correct ».",
-    allies: ["Raskin Entreprise Générale", "DIM Toiture", "Ponomarov Toitures", "Wood-up House", "[À REMPLIR]"]
+    alliesLine: "Des marques, des lieux et des événements sur lesquels Sam a travaillé depuis ses débuts.",
+    allies: ["Land Rover", "Fuse", "Sushi World", "Dealer d'Iode", "Rêve Bivouac", "Wood-up House"]
   },
 
   /* ---------- 02 ARSENAL ---------- */
@@ -301,8 +303,17 @@ window.SV = {
   operations: {
     title: "Ce qu'on a livré.",
     sub: "Identités, sites, films, univers. Chaque opération a son dossier.",
-    note: "[À VALIDER] Textes des dossiers repris de la v5.7.0, à relire.",
+    note: "Projet livré.",
     list: [
+      { k: "sushi", lab: "Sushi World", year: "2021", role: "Identité, print, packaging",
+        txt: "Un lettrage graffiti pour la carte de fidélité, l'or sur noir pour les fêtes. Deux registres, une seule marque, sur place comme à emporter.",
+        imgs: ["sushi", "sushi2"], alt: "Lettrage graffiti blanc Sushi World sur un fond bombé magenta, bleu et rouge" },
+      { k: "iode", lab: "Dealer d'Iode", year: "2023", role: "Événement, print",
+        txt: "Des huîtres de l'île de Ré servies au Café Belga, trois jours de décembre. Une huître ouverte en éventail, la mer vue du ciel, et le nom fait le reste.",
+        imgs: ["iode"], alt: "Affiche Dealer d'Iode : huître ouverte en éventail sur une mer vue du ciel" },
+      { k: "bivouac", lab: "Rêve Bivouac", year: "2020-2021", role: "Direction artistique, événement",
+        txt: "Un lieu éphémère : restaurant, bar, terrasse, musique. Le nom, les affiches, l'ambiance, d'une édition à l'autre. The Camp pour l'été, L'origine de l'hiver pour le froid.",
+        imgs: ["bivouac", "bivouac2", "bivouac3"], alt: "Affiche Bivouac The Camp : tente dorée et formes pastel irisées" },
       { k: "carpa", lab: "Night Watch Forces", year: "2026", role: "Armoiries, direction artistique",
         txt: "Le blason de l'agence. Un cheval ailé cabré sur la roche, la tour au fond, deux idéogrammes pour la veille de nuit. Gravé comme une plaque de métal, pas dessiné comme un logo. La devise en ruban : Creative Advanced Research Projects Agency.",
         imgs: ["carpa", "univers", "novice"], alt: "Blason Night Watch Forces : cheval ailé cabré sur un rocher, une tour, gravé comme une plaque de métal" },
@@ -341,6 +352,12 @@ window.SV = {
         imgs: ["sunny", "caprice", "raskinbadge"], alt: "Mascotte Chicken Sunny : coq en chrome poli avec un ballon" }
     ],
     alts: {
+      sushi: "Lettrage graffiti Sushi World sur fond bombé",
+      sushi2: "Affiche Sushi World : sushis et lettres d'or sur fond noir",
+      iode: "Affiche Dealer d'Iode au Café Belga, Bruxelles",
+      bivouac: "Affiche Bivouac The Camp, été 2021",
+      bivouac2: "Visuel Bivouac, L'origine de l'hiver : givre et tente dessinée au trait",
+      bivouac3: "Cocktail sur une bûche, lanterne et guirlandes",
       carpa: "Blason Night Watch Forces : cheval ailé cabré sur un rocher, une tour",
       raskinbadge: "Badge Raskin : pictogramme maison en verre orange rétroéclairé",
       caprice: "Blason Caprice en argent : deux sangliers dressés, une tour, un soleil levant",

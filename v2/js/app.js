@@ -836,8 +836,15 @@
       const M = S.meteors || {};
       MET.items = (M.items && M.items.length) ? M.items
         : S.operations.list.map(p => ({ src: S.img + p.k + ".jpg", label: p.lab, href: "#op-" + p.k }));
+      metShuffle();
     }
     return MET.items;
+  }
+  /* v9.4.0 : ordre tiré au sort à chaque visite, puis rebattu à chaque tour ; jamais deux fois la même image de suite */
+  function metShuffle() {
+    const a = MET.items, last = a[a.length - 1];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    if (a.length > 1 && MET.next && a[0] === last) a.push(a.shift());
   }
   /* poussière en deux bras de spirale autour du visuel : l'effet galaxie */
   function metDust(n) {
@@ -849,7 +856,9 @@
     return out;
   }
   function metSpawn(now) {
-    const items = metItems(), it = items[MET.next % items.length];
+    const items = metItems();
+    if (MET.next && MET.next % items.length === 0) metShuffle();
+    const it = items[MET.next % items.length];
     MET.next++; MET.last = now;
     FX.cloud(it.src, 1100).then(c => {
       if (current !== "hq" || D.open || D.world) return;
@@ -1382,8 +1391,10 @@
     const act = m.go ? '<a class="btn solid wl-go" href="' + esc(m.go) + '">' + esc(m.cta) + arrow("→") + "</a>"
       : m.page ? '<a class="btn solid wl-go" href="' + esc(withLang(m.page)) + '">' + esc(m.cta) + arrow("→") + "</a>"
       : m.url ? '<a class="btn solid wl-go" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.cta) + arrow("↗") + "</a>"
-      : '<button type="button" class="btn wl-go soon" data-soon>' + esc(m.cta) + " <small>· " + esc(S.v2.soonTag) + "</small></button>";
-    const links = (m.links || []).filter(l => l && l.label && (l.url || l.page)).map(l => l.page
+      : '<button type="button" class="btn wl-go soon" data-soon>' + esc(m.cta) + (m.soonOnly ? "" : " <small>· " + esc(S.v2.soonTag) + "</small>") + "</button>";
+    const links = (m.links || []).filter(l => l && l.label && (l.url || l.page || l.go)).map(l => l.go
+      ? '<a href="' + esc(l.go) + '">' + esc(l.label) + arrow("→") + "</a>"
+      : l.page
       ? '<a href="' + esc(withLang(l.page)) + '">' + esc(l.label) + arrow("→") + "</a>"
       : '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + arrow("↗") + "</a>").join("");
     /* les photos : la vidéo d'abord s'il y en a une, puis la série. Les deux premières se chargent tout de suite, les autres à leur tour. */

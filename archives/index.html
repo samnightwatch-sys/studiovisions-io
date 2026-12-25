@@ -4,20 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%23eaf2ff'/%3E%3C/svg%3E">
-<title>Blacktintin World, Bureau des Archives</title>
+<title>Blacktintin World, opening soon</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
-<!-- ADRESSE COURTE. Quand la destination change : remplacer l'adresse partout dans ce fichier (4 fois).
-     studiovisions.io/archives/ mène aux archives : sur le site Framer pour l'instant, à déplacer quand l'endroit définitif est choisi. -->
-<meta http-equiv="refresh" content="0;url=https://fantastic-terms-202563.framer.app/archives">
-<link rel="canonical" href="https://fantastic-terms-202563.framer.app/archives">
-<style>html,body{height:100%;margin:0;background:#000;color:#c9c9d0;font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase}
-body{display:grid;place-items:center;text-align:center;padding:24px}a{color:#fff}</style>
+<!-- Page d'attente (25.12.2026). Fermé à la demande de Sam : plus de lien vers les archives Framer. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>*{box-sizing:border-box}html,body{height:100%;margin:0;background:#000;color:#fff;font:18px/1.5 'Instrument Sans',Arial,sans-serif}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:clamp(22px,5vw,64px);background:linear-gradient(transparent 20%,rgba(0,0,0,.82))}
+main img{height:clamp(120px,24vh,220px);width:auto;align-self:flex-start}
+h1{margin:0;font:800 clamp(38px,7vw,84px)/1 Archivo,Arial,sans-serif;letter-spacing:-.03em}
+p{margin:0;max-width:46ch;color:#dcdce2}.r{display:flex;flex-wrap:wrap;gap:10px}
+a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border:2px solid #fff;color:#fff;font-weight:600;text-decoration:none}a.p{background:#ffc800;border-color:#ffc800;color:#111318}a.k{border-color:transparent;padding-left:0;text-decoration:underline;text-underline-offset:4px}
+a:hover{background:#fff;border-color:#fff;color:#111318}a:focus-visible{outline:3px solid #ffc800;outline-offset:3px}[lang=en] .fr,[lang=fr] .en{display:none}</style>
 </head>
 <body>
-<p>Blacktintin World, Bureau des Archives<br><a id="go" href="https://fantastic-terms-202563.framer.app/archives">Ouvrir</a></p>
-<script>
-(function(){var DEST="https://fantastic-terms-202563.framer.app/archives";location.replace(DEST)})();
-</script>
+<video src="../v2/media/btw.mp4" poster="../v2/media/btw.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+<main>
+<img src="../v2/logos/btw.webp" width="720" height="703" alt="">
+<h1>Blacktintin World<br>Opening soon</h1>
+<p><span class="fr">Le Bureau des Archives ouvrira bientôt.</span><span class="en">The Archives Bureau opens soon.</span></p>
+<div class="r"><a class="k" href="../v2/#u-black-tintin-world"><span class="fr">Retour au cockpit</span><span class="en">Back to the cockpit</span></a></div>
+</main>
+<script>{let q='';try{q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('sv_lang')||navigator.language}catch(e){}if(!/^fr/i.test(q))document.documentElement.lang='en';const v=document.querySelector('video');if(v&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}}</script>
 </body>
 </html>
