@@ -1,5 +1,12 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v10.2.0 — 26.12.2026
+- On vole de nouveau, en vraie 3D (js/vol.js, WebGL 2). Arrivée de loin sur les six logos en escadrille, puis ils se séparent ; gauche et droite font virer, accélérer et passer au ras du logo quitté ; « Entrer » fonce dedans.
+- Le décor est le cockpit de Sam (sa vidéo Midjourney : bruit enlevé, agrandi quatre fois, vitre découpée). Menu dans les écrans du tableau, cible et bouton « Entrer » dans l'écran du milieu.
+- Deux boutons de vol toujours visibles, avec le nom de la destination.
+- Planète, atmosphère et étoiles calculées ; plus de terrain en points dans le cockpit.
+- Sans WebGL : la rangée de logos à plat. Mouvement réduit : pas de vol, on passe d'un logo à l'autre.
+
 ## v10.1.1 — 25.12.2026
 - Couper le son ou la radio vaut pour la visite en cours. À la visite suivante, le son repart à l'arrivée.
 

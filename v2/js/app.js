@@ -452,7 +452,7 @@
   /* première vue du poste lui-même, sans page ouverte : l'aide en trois gestes et le mot du copilote.
      v9.3.1 : vaut aussi quand on arrive par une page (depuis l'Œil, par un lien) et qu'on revient ensuite au poste. */
   function deckGreet(arriving) {
-    coachShow();
+    if (!volOn()) coachShow();                       /* en vol : l'aide vient quand on est arrivé devant le premier logo */
     if (ss.get("sv9.hello") === "1") return;
     ss.set("sv9.hello", "1");
     later(() => { if (current === "hq" && !D.open && !D.world) copilot(S.deck.hello, true); }, 900);
@@ -460,6 +460,7 @@
     if (arriving) { if (FROM_EYE) transition("T3", () => transition("T4")); else transition("T4"); }
   }
 
+  let volVu = false;
   function goHQ(id, sub, world) {
     const wasHQ = current === "hq";
     if (current !== "hq") {
@@ -481,7 +482,11 @@
       if (id === "operations" && sub) openDossier(sub); else closeDossier(true);
     } else {
       closePanel(); closeDossier(true);
-      if (world) openWorld(world); else { closeWorld(); if (wasHQ) deckGreet(false); }
+      if (world) openWorld(world);
+      else {
+        closeWorld(); if (wasHQ) deckGreet(false);
+        if (volOn()) { if (volVu) window.Vol.retour(D.sel); else { volVu = true; window.Vol.arrive(D.sel); } }      /* première entrée : les six ensemble */
+      }
     }
   }
 
@@ -493,8 +498,10 @@
       : '<a class="btn-oracle ' + (cls || "") + '" href="#liaison"><i></i>' + esc(S.v2.contact) + "</a>";
     const menuBtn = '<button class="hud-btn cmdb" type="button" aria-haspopup="dialog">' + esc(K.command) + " <kbd>/</kbd></button>";
     /* v10 : le tableau de bord (rendu 3D, outils/tableau-de-bord.py) remplace le fauteuil dessiné. Son écran porte le menu du studio. */
-    const dash = '<nav class="dk-dash" aria-label="' + esc(S.dash.label) + '"><img src="img/tableau.webp" srcset="img/tableau-m.webp 1600w, img/tableau.webp 2800w" sizes="(max-width:860px) 190vw, 100vw" alt="" width="2800" height="476" draggable="false">' +
-      '<div class="dk-menu">' + S.missions.map((m, i) => '<a href="#' + m.id + '"><small>' + m.n + "</small><b>" + esc(S.dash.items[i]) + "</b></a>").join("") + "</div></nav>";
+    /* v10.2.0 : le cockpit de Sam (sa vidéo Midjourney, vitre découpée). Le menu est dans les deux écrans du tableau, la cible au milieu. */
+    const lien = (m, i) => '<a href="#' + m.id + '"><small>' + m.n + "</small><b>" + esc(S.dash.items[i]) + "</b></a>";
+    const dash = '<img class="dk-ck" src="img/cockpit.webp" srcset="img/cockpit-m.webp 1456w, img/cockpit.webp 3200w" sizes="(max-width:860px) 165vw, 140vw" alt="" draggable="false">' +
+      '<nav class="dk-dash" aria-label="' + esc(S.dash.label) + '"><div class="dk-menu"><div class="sc a">' + S.missions.slice(0, 4).map(lien).join("") + '</div><div class="sc b">' + S.missions.slice(4).map((m, i) => lien(m, i + 4)).join("") + "</div></div></nav>";
     $("#hq").innerHTML =
       '<button type="button" class="skiplink" id="skipNav">' + esc(K.skip) + "</button>" +
       '<header class="dk-top">' +
@@ -505,7 +512,7 @@
         menuBtn + eyeBtn() +
       "</header>" +
       '<section class="dk-wind" aria-label="' + esc(S.v2.worlds) + '">' +
-        '<canvas id="hud" aria-hidden="true"></canvas>' +
+        '<canvas id="vol" aria-hidden="true"></canvas><canvas id="hud" aria-hidden="true"></canvas>' +
         /* les six univers : chaque cap est un logo qui flotte à l'horizon */
         '<div class="dk-wps">' + S.worlds.map((m, i) =>
           '<button type="button" class="wp" style="--o:' + (m.o || 1) + '" data-i="' + i + '" tabindex="-1" aria-label="' + esc(m.label) + '" hidden>' +
@@ -514,8 +521,8 @@
             '<span class="nm">' + esc(m.label) + "</span></button>").join("") + "</div>" +
         '<div class="dk-mets"></div>' +
         '<div class="dk-pillar l" aria-hidden="true"></div><div class="dk-pillar r" aria-hidden="true"></div>' +
-        '<button type="button" class="dk-arrow l" aria-label="' + esc(S.v2.prev) + '">‹</button>' +
-        '<button type="button" class="dk-arrow r" aria-label="' + esc(S.v2.next) + '">›</button>' +
+        '<button type="button" class="dk-arrow l"><i aria-hidden="true">‹</i><span><small>' + esc(S.volUi[0]) + '</small><b id="volG"></b></span></button>' +
+        '<button type="button" class="dk-arrow r"><span><small>' + esc(S.volUi[1]) + '</small><b id="volD"></b></span><i aria-hidden="true">›</i></button>' +
         dash +
         '<div class="dk-tgt" id="tgBody" aria-live="polite"></div>' +
         '<p class="dk-prompt" id="dkPrompt" aria-hidden="true"></p>' +
@@ -546,6 +553,13 @@
     FONT_HUD = cs.getPropertyValue("--hud") || FONT_HUD;
     if (document.fonts && document.fonts.load) document.fonts.load('400 18px "SV Text"').catch(() => {});
     D.wps = $$(".wp");
+    /* le vol : les logos sont dans l'espace, on va de l'un à l'autre (js/vol.js) */
+    if (window.Vol && window.Vol.init($("#vol"), S.worlds.map(m => ({ src: m.logo, r: m.ar || 1, o: m.o || 1 })), {
+      ordre: L6.ord, pause: () => D.open || !!D.world || !$("#cmd").hidden || !$("#trans").hidden,
+      vroum: d => { if (current === "hq" && !D.open && !D.world) Sfx.warp(d); },
+      arrive: e => { if (e !== "groupe" && !D.open && !D.world) coachShow(); if (e !== "groupe" && !D.open && !D.world) { Sfx.lock(); if (D.veutEntrer) { D.veutEntrer = false; engage(); } } },
+      perdu: () => { document.body.classList.remove("vol"); D.wps.forEach(b => { b.style.width = b.style.height = ""; }); deckSize(); }
+    })) document.body.classList.add("vol");
 
     /* caps : pare-brise, flèches, liste */
     $(".dk-wps").addEventListener("click", e => {
@@ -584,7 +598,7 @@
 
     /* glisser sur le pare-brise pour changer de cap */
     const wind = $(".dk-wind"); let sx0 = null;
-    wind.addEventListener("pointerdown", e => { if (!e.target.closest("button,.mt,.dk-dash")) { sx0 = e.clientX; D.push = true; } });
+    wind.addEventListener("pointerdown", e => { if (!e.target.closest("button,a,.mt,.dk-dash")) { sx0 = e.clientX; D.push = true; } });
     wind.addEventListener("pointerup", e => { D.push = false; if (sx0 !== null && Math.abs(e.clientX - sx0) > 44) stepWp(e.clientX < sx0 ? 1 : -1); sx0 = null; });
     wind.addEventListener("pointercancel", () => { sx0 = null; D.push = false; });
     wind.addEventListener("pointerleave", () => { D.push = false; });
@@ -644,8 +658,12 @@
       '<p class="tg-n"><b>' + pad(D.sel + 1) + " / " + pad(NW) + "</b><span>" + esc(m.tag) + "</span></p>" +
       '<a class="btn solid" data-engage href="#u-' + m.id + '">' + esc(S.deck.engage) + ' <kbd>↵</kbd></a>';
     $("#dkPrompt").textContent = "CAP " + deg3(WPH[D.sel]) + " · " + m.label + " · " + S.deck.prompt;
-    if (!silent) { Sfx.turn(); D.settle = true; }
+    $("#volG").textContent = S.worlds[(D.sel + NW - 1) % NW].label; $("#volD").textContent = S.worlds[(D.sel + 1) % NW].label;
+    D.veutEntrer = false;
+    if (volOn()) { if (silent || D.open || D.world) window.Vol.sel = D.sel; else window.Vol.vers(D.sel); }
+    if (!silent) { Sfx.turn(); D.settle = !volOn(); }
   }
+  const volOn = () => !!(window.Vol && window.Vol.ok);
   function stepWp(d) {
     selectWp(D.sel + d);
     if (D.world) location.hash = "#u-" + S.worlds[D.sel].id;
@@ -660,6 +678,9 @@
     coachDone();
     if (RM) { location.hash = "#u-" + m.id; return; }
     if (D.going) return;                                /* un seul départ à la fois */
+    if (volOn() && window.Vol.etat !== "repos") {       /* encore loin : on vole d'abord jusqu'au logo, puis on entre */
+      D.veutEntrer = true; if (window.Vol.etat !== "vol") window.Vol.vers(D.sel); return;
+    }
     D.going = true; D.wpGo = true; D.boost = 1; D.warpT = .62; Sfx.warp(.6); Sfx.cue("enter", { gain: .32 });
     copilot(S.deck.toward + " " + m.say + ".", true);
     later(() => { transition(m.tr || "T5", () => { D.going = false; location.hash = "#u-" + m.id; }); }, 600);
@@ -927,8 +948,9 @@
   function metTick(dt, g, W, H, ink) {
     const now = performance.now();
     if (D.open || D.world) { if (MET.list.length) metClear(); return; }
-    if (!RM && !D.going && MET.list.length < 5 && now - MET.last > (MET.list.length ? 2600 + MET.list.length * 700 : 1800)) metSpawn(now);
-    const base = Math.max(Math.min(W * .2, H * .46), Math.min(W * .4, 150)), pal = VISION[vision].m5;
+    const calme = !volOn() || window.Vol.etat === "repos";      /* pas de visuels pendant l'arrivée ni pendant un vol */
+    if (!RM && !D.going && calme && MET.list.length < (volOn() ? (W < 700 ? 1 : 2) : 5) && now - MET.last > (MET.list.length ? 2600 + MET.list.length * 700 : 1800)) metSpawn(now);
+    const base = Math.max(Math.min(W * .2, H * .46), Math.min(W * .4, 150)) * (volOn() ? .62 : 1), pal = VISION[vision].m5;
     for (let i = 0; i < MET.list.length; i++) {
       const m = MET.list[i];
       let x, y, w, fade;
@@ -984,6 +1006,14 @@
     const r = w.getBoundingClientRect();
     D.dpr = Math.min(2, window.devicePixelRatio || 1);
     D.W = r.width; D.H = r.height; D.top = r.top;
+    /* le cockpit : échelle, bas de la vitre, écrans. Repère de l'image : 1456 × 624 */
+    { const w = innerWidth, h = innerHeight, k = Math.max(w / 1456, Math.min(h / 624, w / 900)), bande = k < .85, off = bande ? (h < 520 ? 44 : 58) : 0, x0 = w / 2 - 728 * k, y0 = h < 520 ? h - off - 24 - 358 * k : h - 624 * k - off, st = document.documentElement.style, px = (n, v) => st.setProperty(n, v.toFixed(1) + "px");
+      px("--ck-x", x0); px("--ck-y", y0); px("--ck-w", 1456 * k); px("--ck-h", 624 * k); px("--vit", h - y0 - 358 * k);
+      px("--sy", y0 + 463 * k); px("--sh", 108 * k); px("--sw", 214 * k); px("--ax", x0 + 388 * k); px("--bx", x0 + 855 * k); px("--mx", x0 + 643 * k); px("--mw", 172 * k); st.setProperty("--ck", k.toFixed(3));
+      document.body.classList.toggle("ckb", bande);
+      const bas = y0 + 358 * k, petit = w < 860, haut = h < 520 ? 92 : petit ? 158 : 122, hy = bas - Math.max(h < 520 ? 26 : petit ? 118 : 74, (bas - haut) * .19), ciel = hy - haut, hs = Math.min((ciel - (h < 520 ? 18 : 40)) * .95, w * .5 / 1.22, 330);
+      D.vit = bas; if (!volOn()) { D.hz = (bas - 100 - r.top) / r.height; D.tapes = false; logosFit(); }
+      if (volOn()) window.Vol.taille(w, h, { vx: w / 2, vy: haut + (ciel - 26) / 2, f: Math.max(w * .75, h * .62), hy, hSel: hs, haut: ciel }); }
     D.tapes = r.width > 720 && r.height >= 700;       /* vitesse et altitude : seulement quand la fenêtre est assez haute */
     D.hz = r.height < 300 ? .72 : r.width < 700 ? .63 : .57;   /* l'horizon est bas : le ciel est pour les logos */
     logosFit();
@@ -1028,10 +1058,34 @@
     if (current !== "hq") { D.raf = 0; return; }
     D.raf = requestAnimationFrame(deckLoop);
     if (document.hidden) return;
+    volImage(t);
     const dt = Math.min(.1, (t - D.last) / 1000 || 0);
     if (D.last && t - D.last < 30) return;
     D.last = t;
     deckTick(dt);
+  }
+  /* chaque image de l'écran : l'espace, puis les noms posés sous les logos */
+  let volN = 0, ck = null;
+  function volImage(t) {
+    if (!volOn() || (D.world && document.body.classList.contains("worlded") && D.warp < .02)) return;
+    if (D.open && ++volN % 3) return;
+    ck = ck || $(".dk-ck");
+    const v = vision === "std" ? null : VISION[vision].ink.split(",").map(x => +x / 255);
+    const R = window.Vol.image(t, { warp: D.wpGo ? D.warp * D.warp : D.warp * .35, pousse: D.push && !D.open ? D.boost : 0, mx: D.free ? 0 : D.mx, my: D.my, logos: !D.open && !D.world, teinte: v });
+    if (!R) return;
+    /* la cabine vibre et recule un peu quand on accélère */
+    if (!RM) { const k = R.boost, a = t / 1000; ck.style.transform = k < .01 ? "" : "translate(" + (Math.sin(a * 61) * k * 1.8 + R.bank * 14).toFixed(2) + "px," + (Math.cos(a * 53) * k * 1.6 + k * 5).toFixed(2) + "px) scale(" + (1 + k * .018).toFixed(4) + ")"; }
+    D.volR = R; const etroit = innerWidth < 1000, grp = R.etat === "groupe" || R.etat === "arrivee";
+    for (let i = 0; i < D.wps.length; i++) {
+      const b = D.wps[i], q = R.logos[i], vis = !!q && q.a > .05 && q.x > -q.w && q.x < innerWidth + q.w;
+      if (b.hidden === vis) b.hidden = !vis;
+      if (!vis) continue;
+      const st = b.style, w = Math.max(44, q.w), h = Math.max(44, q.h);
+      st.width = w.toFixed(1) + "px"; st.height = h.toFixed(1) + "px";
+      st.transform = "translate(" + (q.x - w / 2).toFixed(1) + "px," + (q.y - h / 2 - D.top).toFixed(1) + "px)";
+      const nm = b.lastElementChild, o = (grp ? q.w > 46 : i === D.sel || (!etroit && q.z < 36)) && q.z < 90 && !(D.wpGo && D.warp > .1) ? Math.min(1, q.a * 1.1) * (i === D.sel ? 1 : .75) : 0;
+      nm.style.opacity = o.toFixed(2);
+    }
   }
   function deckTick(dt) {
     D.dt = dt;
@@ -1058,6 +1112,7 @@
       /* cap atteint : un double bip, une seule fois */
       if (D.settle && !D.free && Math.abs(d) < .8) { D.settle = false; if (!D.open) Sfx.lock(); }
     }
+    if (volOn() && D.volR && !tilt) D.roll = D.volR.bank * 57 + D.mx * 5;      /* l'appareil penche avec le vol */
     D.boost = Math.max(0, D.boost - dt * 1.1);
     if (D.push && !D.open) D.boost = Math.min(1, D.boost + dt * 3.2);     /* doigt ou clic maintenu sur le pare-brise : poussée */
     /* voyage : l'intensité monte tant que le compte à rebours court, puis retombe */
@@ -1067,7 +1122,7 @@
     Terrain.cam.yaw = D.hdg * Math.PI / 180;
     Terrain.cam.roll = -D.roll * Math.PI / 180;
     Terrain.cam.pitch = D.pitch;
-    Terrain.set({ horizonPx: D.top + D.H * (D.hz || .5), speed, alpha: D.open ? .45 : 1 });
+    Terrain.set({ horizonPx: D.top + D.H * (D.hz || .5), speed, alpha: volOn() ? 0 : D.open ? .45 : 1 });
     Sfx.humSet(speed, D.roll);
     drawHud();
   }
@@ -1083,6 +1138,8 @@
     const cx = W / 2, my = H * (D.hz || .5), cy = my + D.pitch, ppd = W / 84, pd = H < 300 ? 4.5 : 8;
     g.lineWidth = 1; g.textBaseline = "middle";
 
+    const plat = !volOn();                             /* sans WebGL : l'ancien viseur et la rangée de logos à plat */
+    if (plat) {
     /* horizon et échelle de tangage, inclinés avec l'appareil */
     g.save(); g.translate(cx, cy); g.rotate(-D.roll * Math.PI / 180);
     g.strokeStyle = c(.5);
@@ -1118,6 +1175,7 @@
     g.beginPath(); g.arc(cx, my, 7, 0, Math.PI * 2);
     g.moveTo(cx - 26, my); g.lineTo(cx - 7, my); g.moveTo(cx + 7, my); g.lineTo(cx + 26, my); g.moveTo(cx, my - 7); g.lineTo(cx, my - 16);
     g.stroke(); g.lineWidth = 1;
+    }
 
     /* ruban de cap */
     const ty = 46;
@@ -1142,7 +1200,7 @@
     g.fillStyle = c(1); g.font = hudF(18); g.fillText(deg3(D.hdg), cx, 20);
 
     /* rubans de vitesse et d'altitude : valeurs du simulateur de vol, pas des chiffres du studio */
-    if (D.tapes) {
+    if (plat && D.tapes) {
       const tape = (x, label, val, unit, right) => {
         g.strokeStyle = c(.3); g.beginPath(); g.moveTo(x, my - 72); g.lineTo(x, my + 72); g.stroke();
         const off = (val % 10) / 10 * 14;
@@ -1162,7 +1220,7 @@
 
     /* les six logos des univers dans le pare-brise, tous visibles (logosPlace) */
     const pos = logosPlace(D.dt || 0);
-    for (let i = 0; i < D.wps.length; i++) {
+    if (plat) for (let i = 0; i < D.wps.length; i++) {
       const b = D.wps[i], vis = !D.world;
       if (b.hidden === vis) b.hidden = !vis;
       if (vis) {

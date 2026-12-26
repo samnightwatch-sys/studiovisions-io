@@ -232,3 +232,78 @@ body[data-screen="title"] .radio{bottom:calc(58px + env(safe-area-inset-bottom))
 @media (min-width:861px) and (max-width:1280px){body.worlded .radio{top:62px}}
 @media (max-height:520px){.dk-arrow.l{left:calc(50% - 112px)!important}.dk-arrow.r{right:calc(50% - 112px)!important}}
 @media (min-width:1001px) and (max-width:1400px){.dk-eye .co{max-width:236px}}
+
+/* =====================================================================
+   v10.2.0 : LE VOL. Le cockpit de Sam est posé devant l'espace ; menu dans les écrans ; deux boutons de vol.
+   ===================================================================== */
+#vol{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;transition:opacity .4s}
+body:not(.vol) #vol{display:none}
+body.paneled #vol{opacity:.38}
+.dk-ck{position:fixed;left:var(--ck-x);top:var(--ck-y);width:var(--ck-w);height:var(--ck-h);max-width:none;z-index:1;pointer-events:none;user-select:none;transition:opacity .4s}
+body.paneled .dk-ck,body.worlded .dk-ck{opacity:.3}
+/* de quoi finir le bas de l'écran sous l'image, sur téléphone */
+.ckb .dk-wind::after{display:block;position:fixed;top:auto;bottom:0;height:60px;background:#010304;z-index:1}
+.dk-pillar{display:none}
+.dk-dash{position:static;width:auto;height:auto;transform:none;filter:none}
+.dk-menu{position:static;display:block;background:none;overflow:visible}
+.dk-menu .sc{position:fixed;top:var(--sy);width:var(--sw);height:var(--sh);z-index:3;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;box-sizing:border-box;padding:calc(6px*var(--ck));gap:1px}
+.dk-menu .sc.a{left:var(--ax)}.dk-menu .sc.b{left:var(--bx)}
+.dk-menu .sc.b a:last-child{grid-column:1/3}
+.dk-menu a,.dk-menu a+a{border:0;box-shadow:inset 0 0 0 1px rgba(150,205,235,.13);align-items:flex-start;justify-content:center;padding:0 calc(11px*var(--ck));gap:.3em}
+.dk-menu b{font-size:clamp(13px,calc(12.2px*var(--ck)),20px)}
+.dk-menu small{font-size:clamp(11px,calc(8.6px*var(--ck)),13px);letter-spacing:.06em;color:#8fa6b4}
+.dk-menu a::after{left:0;right:0}
+.dk-tgt,.dk-tgt[id]{position:fixed;left:var(--mx)!important;right:auto!important;top:var(--sy);bottom:auto!important;width:var(--mw);height:var(--sh);transform:none!important;flex-direction:column;justify-content:center;gap:calc(9px*var(--ck));box-sizing:border-box;padding:calc(6px*var(--ck));max-width:none;z-index:3}
+.dk-tgt .tg-n{background:none;padding:0;flex-direction:column;gap:5px;text-align:center;font-size:12px;letter-spacing:.02em;text-transform:none;white-space:normal;line-height:1.2;display:flex}
+.dk-tgt .tg-n span{text-wrap:balance}
+.dk-tgt .btn{padding:calc(7px*var(--ck)) calc(17px*var(--ck));font-size:13px}
+/* les deux boutons de vol, dans la vitre, toujours là */
+.dk-arrow.l,.dk-arrow.r{position:fixed;top:auto!important;bottom:calc(var(--vit) + 16px)!important;width:auto;height:58px;margin:0;border-radius:29px;display:flex;align-items:center;gap:12px;padding:0 24px 0 8px;font-family:var(--one);opacity:1;background:rgba(2,8,12,.62);border:1px solid rgba(190,225,245,.5);z-index:3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.dk-arrow.r{padding:0 8px 0 24px}
+.dk-arrow.l{left:max(18px,calc(var(--ck-x) + 268px*var(--ck)))!important;right:auto!important}
+.dk-arrow.r{right:max(18px,calc(var(--ck-x) + 268px*var(--ck)))!important;left:auto!important}
+.dk-arrow i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#000;font-style:normal;font-size:24px;line-height:1;padding-bottom:3px;box-sizing:border-box}
+.dk-arrow span{display:grid;gap:3px;text-align:left;line-height:1.1}.dk-arrow.r span{text-align:right}
+.dk-arrow small{font-size:12px;color:#b3c3ce;letter-spacing:0}.dk-arrow b{font-size:14.5px;font-weight:700;letter-spacing:-.005em;color:#fff;white-space:nowrap}
+.dk-arrow.l:hover,.dk-arrow.l:focus-visible,.dk-arrow.r:hover,.dk-arrow.r:focus-visible{background:rgba(200,255,46,.14);border-color:var(--fluo);color:#fff}
+.dk-arrow:hover i,.dk-arrow:focus-visible i{background:var(--fluo)}
+.dk-arrow.l:active{transform:translateX(-4px)!important}.dk-arrow.r:active{transform:translateX(4px)!important}
+body.paneled .dk-arrow,body.worlded .dk-arrow,body.paneled .dk-dash,body.worlded .dk-dash,body.worlded .dk-tgt{display:none!important}
+/* les noms sous les logos ; le logo lui-même est dessiné dans l'espace */
+.vol .dk-wps .wp{display:block;padding:0;gap:0;transform-origin:0 0}
+.vol .dk-wps .wp[hidden]{display:none}
+.vol .dk-wps .wp .lg{display:none}
+.vol .dk-wps .wp.sel::before{display:none}
+.vol .dk-wps .wp .nm{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);height:auto;font-size:12.5px;white-space:nowrap}
+.dk-coach{position:fixed!important;top:auto!important;bottom:calc(var(--vit) + 92px)!important}
+body[data-screen="hq"]:not(.paneled):not(.worlded) .radio{bottom:12px;top:auto;left:var(--gut);right:auto;height:44px}
+body[data-screen="hq"]:not(.paneled):not(.worlded) .dk-eye{bottom:12px}
+@media (max-width:1280px){body[data-screen="hq"]:not(.paneled):not(.worlded) .radio{top:62px;bottom:auto;left:auto;right:var(--gut);height:42px}body[data-screen="hq"]:not(.paneled) .dk-eye.off{display:none}}
+/* téléphone et écrans bas : le menu redevient une bande en bas, la cible passe dans la vitre */
+.ckb .dk-menu{position:fixed;left:0;right:0;top:auto;bottom:0;height:calc(58px + env(safe-area-inset-bottom));z-index:3;display:flex;overflow-x:auto;scrollbar-width:none;background:rgba(1,4,6,.86);border-top:1px solid rgba(150,205,235,.22);padding-bottom:env(safe-area-inset-bottom);-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+.ckb .dk-menu .sc{display:contents}
+.ckb .dk-menu a{flex:1 0 auto;min-width:92px;align-items:center;padding:0 12px;box-shadow:none}
+.ckb .dk-menu a+a,.ckb .dk-menu .sc.b a{border-left:1px solid rgba(255,255,255,.09)}
+.ckb .dk-menu b{font-size:13px}
+.ckb .dk-tgt,.ckb .dk-tgt[id]{left:50%!important;top:auto;bottom:calc(var(--vit) + 14px)!important;width:auto;height:auto;transform:translateX(-50%)!important;padding:0;gap:9px}
+.ckb .dk-tgt .btn{padding:12px 22px;font-size:14px}
+.ckb .dk-tgt .tg-n{font-size:13px;white-space:nowrap}
+@media (max-width:640px){.ckb .dk-tgt .tg-n{display:none}}
+.ckb .dk-arrow.l{left:12px!important}.ckb .dk-arrow.r{right:12px!important}
+@media (max-width:860px){
+  .dk-arrow.l,.dk-arrow.r{height:52px;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;bottom:calc(var(--vit) + 8px)!important}
+  .dk-arrow i{width:52px;height:52px;font-size:28px}.dk-arrow span{position:absolute;bottom:58px;left:0;pointer-events:none}.dk-arrow.r span{left:auto;right:0}.dk-arrow small{display:none}.dk-arrow b{font-size:11.5px;font-weight:400;color:#c4d2db;white-space:normal;max-width:104px;display:block}
+  .vol .dk-wps .wp .nm{font-size:11.5px}
+  body[data-screen="hq"]:not(.paneled):not(.worlded) .radio{top:104px;left:10px;right:auto;height:40px}
+  .dk-coach{bottom:calc(var(--vit) + 112px)!important}
+}
+@media (max-height:520px){
+  .ckb .dk-menu{height:44px}.ckb .dk-tgt .tg-n{display:none}.ckb .dk-tgt[id]{bottom:calc(var(--vit) - 10px)!important}.dk-arrow.l,.dk-arrow.r{bottom:calc(var(--vit) - 10px)!important}.dk-arrow span{display:none}
+  body[data-screen="hq"]:not(.paneled):not(.worlded) .radio{top:56px;left:auto;right:10px;bottom:auto}
+}
+body.vol .dk-ck{will-change:transform;transform-origin:50% 60%}
+@media (max-width:860px) and (min-height:521px){
+  .vol .dk-wps .wp .nm{white-space:normal;width:max-content;max-width:104px;text-align:center;text-wrap:balance}
+  .dk-coach{bottom:calc(64px + env(safe-area-inset-bottom))!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:8px 10px!important;padding:12px!important;width:min(360px,94vw)!important;box-sizing:border-box}
+  .dk-coach span{flex:1 0 100%;text-align:center}.dk-coach span~span,.dk-coach .sep{display:none!important}
+}
