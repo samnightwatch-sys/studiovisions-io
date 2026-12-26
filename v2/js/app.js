@@ -1012,10 +1012,11 @@
       px("--sy", y0 + 463 * k); px("--sh", 108 * k); px("--sw", 214 * k); px("--ax", x0 + 388 * k); px("--bx", x0 + 855 * k); px("--mx", x0 + 643 * k); px("--mw", 172 * k); st.setProperty("--ck", k.toFixed(3));
       document.body.classList.toggle("ckb", bande);
       const bas = y0 + 358 * k, petit = w < 860, haut = h < 520 ? 92 : petit ? 158 : 122, hy = bas - Math.max(h < 520 ? 26 : petit ? 118 : 74, (bas - haut) * .19), ciel = hy - haut, hs = Math.min((ciel - (h < 520 ? 18 : 40)) * .95, w * .5 / 1.22, 330);
-      D.vit = bas; if (!volOn()) { D.hz = (bas - 100 - r.top) / r.height; D.tapes = false; logosFit(); }
+      D.vit = bas;
       if (volOn()) window.Vol.taille(w, h, { vx: w / 2, vy: haut + (ciel - 26) / 2, f: Math.max(w * .75, h * .62), hy, hSel: hs, haut: ciel }); }
     D.tapes = r.width > 720 && r.height >= 700;       /* vitesse et altitude : seulement quand la fenêtre est assez haute */
     D.hz = r.height < 300 ? .72 : r.width < 700 ? .63 : .57;   /* l'horizon est bas : le ciel est pour les logos */
+    if (!volOn()) { D.hz = (D.vit - 74 - r.top) / r.height; D.tapes = false; }      /* sans 3D : la rangée à plat reste au-dessus des boutons de vol */
     logosFit();
     c.width = Math.round(r.width * D.dpr); c.height = Math.round(r.height * D.dpr);
     D.hud = c.getContext("2d");

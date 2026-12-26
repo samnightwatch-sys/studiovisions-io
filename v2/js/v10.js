@@ -6,7 +6,7 @@
   "use strict";
   const S = window.SV, C = window.SV_CONTENU || {}, L = S.lang;
   const t4 = o => o[L] || o.fr;
-  S.version = "v10.2.0";
+  S.version = "v10.2.1";
   S.volUi = { fr: ["Voler à gauche", "Voler à droite"], nl: ["Vlieg naar links", "Vlieg naar rechts"], en: ["Fly left", "Fly right"], es: ["Volar a la izquierda", "Volar a la derecha"] }[S.lang] || ["Voler à gauche", "Voler à droite"];
   { const v = { fr: "Vole", nl: "Vlieg", en: "Fly", es: "Vuela" }[S.lang] || "Vole", c = S.deck.coach; [c.keys, c.touch].forEach(a => { a[0] = [v].concat(a[0].slice(1)); }); }
   /* les logos : ar = largeur / hauteur du fichier, o = taille optique (1 = pleine hauteur) pour qu'ils pèsent tous pareil */

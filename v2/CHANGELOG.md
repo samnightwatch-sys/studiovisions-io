@@ -1,5 +1,10 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v10.2.1 — 26.12.2026
+- Sans 3D : la rangée de logos reste au-dessus des boutons de vol.
+- L’aide ne couvre plus ni le logo, ni les boutons de vol ; ENTRER reste visible au téléphone.
+- Bandeau du haut : plus de voile gris sur certains appareils.
+
 ## v10.2.0 — 26.12.2026
 - On vole de nouveau, en vraie 3D (js/vol.js, WebGL 2). Arrivée de loin sur les six logos en escadrille, puis ils se séparent ; gauche et droite font virer, accélérer et passer au ras du logo quitté ; « Entrer » fonce dedans.
 - Le décor est le cockpit de Sam (sa vidéo Midjourney : bruit enlevé, agrandi quatre fois, vitre découpée). Menu dans les écrans du tableau, cible et bouton « Entrer » dans l'écran du milieu.

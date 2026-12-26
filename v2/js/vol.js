@@ -56,7 +56,7 @@ k=mix(k,TEI*dot(k,vec3(.33)),step(.01,TEI.x+TEI.y+TEI.z));o=vec4(k,c.a)*A;}`;
   function init(canvas, liste, rappels) {
     cv = canvas; cb = rappels || {};
     try {
-      gl = cv.getContext("webgl2", { alpha: false, antialias: true, powerPreference: "high-performance" });
+      gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: "high-performance" });
       if (!gl) return false;
       pr.ciel = prog(VS_CIEL, FS_CIEL); pr.pt = prog(VS_PT, FS_PT); pr.lg = prog(VS_LG, FS_LG);
       buf.q = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf.q); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);

@@ -307,3 +307,8 @@ body.vol .dk-ck{will-change:transform;transform-origin:50% 60%}
   .dk-coach{bottom:calc(64px + env(safe-area-inset-bottom))!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:8px 10px!important;padding:12px!important;width:min(360px,94vw)!important;box-sizing:border-box}
   .dk-coach span{flex:1 0 100%;text-align:center}.dk-coach span~span,.dk-coach .sep{display:none!important}
 }
+/* v10.2.1 : l'aide se pose sur le tableau, sous la vitre : ni le logo, ni son nom, ni les boutons de vol ne sont couverts */
+body:not(.ckb) .dk-coach{bottom:calc(var(--vit) - 66px)!important}
+@media (max-width:760px) and (orientation:portrait){.dk-coach{max-width:94vw!important;bottom:calc(60px + env(safe-area-inset-bottom))!important;gap:6px 8px!important;padding:10px!important}.dk-coach button{margin:0!important}}
+.ckb .dk-wind:has(.dk-coach:not([hidden])) .dk-tgt{display:flex}
+@media (max-height:520px) and (orientation:landscape){.dk-coach{bottom:3px!important;flex-wrap:nowrap!important;padding:3px 8px!important;gap:12px!important;white-space:nowrap}.dk-coach span~span,.dk-coach .sep{display:none!important}.dk-coach button{margin:0!important}}
