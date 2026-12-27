@@ -1,5 +1,9 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v10.3.1 — 27.12.2026
+- Écrans très larges (32:9, comme celui de Sam) : cockpit à ses proportions au milieu, vitre plus haute, logos plus grands ; pages agrandies.
+- Les visuels des opérations se chargent pendant le vol.
+
 ## v10.3.0 — 27.12.2026
 L'interface de Tactical OS (v7) revient sur les pages du cockpit, avec les textes d'aujourd'hui (demande de Sam).
 - Trois colonnes : missions à gauche avec le japonais, contenu, radar et télémétrie à droite ; bandeau et touches en bas.

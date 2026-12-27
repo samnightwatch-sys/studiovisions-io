@@ -84,7 +84,7 @@ k=mix(k,TEI*dot(k,vec3(.33)),step(.01,TEI.x+TEI.y+TEI.z));o=vec4(k,c.a)*A;}`;
   /* cadre : l'endroit où l'on regarde (vx, vy), la focale, l'horizon, la hauteur voulue du logo visé */
   function taille(w, h, c) {
     if (!ok) return;
-    W = w; H = h; dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 1.5 : 1.6);
+    W = w; H = h; dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 1.5 : 1.6, Math.max(1, Math.sqrt(7e6 / (w * h))));
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     V = c; V.S = V.hSel * D0 / V.f;                          /* hauteur d'un logo dans le monde */
     if (etat !== "vol" && etat !== "arrivee") pose();

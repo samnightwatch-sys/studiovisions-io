@@ -589,6 +589,8 @@
     $(".missions.os").addEventListener("click", e => { if (e.target.closest(".mi")) Sfx.select(); });
     const barres = $$("#sigbars i"), signal = () => { if (!D.open || document.hidden) return; const n = RM ? 13 : 11 + Math.round(Math.random() * 5); barres.forEach((b, i) => b.classList.toggle("on", i < n)); tele(); };
     D.signal = signal; setInterval(signal, 900);
+    /* les visuels des opérations arrivent pendant qu'on vole : la page s'ouvre déjà pleine */
+    if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => S.operations.list.forEach((p, i) => setTimeout(() => { const im = new Image(); im.decoding = "async"; im.src = pic(p.imgs[0]); }, i * 120)), 3500);
     $$("#panel .gl-step").forEach(b => b.addEventListener("click", () => stepMission(+b.dataset.step)));
     /* page d'univers : retour, univers précédent ou suivant, lien pas encore branché */
     $("#world").addEventListener("click", e => {
@@ -1022,13 +1024,14 @@
     D.dpr = Math.min(2, window.devicePixelRatio || 1);
     D.W = r.width; D.H = r.height; D.top = r.top;
     /* le cockpit : échelle, bas de la vitre, écrans. Repère de l'image : 1456 × 624 */
-    { const w = innerWidth, h = innerHeight, k = Math.max(w / 1456, Math.min(h / 624, w / 900)), bande = k < .85, off = bande ? (h < 520 ? 44 : 58) : 0, x0 = w / 2 - 728 * k, y0 = h < 520 ? h - off - 24 - 358 * k : h - 624 * k - off, st = document.documentElement.style, px = (n, v) => st.setProperty(n, v.toFixed(1) + "px");
+    { const w = innerWidth, h = innerHeight, we = Math.min(w, Math.max(1456, h * 2.5)),      /* écran très large (32:9) : le cockpit garde ses proportions au milieu, la vitre reste haute */
+        k = Math.max(we / 1456, Math.min(h / 624, w / 900)), bande = k < .85, off = bande ? (h < 520 ? 44 : 58) : 0, x0 = w / 2 - 728 * k, y0 = h < 520 ? h - off - 24 - 358 * k : h - 624 * k - off, st = document.documentElement.style, px = (n, v) => st.setProperty(n, v.toFixed(1) + "px");
       px("--ck-x", x0); px("--ck-y", y0); px("--ck-w", 1456 * k); px("--ck-h", 624 * k); px("--vit", h - y0 - 358 * k);
       px("--sy", y0 + 463 * k); px("--sh", 108 * k); px("--sw", 214 * k); px("--ax", x0 + 388 * k); px("--bx", x0 + 855 * k); px("--mx", x0 + 643 * k); px("--mw", 172 * k); st.setProperty("--ck", k.toFixed(3));
-      document.body.classList.toggle("ckb", bande);
-      const bas = y0 + 358 * k, petit = w < 860, haut = h < 520 ? 92 : petit ? 158 : 122, hy = bas - Math.max(h < 520 ? 26 : petit ? 118 : 74, (bas - haut) * .19), ciel = hy - haut, hs = Math.min((ciel - (h < 520 ? 18 : 40)) * .95, w * .5 / 1.22, 330);
+      document.body.classList.toggle("ckb", bande); document.body.classList.toggle("ckl", we < w - 1);
+      const bas = y0 + 358 * k, petit = w < 860, haut = h < 520 ? 92 : petit ? 158 : 122, hy = bas - Math.max(h < 520 ? 26 : petit ? 118 : 74, (bas - haut) * .19), ciel = hy - haut, hs = Math.min((ciel - (h < 520 ? 18 : 40)) * .95, w * .5 / 1.22, we < w - 1 ? 420 : 330);
       D.vit = bas;
-      if (volOn()) window.Vol.taille(w, h, { vx: w / 2, vy: haut + (ciel - 26) / 2, f: Math.max(w * .75, h * .62), hy, hSel: hs, haut: ciel }); }
+      if (volOn()) window.Vol.taille(w, h, { vx: w / 2, vy: haut + (ciel - 26) / 2, f: Math.max(we * .75, h * .62), hy, hSel: hs, haut: ciel }); }
     D.tapes = r.width > 720 && r.height >= 700;       /* vitesse et altitude : seulement quand la fenêtre est assez haute */
     D.hz = r.height < 300 ? .72 : r.width < 700 ? .63 : .57;   /* l'horizon est bas : le ciel est pour les logos */
     if (!volOn()) { D.hz = (D.vit - 74 - r.top) / r.height; D.tapes = false; }      /* sans 3D : la rangée à plat reste au-dessus des boutons de vol */
