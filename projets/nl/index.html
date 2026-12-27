@@ -6,14 +6,14 @@
 <meta name="claude:search" content="Overzicht van de projecten van Studio Visions: New Toys Robotics op uitnodiging, Night Watch Forces, Bastard Club, Pretoria V binnenkort, een kerstgame en de cockpit. Portfolio, contactpagina.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="../page.css?v=6">
+<link rel="stylesheet" href="../page.css?v=7">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body data-base="../">
 <header>
 <a class="logo" href="#accueil" aria-label="Studio Visions®"></a>
 <div class="outils"><a href="#questions">Je vraag</a><button type="button" id="son" aria-pressed="false" data-on="Geluid aan" data-off="Geluid">Geluid</button><nav class="langues" aria-label="Langue, taal, language, idioma, 言語"><a href="../" hreflang="fr" lang="fr" aria-label="Français">FR</a><a href="../nl/" hreflang="nl" lang="nl" aria-label="Nederlands" aria-current="true">NL</a><a href="../en/" hreflang="en" lang="en" aria-label="English">EN</a><a href="../es/" hreflang="es" lang="es" aria-label="Español">ES</a><a href="../ja/" hreflang="ja" lang="ja" aria-label="日本語">JA</a></nav></div>
-<nav id="cap" aria-label="Projecten"><div id="ruban"><a href="#s-newtoys">New Toys Robotics</a><a href="#s-nwf">Night Watch Forces</a><a href="#s-bastard">Bastard Club</a><a href="#s-pretoria">Pretoria V</a><a href="#s-jeu">Steel Vision Fight</a><a href="#s-cockpit">De Cockpit</a></div><i></i></nav>
+<nav id="cap" aria-label="Projecten"><div id="ruban"><a href="#s-cockpit">Studio Visions</a><a href="#s-newtoys">New Toys Robotics</a><a href="#s-nwf">Night Watch Forces</a><a href="#s-bastard">Bastard Club</a><a href="#s-pretoria">Pretoria V</a><a href="#s-jeu">Steel Vision Fight</a></div><i></i></nav>
 </header>
 
 <div class="hero" id="accueil">
@@ -21,7 +21,7 @@
 <div id="place"></div>
 <span class="logo grand" role="img" aria-label="Studio Visions®"></span>
 <h1><span class="l">We verzinnen werelden,</span> <span class="l">en we bouwen ze.</span></h1>
-<a class="b plein" href="#s-newtoys" data-plonge>Binnen</a>
+<div class="rang"><a class="b plein" href="../../v2/?lang=nl" data-plonge="De cockpit staat klaar. Kom binnen.">Naar de cockpit</a><a class="b" href="#s-cockpit">Bekijk de projecten</a></div>
 <form class="demande" data-ask><input id="ask1" autocomplete="off" maxlength="200" placeholder="Stel me een vraag" aria-label="Stel me een vraag"><button>OK</button></form>
 </div>
 
@@ -35,7 +35,11 @@
 
 <main id="projets">
 <div class="scenes">
-<section class="ecran on" data-vu="newtoys" aria-label="New Toys Robotics">
+<section class="ecran on" data-vu="cockpit" aria-label="Studio Visions">
+<video class="fond blason" src="../media/cockpit.mp4" poster="../images/cockpit.jpg" muted loop playsinline preload="auto" aria-label="Het S-schild van Studio Visions in metaal, draaiend"></video>
+<div class="carte"><h2>Studio Visions</h2><p class="sous">De Cockpit</p><p class="txt"><span class="l">Jij neemt het stuur over</span> <span class="l">en vliegt tussen onze werelden.</span></p><div class="rang"><a class="b plein" href="../../v2/?lang=nl" data-plonge="De cockpit staat klaar. Kom binnen.">Naar de cockpit</a><button class="b" type="button" data-p="Studio Visions">Praat erover</button></div></div>
+</section>
+<section class="ecran" data-vu="newtoys" aria-label="New Toys Robotics">
 <picture><source media="(max-aspect-ratio:1/1)" srcset="../images/new-toys-p.jpg"><img class="fond mont" src="../images/new-toys.jpg?v=2" width="1600" height="732" alt="Bureaurobot met gewrichten in de poten, naast een kop koffie"></picture>
 <div class="carte"><img class="metal large" src="../images/ntr.webp" width="780" height="414" alt=""><h2>New Toys Robotics</h2><p class="sous">Objecten en interfaces</p><p class="txt"><span class="l">Ons eerste wezen heet The New Toys One.</span> <span class="l">Je bezoekt het op uitnodiging.</span></p><div class="rang"><button class="b plein" type="button" data-ouvre="acces">Vraag voorrang aan</button></div></div>
 </section>
@@ -44,8 +48,8 @@
 <div class="carte"><img class="metal" src="../images/nwf.webp" width="496" height="720" alt=""><h2>Night Watch Forces</h2><p class="sous">Onderzoek en ontwikkeling</p><p class="txt"><span class="l">Een film op volledig scherm, een eed,</span> <span class="l">een wereld waarvoor je tekent.</span></p><div class="rang"><a class="b plein" href="../../night-watch-forces/?lang=nl">Binnen</a><button class="b" type="button" data-p="Night Watch Forces">Praat erover</button></div></div>
 </section>
 <section class="ecran" data-vu="bastard" aria-label="Bastard Club">
-<img class="fond haut" src="../images/bastard.jpg" width="1800" height="1274" alt="Kale man met puntige oren en een vizier voor de ogen, in een bomber van Bastard Club" loading="lazy">
-<div class="carte"><h2>Bastard Club</h2><p class="sous">Beperkte oplage</p><p class="txt"><span class="l">Stuks, één voor één genummerd.</span> <span class="l">Geen zorgen, we zijn klaar als we klaar zijn.</span></p><div class="rang"><a class="b plein" href="../../bastard-club/?lang=nl">Bekijk de Club</a><button class="b" type="button" data-p="Bastard Club">Praat erover</button></div></div>
+<img class="fond haut" src="../images/bastard.jpg?v=2" width="1800" height="1274" alt="Kale man met puntige oren en een vizier voor de ogen, in een bomber van Bastard Club" loading="lazy">
+<div class="carte"><img class="metal" src="../images/bastard.webp" width="900" height="368" alt=""><h2>Bastard Club</h2><p class="sous">Beperkte oplage</p><p class="txt"><span class="l">Stuks, één voor één genummerd.</span> <span class="l">Geen zorgen, we zijn klaar als we klaar zijn.</span></p><div class="rang"><a class="b plein" href="../../bastard-club/?lang=nl">Bekijk de Club</a><button class="b" type="button" data-p="Bastard Club">Praat erover</button></div></div>
 </section>
 <section class="ecran" data-vu="pretoria" aria-label="Pretoria V">
 <video class="fond" src="../media/pretoria.mp4" poster="../images/pretoria.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -55,17 +59,13 @@
 <img class="fond droite" src="../images/jeu.jpg" width="1672" height="941" alt="Een gespierd rendier in een rode jas, klaar om te slaan" loading="lazy">
 <div class="carte"><h2>Steel Vision Fight</h2><p class="sous">Kerstgame</p><p class="txt"><span class="l">Een vechtgame van de studio,</span> <span class="l">op telefoon en computer.</span></p><div class="rang"><a class="b plein" href="../../christmas-game/nl/">Spelen</a><button class="b" type="button" data-p="Steel Vision Fight">Praat erover</button></div></div>
 </section>
-<section class="ecran" data-vu="cockpit" aria-label="De Cockpit">
-<video class="fond blason" src="../media/cockpit.mp4" poster="../images/cockpit.jpg" muted loop playsinline preload="none" aria-label="Het S-schild van Studio Visions in metaal, draaiend"></video>
-<div class="carte"><h2>De Cockpit</h2><p class="sous">Stuurpost</p><p class="txt"><span class="l">Jij neemt het stuur over</span> <span class="l">en vliegt tussen onze werelden.</span></p><div class="rang"><a class="b plein" href="../../v2/?lang=nl" data-plonge="De cockpit staat klaar. Kom binnen.">Binnen</a><button class="b" type="button" data-p="De Cockpit">Praat erover</button></div></div>
-</section>
 </div>
+<span class="ancre" id="s-cockpit"></span>
 <span class="ancre" id="s-newtoys"></span>
 <span class="ancre" id="s-nwf"></span>
 <span class="ancre" id="s-bastard"></span>
 <span class="ancre" id="s-pretoria"></span>
 <span class="ancre" id="s-jeu"></span>
-<span class="ancre" id="s-cockpit"></span>
 </main>
 
 <section class="ask" id="questions" data-vu="fin">
@@ -106,8 +106,8 @@
 
 <div id="plonge" hidden><video src="../media/plonge-m.mp4" muted playsinline preload="auto"></video><a class="b plein" hidden target="_blank" rel="noopener"></a><button type="button" class="b">Overslaan</button></div>
 
-<script id="textes" type="application/json">{"lang": "nl", "Q1": ["Maken", "Automatiseren", "Begeleid worden"], "Q2": [["Wat maken?", ["Een huisstijl", "Een website", "Een film of beelden", "Iets anders"]], ["Wat automatiseren?", ["Een AI-agent", "Taken die terugkomen", "Mijn content", "Weet ik nog niet"]], ["Hoe begeleiden?", ["Een opleiding", "Vaste begeleiding", "Gewoon een mening"]]], "Q3": ["Gisteren", "Deze maand", "Ooit"], "M": {"parler": "Praat erover", "bonjour": "Dag Sam,", "projet": "Project", "veux": "Ik wil", "quand": "Tegen wanneer", "fin": "Tot binnenkort", "objet": "Aanvraag Studio Visions", "copie": "Kopieer het bericht", "copieOk": "Bericht gekopieerd", "copieNon": "Tekst geselecteerd, kopieer hem", "a": "Aan", "fermer": "Sluiten", "eNom": "Ik mis je naam nog.", "eMail": "Dat mailadres lijkt niet te kloppen.", "eNda": "Geen akkoord over de NDA, geen link.", "acces": "Ik vraag voorrang aan voor The New Toys One.", "nom": "Naam", "soc": "Bedrijf", "mail": "Mail", "nda": "Ik ga akkoord om een geheimhoudingsovereenkomst te tekenen voor ik mijn persoonlijke link krijg.", "objetAcces": "Voorrang voor The New Toys One"}, "N": ["Een nieuw project", "New Toys Robotics", "Night Watch Forces", "Bastard Club", "Pretoria V", "Steel Vision Fight", "De Cockpit"]}</script>
-<script src="../page.js?v=6"></script>
-<script type="module" src="../oeil.js?v=6"></script>
+<script id="textes" type="application/json">{"lang": "nl", "Q1": ["Maken", "Automatiseren", "Begeleid worden"], "Q2": [["Wat maken?", ["Een huisstijl", "Een website", "Een film of beelden", "Iets anders"]], ["Wat automatiseren?", ["Een AI-agent", "Taken die terugkomen", "Mijn content", "Weet ik nog niet"]], ["Hoe begeleiden?", ["Een opleiding", "Vaste begeleiding", "Gewoon een mening"]]], "Q3": ["Gisteren", "Deze maand", "Ooit"], "M": {"parler": "Praat erover", "bonjour": "Dag Sam,", "projet": "Project", "veux": "Ik wil", "quand": "Tegen wanneer", "fin": "Tot binnenkort", "objet": "Aanvraag Studio Visions", "copie": "Kopieer het bericht", "copieOk": "Bericht gekopieerd", "copieNon": "Tekst geselecteerd, kopieer hem", "a": "Aan", "fermer": "Sluiten", "eNom": "Ik mis je naam nog.", "eMail": "Dat mailadres lijkt niet te kloppen.", "eNda": "Geen akkoord over de NDA, geen link.", "acces": "Ik vraag voorrang aan voor The New Toys One.", "nom": "Naam", "soc": "Bedrijf", "mail": "Mail", "nda": "Ik ga akkoord om een geheimhoudingsovereenkomst te tekenen voor ik mijn persoonlijke link krijg.", "objetAcces": "Voorrang voor The New Toys One"}, "N": ["Een nieuw project", "Studio Visions", "New Toys Robotics", "Night Watch Forces", "Bastard Club", "Pretoria V", "Steel Vision Fight"]}</script>
+<script src="../page.js?v=7"></script>
+<script type="module" src="../oeil.js?v=7"></script>
 </body>
 </html>

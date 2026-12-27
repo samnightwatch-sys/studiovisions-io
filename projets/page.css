@@ -127,3 +127,5 @@ dialog label{display:block;margin-bottom:20px;color:var(--g)}
 /* japonais : polices de l'appareil, retours à la ligne entre les groupes de mots */
 html[lang=ja]{--une:Texte,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif;word-break:auto-phrase;line-break:strict}
 html[lang=ja] :is(h1,h2,h3){letter-spacing:.01em}
+/* écrans très larges (32:9) : le portrait du Bastard Club reste entier et centré, ses bords fondent dans le noir */
+@media(min-aspect-ratio:21/9){.fond.haut{left:50%;right:auto;width:auto;height:112%;aspect-ratio:1800/1274;transform:translateX(-53%);-webkit-mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}}

@@ -6,14 +6,14 @@
 <meta name="claude:search" content="Page vitrine des projets de Studio Visions : New Toys Robotics sur invitation, Night Watch Forces, Bastard Club, Pretoria V bientôt, un jeu de Noël et le cockpit. Une boule jaune avec un œil en 3D suit le visiteur, répond aux questions et s’ennuie. On choisit un projet, on répond à trois questions et le message est prêt à envoyer. Noir et blanc, un projet par écran, compas de cockpit, logos en métal, vidéos. Portfolio, page de contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="page.css?v=6">
+<link rel="stylesheet" href="page.css?v=7">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body data-base="">
 <header>
 <a class="logo" href="#accueil" aria-label="Studio Visions®"></a>
 <div class="outils"><a href="#questions">Ta demande</a><button type="button" id="son" aria-pressed="false" data-on="Son activé" data-off="Son">Son</button><nav class="langues" aria-label="Langue, taal, language, idioma, 言語"><a href="./" hreflang="fr" lang="fr" aria-label="Français" aria-current="true">FR</a><a href="nl/" hreflang="nl" lang="nl" aria-label="Nederlands">NL</a><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a><a href="es/" hreflang="es" lang="es" aria-label="Español">ES</a><a href="ja/" hreflang="ja" lang="ja" aria-label="日本語">JA</a></nav></div>
-<nav id="cap" aria-label="Projets"><div id="ruban"><a href="#s-newtoys">New Toys Robotics</a><a href="#s-nwf">Night Watch Forces</a><a href="#s-bastard">Bastard Club</a><a href="#s-pretoria">Pretoria V</a><a href="#s-jeu">Steel Vision Fight</a><a href="#s-cockpit">Le Cockpit</a></div><i></i></nav>
+<nav id="cap" aria-label="Projets"><div id="ruban"><a href="#s-cockpit">Studio Visions</a><a href="#s-newtoys">New Toys Robotics</a><a href="#s-nwf">Night Watch Forces</a><a href="#s-bastard">Bastard Club</a><a href="#s-pretoria">Pretoria V</a><a href="#s-jeu">Steel Vision Fight</a></div><i></i></nav>
 </header>
 
 <div class="hero" id="accueil">
@@ -21,7 +21,7 @@
 <div id="place"></div>
 <span class="logo grand" role="img" aria-label="Studio Visions®"></span>
 <h1><span class="l">On imagine des mondes,</span> <span class="l">et on les construit.</span></h1>
-<a class="b plein" href="#s-newtoys" data-plonge>Entrer</a>
+<div class="rang"><a class="b plein" href="../v2/?lang=fr" data-plonge="Le cockpit est là. Entre.">Entrer dans le cockpit</a><a class="b" href="#s-cockpit">Voir les projets</a></div>
 <form class="demande" data-ask><input id="ask1" autocomplete="off" maxlength="200" placeholder="Pose-moi une question" aria-label="Pose-moi une question"><button>OK</button></form>
 </div>
 
@@ -35,7 +35,11 @@
 
 <main id="projets">
 <div class="scenes">
-<section class="ecran on" data-vu="newtoys" aria-label="New Toys Robotics">
+<section class="ecran on" data-vu="cockpit" aria-label="Studio Visions">
+<video class="fond blason" src="media/cockpit.mp4" poster="images/cockpit.jpg" muted loop playsinline preload="auto" aria-label="Le blason S de Studio Visions en métal, qui tourne sur lui-même"></video>
+<div class="carte"><h2>Studio Visions</h2><p class="sous">Le Cockpit</p><p class="txt"><span class="l">Tu prends les commandes</span> <span class="l">et tu navigues entre nos univers.</span></p><div class="rang"><a class="b plein" href="../v2/?lang=fr" data-plonge="Le cockpit est là. Entre.">Entrer dans le cockpit</a><button class="b" type="button" data-p="Studio Visions">En parler</button></div></div>
+</section>
+<section class="ecran" data-vu="newtoys" aria-label="New Toys Robotics">
 <picture><source media="(max-aspect-ratio:1/1)" srcset="images/new-toys-p.jpg"><img class="fond mont" src="images/new-toys.jpg?v=2" width="1600" height="732" alt="Robot de bureau à pattes articulées, posé à côté d’une tasse"></picture>
 <div class="carte"><img class="metal large" src="images/ntr.webp" width="780" height="414" alt=""><h2>New Toys Robotics</h2><p class="sous">Objets et interfaces</p><p class="txt"><span class="l">Notre première créature s’appelle The New Toys One.</span> <span class="l">Elle se visite sur invitation.</span></p><div class="rang"><button class="b plein" type="button" data-ouvre="acces">Demander un accès prioritaire</button></div></div>
 </section>
@@ -44,8 +48,8 @@
 <div class="carte"><img class="metal" src="images/nwf.webp" width="496" height="720" alt=""><h2>Night Watch Forces</h2><p class="sous">Recherche et développement</p><p class="txt"><span class="l">Un film plein écran, un serment,</span> <span class="l">un univers dans lequel on s’enrôle.</span></p><div class="rang"><a class="b plein" href="../night-watch-forces/?lang=fr">Entrer</a><button class="b" type="button" data-p="Night Watch Forces">En parler</button></div></div>
 </section>
 <section class="ecran" data-vu="bastard" aria-label="Bastard Club">
-<img class="fond haut" src="images/bastard.jpg" width="1800" height="1274" alt="Homme chauve aux oreilles pointues, visière sur les yeux, en bomber Bastard Club" loading="lazy">
-<div class="carte"><h2>Bastard Club</h2><p class="sous">Éditions limitées</p><p class="txt"><span class="l">Des pièces numérotées une par une.</span> <span class="l">T’inquiète pas, on sera prêt quand on sera prêt.</span></p><div class="rang"><a class="b plein" href="../bastard-club/?lang=fr">Voir le Club</a><button class="b" type="button" data-p="Bastard Club">En parler</button></div></div>
+<img class="fond haut" src="images/bastard.jpg?v=2" width="1800" height="1274" alt="Homme chauve aux oreilles pointues, visière sur les yeux, en bomber Bastard Club" loading="lazy">
+<div class="carte"><img class="metal" src="images/bastard.webp" width="900" height="368" alt=""><h2>Bastard Club</h2><p class="sous">Éditions limitées</p><p class="txt"><span class="l">Des pièces numérotées une par une.</span> <span class="l">T’inquiète pas, on sera prêt quand on sera prêt.</span></p><div class="rang"><a class="b plein" href="../bastard-club/?lang=fr">Voir le Club</a><button class="b" type="button" data-p="Bastard Club">En parler</button></div></div>
 </section>
 <section class="ecran" data-vu="pretoria" aria-label="Pretoria V">
 <video class="fond" src="media/pretoria.mp4" poster="images/pretoria.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -55,17 +59,13 @@
 <img class="fond droite" src="images/jeu.jpg" width="1672" height="941" alt="Un renne musclé en veste rouge, prêt à frapper" loading="lazy">
 <div class="carte"><h2>Steel Vision Fight</h2><p class="sous">Jeu de Noël</p><p class="txt"><span class="l">Un jeu de combat signé par le studio,</span> <span class="l">sur téléphone et sur ordinateur.</span></p><div class="rang"><a class="b plein" href="../christmas-game/">Jouer</a><button class="b" type="button" data-p="Steel Vision Fight">En parler</button></div></div>
 </section>
-<section class="ecran" data-vu="cockpit" aria-label="Le Cockpit">
-<video class="fond blason" src="media/cockpit.mp4" poster="images/cockpit.jpg" muted loop playsinline preload="none" aria-label="Le blason S de Studio Visions en métal, qui tourne sur lui-même"></video>
-<div class="carte"><h2>Le Cockpit</h2><p class="sous">Poste de pilotage</p><p class="txt"><span class="l">Tu prends les commandes</span> <span class="l">et tu navigues entre nos univers.</span></p><div class="rang"><a class="b plein" href="../v2/?lang=fr" data-plonge="Le cockpit est là. Entre.">Entrer</a><button class="b" type="button" data-p="Le Cockpit">En parler</button></div></div>
-</section>
 </div>
+<span class="ancre" id="s-cockpit"></span>
 <span class="ancre" id="s-newtoys"></span>
 <span class="ancre" id="s-nwf"></span>
 <span class="ancre" id="s-bastard"></span>
 <span class="ancre" id="s-pretoria"></span>
 <span class="ancre" id="s-jeu"></span>
-<span class="ancre" id="s-cockpit"></span>
 </main>
 
 <section class="ask" id="questions" data-vu="fin">
@@ -106,8 +106,8 @@
 
 <div id="plonge" hidden><video src="media/plonge-m.mp4" muted playsinline preload="auto"></video><a class="b plein" hidden target="_blank" rel="noopener"></a><button type="button" class="b">Passer</button></div>
 
-<script id="textes" type="application/json">{"lang": "fr", "Q1": ["Créer", "Automatiser", "Être guidé"], "Q2": [["Créer quoi ?", ["Une identité", "Un site", "Un film ou des images", "Autre chose"]], ["Automatiser quoi ?", ["Un agent IA", "Des tâches répétitives", "Mon contenu", "Je sais pas encore"]], ["Guidé comment ?", ["Une formation", "Un accompagnement", "Juste un avis"]]], "Q3": ["Hier", "Ce mois-ci", "Un jour"], "M": {"parler": "En parler", "bonjour": "Bonjour Sam,", "projet": "Projet", "veux": "Je veux", "quand": "Pour quand", "fin": "À bientôt", "objet": "Demande Studio Visions", "copie": "Copier le message", "copieOk": "Message copié", "copieNon": "Texte sélectionné, copie-le", "a": "À", "fermer": "Fermer", "eNom": "Il me manque ton nom.", "eMail": "Cette adresse mail a l’air fausse.", "eNda": "Sans accord sur le NDA, pas de lien.", "acces": "Je demande un accès prioritaire à The New Toys One.", "nom": "Nom", "soc": "Société", "mail": "Mail", "nda": "Je suis d’accord de signer un accord de confidentialité avant de recevoir mon lien personnel.", "objetAcces": "Accès prioritaire à The New Toys One"}, "N": ["Un nouveau projet", "New Toys Robotics", "Night Watch Forces", "Bastard Club", "Pretoria V", "Steel Vision Fight", "Le Cockpit"]}</script>
-<script src="page.js?v=6"></script>
-<script type="module" src="oeil.js?v=6"></script>
+<script id="textes" type="application/json">{"lang": "fr", "Q1": ["Créer", "Automatiser", "Être guidé"], "Q2": [["Créer quoi ?", ["Une identité", "Un site", "Un film ou des images", "Autre chose"]], ["Automatiser quoi ?", ["Un agent IA", "Des tâches répétitives", "Mon contenu", "Je sais pas encore"]], ["Guidé comment ?", ["Une formation", "Un accompagnement", "Juste un avis"]]], "Q3": ["Hier", "Ce mois-ci", "Un jour"], "M": {"parler": "En parler", "bonjour": "Bonjour Sam,", "projet": "Projet", "veux": "Je veux", "quand": "Pour quand", "fin": "À bientôt", "objet": "Demande Studio Visions", "copie": "Copier le message", "copieOk": "Message copié", "copieNon": "Texte sélectionné, copie-le", "a": "À", "fermer": "Fermer", "eNom": "Il me manque ton nom.", "eMail": "Cette adresse mail a l’air fausse.", "eNda": "Sans accord sur le NDA, pas de lien.", "acces": "Je demande un accès prioritaire à The New Toys One.", "nom": "Nom", "soc": "Société", "mail": "Mail", "nda": "Je suis d’accord de signer un accord de confidentialité avant de recevoir mon lien personnel.", "objetAcces": "Accès prioritaire à The New Toys One"}, "N": ["Un nouveau projet", "Studio Visions", "New Toys Robotics", "Night Watch Forces", "Bastard Club", "Pretoria V", "Steel Vision Fight"]}</script>
+<script src="page.js?v=7"></script>
+<script type="module" src="oeil.js?v=7"></script>
 </body>
 </html>

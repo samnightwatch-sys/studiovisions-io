@@ -6,14 +6,14 @@
 <meta name="claude:search" content="Studio Visionsのプロジェクト一覧。招待制のNew Toys Robotics、Night Watch Forces、Bastard Club、近日公開のPretoria V、クリスマスのゲーム、コックピット。ポートフォリオ、お問い合わせ。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="../page.css?v=6">
+<link rel="stylesheet" href="../page.css?v=7">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body data-base="../">
 <header>
 <a class="logo" href="#accueil" aria-label="Studio Visions®"></a>
 <div class="outils"><a href="#questions">ご依頼</a><button type="button" id="son" aria-pressed="false" data-on="音オン" data-off="音">音</button><nav class="langues" aria-label="Langue, taal, language, idioma, 言語"><a href="../" hreflang="fr" lang="fr" aria-label="Français">FR</a><a href="../nl/" hreflang="nl" lang="nl" aria-label="Nederlands">NL</a><a href="../en/" hreflang="en" lang="en" aria-label="English">EN</a><a href="../es/" hreflang="es" lang="es" aria-label="Español">ES</a><a href="../ja/" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true">JA</a></nav></div>
-<nav id="cap" aria-label="プロジェクト"><div id="ruban"><a href="#s-newtoys">New Toys Robotics</a><a href="#s-nwf">Night Watch Forces</a><a href="#s-bastard">Bastard Club</a><a href="#s-pretoria">Pretoria V</a><a href="#s-jeu">Steel Vision Fight</a><a href="#s-cockpit">コックピット</a></div><i></i></nav>
+<nav id="cap" aria-label="プロジェクト"><div id="ruban"><a href="#s-cockpit">Studio Visions</a><a href="#s-newtoys">New Toys Robotics</a><a href="#s-nwf">Night Watch Forces</a><a href="#s-bastard">Bastard Club</a><a href="#s-pretoria">Pretoria V</a><a href="#s-jeu">Steel Vision Fight</a></div><i></i></nav>
 </header>
 
 <div class="hero" id="accueil">
@@ -21,7 +21,7 @@
 <div id="place"></div>
 <span class="logo grand" role="img" aria-label="Studio Visions®"></span>
 <h1><span class="l">世界を思い描き、</span><span class="l">つくり上げる。</span></h1>
-<a class="b plein" href="#s-newtoys" data-plonge>入る</a>
+<div class="rang"><a class="b plein" href="../../v2/?lang=ja" data-plonge="コックピットはこちら。どうぞ。">コックピットに入る</a><a class="b" href="#s-cockpit">プロジェクトを見る</a></div>
 <form class="demande" data-ask><input id="ask1" autocomplete="off" maxlength="200" placeholder="質問をどうぞ" aria-label="質問をどうぞ"><button>OK</button></form>
 </div>
 
@@ -35,7 +35,11 @@
 
 <main id="projets">
 <div class="scenes">
-<section class="ecran on" data-vu="newtoys" aria-label="New Toys Robotics">
+<section class="ecran on" data-vu="cockpit" aria-label="Studio Visions">
+<video class="fond blason" src="../media/cockpit.mp4" poster="../images/cockpit.jpg" muted loop playsinline preload="auto" aria-label="回転する、金属のStudio Visionsの紋章S"></video>
+<div class="carte"><h2>Studio Visions</h2><p class="sous">コックピット</p><p class="txt"><span class="l">操縦桿を握って、</span><span class="l">私たちの世界を飛び回る。</span></p><div class="rang"><a class="b plein" href="../../v2/?lang=ja" data-plonge="コックピットはこちら。どうぞ。">コックピットに入る</a><button class="b" type="button" data-p="Studio Visions">相談する</button></div></div>
+</section>
+<section class="ecran" data-vu="newtoys" aria-label="New Toys Robotics">
 <picture><source media="(max-aspect-ratio:1/1)" srcset="../images/new-toys-p.jpg"><img class="fond mont" src="../images/new-toys.jpg?v=2" width="1600" height="732" alt="マグカップの隣に立つ、関節のある脚を持つデスクロボット"></picture>
 <div class="carte"><img class="metal large" src="../images/ntr.webp" width="780" height="414" alt=""><h2>New Toys Robotics</h2><p class="sous">オブジェクトとインターフェース</p><p class="txt"><span class="l">最初の生きものの名は The New Toys One。</span><span class="l">公開は招待制です。</span></p><div class="rang"><button class="b plein" type="button" data-ouvre="acces">優先アクセスを申し込む</button></div></div>
 </section>
@@ -44,8 +48,8 @@
 <div class="carte"><img class="metal" src="../images/nwf.webp" width="496" height="720" alt=""><h2>Night Watch Forces</h2><p class="sous">研究と開発</p><p class="txt"><span class="l">全画面の映像、誓い、</span><span class="l">そして入隊できる世界。</span></p><div class="rang"><a class="b plein" href="../../night-watch-forces/?lang=ja">入る</a><button class="b" type="button" data-p="Night Watch Forces">相談する</button></div></div>
 </section>
 <section class="ecran" data-vu="bastard" aria-label="Bastard Club">
-<img class="fond haut" src="../images/bastard.jpg" width="1800" height="1274" alt="尖った耳にバイザー、Bastard Clubのボンバージャケットを着たスキンヘッドの男" loading="lazy">
-<div class="carte"><h2>Bastard Club</h2><p class="sous">数量限定</p><p class="txt"><span class="l">一着ずつナンバー入り。</span><span class="l">ご心配なく。準備ができたら、できたときです。</span></p><div class="rang"><a class="b plein" href="../../bastard-club/?lang=ja">クラブを見る</a><button class="b" type="button" data-p="Bastard Club">相談する</button></div></div>
+<img class="fond haut" src="../images/bastard.jpg?v=2" width="1800" height="1274" alt="尖った耳にバイザー、Bastard Clubのボンバージャケットを着たスキンヘッドの男" loading="lazy">
+<div class="carte"><img class="metal" src="../images/bastard.webp" width="900" height="368" alt=""><h2>Bastard Club</h2><p class="sous">数量限定</p><p class="txt"><span class="l">一着ずつナンバー入り。</span><span class="l">ご心配なく。準備ができたら、できたときです。</span></p><div class="rang"><a class="b plein" href="../../bastard-club/?lang=ja">クラブを見る</a><button class="b" type="button" data-p="Bastard Club">相談する</button></div></div>
 </section>
 <section class="ecran" data-vu="pretoria" aria-label="Pretoria V">
 <video class="fond" src="../media/pretoria.mp4" poster="../images/pretoria.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -55,17 +59,13 @@
 <img class="fond droite" src="../images/jeu.jpg" width="1672" height="941" alt="赤いジャケットを着て、今にも殴りかかりそうな筋肉質のトナカイ" loading="lazy">
 <div class="carte"><h2>Steel Vision Fight</h2><p class="sous">クリスマスのゲーム</p><p class="txt"><span class="l">スタジオが作った格闘ゲーム。</span><span class="l">スマートフォンでもパソコンでも。</span></p><div class="rang"><a class="b plein" href="../../christmas-game/ja/">遊ぶ</a><button class="b" type="button" data-p="Steel Vision Fight">相談する</button></div></div>
 </section>
-<section class="ecran" data-vu="cockpit" aria-label="コックピット">
-<video class="fond blason" src="../media/cockpit.mp4" poster="../images/cockpit.jpg" muted loop playsinline preload="none" aria-label="回転する、金属のStudio Visionsの紋章S"></video>
-<div class="carte"><h2>コックピット</h2><p class="sous">操縦席</p><p class="txt"><span class="l">操縦桿を握って、</span><span class="l">私たちの世界を飛び回る。</span></p><div class="rang"><a class="b plein" href="../../v2/?lang=ja" data-plonge="コックピットはこちら。どうぞ。">入る</a><button class="b" type="button" data-p="コックピット">相談する</button></div></div>
-</section>
 </div>
+<span class="ancre" id="s-cockpit"></span>
 <span class="ancre" id="s-newtoys"></span>
 <span class="ancre" id="s-nwf"></span>
 <span class="ancre" id="s-bastard"></span>
 <span class="ancre" id="s-pretoria"></span>
 <span class="ancre" id="s-jeu"></span>
-<span class="ancre" id="s-cockpit"></span>
 </main>
 
 <section class="ask" id="questions" data-vu="fin">
@@ -106,8 +106,8 @@
 
 <div id="plonge" hidden><video src="../media/plonge-m.mp4" muted playsinline preload="auto"></video><a class="b plein" hidden target="_blank" rel="noopener"></a><button type="button" class="b">スキップ</button></div>
 
-<script id="textes" type="application/json">{"lang": "ja", "Q1": ["つくる", "自動化する", "相談する"], "Q2": [["何をつくりますか？", ["ブランドデザイン", "ウェブサイト", "映像や画像", "そのほか"]], ["何を自動化しますか？", ["AIエージェント", "繰り返し作業", "コンテンツ制作", "まだわからない"]], ["どのように？", ["研修", "継続的な伴走", "意見だけ聞きたい"]]], "Q3": ["すぐに", "今月中", "いつか"], "M": {"parler": "相談する", "bonjour": "Samさん、こんにちは。", "projet": "プロジェクト", "veux": "希望", "quand": "時期", "fin": "よろしくお願いします。", "objet": "Studio Visionsへのご依頼", "copie": "本文をコピー", "copieOk": "コピーしました", "copieNon": "選択した文をコピーしてください", "a": "宛先", "fermer": "閉じる", "eNom": "お名前が入力されていません。", "eMail": "メールアドレスが正しくないようです。", "eNda": "NDAへの同意がないと、リンクをお送りできません。", "acces": "The New Toys Oneへの優先アクセスを申し込みます。", "nom": "名前", "soc": "会社名", "mail": "メール", "nda": "専用リンクを受け取る前に、秘密保持契約を結ぶことに同意します。", "objetAcces": "The New Toys One 優先アクセス"}, "N": ["新しいプロジェクト", "New Toys Robotics", "Night Watch Forces", "Bastard Club", "Pretoria V", "Steel Vision Fight", "コックピット"]}</script>
-<script src="../page.js?v=6"></script>
-<script type="module" src="../oeil.js?v=6"></script>
+<script id="textes" type="application/json">{"lang": "ja", "Q1": ["つくる", "自動化する", "相談する"], "Q2": [["何をつくりますか？", ["ブランドデザイン", "ウェブサイト", "映像や画像", "そのほか"]], ["何を自動化しますか？", ["AIエージェント", "繰り返し作業", "コンテンツ制作", "まだわからない"]], ["どのように？", ["研修", "継続的な伴走", "意見だけ聞きたい"]]], "Q3": ["すぐに", "今月中", "いつか"], "M": {"parler": "相談する", "bonjour": "Samさん、こんにちは。", "projet": "プロジェクト", "veux": "希望", "quand": "時期", "fin": "よろしくお願いします。", "objet": "Studio Visionsへのご依頼", "copie": "本文をコピー", "copieOk": "コピーしました", "copieNon": "選択した文をコピーしてください", "a": "宛先", "fermer": "閉じる", "eNom": "お名前が入力されていません。", "eMail": "メールアドレスが正しくないようです。", "eNda": "NDAへの同意がないと、リンクをお送りできません。", "acces": "The New Toys Oneへの優先アクセスを申し込みます。", "nom": "名前", "soc": "会社名", "mail": "メール", "nda": "専用リンクを受け取る前に、秘密保持契約を結ぶことに同意します。", "objetAcces": "The New Toys One 優先アクセス"}, "N": ["新しいプロジェクト", "Studio Visions", "New Toys Robotics", "Night Watch Forces", "Bastard Club", "Pretoria V", "Steel Vision Fight"]}</script>
+<script src="../page.js?v=7"></script>
+<script type="module" src="../oeil.js?v=7"></script>
 </body>
 </html>
