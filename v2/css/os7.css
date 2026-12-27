@@ -175,3 +175,4 @@ html[lang="ja"] .sndpill .lb{display:inline-flex;flex-direction:row-reverse}
 html:is([lang="nl"],[lang="es"]) .slot .nm{font-size:20px}
 .dtop .dw{font-style:normal}.wl-top .sm{display:none}
 @media (max-width:860px){.dtop{gap:10px;letter-spacing:.06em}.dtop .dw,.dtop kbd,.wl-top .lg{display:none}.wl-top .sm{display:inline}.wl-top .wl-nav{margin-right:var(--sndw)}}
+html[lang="ja"] .adetail ul{grid-template-columns:minmax(0,1fr)}.adetail li span{flex:none}

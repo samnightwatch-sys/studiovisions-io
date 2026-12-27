@@ -1,5 +1,8 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v10.5.1 — 27.12.2026
+- Arsenal en japonais : les mots longs restent dans leur case.
+
 ## v10.5.0 — 27.12.2026
 Une seule langue du début à la fin, et le japonais (demande de Sam).
 - La langue choisie à l'entrée tient sur toutes les pages : projets, cockpit (les sept pages du studio étaient restées en français), Night Watch Forces, Bastard Club, New Toys Robotics, Pretoria V, archives, jeu de Noël.

@@ -540,7 +540,8 @@
 "Langue": ["Language", "Taal", "Idioma", "言語"],
 "Veille de nuit": ["Night watch", "Nachtwacht", "Guardia de noche", "夜の見張り"],
 "Cap nord": ["North Cape", "Noordkaap", "Cabo Norte", "北の岬"],
-"Sous-sol": ["Basement", "Kelder", "Sótano", "地下室"]
+"Sous-sol": ["Basement", "Kelder", "Sótano", "地下室"],
+"Vision": ["Vision", "Zicht", "Visión", "視界"]
 };
   const cle = t => String(t).replace(/\s*\[À VALIDER\]\s*/g, "").replace(/\u00a0/g, " ").replace(/’/g, "'");
   const nb = t => t.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
