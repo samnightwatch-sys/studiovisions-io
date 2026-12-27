@@ -75,7 +75,18 @@
       invite: "They are not like you. We are them.",
       cta: "Voir le teaser sur YouTube", url: SITE.pretoria,
       links: [{ label: "Ça t'intéresse ? Contact", go: "#liaison" }],
-      photos: serie("pretoria-v", 1, 7) },                              /* images du teaser v3, puis Novice */
+      /* v10.4.0 : la page Pretoria V est un film. hero = la grande image derrière, trois vues à faire glisser ;
+         suite = les grands plans plein écran quand on descend. Chaque nom est un trio dans media/pretoria/ :
+         nom.mp4 (ordinateur), nom-m.mp4 (téléphone), nom.jpg (image d'attente). Changer un plan = changer son nom ici.
+         Tant que « film » est là, le dossier « 2 Univers / Pretoria V » du Mac ne change plus cette page. */
+      film: {
+        dir: "media/pretoria/",
+        hero: ["approche", "monture", "gardien"],
+        phrase: { fr: "40 000 ans se sont écoulés.", en: "40,000 years have passed.", nl: "40.000 jaar zijn voorbijgegaan.", es: "Han pasado 40 000 años." },
+        suite: ["vide", "regard", "plage", "hublot", "robot", "scarabee", "geant"],
+        cadre: { approche: 4, monture: 30, gardien: 10, vide: 62, regard: 22, plage: 6, hublot: 30, robot: 28, scarabee: 66, geant: 48 },   /* écran très large : hauteur à garder, 0 = haut de l'image, 100 = bas */
+        bas: { fr: "Descendre", en: "Scroll down", nl: "Naar beneden", es: "Bajar" }
+      } },
     { id: "new-toys-robotics", code: "NTR", label: "NEW TOYS ROBOTICS", logo: "logos/ntr.webp", wide: true, say: "New Toys Robotics",
       tag: "Things that shouldn't exist yet",
       title: "New Toys Robotics",

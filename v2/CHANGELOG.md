@@ -1,5 +1,12 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v10.4.0 — 27.12.2026
+- Pretoria V : les sept images étirées sont remplacées par les plans choisis par Sam, repris dans les originaux 1080p. Une grande image derrière, sur trois vues à faire glisser ; puis, en descendant, sept plans plein écran qui se recouvrent, la phrase « 40 000 ans se sont écoulés. » et un rappel du teaser à la fin.
+- Dix boucles dans media/pretoria/ (ordinateur, téléphone, image d'attente). Seul le plan à l'écran joue ; le suivant se charge juste avant.
+- La page se règle dans js/worlds.js (film : hero, suite). Le dossier « 2 Univers / Pretoria V » du Mac ne la change plus.
+- Écrans 21:9 et 32:9 : les plans gardent leur hauteur, les bords se fondent dans le noir.
+- Logos des six pages d'univers plus grands, sur ordinateur et téléphone.
+
 ## v10.3.1 — 27.12.2026
 - Écrans très larges (32:9, comme celui de Sam) : cockpit à ses proportions au milieu, vitre plus haute, logos plus grands ; pages agrandies.
 - Les visuels des opérations se chargent pendant le vol.

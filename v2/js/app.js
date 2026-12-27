@@ -598,11 +598,14 @@
       const st = e.target.closest("[data-w]"); if (st) { Sfx.turn(); stepWp(+st.dataset.w); return; }
       if (e.target.closest("[data-soon]")) { Sfx.back(); toast(S.v2.soon); return; }
       const pk = e.target.closest("[data-pk]"); if (pk) { galGo(+pk.dataset.pk, true); return; }
-      const pp = e.target.closest("[data-p]"); if (pp) { galStep(+pp.dataset.p, true); return; }
+      if (e.target.closest("[data-bas]")) { const w = $("#world"); w.scrollTo({ top: $(".wl-hero", w).offsetHeight, behavior: RM ? "auto" : "smooth" }); return; }
+      const pp = e.target.closest("[data-p]"); if (pp) { const g = pp.classList.contains("wl-hit") ? e.clientX - hitX : 0; galStep(Math.abs(g) > 40 ? (g < 0 ? 1 : -1) : +pp.dataset.p, true); return; }
     });
+    /* à la souris aussi, on fait glisser la grande image */
+    let hitX = 0; $("#world").addEventListener("pointerdown", e => { hitX = e.clientX; });
     /* au doigt : on glisse sur la photo pour passer à la suivante */
     let tsx = 0, tsy = 0, tsOk = false;
-    $("#world").addEventListener("touchstart", e => { const t = e.touches[0]; tsx = t.clientX; tsy = t.clientY; tsOk = GAL.n > 1 && !e.target.closest("a,button") && (innerWidth > 860 || tsy < innerHeight * .5); }, { passive: true });
+    $("#world").addEventListener("touchstart", e => { const t = e.touches[0]; tsx = t.clientX; tsy = t.clientY; tsOk = GAL.n > 1 && !e.target.closest("a,button") && (e.target.closest(".wl-hero") ? true : !$("#world").classList.contains("film") && (innerWidth > 860 || tsy < innerHeight * .5)); }, { passive: true });
     $("#world").addEventListener("touchend", e => {
       if (!tsOk) return;
       const t = e.changedTouches[0], dx = t.clientX - tsx, dy = t.clientY - tsy;
@@ -1611,12 +1614,18 @@
     const ph = m.photos && m.photos.length ? m.photos.slice() : [];
     if (!ph.length && m.photo && !(m.video && !RM)) ph.push(m.photo);
     /* une photo s'écrit "chemin.jpg", ou { src: "chemin.jpg", fit: "contain" } pour la montrer entière (affiche avec du texte) */
-    const slides = (m.video && !RM ? [{ v: m.video, p: m.photo }] : []).concat(ph.map(p => typeof p === "string" ? { i: p } : { i: p.src, fit: p.fit }));
-    el.innerHTML =
+    const F = m.film, pt = innerWidth <= 860, fv = n => F.dir + n + (pt ? "-m.mp4" : ".mp4"), fp = n => F.dir + n + ".jpg", fc = n => ' style="object-position:50% ' + (F.cadre && F.cadre[n] != null ? F.cadre[n] : 50) + '%"';
+    const slides = F ? F.hero.map(n => RM ? { i: fp(n), c: fc(n) } : { v: fv(n), p: fp(n), c: fc(n), lazy: true }) : (m.video && !RM ? [{ v: m.video, p: m.photo }] : []).concat(ph.map(p => typeof p === "string" ? { i: p } : { i: p.src, fit: p.fit }));
+    const top = '<header class="wl-top"><button type="button" class="hud-btn" id="wlBack">‹ ' + esc(S.v2.back) + " <kbd>ÉCHAP</kbd></button>" +
+        '<span class="wl-n">' + pad(i + 1) + " / " + pad(NW) + "</span>" +
+        '<span class="wl-nav"><button type="button" class="gl-step" data-w="-1" aria-label="' + esc(S.v2.prev) + '">‹</button><button type="button" class="gl-step" data-w="1" aria-label="' + esc(S.v2.next) + '">›</button></span></header>';
+    const dit = o => o[S.lang] || o.fr;
+    el.classList.toggle("film", !!F);
+    el.innerHTML = (F ? top + '<section class="wl-hero">' : "") +
       '<div class="wl-ph">' + (slides.length ? slides.map((s, k) =>
         '<div class="wl-s' + (k === 0 ? " on" : "") + '">' + (s.v
-          ? '<video src="' + esc(s.v) + '"' + (s.p ? ' poster="' + esc(s.p) + '"' : "") + ' autoplay muted loop playsinline preload="auto"></video>'
-          : '<i class="bg"></i><img ' + (k < 2 ? "src" : "data-src") + '="' + esc(s.i) + '"' + (s.fit === "contain" ? ' data-fit="contain"' : "") + ' alt="" decoding="async" draggable="false">') + "</div>").join("")
+          ? '<video ' + (s.lazy && k ? "data-src" : "src") + '="' + esc(s.v) + '"' + (s.p ? ' poster="' + esc(s.p) + '"' : "") + (s.lazy && k ? "" : " autoplay") + (s.c || "") + ' muted loop playsinline preload="auto"></video>'
+          : '<i class="bg"></i><img ' + (k < 2 ? "src" : "data-src") + '="' + esc(s.i) + '"' + (s.fit === "contain" ? ' data-fit="contain"' : "") + (s.c || "") + ' alt="" decoding="async" draggable="false">') + "</div>").join("")
         : '<div class="slot"><i></i><i></i><i></i><i></i><b>' + esc(S.v2.photoTodo) + "</b><small>" + esc(m.label) + "</small></div>") + "</div>" +
       (slides.length > 1 ? '<button type="button" class="wl-hit" data-p="1" tabindex="-1" aria-hidden="true"></button>' +
         '<div class="wl-gal" id="wlGal" role="group" aria-label="' + esc(S.v2.photos) + '">' +
@@ -1625,9 +1634,7 @@
           '<span class="wl-count"><b id="wlK">01</b> / ' + pad(slides.length) + "</span>" +
           '<button type="button" class="gl-step" data-p="1" aria-label="' + esc(S.v2.photoNext) + '">›</button>' +
           '<i class="wl-prog" aria-hidden="true"><b></b></i></div>' : "") +
-      '<header class="wl-top"><button type="button" class="hud-btn" id="wlBack">‹ ' + esc(S.v2.back) + " <kbd>ÉCHAP</kbd></button>" +
-        '<span class="wl-n">' + pad(i + 1) + " / " + pad(NW) + "</span>" +
-        '<span class="wl-nav"><button type="button" class="gl-step" data-w="-1" aria-label="' + esc(S.v2.prev) + '">‹</button><button type="button" class="gl-step" data-w="1" aria-label="' + esc(S.v2.next) + '">›</button></span></header>' +
+      (F ? "" : top) +
       '<div class="wl-body">' +
         (m.logo ? '<img class="wl-logo' + (m.wide ? " wide" : "") + '" src="' + esc(m.logo) + '" alt="' + esc(m.label) + '">'
                 : '<div class="wl-logo ph"><b>' + esc(m.code) + "</b><small>" + esc(S.v2.logoTodo) + "</small></div>") +
@@ -1640,7 +1647,13 @@
         (links ? '<p class="wl-links">' + links + "</p>" : "") +
         (S.lang !== "fr" && m.go ? '<p class="wl-note">' + esc(S.v2.frOnly) + "</p>" : "") +
         (m.foot ? '<p class="wl-foot">' + esc(m.foot) + "</p>" : "") +
-      "</div>";
+      "</div>" +
+      (F ? '<button type="button" class="wl-bas" data-bas><span>' + esc(dit(F.bas)) + '</span><i aria-hidden="true"></i></button></section>' +
+        '<section class="wl-suite"><p class="ws-ph"><span>' + esc(dit(F.phrase)) + "</span></p>" +
+        F.suite.map(n => '<div class="ws-s">' + (RM ? '<img src="' + esc(fp(n)) + '" alt="" loading="lazy" decoding="async"' + fc(n) + '>'
+          : '<video data-src="' + esc(fv(n)) + '" data-poster="' + esc(fp(n)) + '"' + fc(n) + ' muted loop playsinline preload="none" aria-hidden="true"></video>') + "</div>").join("") +
+        '<div class="ws-end">' + (m.logo ? '<img src="' + esc(m.logo) + '" alt="">' : "") + "<p>" + esc(m.invite) + '</p><div class="wl-acts">' + act.replace(" wl-go", "") + "</div>" +
+          (links ? '<p class="wl-links">' + links + "</p>" : "") + "</div></section>" : "");
     el.hidden = false; el.classList.remove("in"); void el.offsetWidth; el.classList.add("in");
     el.scrollTop = 0;
     document.body.classList.add("worlded");
@@ -1648,16 +1661,36 @@
     $$("[data-decode]", el).forEach(x => decode(x));
     document.title = m.label + " — Studio Visions";
     Sfx.arrive();
-    galStart(el, slides.length);
+    galStart(el, slides.length, F ? 9000 : 6000);
+    el.onscroll = F ? () => { if (!filmT) filmT = requestAnimationFrame(() => { filmT = 0; filmVoir(el); }); } : null;
+    if (F) filmVoir(el);
     const b = $(".wl-go", el); if (b && !touch) b.focus({ preventScroll: true });
   }
 
   /* ---------------------------------------------------------------- PHOTOS D'UN UNIVERS
      La série défile seule (une photo toutes les 6 s). Dès que le visiteur choisit lui-même, elle l'attend 15 s.
      Numéros, flèches ‹ ›, touches ↑ ↓, glisser au doigt, ou un clic sur la photo. */
+  /* PAGE FILM : seul le plan à l'écran joue ; le suivant se charge juste avant d'arriver. */
+  let filmT = 0;
+  const joue = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  function filmVoir(el) {
+    if (!D.world || !$(".wl-hero", el)) return;
+    const H = innerHeight, L = $$(".ws-s,.ws-end", el);
+    $$(".ws-s", el).forEach((s, k) => {
+      const v = $("video", s); if (!v) return;
+      const r = s.getBoundingClientRect(), cache = L[k + 1] ? L[k + 1].getBoundingClientRect().top : H;     /* le plan suivant le recouvre */
+      if (r.top < H * 2.2 && !v.poster) v.poster = v.dataset.poster;
+      if (r.top < H * 1.6 && v.dataset.src) { v.preload = "auto"; v.src = v.dataset.src; v.removeAttribute("data-src"); }
+      const vu = r.top < H * .92 && r.bottom > 0 && cache > H * .08;
+      if (vu && v.paused && v.src) joue(v); else if (!vu && !v.paused) v.pause();
+    });
+    const h = $(".wl-s.on video", el), haut = el.scrollTop < H * .92;
+    if (h) { if (haut && h.paused) joue(h); else if (!haut && !h.paused) h.pause(); }
+  }
   const GAL = { n: 0, k: 0, el: null, iv: 0, hold: 0, ms: 6000 };
   function galLoad(k) {
-    const s = GAL.el && $$(".wl-s", GAL.el)[k], im = s && $("img", s);
+    const s = GAL.el && $$(".wl-s", GAL.el)[k], im = s && $("img", s), vd = s && $("video", s);
+    if (vd && vd.dataset.src) { vd.src = vd.dataset.src; vd.removeAttribute("data-src"); }
     if (!im) return;
     if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); }
     const fit = () => {                              /* affiche ou carré : l'image entière, posée sur son propre flou */
@@ -1666,12 +1699,12 @@
     };
     if (im.complete) fit(); else im.addEventListener("load", fit, { once: true });
   }
-  function galStart(el, n) {
+  function galStart(el, n, ms) {
     galStop();
-    GAL.el = el; GAL.n = n; GAL.k = 0;
+    GAL.el = el; GAL.n = n; GAL.k = 0; GAL.ms = ms || 6000; el.style.setProperty("--galms", GAL.ms + "ms");
     if (n < 1) return;
     galLoad(0); galLoad(1);
-    if (n > 1 && !RM) { galProg(true); GAL.iv = setInterval(() => { if (Date.now() >= GAL.hold && !document.hidden) galGo(GAL.k + 1); }, GAL.ms); }
+    if (n > 1 && !RM) { galProg(true); GAL.iv = setInterval(() => { if (Date.now() >= GAL.hold && !document.hidden && !(el.classList.contains("film") && el.scrollTop > innerHeight * .5)) galGo(GAL.k + 1); }, GAL.ms); }
   }
   function galProg(on) {
     const g = GAL.el && $("#wlGal", GAL.el); if (!g) return;
@@ -1698,7 +1731,7 @@
     D.world = null;
     galStop();
     document.body.classList.remove("worlded");
-    const el = $("#world"); if (el) { el.hidden = true; el.innerHTML = ""; }   /* la vidéo de fond s'arrête avec la page */
+    const el = $("#world"); if (el) { el.onscroll = null; el.hidden = true; el.innerHTML = ""; }   /* la vidéo de fond s'arrête avec la page */
     visPaint();
     if (!quiet) document.title = "Studio Visions";
   }
@@ -2015,7 +2048,7 @@
       if (D.world) {
         if (k === "Escape") { e.preventDefault(); backToDeck(); }
         else if (k === "ArrowLeft" || k === "ArrowRight") { e.preventDefault(); Sfx.turn(); stepWp(k === "ArrowRight" ? 1 : -1); }
-        else if ((k === "ArrowUp" || k === "ArrowDown") && GAL.n > 1) { e.preventDefault(); galStep(k === "ArrowDown" ? 1 : -1, true); }
+        else if ((k === "ArrowUp" || k === "ArrowDown") && GAL.n > 1 && !$("#world").classList.contains("film")) { e.preventDefault(); galStep(k === "ArrowDown" ? 1 : -1, true); }
         return;
       }
       if (k === "ArrowLeft" || k === "ArrowUp") { e.preventDefault(); stepWp(-1); }
