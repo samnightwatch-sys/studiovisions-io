@@ -1,5 +1,14 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v10.3.0 — 27.12.2026
+L'interface de Tactical OS (v7) revient sur les pages du cockpit, avec les textes d'aujourd'hui (demande de Sam).
+- Trois colonnes : missions à gauche avec le japonais, contenu, radar et télémétrie à droite ; bandeau et touches en bas.
+- Radar : un point par opération ; au survol d'une opération, son nom s'allume sur le radar.
+- Typographie : SV Display (titres étroits, capitales) et JetBrains Mono (données). Instrument Sans reste pour le texte courant et le nom.
+- Équerres, barres de liaison, voyants ; l'orange signal remplace le fluo et le blanc froid.
+- Menu du cockpit : mêmes typos, japonais sous chaque entrée, survol en blanc plein.
+- Le décor, le vol et les textes ne changent pas. Tout est dans css/os7.css.
+
 ## v10.2.1 — 26.12.2026
 - Sans 3D : la rangée de logos reste au-dessus des boutons de vol.
 - L’aide ne couvre plus ni le logo, ni les boutons de vol ; ENTRER reste visible au téléphone.

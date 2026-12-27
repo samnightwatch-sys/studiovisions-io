@@ -286,9 +286,9 @@
     let cv = null, cx = null, blips = [], hi = null, raf = 0, last = 0, ang = 0, size = 0;
     let rgb = "255,255,255";
     function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
-    function mount(canvas, keys) {
+    function mount(canvas, keys, noms) {
       cv = canvas; cx = cv.getContext("2d");
-      blips = keys.map((k, i) => ({ k, a: (i / keys.length) * Math.PI * 2 + hash(k) * .5, r: .28 + hash(k + "r") * .62, lit: 0 }));
+      blips = keys.map((k, i) => ({ k, nom: noms && noms[i] || k, a: (i / keys.length) * Math.PI * 2 + hash(k) * .5, r: .28 + hash(k + "r") * .62, lit: 0 }));
       fit();
       addEventListener("resize", fit);
       frame(0);
@@ -325,13 +325,14 @@
         const x = c + Math.cos(b.a) * R * b.r, y = c + Math.sin(b.a) * R * b.r;
         const on = hi === b.k;
         const a = on ? 1 : (RM ? .8 : .18 + b.lit * .82);
-        cx.fillStyle = on ? "rgba(169,212,255,1)" : "rgba(" + rgb + "," + a.toFixed(3) + ")";
+        cx.fillStyle = on ? "rgba(255,122,61,1)" : "rgba(" + rgb + "," + a.toFixed(3) + ")";
         cx.beginPath(); cx.arc(x, y, on ? 3.5 : 2.4, 0, Math.PI * 2); cx.fill();
         if (on) {
-          cx.strokeStyle = "rgba(169,212,255,.9)";
+          cx.strokeStyle = "rgba(255,122,61,.9)";
           cx.strokeRect(x - 9, y - 9, 18, 18);
           cx.font = "9px " + getComputedStyle(document.body).getPropertyValue("--mono");
-          cx.fillText(b.k.toUpperCase(), x + 13, y + 3);
+          const w = cx.measureText(b.nom.toUpperCase()).width;
+          cx.fillText(b.nom.toUpperCase(), Math.max(2, Math.min(size - w - 2, x > c ? x - 13 - w : x + 13)), y + 3);
         }
       }
     }

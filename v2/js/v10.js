@@ -6,13 +6,13 @@
   "use strict";
   const S = window.SV, C = window.SV_CONTENU || {}, L = S.lang;
   const t4 = o => o[L] || o.fr;
-  S.version = "v10.2.1";
+  S.version = "v10.3.0";
   S.volUi = { fr: ["Voler à gauche", "Voler à droite"], nl: ["Vlieg naar links", "Vlieg naar rechts"], en: ["Fly left", "Fly right"], es: ["Volar a la izquierda", "Volar a la derecha"] }[S.lang] || ["Voler à gauche", "Voler à droite"];
   { const v = { fr: "Vole", nl: "Vlieg", en: "Fly", es: "Vuela" }[S.lang] || "Vole", c = S.deck.coach; [c.keys, c.touch].forEach(a => { a[0] = [v].concat(a[0].slice(1)); }); }
   /* les logos : ar = largeur / hauteur du fichier, o = taille optique (1 = pleine hauteur) pour qu'ils pèsent tous pareil */
   { const T = { "studio-visions": [563 / 720, 1], "night-watch-forces": [496 / 720, 1], "bastard-club": [900 / 368, .5], "pretoria-v": [676 / 720, .95], "new-toys-robotics": [780 / 414, .6], "black-tintin-world": [720 / 703, .9] };
     S.worlds.forEach(w => { const t = T[w.id]; if (t) { w.ar = t[0]; w.o = t[1]; } }); }
-  S.fluo = "#c8ff2e";
+  S.fluo = "#ff7a3d";      /* l'orange signal de Tactical OS */
   S.signature = "Développé par Studio Visions";
   S.title.tag = "(SV®)";
   S.title.game.start[1] = t4({ fr: "Entrer dans nos univers", en: "Enter our worlds", nl: "Stap in onze werelden", es: "Entrar en nuestros universos" });
@@ -37,6 +37,14 @@
       en: ["The studio", "Arsenal", "Operations", "Ground", "Protocol", "Craft", "Contact"],
       nl: ["De studio", "Arsenaal", "Operaties", "Terrein", "Protocol", "Vak", "Contact"],
       es: ["El estudio", "Arsenal", "Operaciones", "Terreno", "Protocolo", "Oficio", "Contacto"] }) };
+
+  /* ---------- l'interface de Tactical OS autour des pages ---------- */
+  S.os = t4({
+    fr: { ops: "OPÉRATIONS", relay: "RELAIS", bxl: "BRUXELLES", sound: "SON", keys: [["1–7", "MISSION"], ["← →", "SUIVANTE"], ["/", "MENU"], ["N", "VISION"], ["M", "SON"], ["ÉCHAP", "COCKPIT"]] },
+    en: { ops: "OPERATIONS", relay: "RELAY", bxl: "BRUSSELS", sound: "SOUND", keys: [["1–7", "MISSION"], ["← →", "NEXT"], ["/", "MENU"], ["N", "VISION"], ["M", "SOUND"], ["ESC", "COCKPIT"]] },
+    nl: { ops: "OPERATIES", relay: "RELAIS", bxl: "BRUSSEL", sound: "GELUID", keys: [["1–7", "MISSIE"], ["← →", "VOLGENDE"], ["/", "MENU"], ["N", "ZICHT"], ["M", "GELUID"], ["ESC", "COCKPIT"]] },
+    es: { ops: "OPERACIONES", relay: "ENLACE", bxl: "BRUSELAS", sound: "SONIDO", keys: [["1–7", "MISIÓN"], ["← →", "SIGUIENTE"], ["/", "MENÚ"], ["N", "VISIÓN"], ["M", "SONIDO"], ["ESC", "COCKPIT"]] } });
+  S.os.ticker = S.hud.ticker;
 
   /* ---------- LE SERMENT : la Nightwatch écrit, le visiteur répond. Toujours « nous ». ----------
      q : ce qu'elle écrit ; a : la bonne réponse ; b : la mauvaise ; r : ce qu'elle répond à la mauvaise */

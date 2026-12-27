@@ -499,7 +499,7 @@
     const menuBtn = '<button class="hud-btn cmdb" type="button" aria-haspopup="dialog">' + esc(K.command) + " <kbd>/</kbd></button>";
     /* v10 : le tableau de bord (rendu 3D, outils/tableau-de-bord.py) remplace le fauteuil dessiné. Son écran porte le menu du studio. */
     /* v10.2.0 : le cockpit de Sam (sa vidéo Midjourney, vitre découpée). Le menu est dans les deux écrans du tableau, la cible au milieu. */
-    const lien = (m, i) => '<a href="#' + m.id + '"><small>' + m.n + "</small><b>" + esc(S.dash.items[i]) + "</b></a>";
+    const lien = (m, i) => '<a href="#' + m.id + '"><small>' + m.n + "</small><b>" + esc(S.dash.items[i]) + '</b><span class="jp" aria-hidden="true">' + m.jp + "</span></a>";
     const dash = '<img class="dk-ck" src="img/cockpit.webp" srcset="img/cockpit-m.webp 1456w, img/cockpit.webp 3200w" sizes="(max-width:860px) 165vw, 140vw" alt="" draggable="false">' +
       '<nav class="dk-dash" aria-label="' + esc(S.dash.label) + '"><div class="dk-menu"><div class="sc a">' + S.missions.slice(0, 4).map(lien).join("") + '</div><div class="sc b">' + S.missions.slice(4).map((m, i) => lien(m, i + 4)).join("") + "</div></div></nav>";
     $("#hq").innerHTML =
@@ -533,6 +533,17 @@
         ? '<a class="dk-eye" data-oracle href="' + esc(eyeHref()) + '" aria-label="' + esc(S.v2.eyeTip) + '"><span class="co"><b>' + esc(S.v2.questions) + '</b><span class="co-line" id="coLine" aria-live="polite"></span><span class="co-heard" id="coHeard"></span></span><img src="img/oeil.webp" alt="" width="64" height="64" draggable="false"></a>'
         /* sans l'Œil : il ne reste que la bulle du copilote, en bas à droite */
         : '<div class="dk-eye off"><span class="co"><span class="co-line" id="coLine" aria-live="polite"></span><span class="co-heard" id="coHeard"></span></span></div>') +
+      /* v10.3.0 : l'interface de Tactical OS autour des pages (missions à gauche, radar à droite, bandeau en bas) */
+      '<nav class="missions os" aria-label="' + esc(K.tabs) + '"><h2><span>MISSIONS</span><span>' + pad(S.missions.length) + "</span></h2>" +
+        '<ul class="mlist">' + S.missions.map((m, i) =>
+          '<li><a class="mi" href="#' + m.id + '" data-i="' + i + '"><span class="n">' + m.n + '</span><span class="l">' + esc(m.label) + '</span><span class="s"><span>' + esc(m.sub) + '</span><span class="jp" aria-hidden="true">' + m.jp + "</span></span></a></li>").join("") + "</ul>" +
+        '<button type="button" class="os-back"><span aria-hidden="true">‹</span>' + esc(K.back) + "<kbd>" + esc(S.os.keys[S.os.keys.length - 1][0]) + "</kbd></button></nav>" +
+      '<aside class="tele os" aria-hidden="true"><h2><span>RADAR</span><span>' + esc(S.os.ops) + " " + pad(S.operations.list.length) + "</span></h2>" +
+        '<div class="radar"><canvas id="radar"></canvas></div><ul class="tlist">' +
+          "<li><span>POSITION</span><b>50°11′N 05°34′E</b></li><li><span>BASE</span><b>LA ROCHE-EN-ARDENNE</b></li><li><span>" + esc(S.os.relay) + "</span><b>" + esc(S.os.bxl) + "</b></li>" +
+          '<li><span>MISSION</span><b id="tMis">--</b></li><li><span>' + esc(S.os.sound) + '</span><b id="tSnd"></b></li><li><span>VISION</span><b id="tMode"></b></li></ul>' +
+        "<div><h2><span>LIAISON</span><span>STABLE</span></h2>" + '<div class="sigbars" id="sigbars">' + "<i></i>".repeat(16) + "</div></div></aside>" +
+      '<footer class="hud-bot os" aria-hidden="true"><div class="ticker"><span>' + esc(S.os.ticker.repeat(4)) + '</span></div><div class="keys">' + S.os.keys.map(k => "<span><kbd>" + esc(k[0]) + "</kbd>" + esc(k[1]) + "</span>").join("") + "</div></footer>" +
       /* en-tête du panneau : les sept pages du studio en onglets, plus précédent / suivant */
       '<main class="panel glass" id="panel" tabindex="-1" aria-label="' + esc(S.v2.site) + '" hidden><div class="gl-head">' +
         '<button type="button" class="gl-step" data-step="-1" aria-label="Page précédente">‹</button>' +
@@ -573,7 +584,11 @@
     $(".dk-arrow.l").addEventListener("click", () => stepWp(-1));
     $(".dk-arrow.r").addEventListener("click", () => stepWp(1));
     $("#tgBody").addEventListener("click", e => { if (e.target.closest("[data-engage]")) { e.preventDefault(); engage(); } });
-    $("#glClose").addEventListener("click", () => { Sfx.back(); location.hash = "#vol"; });
+    [$("#glClose"), $(".os-back")].forEach(b => b.addEventListener("click", () => { Sfx.back(); location.hash = "#vol"; }));
+    $(".missions.os").addEventListener("mouseover", e => { const a = e.target.closest(".mi"); if (a && a !== D.mi) { D.mi = a; Sfx.move(); } });
+    $(".missions.os").addEventListener("click", e => { if (e.target.closest(".mi")) Sfx.select(); });
+    const barres = $$("#sigbars i"), signal = () => { if (!D.open || document.hidden) return; const n = RM ? 13 : 11 + Math.round(Math.random() * 5); barres.forEach((b, i) => b.classList.toggle("on", i < n)); tele(); };
+    D.signal = signal; setInterval(signal, 900);
     $$("#panel .gl-step").forEach(b => b.addEventListener("click", () => stepMission(+b.dataset.step)));
     /* page d'univers : retour, univers précédent ou suivant, lien pas encore branché */
     $("#world").addEventListener("click", e => {
@@ -1382,7 +1397,7 @@
         d.classList.remove("swap"); void d.offsetWidth; d.classList.add("swap");
       };
       slots.forEach((s, i) => {
-        s.addEventListener("click", () => { sel(i); Sfx.select(); if (innerWidth <= 1100) $("#adetail").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); });
+        s.addEventListener("click", () => { sel(i); Sfx.select(); if (innerWidth < 1440) $("#adetail").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); });
         s.addEventListener("mouseenter", () => Sfx.move());
       });
       $(".slots", pin).addEventListener("keydown", e => {
@@ -1515,6 +1530,14 @@
     return out + "</svg>";
   }
 
+  /* la télémétrie dit l'état réel : page ouverte, son, vision */
+  function tele() {
+    const a = $("#tMis"); if (!a) return;
+    const m = S.missions.find(x => x.id === curMission), put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+    if (m) put(a, m.n + "/" + pad(S.missions.length) + " " + m.label);
+    put($("#tSnd"), $("#snd").dataset.on === "1" ? "ON" : "OFF");
+    put($("#tMode"), S.deck.vision.modes[vision].toUpperCase());
+  }
   function openMission(id) {
     const m = S.missions.find(x => x.id === id), idx = S.missions.indexOf(m);
     curMission = id;
@@ -1525,11 +1548,14 @@
     $$(".gl-tabs a").forEach((a, j) => {
       if (j !== idx) { a.removeAttribute("aria-current"); return; }
       a.setAttribute("aria-current", "page");
-      const box = a.parentNode;                      /* onglet courant ramené au centre de la rangée */
-      box.scrollLeft = a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2;
+      const box = a.parentNode, centre = () => { box.scrollLeft = a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2; };      /* onglet courant ramené au centre de la rangée */
+      centre(); if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(centre);
     });
+    $$(".missions.os .mi").forEach((a, j) => { if (j === idx) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     D.open = true;
     document.body.classList.add("paneled");
+    if (!D.radar) { D.radar = true; Radar.mount($("#radar"), S.operations.list.map(p => p.k), S.operations.list.map(p => p.lab)); }
+    D.signal && D.signal(); tele();
     panel.scrollTop = 0;
     if (!panel.contains(document.activeElement)) panel.focus({ preventScroll: true });   /* le clavier fait défiler le contenu tout de suite */
     panel.classList.remove("wipe"); void panel.offsetWidth; panel.classList.add("wipe");
