@@ -523,8 +523,8 @@ body.alert .status{color:var(--sig)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
 .sec-title.sm{font-size:clamp(32px,4.2vw,64px);max-width:20ch}
-.intel .pm::after{content:"LIRE"}
-.intel[open] .pm::after{content:"FERMER"}
+.intel .pm::after{content:attr(data-o)}
+.intel[open] .pm::after{content:attr(data-f)}
 .qa .pm::after{content:"+"}
 .qa[open] .pm::after{content:"−"}
 #curtain.cover i{animation:cov .55s var(--snap) forwards}

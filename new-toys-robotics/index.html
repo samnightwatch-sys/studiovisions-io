@@ -8,6 +8,7 @@
 <meta name="description" content="Next-generation objects and interfaces for people who create. By invitation.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#10161b">
+<script src="../js/langue.js"></script>
 <style>
 @font-face{font-family:Texte;src:url(../projets/fonts/instrument.woff2) format('woff2');font-weight:400 700;font-display:swap}
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
@@ -32,8 +33,9 @@ small{font-size:15px;color:#c3cad0}small a{color:#fff}
 .k{position:absolute;top:10px;left:clamp(10px,2vw,32px);display:flex;align-items:center;min-height:44px;font-size:15px;color:#fff;text-decoration:none;opacity:.6}.k:hover,.k:focus-visible{opacity:1}
 .l button{font:inherit;font-size:15px;color:#fff;background:none;border:0;min-width:44px;min-height:44px;cursor:pointer;opacity:.6}.l button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
 :focus-visible{outline:2px solid #fff;outline-offset:4px}
-[lang=fr] .en,[lang=en] .fr{display:none}
+.fr,.nl,.en,.es,.ja{display:none}[lang=fr] .fr,[lang=nl] .nl,[lang=en] .en,[lang=es] .es,[lang=ja] .ja{display:inline}html[lang=ja] body{font-family:Texte,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif;word-break:auto-phrase;line-break:strict}
 @media(max-width:400px) and (max-height:700px){.scene p:not(.deb){font-size:15px}.scene section{gap:18px}}
+@media(max-width:480px){.k span{font-size:0}.k{font-size:24px;min-width:44px}.l button{min-width:40px}}
 @media(max-width:400px){.b{letter-spacing:.02em;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}main{height:100svh}.deb{display:none}}
 </style>
@@ -42,23 +44,21 @@ small{font-size:15px;color:#c3cad0}small a{color:#fff}
 <main>
 <div class="scene fin">
 <canvas role="img" aria-label="A round screen lights up orange in the dark"></canvas>
-<p class="deb" aria-hidden="true"><b>New Toys Robotics</b><span class="en">Scroll</span><span class="fr">Défile</span><i></i></p>
+<p class="deb" aria-hidden="true"><b>New Toys Robotics</b><span class="fr">Défile</span><span class="nl">Scroll</span><span class="en">Scroll</span><span class="es">Desliza</span><span class="ja">スクロール</span><i></i></p>
 <section>
-<div><h1><span class="en">New toys.<br>By invitation.</span><span class="fr">De nouveaux jouets.<br>Sur invitation.</span></h1>
-<p><span class="en">We imagine next-generation objects and interfaces for people who create. Our first creature, The&nbsp;New&nbsp;Toys&nbsp;One, is still in development. You&nbsp;request access, you sign an&nbsp;NDA with Sam, and we send you your personal link.</span><span class="fr">On imagine des objets et des interfaces nouvelle génération pour ceux qui créent. Notre première créature, The&nbsp;New&nbsp;Toys&nbsp;One, est encore en développement. Tu&nbsp;demandes l’accès, tu&nbsp;signes un&nbsp;accord de confidentialité avec Sam, et&nbsp;on&nbsp;t’envoie ton lien personnel.</span></p></div>
-<div class="r"><a class="b" id="m" href="mailto:sam@studiovisions.io?subject=The%20New%20Toys%20One"><span class="en">Request priority access</span><span class="fr">Demander un accès prioritaire</span></a>
+<div><h1><span class="fr">De nouveaux jouets.<br>Sur invitation.</span><span class="nl">Nieuw speelgoed.<br>Op uitnodiging.</span><span class="en">New toys.<br>By invitation.</span><span class="es">Juguetes nuevos.<br>Con invitación.</span><span class="ja">新しいおもちゃ。<br>招待制です。</span></h1>
+<p><span class="fr">On imagine des objets et des interfaces nouvelle génération pour ceux qui créent. Notre première créature, The&nbsp;New&nbsp;Toys&nbsp;One, est encore en développement. Tu&nbsp;demandes l’accès, tu&nbsp;signes un&nbsp;accord de confidentialité avec Sam, et&nbsp;on&nbsp;t’envoie ton lien personnel.</span><span class="nl">We bedenken objecten en interfaces van de volgende generatie voor makers. Ons eerste wezen, The&nbsp;New&nbsp;Toys&nbsp;One, is nog in ontwikkeling. Je&nbsp;vraagt toegang aan, je&nbsp;tekent een&nbsp;NDA met Sam, en we&nbsp;sturen je je persoonlijke link.</span><span class="en">We imagine next-generation objects and interfaces for people who create. Our first creature, The&nbsp;New&nbsp;Toys&nbsp;One, is still in development. You&nbsp;request access, you sign an&nbsp;NDA with Sam, and we send you your personal link.</span><span class="es">Imaginamos objetos e interfaces de nueva generación para quienes crean. Nuestra primera criatura, The&nbsp;New&nbsp;Toys&nbsp;One, está todavía en desarrollo. Pides el&nbsp;acceso, firmas un&nbsp;acuerdo de confidencialidad con Sam y&nbsp;te&nbsp;enviamos tu enlace personal.</span><span class="ja">つくる人のために、次世代のオブジェクトとインターフェースを考えています。最初の生きもの、The&nbsp;New&nbsp;Toys&nbsp;Oneは、まだ開発中です。アクセスを申し込み、Samと秘密保持契約（NDA）を結ぶと、あなた専用のリンクをお送りします。</span></p></div>
+<div class="r"><a class="b" id="m" href="mailto:sam@studiovisions.io?subject=The%20New%20Toys%20One"><span class="fr">Demander un accès prioritaire</span><span class="nl">Vraag voorrang aan</span><span class="en">Request priority access</span><span class="es">Pedir acceso prioritario</span><span class="ja">優先アクセスを申し込む</span></a>
 <small><a href="mailto:sam@studiovisions.io">sam@studiovisions.io</a></small></div>
 </section>
-<a class="k" href="../v2/#u-new-toys-robotics">‹ <span class="en">&nbsp;Back to the cockpit</span><span class="fr">&nbsp;Retour au cockpit</span></a>
-<div class="l" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button></div>
+<a class="k" href="../v2/#u-new-toys-robotics">‹ <span class="fr">&nbsp;Retour au cockpit</span><span class="nl">&nbsp;Terug naar de cockpit</span><span class="en">&nbsp;Back to the cockpit</span><span class="es">&nbsp;Volver a la cabina</span><span class="ja">&nbsp;コックピットに戻る</span></a>
+<div class="l" role="group" aria-label="Language"><button type="button" data-l="fr" lang="fr" aria-pressed="false">FR</button><button type="button" data-l="nl" lang="nl" aria-pressed="false">NL</button><button type="button" data-l="en" lang="en" aria-pressed="false">EN</button><button type="button" data-l="es" lang="es" aria-pressed="false">ES</button><button type="button" data-l="ja" lang="ja" aria-pressed="false">JA</button></div>
 </div>
 </main>
 <script>
-{const B=[...document.querySelectorAll('[data-l]')],set=l=>{document.documentElement.lang=l;B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.title=l==='fr'?'New Toys Robotics, sur invitation':'New Toys Robotics, by invitation';
-const T=l==='fr'?['Accès prioritaire à The New Toys One','Bonjour Sam,\r\n\r\nJe demande un accès prioritaire à The New Toys One.\r\n\r\nNom : \r\nSociété : \r\nPourquoi : \r\n\r\nJe suis d’accord de signer un accord de confidentialité avant de recevoir mon lien personnel.']:['Priority access to The New Toys One','Hi Sam,\r\n\r\nI would like priority access to The New Toys One.\r\n\r\nName: \r\nCompany: \r\nWhy: \r\n\r\nI agree to sign a non-disclosure agreement before I receive my personal link.'];
-document.getElementById('m').href='mailto:sam@studiovisions.io?subject='+encodeURIComponent(T[0])+'&body='+encodeURIComponent(T[1])};
-B.forEach(b=>b.onclick=()=>set(b.dataset.l));let q='';try{q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase()}catch(e){}
-set((q?q==='fr':/^fr/i.test(navigator.language))?'fr':'en')}
+{const B=[...document.querySelectorAll('[data-l]')],T={"fr": ["New Toys Robotics, sur invitation", "Accès prioritaire à The New Toys One", "Bonjour Sam,\r\n\r\nJe demande un accès prioritaire à The New Toys One.\r\n\r\nNom : \r\nSociété : \r\nPourquoi : \r\n\r\nJe suis d’accord de signer un accord de confidentialité avant de recevoir mon lien personnel.", "Un écran rond s’allume en orange dans le noir"], "nl": ["New Toys Robotics, op uitnodiging", "Voorrang voor The New Toys One", "Dag Sam,\r\n\r\nIk vraag voorrang aan voor The New Toys One.\r\n\r\nNaam: \r\nBedrijf: \r\nWaarom: \r\n\r\nIk ga akkoord om een geheimhoudingsovereenkomst te tekenen voor ik mijn persoonlijke link krijg.", "Een rond scherm licht oranje op in het donker"], "en": ["New Toys Robotics, by invitation", "Priority access to The New Toys One", "Hi Sam,\r\n\r\nI would like priority access to The New Toys One.\r\n\r\nName: \r\nCompany: \r\nWhy: \r\n\r\nI agree to sign a non-disclosure agreement before I receive my personal link.", "A round screen lights up orange in the dark"], "es": ["New Toys Robotics, con invitación", "Acceso prioritario a The New Toys One", "Hola Sam:\r\n\r\nPido acceso prioritario a The New Toys One.\r\n\r\nNombre: \r\nEmpresa: \r\nPor qué: \r\n\r\nAcepto firmar un acuerdo de confidencialidad antes de recibir mi enlace personal.", "Una pantalla redonda se enciende en naranja en la oscuridad"], "ja": ["New Toys Robotics、招待制", "The New Toys One 優先アクセス", "Samさん、こんにちは。\r\n\r\nThe New Toys Oneへの優先アクセスを申し込みます。\r\n\r\n名前：\r\n会社名：\r\n理由：\r\n\r\n専用リンクを受け取る前に、秘密保持契約を結ぶことに同意します。", "暗闇の中で、丸い画面がオレンジ色に光る"]},set=l=>{document.documentElement.lang=l;B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.title=T[l][0];document.querySelector('canvas').setAttribute('aria-label',T[l][3]);
+document.getElementById('m').href='mailto:sam@studiovisions.io?subject='+encodeURIComponent(T[l][1])+'&body='+encodeURIComponent(T[l][2])};
+B.forEach(b=>b.onclick=()=>{set(b.dataset.l);SVL.garde(b.dataset.l)});set(SVL.l)}
 
 /* Le début du film de The New Toys One, au défilement. Il s'arrête avant de montrer la créature :
    seules les images 00 à 20 (paysage) et 00 à 19 (portrait) sont dans ce dossier. */

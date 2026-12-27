@@ -1,10 +1,10 @@
 /* L'Œil de Studio Visions, version compagnon de page (v1.1.0, 25.12.2026).
    La forme, les paupières, l'œil et les sons viennent de la page d'entrée (index.html à la racine).
    Ici il vit dans la page : grand dans l'accueil, puis petit en bas à droite. Il suit, il s'ennuie, il répond.
-   Les textes sont dans TXT (fr, en, nl, es). La page l'appelle par window.OEIL. */
+   Les textes sont dans TXT (fr, en, nl, es, ja). La page l'appelle par window.OEIL. */
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const $=i=>document.getElementById(i),LANG=['fr','nl','en','es'].includes(document.documentElement.lang)?document.documentElement.lang:'fr',BASE=document.body.dataset.base||'';
+const $=i=>document.getElementById(i),LANG=['fr','nl','en','es','ja'].includes(document.documentElement.lang)?document.documentElement.lang:'fr',BASE=document.body.dataset.base||'';
 const FIXE='entree' in document.body.dataset; // sur la page d'entrée il reste à sa place, sans bulle
 const g=x=>Math.exp(-x*x),rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),clamp=THREE.MathUtils.clamp,pick=a=>a[Math.floor(Math.random()*a.length)];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,WID=.86;
@@ -178,9 +178,51 @@ es:{
   ['qui[eé]n (eres|es|sois)|jefe|director|sam\\b',['Yo vigilo. El que crea es Sam, mi director de arte.']],
   ['hola|buenas|buenos',['Hola. ¿Ves? Cuando quieres.']],
   ['hac[eé]is|haces|servicio|oferta',['Identidad, sitios, películas, imágenes, agentes de IA, automatización, formación.','¿Y tú, qué quieres?']]]
+},
+ja:{
+ hello:['おや。人間だ。','マウスを動かすと、目で追います。クリックすると、答えます。'],
+ helloM:['おや。人間だ。','さわると、答えます。'],
+ want:['何が欲しいんですか？'],
+ more:['今度は何？','はい。ここにいます。質問をどうぞ。','それ、みんなにやってます？','つつくのはやめて。','たたくより、書いてください。'],
+ poke:['目はだめ。','もう一度さわったら、閉じます。','瞳はそっとしておいて。'],
+ dock:['一緒に下へ行きます。'],
+ bored:['さて。そこで何をしているんです？','本当に全部読んでるんですか？','ふつうは、まず挨拶です。'],
+ imp:['ところで、どうしてここに？','ロゴ？サイト？映像？話して。','一日中ひまじゃないんです。いや、ひまです。でも、あなたのためじゃない。'],
+ angry:['ちょっと。根っこが生えてますよ？','何か問題でも？クリックするか、説明して。'],
+ sleep:['欲しいものが決まったら、起こして。'],
+ back:['おや。お帰りなさい。','そのために起こしたんですか？'],
+ soft:['やっと。','ほら、やればできる。'],
+ beat:['悪くない。もらっておきます。'],bend:['さて。遊びはここまで。'],
+ tab:['よそを見に行きましたね。見てましたよ。','で？あっちのほうがよかった？'],
+ end:['全部見ましたね。あとは、あなたのメッセージだけ。'],
+ see:{newtoys:'これは、簡単には見せません。',bastard:'ご心配なく。準備ができたら、できたときです。',pretoria:'まだです。もう少し。',cockpit:'ここは、私の家。'},
+ unk:['それは知りません。アートディレクターに聞いてみます。','ページの下から書いてください。彼が本当に返事をします。'],
+ yes:'はい、できます。ページの下で教えてください。',
+ rules:[
+  ['偽|サクラ|やらせ|fake',['いいえ。偽のレビューは作りません。絶対に。']],
+  ['コピー|真似|パクり|(ナイキ|アップル|シャネル|nike|apple|chanel)みたい',['いいえ。ほかのブランドの真似はしません。','あなたのブランドを作ります。そのほうがいい。']],
+  ['ハック|パスワード|hack',['いいえ。次の質問をどうぞ。']],
+  ['無料|タダ',['無料？いいえ。','でも、進む方向をお伝えするのは無料です。']],
+  ['いくら|価格|料金|費用|値段|予算|高い',['価格表はありません。一件ずつ見積もります。','メッセージを残してください。アートディレクターが本当の金額で答えます。']],
+  ['new ?toys|ロボット|nda|秘密|アクセス|招待',['The New Toys Oneは招待制です。','申し込み、NDAを結び、リンクを受け取る。それだけ。']],
+  ['pretoria|プレトリア|映画|ティザー|シリーズ',['Pretoria Vは私たちの映画。まだ公開前です。','ティザーをどうぞ。あなたの映画も作れます。']],
+  ['bastard|バスタード|服|tシャツ|ドロップ',['Bastard Club。ナンバー入りの服です。','いつ？準備ができたら。']],
+  ['night ?watch|nwf|誓い|夜警',['Night Watch Forces。母体です。入って、誓って、それからです。']],
+  ['ゲーム|トナカイ|クリスマス|格闘',['クリスマスのゲーム？トナカイがテンプレートを殴ります。楽しんで。']],
+  ['コックピット|操縦|cockpit',['コックピットでは、私たちの世界を飛び回れます。回っているSが入口です。']],
+  ['ロゴ|ブランド|logo',['ブランド一式。マーク、色、書体、ルールまで。']],
+  ['サイト|ウェブ|ホームページ|ショップ|web',['サイト？大好きです。速くて、スマートフォンで美しくて、連絡したくなるもの。']],
+  ['写真|画像|ポスター|印刷|パッケージ|チラシ|動画|映像|モーション',['画像、ポスター、映像。AIありでも、なしでも、必ず演出します。']],
+  ['自動|エージェント|ai|chatgpt|claude',['眠っているあいだに働く、エージェントと自動化です。']],
+  ['研修|学|講座|サポート|伴走',['研修します。または伴走します。両方でも。']],
+  ['誰のため|お客|クライアント|顧客',['中小企業、大企業、飲食・宿泊業。そしてあなた。瞳を見つめるのをやめたら。']],
+  ['連絡|メール|電話|問い合わせ',['一番下で三つの質問に答えると、メッセージが自動でできあがります。']],
+  ['誰|社長|ディレクター|sam',['私は見張り役。つくるのはSam、私のアートディレクターです。']],
+  ['こんにちは|こんばんは|おはよう|はじめまして|やあ',['こんにちは。ほら、やればできる。']],
+  ['何をする|何ができ|サービス|できること',['ブランド、サイト、映像、画像、AIエージェント、自動化、研修。','で、あなたは何が欲しい？']]]
 }}[LANG];
 TXT.rules=TXT.rules.map(([r,a])=>[new RegExp(r,'i'),a]);
-const DO=/logo|identit|marque|brand|site|web|photo|image|visu|affiche|poster|print|packag|flyer|vid[ée]o|clip|motion|automat|agent|form|train|learn/i;
+const DO=/logo|identit|marque|brand|site|web|photo|image|visu|affiche|poster|print|packag|flyer|vid[ée]o|clip|motion|automat|agent|form|train|learn|ロゴ|ブランド|サイト|ウェブ|写真|画像|ポスター|印刷|パッケージ|動画|映像|自動|研修/i;
 /* ---------- scène : un carré transparent, la boule au centre ---------- */
 const boule=$('boule'),slot=$('place'),toc=$('toc'),dit=$('dit'),parle=$('parle'),canvas=$('gl');
 let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){renderer=null}

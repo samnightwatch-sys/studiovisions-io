@@ -1,5 +1,5 @@
-"""Construit la page des projets en français, néerlandais, anglais et espagnol.
-   python3 projets/_source/build.py            -> projets/index.html, projets/nl, projets/en, projets/es
+"""Construit la page des projets en français, néerlandais, anglais, espagnol et japonais.
+   python3 projets/_source/build.py            -> projets/index.html, projets/nl, projets/en, projets/es, projets/ja
    python3 projets/_source/build.py <dossier>  -> <dossier>/fr, nl, en, es, pages autonomes (aperçu Claude)"""
 import json,sys,os,shutil,html
 H=os.path.dirname(os.path.abspath(__file__));P=os.path.dirname(H)
@@ -59,8 +59,8 @@ h2='De projecten',sousH2='',
 ntrAlt='Bureaurobot met gewrichten in de poten, naast een kop koffie',ntrSous='Objecten en interfaces',ntrTxt='Ons eerste wezen heet The New Toys One.|Je bezoekt het op uitnodiging.',ntrBtn='Vraag voorrang aan',
 nwfAlt='Logo van Night Watch Forces in metaal',nwfSous='Onderzoek en ontwikkeling',nwfTxt='Een film op volledig scherm, een eed,|een wereld waarvoor je tekent.',nwfBtn='Binnen',
 bcAlt='Kale man met puntige oren en een vizier voor de ogen, in een bomber van Bastard Club',bcSous='Beperkte oplage',bcTxt='Stuks, één voor één genummerd.|Geen zorgen, we zijn klaar als we klaar zijn.',bcBtn='Bekijk de Club',
-plans='',pvA=[],pvSous='Open soon',pvTxt='Over 40.000 jaar weet niemand nog wat er op aarde gebeurd is.|Iemand stuurt ons berichten.',
-pvYt='Bekijk op YouTube',pvMail='Stuur een mail',jeuImg='jeu-en.jpg',jeuL='en/',jeuAlt='Een gespierd rendier in een rode jas, klaar om te slaan',jeuSous='Kerstgame',jeuTxt='Een vechtgame van de studio,|op telefoon en computer.',jeuBtn='Spelen',
+plans='',pvA=[],pvSous='Binnenkort open',pvTxt='Over 40.000 jaar weet niemand nog wat er op aarde gebeurd is.|Iemand stuurt ons berichten.',
+pvYt='Bekijk op YouTube',pvMail='Stuur een mail',jeuImg='jeu-en.jpg',jeuL='nl/',jeuAlt='Een gespierd rendier in een rode jas, klaar om te slaan',jeuSous='Kerstgame',jeuTxt='Een vechtgame van de studio,|op telefoon en computer.',jeuBtn='Spelen',
 ck='De Cockpit',ckAlt='Het S-schild van Studio Visions in metaal, draaiend',ckSous='Stuurpost',ckTxt='Jij neemt het stuur over|en vliegt tussen onze werelden.',ckBtn='Binnen',ckFin='De cockpit staat klaar. Kom binnen.',parler='Praat erover',
 labo='',qH='Drie vragen,|en we praten',qP='',
 f1='Welk project brengt je hier?',f2='Wat wil je?',f3='En tegen wanneer?',f4='Nog iets toe te voegen?',f4ph='Je idee in twee zinnen',
@@ -79,8 +79,8 @@ h2='Los proyectos',sousH2='',
 ntrAlt='Robot de escritorio con patas articuladas, junto a una taza',ntrSous='Objetos e interfaces',ntrTxt='Nuestra primera criatura se llama The New Toys One.|Se visita con invitación.',ntrBtn='Pedir acceso prioritario',
 nwfAlt='Logo de Night Watch Forces en metal',nwfSous='Investigación y desarrollo',nwfTxt='Una película a pantalla completa, un juramento,|un universo en el que te alistas.',nwfBtn='Entrar',
 bcAlt='Hombre calvo con orejas puntiagudas y visera sobre los ojos, con una bomber de Bastard Club',bcSous='Ediciones limitadas',bcTxt='Prendas numeradas una a una.|Tranquilo, estaremos listos cuando estemos listos.',bcBtn='Ver el Club',
-plans='',pvA=[],pvSous='Open soon',pvTxt='Dentro de 40 000 años, ya nadie sabe qué pasó en la Tierra.|Alguien nos envía mensajes.',
-pvYt='Ver en YouTube',pvMail='Escribir un mail',jeuImg='jeu-en.jpg',jeuL='en/',jeuAlt='Un reno musculoso con chaqueta roja, listo para pegar',jeuSous='Juego de Navidad',jeuTxt='Un juego de lucha creado por el estudio,|en el móvil y en el ordenador.',jeuBtn='Jugar',
+plans='',pvA=[],pvSous='Abre pronto',pvTxt='Dentro de 40 000 años, ya nadie sabe qué pasó en la Tierra.|Alguien nos envía mensajes.',
+pvYt='Ver en YouTube',pvMail='Escribir un mail',jeuImg='jeu-en.jpg',jeuL='es/',jeuAlt='Un reno musculoso con chaqueta roja, listo para pegar',jeuSous='Juego de Navidad',jeuTxt='Un juego de lucha creado por el estudio,|en el móvil y en el ordenador.',jeuBtn='Jugar',
 ck='La Cabina',ckAlt='El emblema S de Studio Visions en metal, girando',ckSous='Puesto de mando',ckTxt='Tú tomas los mandos|y navegas entre nuestros universos.',ckBtn='Entrar',ckFin='La cabina está aquí. Entra.',parler='Hablar de ello',
 labo='',qH='Tres preguntas,|y hablamos',qP='',
 f1='¿Qué proyecto te trae?',f2='¿Qué quieres?',f3='¿Y para cuándo?',f4='¿Algo que añadir?',f4ph='Tu idea en dos frases',
@@ -90,8 +90,28 @@ steps=['Pides el acceso, aquí.','Firmas un acuerdo de confidencialidad (NDA) co
 aNom='Tu nombre',aSoc='Tu empresa (opcional)',aMail='Tu correo',aPq='Por qué quieres verla (opcional)',aNda='Acepto firmar el NDA antes de recibir mi enlace.',aGo='Pedir acceso prioritario',aRien='Tu petición se abre en tu correo y la envías tú, a',passer='Saltar',
 L=[],Q1=['Crear','Automatizar','Que me guíen'],Q2=[['¿Crear qué?',['Una identidad','Un sitio web','Una película o imágenes','Otra cosa']],['¿Automatizar qué?',['Un agente de IA','Tareas repetitivas','Mi contenido','Aún no lo sé']],['¿Guiarte cómo?',['Una formación','Un acompañamiento','Solo una opinión']]],Q3=['Ayer','Este mes','Algún día'],N0='Un proyecto nuevo',
 M=dict(parler='Hablar de ello',bonjour='Hola Sam:',projet='Proyecto',veux='Quiero',quand='Para cuándo',fin='Hasta pronto',objet='Petición Studio Visions',copie='Copiar el mensaje',copieOk='Mensaje copiado',copieNon='Texto seleccionado, cópialo',a='Para',fermer='Cerrar',eNom='Me falta tu nombre.',eMail='Ese correo parece incorrecto.',eNda='Sin acuerdo sobre el NDA, no hay enlace.',acces='Pido acceso prioritario a The New Toys One.',nom='Nombre',soc='Empresa',mail='Correo',nda='Acepto firmar un acuerdo de confidencialidad antes de recibir mi enlace personal.',objetAcces='Acceso prioritario a The New Toys One'))
+JA=dict(lang='ja',title='Studio Visions プロジェクト',ogd='デスクロボット、服のブランド、映画、ゲーム。',
+search='Studio Visionsのプロジェクト一覧。招待制のNew Toys Robotics、Night Watch Forces、Bastard Club、近日公開のPretoria V、クリスマスのゲーム、コックピット。ポートフォリオ、お問い合わせ。',
+nav1='プロジェクト',nav2='ご依頼',sonOn='音オン',sonOff='音',h1='世界を思い描き、|つくり上げる。',
+intro='',veux='',askPh='質問をどうぞ',askOk='OK',voir='入る',tocLab='「目」に話しかける',fermer='閉じる',
+puces=[('何をする会社？','何をする'),('いくらかかる？','いくら'),('New Toys Oneとは？','new toys'),('Pretoria Vはいつ？','pretoria')],
+h2='プロジェクト',sousH2='',
+ntrAlt='マグカップの隣に立つ、関節のある脚を持つデスクロボット',ntrSous='オブジェクトとインターフェース',ntrTxt='最初の生きものの名は The New Toys One。|公開は招待制です。',ntrBtn='優先アクセスを申し込む',
+nwfAlt='金属のNight Watch Forcesロゴ',nwfSous='研究と開発',nwfTxt='全画面の映像、誓い、|そして入隊できる世界。',nwfBtn='入る',
+bcAlt='尖った耳にバイザー、Bastard Clubのボンバージャケットを着たスキンヘッドの男',bcSous='数量限定',bcTxt='一着ずつナンバー入り。|ご心配なく。準備ができたら、できたときです。',bcBtn='クラブを見る',
+plans='',pvA=[],pvSous='近日公開',pvTxt='四万年後、地球で何が起きたのか、もう誰も知りません。|誰かが、私たちにメッセージを送っています。',
+pvYt='YouTubeで見る',pvMail='メールを送る',jeuImg='jeu-en.jpg',jeuL='ja/',jeuAlt='赤いジャケットを着て、今にも殴りかかりそうな筋肉質のトナカイ',jeuSous='クリスマスのゲーム',jeuTxt='スタジオが作った格闘ゲーム。|スマートフォンでもパソコンでも。',jeuBtn='遊ぶ',
+ck='コックピット',ckAlt='回転する、金属のStudio Visionsの紋章S',ckSous='操縦席',ckTxt='操縦桿を握って、|私たちの世界を飛び回る。',ckBtn='入る',ckFin='コックピットはこちら。どうぞ。',parler='相談する',
+labo='',qH='質問は三つ。|それから、話しましょう',qP='',
+f1='どのプロジェクトについて？',f2='何をしたいですか？',f3='いつまでに？',f4='ほかに伝えたいことは？',f4ph='アイデアを二文で',
+msgT='メッセージ',ouvreMail='メールで開く',copie='本文をコピー',rien='自動では送信されません。送信するのはあなたです。宛先：',
+aH='The New Toys Oneは|招待制です',aP='New Toys Roboticsは、つくる人のために次世代のオブジェクトとインターフェースを考えています。|The New Toys Oneは、机の上で暮らす機械の生きものです。|まだ開発中のため、誰が見ているのかを常に把握しています。',
+steps=['ここでアクセスを申し込む。','Samと秘密保持契約（NDA）を結ぶ。','あなた専用のリンクをお送りします。'],
+aNom='お名前',aSoc='会社名（任意）',aMail='メールアドレス',aPq='見たい理由（任意）',aNda='リンクを受け取る前にNDAを結ぶことに同意します。',aGo='優先アクセスを申し込む',aRien='申し込みはメールで開きます。送信するのはあなたです。宛先：',passer='スキップ',
+L=[],Q1=['つくる','自動化する','相談する'],Q2=[['何をつくりますか？',['ブランドデザイン','ウェブサイト','映像や画像','そのほか']],['何を自動化しますか？',['AIエージェント','繰り返し作業','コンテンツ制作','まだわからない']],['どのように？',['研修','継続的な伴走','意見だけ聞きたい']]],Q3=['すぐに','今月中','いつか'],N0='新しいプロジェクト',
+M=dict(parler='相談する',bonjour='Samさん、こんにちは。',projet='プロジェクト',veux='希望',quand='時期',fin='よろしくお願いします。',objet='Studio Visionsへのご依頼',copie='本文をコピー',copieOk='コピーしました',copieNon='選択した文をコピーしてください',a='宛先',fermer='閉じる',eNom='お名前が入力されていません。',eMail='メールアドレスが正しくないようです。',eNda='NDAへの同意がないと、リンクをお送りできません。',acces='The New Toys Oneへの優先アクセスを申し込みます。',nom='名前',soc='会社名',mail='メール',nda='専用リンクを受け取る前に、秘密保持契約を結ぶことに同意します。',objetAcces='The New Toys One 優先アクセス'))
 RESEAUX=(('Instagram','https://www.instagram.com/blacktintinworld/'),('Facebook','https://www.facebook.com/profile.php?id=61593044596356'),('LinkedIn','https://www.linkedin.com/in/sam-nightwatch-b7abb939b'),('YouTube','https://www.youtube.com/@NightwatchForces'))
-LANGUES=(('fr','Français',FR,''),('nl','Nederlands',NL,'nl/'),('en','English',EN,'en/'),('es','Español',ES,'es/'))
+LANGUES=(('fr','Français',FR,''),('nl','Nederlands',NL,'nl/'),('en','English',EN,'en/'),('es','Español',ES,'es/'),('ja','日本語',JA,'ja/'))
 # Les césures. Un titre ne se coupe qu'au « | », là où le sens respire. Un mot d'une ou deux lettres ne finit
 # jamais une ligne, la ponctuation double ne commence jamais une ligne, un nom propre et un nombre ne se coupent pas.
 import re
@@ -103,8 +123,9 @@ def typo(x,l):
     if l=='fr':x=re.sub(r' ([?!;»])','\u202f\\1',x);x=x.replace(' :','\u00a0:').replace('« ','«\u202f')
     x=re.sub(r'(\d) (?=\d|ans)','\\1\u00a0',x)
     for n in NOMS:x=x.replace(n,n.replace(' ','\u00a0'))
+    if l=='ja':return x
     return re.sub(r"(?<![\w’])(\w{1,2}) (?=\w)",'\\1\u00a0',x)
-def coupe(t):return ' '.join(f'<span class="l">{p}</span>' for p in t.split('|')) if '|' in t else t
+def coupe(t):return ('' if re.search('[ぁ-ヿ一-龯]',t) else ' ').join(f'<span class="l">{p}</span>' for p in t.split('|')) if '|' in t else t
 def page(d,base,site,ext,autre,og):
     e=lambda t:html.escape(t,quote=True)
     brut={k:d[k] for k in('lang','jeuL','jeuImg','search','title','ogd')};d={**typo(d,d['lang']),**brut,'puces':[(typo(t,d['lang']),q) for t,q in d['puces']],'M':d['M'],'ck':d['ck']}
@@ -121,7 +142,7 @@ def page(d,base,site,ext,autre,og):
     return t
 def w(p,t): os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf8').write(t)
 def langues(ici,adr,ext=''):
-    return '<nav class="langues" aria-label="Langue, taal, language, idioma">'+''.join(f'<a href="{adr(x)}" hreflang="{a}" lang="{a}" aria-label="{n}"'+(' aria-current="true"' if a==ici else ext)+f'>{a.upper()}</a>' for a,n,_,x in LANGUES)+'</nav>'
+    return '<nav class="langues" aria-label="Langue, taal, language, idioma, 言語">'+''.join(f'<a href="{adr(x)}" hreflang="{a}" lang="{a}" aria-label="{n}"'+(' aria-current="true"' if a==ici else ext)+f'>{a.upper()}</a>' for a,n,_,x in LANGUES)+'</nav>'
 if len(sys.argv)<2:
     for a,n,d,x in LANGUES:
         b='../' if x else ''

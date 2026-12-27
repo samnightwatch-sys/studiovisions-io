@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="../js/langue.js"></script>
 <style>
 :root{
   color-scheme:dark;
@@ -184,6 +185,7 @@ footer .bot a:hover{color:var(--ink)}
 .rv{opacity:0;transform:translateY(var(--distance-medium));filter:blur(var(--blur-medium));transition:opacity var(--duration-very-slow) ease-in-out,transform var(--duration-very-slow) ease-in-out,filter var(--duration-very-slow) ease-in-out;transition-delay:calc(var(--i,0)*var(--duration-stagger))}
 .rv.in{opacity:1;transform:none;filter:none}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.hero .orbit ellipse{stroke-dashoffset:0}html{scroll-behavior:auto}}
+html[lang=ja]{--disp:"Archivo",'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif;--sans:"Geist",'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif;word-break:auto-phrase;line-break:strict}
 </style>
 </head>
 <body>
@@ -321,7 +323,7 @@ footer .bot a:hover{color:var(--ink)}
     <p class="lp" data-t="lP"></p>
     <form id="f-list" novalidate>
       <div class="fld">
-        <label for="list-mail">Email</label>
+        <label for="list-mail" data-t="mail">Email</label>
         <div class="inline">
           <input id="list-mail" name="email" type="email" autocomplete="email">
           <button class="pill y" type="submit"><span data-t="cta">Join the list</span><svg aria-hidden="true"><use href="#ar"/></svg></button>
@@ -354,7 +356,7 @@ footer .bot a:hover{color:var(--ink)}
 <script>
 {
 const T={
-en:{skip:"Skip to content",n1:"Drop 01",n2:"Story",n3:"Ambassadors",n4:"Club",cta:"Join the list",
+en:{back:"Produced by The Night Watch Forces",mail:"Email",skip:"Skip to content",n1:"Drop 01",n2:"Story",n3:"Ambassadors",n4:"Club",cta:"Join the list",
 heroAlt:"A bald figure with pointed ears and a metal face piece, in black and white",
 heroSub:"Only limited edition. Every piece numbered, one by one.",heroCta:"See the drop",
 s1:"You order.",s2:"We make it.",s3:"One by one, numbered.",
@@ -368,7 +370,7 @@ colT:"Colours",typT:"Typography",appT:"Application",caseAlt:"Black iPhone case w
 lH:"Drop 01 is coming.",lP:"Preorders open soon. Every piece is made to order and numbered one by one. When it's gone, it's gone.",
 cOk:"You're on the list.",cNote:"Preview: sign-ups aren't saved yet.",eReq:"Fill in both fields.",eMail:"That email doesn't look right.",
 items:["The Bastard Shirt","Embroidered bomber","Bucket hat “Only God Can Judge Me”","Embroidered beanie","Skate deck","Basketball","iPhone 18 Pro Max case"]},
-fr:{skip:"Aller au contenu",n1:"Drop 01",n2:"Histoire",n3:"Ambassadeurs",n4:"Club",cta:"Rejoindre la liste",
+fr:{back:"Produit par The Night Watch Forces",mail:"Email",skip:"Aller au contenu",n1:"Drop 01",n2:"Histoire",n3:"Ambassadeurs",n4:"Club",cta:"Rejoindre la liste",
 heroAlt:"Un personnage chauve aux oreilles pointues avec une pièce de métal sur le visage, en noir et blanc",
 heroSub:"Only limited edition. Chaque pièce numérotée, une par une.",heroCta:"Voir le drop",
 s1:"Tu commandes.",s2:"On fabrique.",s3:"Numéroté, une par une.",
@@ -382,7 +384,7 @@ colT:"Couleurs",typT:"Typographie",appT:"Application",caseAlt:"Coque iPhone noir
 lH:"Le Drop 01 arrive.",lP:"Les précommandes ouvrent bientôt. Chaque pièce est produite à la commande et numérotée une par une. Quand c'est fini, c'est fini.",
 cOk:"T'es sur la liste.",cNote:"Aperçu : les inscriptions ne sont pas encore enregistrées.",eReq:"Remplis les deux champs.",eMail:"Cet email n'a pas l'air valide.",
 items:["The Bastard Shirt","Bomber brodé","Bob « Only God Can Judge Me »","Bonnet brodé","Skate deck","Ballon de basket","Coque iPhone 18 Pro Max"]},
-nl:{skip:"Naar de inhoud",n1:"Drop 01",n2:"Verhaal",n3:"Ambassadeurs",n4:"Club",cta:"Zet me op de lijst",
+nl:{back:"Geproduceerd door The Night Watch Forces",mail:"E-mail",skip:"Naar de inhoud",n1:"Drop 01",n2:"Verhaal",n3:"Ambassadeurs",n4:"Club",cta:"Zet me op de lijst",
 heroAlt:"Een kaal personage met puntige oren en een metalen stuk op het gezicht, in zwart-wit",
 heroSub:"Only limited edition. Elk stuk genummerd, één voor één.",heroCta:"Bekijk de drop",
 s1:"Jij bestelt.",s2:"Wij maken het.",s3:"Genummerd, één voor één.",
@@ -396,7 +398,7 @@ colT:"Kleuren",typT:"Typografie",appT:"Toepassing",caseAlt:"Zwart iPhone-hoesje 
 lH:"Drop 01 komt eraan.",lP:"De voorverkoop start binnenkort. Elk stuk wordt op bestelling gemaakt en één voor één genummerd. Op is op.",
 cOk:"Je staat op de lijst.",cNote:"Voorbeeld: inschrijvingen worden nog niet opgeslagen.",eReq:"Vul beide velden in.",eMail:"Dat e-mailadres klopt niet.",
 items:["The Bastard Shirt","Geborduurde bomber","Vissershoedje “Only God Can Judge Me”","Geborduurde muts","Skateboard deck","Basketbal","iPhone 18 Pro Max-hoesje"]},
-es:{skip:"Ir al contenido",n1:"Drop 01",n2:"Historia",n3:"Embajadores",n4:"Club",cta:"Únete a la lista",
+es:{back:"Producido por The Night Watch Forces",mail:"Correo",skip:"Ir al contenido",n1:"Drop 01",n2:"Historia",n3:"Embajadores",n4:"Club",cta:"Únete a la lista",
 heroAlt:"Un personaje calvo con orejas puntiagudas y una pieza de metal en la cara, en blanco y negro",
 heroSub:"Only limited edition. Cada pieza numerada, una a una.",heroCta:"Ver el drop",
 s1:"Tú pides.",s2:"Nosotros fabricamos.",s3:"Numerado, una a una.",
@@ -409,9 +411,23 @@ lName:"Nombre",lIg:"Instagram o email",aBtn:"Soy un Bastard",aOk:"Recibido. Te e
 colT:"Colores",typT:"Tipografía",appT:"Aplicación",caseAlt:"Funda de iPhone negra con el logo de Bastard Club",
 lH:"Llega el Drop 01.",lP:"La preventa abre pronto. Cada pieza se fabrica bajo pedido y se numera una a una. Cuando se acaba, se acabó.",
 cOk:"Ya estás en la lista.",cNote:"Vista previa: las inscripciones aún no se guardan.",eReq:"Rellena los dos campos.",eMail:"Ese email no parece válido.",
-items:["The Bastard Shirt","Bomber bordada","Gorro de pescador “Only God Can Judge Me”","Gorro bordado","Tabla de skate","Balón de baloncesto","Funda iPhone 18 Pro Max"]}
+items:["The Bastard Shirt","Bomber bordada","Gorro de pescador “Only God Can Judge Me”","Gorro bordado","Tabla de skate","Balón de baloncesto","Funda iPhone 18 Pro Max"]},
+ja:{skip:"本文へ",n1:"Drop 01",n2:"ストーリー",n3:"アンバサダー",n4:"クラブ",cta:"リストに登録",
+heroAlt:"尖った耳と顔に金属のパーツをつけたスキンヘッドの人物、モノクロ",
+heroSub:"Only limited edition. 一着ずつ、すべてナンバー入り。",heroCta:"ドロップを見る",
+s1:"注文する。",s2:"つくる。",s3:"一着ずつ、ナンバーを入れる。",
+p1T:"ストーリー",p1P:"Edition 1は、ほとんど配ってしまいました。計画なし、在庫なし。全部まちがえました、徹底的に。とてもBastard Clubらしい。",
+cats:["Tシャツ","アウター","帽子","アクセサリー"],viewAll:"すべて見る",
+p3P:"まずはブランド。次に、会員制クラブ。先に登録した人から、先に入れます。",
+prev:"前へ",next:"次へ",dNote:"すべて一着ずつナンバー入り。価格は目安で、予約開始時に確定します。",
+aH:"Edition\u00a01のTシャツを持っていますか？探しています。",aP:"最初のエディションを着ている人が、私たちのアンバサダーになります。すべてのドロップに誰よりも早くアクセスでき、クラブが開くときの席も確保されます。",
+lName:"お名前",lIg:"Instagramまたはメール",aBtn:"私はBastardです",aOk:"受け取りました。こちらから探しに行きます。",aDm:"Tシャツを着た写真をDMで送ってください：",
+colT:"カラー",typT:"タイポグラフィ",appT:"展開例",caseAlt:"Bastard Clubのロゴが入った黒いiPhoneケース",
+lH:"Drop 01、まもなく。",lP:"予約受付はまもなく始まります。すべて受注生産で、一着ずつナンバーを入れます。なくなったら、終わりです。",
+cOk:"リストに登録されました。",cNote:"プレビュー版：登録はまだ保存されません。",eReq:"両方の欄に入力してください。",eMail:"メールアドレスが正しくないようです。",back:"制作：The Night Watch Forces",mail:"メール",
+items:["The Bastard Shirt","刺繍入りボンバージャケット","バケットハット「Only God Can Judge Me」","刺繍入りニット帽","スケートデッキ","バスケットボール","iPhone 18 Pro Maxケース"]}
 };
-const LOC={en:"en-IE",fr:"fr-BE",nl:"nl-BE",es:"es-ES"};
+const LOC={en:"en-IE",fr:"fr-BE",nl:"nl-BE",es:"es-ES",ja:"ja-JP"};
 const P=[["p17",75],["p08",149],["p26",42],["p15",35],["p23",110],["p31",55],["p34",29]];
 const SW=["#070808","#0C0D0D","#1F2121","#EDEDEA","#F2D90A"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -432,10 +448,9 @@ function render(l){
   document.querySelectorAll('form .err').forEach(e=>e.textContent='');
   document.querySelectorAll('input[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));
 }
-let saved=null;try{saved=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase()||localStorage.getItem('bc-lang')}catch(e){}
-const pref=(navigator.languages||[navigator.language||'en']).map(x=>x.slice(0,2).toLowerCase()).find(x=>T[x]);
-render(T[saved]?saved:(pref||'en'));
-langBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;render(b.dataset.l);try{localStorage.setItem('bc-lang',b.dataset.l)}catch(_){}});
+const saved=SVL.l;
+render(T[saved]?saved:'en');
+langBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;render(b.dataset.l);SVL.garde(b.dataset.l)});
 
 const track=document.getElementById('track');
 const step=dir=>{const c=track.querySelector('.prod');const w=c?c.getBoundingClientRect().width+16:300;track.scrollBy({left:dir*w,behavior:'smooth'})};

@@ -89,7 +89,7 @@ body.paneled #vol{opacity:.16}
 .step b{font-size:clamp(23px,2vw,31px)}.unit h4,.op .bot b{font-size:26px}.slot .nm{font-size:23px}.adetail h3{font-size:clamp(32px,3.2vw,50px)}
 .intel .it{font-size:clamp(23px,2.1vw,32px)}.skl h3{font-size:27px}.mpan h3{font-size:31px}.mz b{font-size:21px}.done b{font-size:25px}
 .dinfo h2{font-size:clamp(36px,3.8vw,60px)!important;line-height:.92!important}
-.step .ph::before{content:"PHASE "}
+.step .ph::before{content:""}
 .op .ret{opacity:.75}.op:hover .ret,.op:focus-visible .ret{--c:var(--sig2)!important;opacity:1}
 .op .top .rec i{display:block}
 .op .bot small{font-size:10.5px;letter-spacing:.04em}
@@ -152,3 +152,26 @@ body.paneled .dk-tgt,body.paneled .dk-coach{display:none!important}
   #panel.glass .pin{zoom:1.3;max-width:1560px}
   .ops{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 }
+
+/* ---------- v10.5.0 : le japonais (polices de l'appareil, pas de lettres serrées, retours à la ligne entre les groupes de mots) ---------- */
+html[lang="ja"]{
+  --jpf:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP","Meiryo";
+  --one:"SV Text",var(--jpf),system-ui,sans-serif;--sans:var(--one);
+  --mono:"JetBrains Mono",var(--jpf),ui-monospace,monospace;--hud:var(--mono);
+  --cond:"SV Display",var(--jpf),sans-serif;
+  line-break:strict;word-break:auto-phrase;text-spacing-trim:trim-start;
+}
+html[lang="ja"] :is(p,li,b,h1,h2,h3,h4,a,button,span,small,label,summary,blockquote){letter-spacing:.01em}
+html[lang="ja"] :is(p,li,blockquote){line-height:1.8}
+html[lang="ja"] .sec-title{font-size:clamp(26px,2.9vw,50px);line-height:1.28;max-width:none}
+html[lang="ja"] .sec-title.sm{font-size:clamp(22px,2vw,34px);line-height:1.3}
+html[lang="ja"] .wl-title{letter-spacing:0!important;line-height:1.25!important}
+html[lang="ja"] :is(.step b,.skl h3,.slot .nm){font-size:16px;line-height:1.35}
+html[lang="ja"] :is(.intel .it,.adetail h3,.dinfo h2,.lvl b,.mpan h3){line-height:1.35}
+html[lang="ja"] .sndpill .lb{display:inline-flex;flex-direction:row-reverse}
+@media (max-width:860px){html[lang="ja"] .sec-title{font-size:clamp(24px,7.4vw,30px)}html[lang="ja"] .step b{font-size:19px}}
+/* v10.5.0 : les mots longs tiennent dans leur case, dans toutes les langues */
+.dtop>span{white-space:nowrap}
+html:is([lang="nl"],[lang="es"]) .slot .nm{font-size:20px}
+.dtop .dw{font-style:normal}.wl-top .sm{display:none}
+@media (max-width:860px){.dtop{gap:10px;letter-spacing:.06em}.dtop .dw,.dtop kbd,.wl-top .lg{display:none}.wl-top .sm{display:inline}.wl-top .wl-nav{margin-right:var(--sndw)}}

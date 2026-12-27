@@ -6,16 +6,16 @@
   "use strict";
   const S = window.SV, C = window.SV_CONTENU || {}, L = S.lang;
   const t4 = o => o[L] || o.fr;
-  S.version = "v10.4.0";
-  S.volUi = { fr: ["Voler à gauche", "Voler à droite"], nl: ["Vlieg naar links", "Vlieg naar rechts"], en: ["Fly left", "Fly right"], es: ["Volar a la izquierda", "Volar a la derecha"] }[S.lang] || ["Voler à gauche", "Voler à droite"];
-  { const v = { fr: "Vole", nl: "Vlieg", en: "Fly", es: "Vuela" }[S.lang] || "Vole", c = S.deck.coach; [c.keys, c.touch].forEach(a => { a[0] = [v].concat(a[0].slice(1)); }); }
+  S.version = "v10.5.0";
+  S.volUi = { fr: ["Voler à gauche", "Voler à droite"], nl: ["Vlieg naar links", "Vlieg naar rechts"], en: ["Fly left", "Fly right"], es: ["Volar a la izquierda", "Volar a la derecha"], ja: ["左へ飛ぶ", "右へ飛ぶ"] }[S.lang] || ["Voler à gauche", "Voler à droite"];
+  { const v = { fr: "Vole", nl: "Vlieg", en: "Fly", es: "Vuela", ja: "操縦" }[S.lang] || "Vole", c = S.deck.coach; [c.keys, c.touch].forEach(a => { a[0] = [v].concat(a[0].slice(1)); }); }
   /* les logos : ar = largeur / hauteur du fichier, o = taille optique (1 = pleine hauteur) pour qu'ils pèsent tous pareil */
   { const T = { "studio-visions": [563 / 720, 1], "night-watch-forces": [496 / 720, 1], "bastard-club": [900 / 368, .5], "pretoria-v": [676 / 720, .95], "new-toys-robotics": [780 / 414, .6], "black-tintin-world": [720 / 703, .9] };
     S.worlds.forEach(w => { const t = T[w.id]; if (t) { w.ar = t[0]; w.o = t[1]; } }); }
   S.fluo = "#ff7a3d";      /* l'orange signal de Tactical OS */
   S.signature = "Développé par Studio Visions";
   S.title.tag = "(SV®)";
-  S.title.game.start[1] = t4({ fr: "Entrer dans nos univers", en: "Enter our worlds", nl: "Stap in onze werelden", es: "Entrar en nuestros universos" });
+  S.title.game.start[1] = t4({ fr: "Entrer dans nos univers", en: "Enter our worlds", nl: "Stap in onze werelden", es: "Entrar en nuestros universos", ja: "私たちの世界へ" });
   S.title.sub = S.title.sub.replace(/^Une agence.*?métier : /, "");
   S.footer.sign = "Further. Future. Now.";
   S.worlds[0].foot = "Further. Future. Now.";
@@ -31,19 +31,21 @@
   S.worlds.forEach(w => { const p = C.univers && C.univers[w.id]; if (p && p.length && !w.film) w.photos = p; });
 
   /* ---------- le menu du tableau de bord ---------- */
-  S.dash = { label: t4({ fr: "Menu du studio", en: "Studio menu", nl: "Menu van de studio", es: "Menú del estudio" }),
+  S.dash = { label: t4({ fr: "Menu du studio", en: "Studio menu", nl: "Menu van de studio", es: "Menú del estudio", ja: "スタジオのメニュー" }),
     items: t4({
       fr: ["Le studio", "Arsenal", "Opérations", "Terrain", "Protocole", "Métier", "Contact"],
       en: ["The studio", "Arsenal", "Operations", "Ground", "Protocol", "Craft", "Contact"],
       nl: ["De studio", "Arsenaal", "Operaties", "Terrein", "Protocol", "Vak", "Contact"],
-      es: ["El estudio", "Arsenal", "Operaciones", "Terreno", "Protocolo", "Oficio", "Contacto"] }) };
+      es: ["El estudio", "Arsenal", "Operaciones", "Terreno", "Protocolo", "Oficio", "Contacto"],
+      ja: ["スタジオ", "装備", "作戦記録", "地形", "手順", "仕事", "連絡"] }) };
 
   /* ---------- l'interface de Tactical OS autour des pages ---------- */
   S.os = t4({
     fr: { ops: "OPÉRATIONS", relay: "RELAIS", bxl: "BRUXELLES", sound: "SON", keys: [["1–7", "MISSION"], ["← →", "SUIVANTE"], ["/", "MENU"], ["N", "VISION"], ["M", "SON"], ["ÉCHAP", "COCKPIT"]] },
     en: { ops: "OPERATIONS", relay: "RELAY", bxl: "BRUSSELS", sound: "SOUND", keys: [["1–7", "MISSION"], ["← →", "NEXT"], ["/", "MENU"], ["N", "VISION"], ["M", "SOUND"], ["ESC", "COCKPIT"]] },
     nl: { ops: "OPERATIES", relay: "RELAIS", bxl: "BRUSSEL", sound: "GELUID", keys: [["1–7", "MISSIE"], ["← →", "VOLGENDE"], ["/", "MENU"], ["N", "ZICHT"], ["M", "GELUID"], ["ESC", "COCKPIT"]] },
-    es: { ops: "OPERACIONES", relay: "ENLACE", bxl: "BRUSELAS", sound: "SONIDO", keys: [["1–7", "MISIÓN"], ["← →", "SIGUIENTE"], ["/", "MENÚ"], ["N", "VISIÓN"], ["M", "SONIDO"], ["ESC", "COCKPIT"]] } });
+    es: { ops: "OPERACIONES", relay: "ENLACE", bxl: "BRUSELAS", sound: "SONIDO", keys: [["1–7", "MISIÓN"], ["← →", "SIGUIENTE"], ["/", "MENÚ"], ["N", "VISIÓN"], ["M", "SONIDO"], ["ESC", "COCKPIT"]] },
+    ja: { ops: "作戦", relay: "中継", bxl: "ブリュッセル", sound: "音", keys: [["1–7", "ミッション"], ["← →", "次へ"], ["/", "メニュー"], ["N", "視界"], ["M", "音"], ["ESC", "コックピット"]] } });
   S.os.ticker = S.hud.ticker;
 
   /* ---------- LE SERMENT : la Nightwatch écrit, le visiteur répond. Toujours « nous ». ----------
@@ -76,7 +78,14 @@
       { q: "¿Qué no entregaremos nunca?", a: "Nada tibio. Nada falso.", b: "Nada antes del mediodía.", r: "Gracioso. Otra vez." },
       { q: "¿Por quién velamos?", a: "Por quienes nos confían su historia.", b: "Por la gloria.", r: "La gloria nunca devuelve la llamada. ¿Por quién?" },
       { q: "Entonces firma. Como si fuera la última pieza.", name: true }],
-      end: "El futuro necesita guardianes.", hold: "MANTÉN ENTER PARA SELLAR", holdTouch: "MANTÉN EL DEDO PARA SELLAR", sealed: "JURAMENTO SELLADO", welcome: "Bienvenido a la Nightwatch" } }));
+      end: "El futuro necesita guardianes.", hold: "MANTÉN ENTER PARA SELLAR", holdTouch: "MANTÉN EL DEDO PARA SELLAR", sealed: "JURAMENTO SELLADO", welcome: "Bienvenido a la Nightwatch" },
+    ja: { from: "NIGHTWATCH", you: "あなた", type: "お名前", sign: "署名する", skip: "お名前を書いてください", steps: [
+      { q: "夜も更けました。そこにいますか？", a: "私たちはここにいます。", b: "たぶん。", r: "「たぶん」では何も守れません。そこにいますか？" },
+      { q: "画面が消えたあと、起きているのは誰？", a: "Nightwatchです。", b: "私のスマートフォン。", r: "それは置いて。起きているのは誰？" },
+      { q: "私たちが決して納品しないものは？", a: "中途半端なもの。偽りのもの。", b: "午前中の仕事。", r: "面白いですね。もう一度。" },
+      { q: "私たちは誰のために夜を守るのか？", a: "物語を託してくれた人のために。", b: "栄光のために。", r: "栄光は電話を返してきません。誰のために？" },
+      { q: "では、署名を。これが最後の一作であるかのように。", name: true }],
+      end: "未来には、守る者が必要だ。", hold: "ENTERを押し続けて封印", holdTouch: "指を押し続けて封印", sealed: "誓い、封印完了", welcome: "Nightwatchへようこそ" } }));
 
   /* ---------- LA RADIO ----------
      Les quatre premiers morceaux sont écrits pour le studio (outils/radio-composition.py) : aucun droit à payer.
@@ -85,7 +94,7 @@
     tracks: [
       { t: "Veille de nuit", f: "radio/veille-de-nuit.mp3" }, { t: "Cap nord", f: "radio/cap-nord.mp3" },
       { t: "Garage 2030", f: "radio/garage-2030.mp3" }, { t: "Sous-sol", f: "radio/sous-sol.mp3" }].concat(C.radio || []),
-    ui: t4({ fr: ["Couper la radio", "Allumer la radio", "Morceau précédent", "Morceau suivant", "Radio coupée"], en: ["Turn the radio off", "Turn the radio on", "Previous track", "Next track", "Radio off"], nl: ["Radio uitzetten", "Radio aanzetten", "Vorig nummer", "Volgend nummer", "Radio uit"], es: ["Apagar la radio", "Encender la radio", "Tema anterior", "Tema siguiente", "Radio apagada"] }) };
+    ui: t4({ fr: ["Couper la radio", "Allumer la radio", "Morceau précédent", "Morceau suivant", "Radio coupée"], en: ["Turn the radio off", "Turn the radio on", "Previous track", "Next track", "Radio off"], nl: ["Radio uitzetten", "Radio aanzetten", "Vorig nummer", "Volgend nummer", "Radio uit"], es: ["Apagar la radio", "Encender la radio", "Tema anterior", "Tema siguiente", "Radio apagada"], ja: ["ラジオを消す", "ラジオをつける", "前の曲", "次の曲", "ラジオオフ"] }) };
 
   /* ---------- 04 TERRAIN : la carte et ses missions ---------- */
   const Z = (z, name, x, y, t, jobs) => ({ z, name, x, y, t, jobs });

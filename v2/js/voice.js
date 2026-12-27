@@ -10,19 +10,22 @@
 (function () {
   "use strict";
   const store = window.FX.store;
+  /* la voix et l'écoute suivent la langue choisie à l'entrée (v10.5.0) */
+  const LG = (window.SV && window.SV.lang) || "fr", LOC = { fr: "fr-FR", nl: "nl-BE", en: "en-GB", es: "es-ES", ja: "ja-JP" }[LG] || "fr-FR", LRE = new RegExp("^" + LG, "i");
   const synth = window.speechSynthesis || null;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
   /* Voix à ne jamais choisir : voix robotiques ou fantaisie livrées avec les systèmes. */
   const BAD = /\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph)\b|bad news|good news/i;
   const BEST = /premium|enhanced|am[eé]lior|natural|neural|online|siri/i;
-  const KNOWN = /thomas|am[eé]lie|aude\b|audrey|aur[eé]lie|marie|jacques|denise|henri|[eé]lo[iï]se|vivienne|r[eé]my|brigitte|charline|google/i;
+  const KNOWN = /thomas|am[eé]lie|aude\b|audrey|aur[eé]lie|marie|jacques|denise|henri|[eé]lo[iï]se|vivienne|r[eé]my|brigitte|charline|google|ellen|xander|lotte|claire|colette|maarten|dena|samantha|daniel|serena|karen|moira|ava\b|sonia|ryan|libby|jenny|aria|guy\b|m[oó]nica|jorge|marisol|paulina|elvira|[aá]lvaro|dalia|kyoko|otoya|o-ren|hattori|nanami|keita|ayumi|haruka|ichiro/i;
   const score = v => {
     let s = 0;
     if (BAD.test(v.name)) s -= 100;
     if (BEST.test(v.name)) s += 40;
     if (/google/i.test(v.name)) s += 30;
     else if (KNOWN.test(v.name)) s += 18;
+    if (v.lang.replace("_", "-").toLowerCase() === LOC.toLowerCase()) s += LG === "fr" ? 0 : 6;
     if (/fr[-_]BE/i.test(v.lang)) s += 8; else if (/fr[-_]FR/i.test(v.lang)) s += 6; else if (/fr[-_]CH/i.test(v.lang)) s += 4; else if (/fr[-_]CA/i.test(v.lang)) s += 2;
     if (v.localService) s += 1;
     return s;
@@ -37,7 +40,7 @@
   function pick() {
     if (!synth) return;
     const seen = {};
-    list = synth.getVoices().filter(v => /^fr/i.test(v.lang) && !seen[v.name + v.lang] && (seen[v.name + v.lang] = 1))
+    list = synth.getVoices().filter(v => LRE.test(v.lang) && !seen[v.name + v.lang] && (seen[v.name + v.lang] = 1))
       .map(v => ({ v, s: score(v) })).sort((a, b) => b.s - a.s);
     const ok = list.filter(x => x.s > -50);
     voice = (ok.find(x => x.v.name === wanted) || ok[0] || list[0] || {}).v || null;
@@ -47,7 +50,15 @@
   const quality = () => { const x = list.find(y => y.v === voice); return !x ? "none" : x.s >= 18 ? "good" : "basic"; };
   const isOn = () => (pref === "1" || pref === "0") ? pref === "1" : quality() === "good";
 
-  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC").replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
+
+  /* les mêmes ordres dans les autres langues, lus avant les ordres français */
+  const AILLEURS = {
+    en: [["vis", "nv", /\b(night vision|night)\b/], ["vis", "std", /\b(clear vision|clear|normal)\b/], ["mute", null, /\b(silence|mute|quiet)\b/], ["help", null, /\b(help|commands?|menu)\b/], ["mission", "liaison", /\b(contact|phone|call|mail|email|quote|form|write)\b/], ["mission", "arsenal", /\b(arsenal|services?)\b/], ["mission", "operations", /\b(operations?|projects?|work|portfolio)\b/], ["mission", "terrains", /\b(ground|map|sectors?)\b/], ["mission", "protocole", /\b(protocol|method|how|steps?)\b/], ["mission", "renseignement", /\b(craft|articles?|questions?|faq)\b/], ["mission", "briefing", /\b(briefing|studio|team)\b/], ["back", null, /\b(back|close|exit|leave)\b/], ["next", null, /\b(next|right)\b/], ["prev", null, /\b(previous|left)\b/], ["engage", null, /\b(enter|open|go)\b/]],
+    nl: [["vis", "nv", /\b(nachtzicht|nacht)\b/], ["vis", "std", /\b(helder|normaal)\b/], ["mute", null, /\b(stilte|stil)\b/], ["help", null, /\b(help|hulp|commando\w*|menu)\b/], ["mission", "liaison", /\b(contact|telefoon|bellen|mail|email|offerte|formulier|schrijven)\b/], ["mission", "arsenal", /\b(arsenaal|diensten?)\b/], ["mission", "operations", /\b(operaties?|project\w*|werk)\b/], ["mission", "terrains", /\b(terrein\w*|kaart|sector\w*)\b/], ["mission", "protocole", /\b(protocol|methode|hoe|stappen)\b/], ["mission", "renseignement", /\b(vak|artikel\w*|vra\w+)\b/], ["mission", "briefing", /\b(briefing|studio|team)\b/], ["back", null, /\b(terug|sluit\w*|verlaten)\b/], ["next", null, /\b(volgende|rechts)\b/], ["prev", null, /\b(vorige|links)\b/], ["engage", null, /\b(binnengaan|binnen|open\w*|ga)\b/]],
+    es: [["vis", "nv", /\b(vision nocturna|nocturna|noche)\b/], ["vis", "std", /\b(vision clara|clara|normal)\b/], ["mute", null, /\b(silencio|calla|silenciar)\b/], ["help", null, /\b(ayuda|ordenes|menu)\b/], ["mission", "liaison", /\b(contacto|telefono|llamar|correo|email|presupuesto|formulario|escribir|enlace)\b/], ["mission", "arsenal", /\b(arsenal|servicios?)\b/], ["mission", "operations", /\b(operaci\w+|proyectos?|trabajos?)\b/], ["mission", "terrains", /\b(terrenos?|mapa|sectores)\b/], ["mission", "protocole", /\b(protocolo|metodo|como|pasos)\b/], ["mission", "renseignement", /\b(oficio|articulos?|preguntas?)\b/], ["mission", "briefing", /\b(briefing|estudio|equipo)\b/], ["back", null, /\b(volver|cerrar|salir)\b/], ["next", null, /\b(siguiente|derecha)\b/], ["prev", null, /\b(anterior|izquierda)\b/], ["engage", null, /\b(entrar|abrir|abre|entra)\b/]],
+    ja: [["vis", "nv", /暗視|夜間/], ["vis", "std", /通常/], ["mute", null, /静か|消音|黙/], ["help", null, /ヘルプ|助け|メニュー|コマンド/], ["mission", "liaison", /連絡|お問い合わせ|問い合わせ|電話|メール|見積|フォーム|通信/], ["mission", "arsenal", /装備|サービス/], ["mission", "operations", /作戦|プロジェクト|作品|実績/], ["mission", "terrains", /地形|地図|分野/], ["mission", "protocole", /手順|進め方|方法/], ["mission", "renseignement", /仕事|記事|質問/], ["mission", "briefing", /ブリーフィング|スタジオ/], ["back", null, /戻|閉じ|出る/], ["next", null, /次|右/], ["prev", null, /前|左/], ["engage", null, /入|開/]]
+  }[LG] || [];
 
   /* du plus précis au plus général : la première règle qui correspond l'emporte */
   const INTENTS = [
@@ -113,7 +124,7 @@
         synth.cancel();
         const u = new SpeechSynthesisUtterance(clean);
         if (!voice) pick();
-        if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = "fr-FR";
+        if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = LOC;
         u.rate = 1.02; u.pitch = 1; u.volume = 1;          /* voix naturelle : ni ralentie ni déformée */
         u.onstart = () => { speaking = true; emit("talk", true); };
         u.onend = u.onerror = () => { speaking = false; emit("talk", false); };
@@ -127,7 +138,7 @@
       try {
         if (synth) synth.cancel();
         rec = new SR();
-        rec.lang = "fr-FR"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+        rec.lang = LOC; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
         let final = false;
         rec.onresult = e => {
           const r = e.results[e.results.length - 1];
@@ -145,7 +156,7 @@
     /* texte libre -> intention */
     intent(text) {
       const n = norm(text);
-      for (const [type, id, re] of INTENTS) if (re.test(n)) return { type, id, text: n };
+      for (const [type, id, re] of AILLEURS.concat(INTENTS)) if (re.test(n)) return { type, id, text: n };
       return { type: "unknown", text: n };
     }
   };

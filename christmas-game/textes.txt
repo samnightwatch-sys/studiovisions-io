@@ -1,0 +1,323 @@
+# LE JEU DANS LES AUTRES LANGUES : anglais ¦ néerlandais ¦ espagnol ¦ japonais. Après une correction : python3 christmas-game/langues.py
+Floating joystick ¦ Zwevende joystick ¦ Joystick flotante ¦ フローティングスティック
+PUNCH ¦ STOOT ¦ PUÑO ¦ パンチ
+KICK ¦ TRAP ¦ PATADA ¦ キック
+SPECIAL ¦ SPECIAAL ¦ ESPECIAL ¦ 必殺技
+DODGE ¦ ONTWIJK ¦ ESQUIVA ¦ 回避
+UP · JUMP &nbsp; DOWN · CROUCH &nbsp; BACK · GUARD ¦ OP · SPRING &nbsp; NEER · BUK &nbsp; TERUG · BLOK ¦ ARRIBA · SALTO &nbsp; ABAJO · AGACHARSE &nbsp; ATRÁS · GUARDIA ¦ 上 · ジャンプ &nbsp; 下 · しゃがむ &nbsp; 後ろ · ガード
+Turn the phone sideways to play with two. ¦ Draai de telefoon om met twee te spelen. ¦ Gira el teléfono para jugar a dos. ¦ 二人で遊ぶには、スマートフォンを横向きに。
+HOME ¦ START ¦ INICIO ¦ ホーム
+For the best experience, open the game in Safari ¦ Open de game in Safari voor de beste ervaring ¦ Para la mejor experiencia, abre el juego en Safari ¦ Safariで開くと、快適に遊べます
+Close ¦ Sluiten ¦ Cerrar ¦ 閉じる
+THE DEAD PIXEL ¦ DE DODE PIXEL ¦ EL PÍXEL MUERTO ¦ デッドピクセル
+DEAD PIXEL ¦ DODE PIXEL ¦ PÍXEL MUERTO ¦ デッドピクセル
+A broken pixel is ruining the shot. ¦ Een kapotte pixel verpest het shot. ¦ Un píxel roto arruina el plano. ¦ 壊れたピクセルが画面を台無しにする。
+It vanishes. Dodge when it comes back! ¦ Hij verdwijnt. Ontwijk als hij terugkomt! ¦ Desaparece. ¡Esquiva cuando vuelva! ¦ 消える。戻ってきたら回避！
+THE RUSHED CLIENT ¦ DE GEHAASTE KLANT ¦ EL CLIENTE CON PRISA ¦ 急かすクライアント
+RUSHED CLIENT ¦ GEHAASTE KLANT ¦ CLIENTE CON PRISA ¦ 急かすクライアント
+They need the edit yesterday. ¦ De montage moest gisteren klaar zijn. ¦ Quiere el montaje para ayer. ¦ 編集は昨日までに欲しいそうです。
+Step back to block three emails and fill the bar. ¦ Stap achteruit, blok drie mails en vul de balk. ¦ Retrocede para parar tres correos y llenar la barra. ¦ 下がって三通のメールを防ぎ、ゲージをためよう。
+THE CORRUPT FILE ¦ HET CORRUPTE BESTAND ¦ EL ARCHIVO CORRUPTO ¦ 壊れたファイル
+CORRUPT FILE ¦ CORRUPT BESTAND ¦ ARCHIVO CORRUPTO ¦ 壊れたファイル
+An unreadable file is blocking the edit. ¦ Een onleesbaar bestand blokkeert de montage. ¦ Un archivo ilegible bloquea el montaje. ¦ 読めないファイルが編集を止めている。
+Take a hit and one control locks for 2 s. ¦ Word je geraakt, dan valt één knop 2 s uit. ¦ Si te da, un mando se bloquea 2 s. ¦ 攻撃を受けると、操作が一つ2秒間使えなくなる。
+THE TEMPLATE ¦ DE TEMPLATE ¦ LA PLANTILLA ¦ テンプレート
+The same shot keeps looping. ¦ Hetzelfde shot blijft herhalen. ¦ El mismo plano se repite sin parar. ¦ 同じ場面が延々と繰り返される。
+It copies your last move. Mix up your attacks ! ¦ Hij kopieert je laatste slag. Wissel af! ¦ Copia tu último golpe. ¡Varía tus ataques! ¦ 直前の技を真似してくる。攻撃を変えよう！
+THE GRINCHFRAME ¦ DE GRINCHFRAME ¦ EL GRINCHFRAME ¦ グリンチフレーム
+It steals the film's frames. ¦ Hij steelt de beelden van de film. ¦ Roba los fotogramas de la película. ¦ 映画のコマを盗む。
+At half health, jump over the reels! ¦ Op halve kracht: spring over de filmrollen! ¦ A media vida, ¡salta las bobinas! ¦ 体力が半分になったら、リールを飛び越えろ！
+QUICK FIGHT ¦ SNEL GEVECHT ¦ COMBATE RÁPIDO ¦ クイックバトル
+SETTINGS ¦ INSTELLINGEN ¦ AJUSTES ¦ 設定
+HOW TO PLAY ¦ SPELUITLEG ¦ CÓMO JUGAR ¦ 遊び方
+BACK ¦ TERUG ¦ VOLVER ¦ 戻る
+RESUME ¦ VERDER ¦ SEGUIR ¦ 再開
+TITLE SCREEN ¦ TITELSCHERM ¦ PANTALLA DE TÍTULO ¦ タイトル画面
+Sound ¦ Geluid ¦ Sonido ¦ 効果音
+Music ¦ Muziek ¦ Música ¦ 音楽
+Reduced effects ¦ Minder effecten ¦ Efectos reducidos ¦ 演出を減らす
+ON ¦ AAN ¦ SÍ ¦ オン
+OFF ¦ UIT ¦ NO ¦ オフ
+Guard assist ¦ Hulp bij blokken ¦ Guardia asistida ¦ ガード補助
+CONTINUE? ¦ DOORGAAN? ¦ ¿CONTINUAR? ¦ コンティニュー？
+TRY AGAIN ¦ OPNIEUW ¦ REINTENTAR ¦ もう一度
+PLAY AGAIN ¦ NOG EENS ¦ JUGAR OTRA VEZ ¦ もう一度遊ぶ
+SHARE ¦ DELEN ¦ COMPARTIR ¦ シェア
+TIME'S UP ¦ TIJD OM ¦ SE ACABÓ EL TIEMPO ¦ 時間切れ
+DRAW ¦ GELIJKSPEL ¦ EMPATE ¦ 引き分け
+LOCKED ¦ VERGRENDELD ¦ BLOQUEADO ¦ ロック中
+BEST ¦ RECORD ¦ RÉCORD ¦ 自己ベスト
+TIME ¦ TIJD ¦ TIEMPO ¦ タイム
+RANK ¦ RANG ¦ RANGO ¦ ランク
++15 HP ¦ +15 HP ¦ +15 PV ¦ 体力 +15
+NOT ENOUGH POW ¦ TE WEINIG POW ¦ FALTA POW ¦ POW不足
+TRIES ¦ POGINGEN ¦ INTENTOS ¦ 残り回数
+FIGHT WON ¦ GEVECHT GEWONNEN ¦ COMBATE GANADO ¦ 勝利
+Preparing your card… ¦ Je kaart wordt gemaakt… ¦ Preparando la tarjeta… ¦ カードを作成中…
+TAUNT ¦ UITDAGEN ¦ PROVOCAR ¦ 挑発
+P2 ¦ S2 ¦ J2 ¦ 2P
+P1 ¦ S1 ¦ J1 ¦ 1P
+GUARD ¦ BLOK ¦ GUARDIA ¦ ガード
+Mix up your moves. ¦ Wissel je slagen af. ¦ Varía tus golpes. ¦ 技を変えよう。
+CHRISTMAS SQUARE ¦ KERSTPLEIN ¦ PLAZA DE NAVIDAD ¦ クリスマス広場
+MIDNIGHT BRIDGE ¦ MIDDERNACHTBRUG ¦ EL PUENTE DE MEDIANOCHE ¦ 真夜中の橋
+THE CINEMA ¦ DE BIOSCOOP ¦ EL CINE ¦ 映画館
+THE TEMPLATE WORKSHOP ¦ HET TEMPLATE-ATELIER ¦ EL TALLER DE PLANTILLAS ¦ テンプレート工房
+THE CASTLE ¦ HET KASTEEL ¦ EL CASTILLO ¦ 城
+SETTING THE STAGE ¦ HET DECOR KOMT ERAAN ¦ PREPARANDO EL ESCENARIO ¦ 舞台を準備中
+The fight starts by itself. ¦ Het gevecht begint vanzelf. ¦ El combate empieza solo. ¦ バトルは自動で始まります。
+COUNTER ¦ TEGENAANVAL ¦ CONTRA ¦ 反撃
+901:COPY ¦ KOPIE ¦ COPIA ¦ コピー
+1494:COPY ¦ KOPIE ¦ COPIA ¦ コピー
+COPY ¦ KOPIËREN ¦ COPIAR ¦ コピー
+THE REINDEER ¦ HET RENDIER ¦ EL RENO ¦ トナカイ
+The art director ¦ De artdirector ¦ El director de arte ¦ アートディレクター
+Solar reel ¦ Zonnerol ¦ Bobina solar ¦ 太陽のリール
+Balanced · follows up on his launches ¦ In balans · volgt zijn worpen op ¦ Equilibrado · persigue tras lanzar ¦ バランス型 · 打ち上げから追撃
+Even crashed, I sign the credits. ¦ Zelfs gecrasht teken ik de aftiteling. ¦ Aunque me cuelgue, firmo los créditos. ¦ 落ちても、クレジットには名を残す。
+The bug that bills by the hour ¦ De bug die per uur factureert ¦ El bug que cobra por horas ¦ 時給で請求してくるバグ
+Ghost flash ¦ Spookflits ¦ Destello fantasma ¦ ゴーストフラッシュ
+SPECTER ¦ SPOOK ¦ ESPECTRO ¦ 亡霊
+Fast · longer dodge ¦ Snel · ontwijkt langer ¦ Rápido · esquiva larga ¦ 素早い · 回避が長い
+It worked on my machine. ¦ Bij mij werkte het. ¦ En mi equipo funcionaba. ¦ 私の環境では動きました。
+King of the free revision ¦ Koning van de gratis correctie ¦ El rey del retoque gratis ¦ 無料修正の王
+Express mail ¦ Expresmail ¦ Correo exprés ¦ 速達メール
+Two shots · pressure from range ¦ Twee schoten · druk op afstand ¦ Dos disparos · presión a distancia ¦ 二連射 · 遠距離から圧力
+Can you make the logo bigger, but smaller? ¦ Kan het logo groter, maar dan kleiner? ¦ ¿Puedes hacer el logo más grande, pero más pequeño? ¦ ロゴを大きく、でも小さくできますか？
+The rebel backup copy ¦ De rebelse back-up ¦ La copia de seguridad rebelde ¦ 反抗的なバックアップ
+Double exposure ¦ Dubbele belichting ¦ Doble exposición ¦ 二重露光
+AFTERIMAGE ¦ NABEELD ¦ POSIMAGEN ¦ 残像
+A double strikes one beat later ¦ Een dubbelganger slaat een tel later ¦ Un doble golpea un instante después ¦ 分身が一拍遅れて攻撃
+You did make a backup, right? ¦ Je hebt toch een back-up, hè? ¦ Hiciste copia de seguridad, ¿no? ¦ バックアップ、取りましたよね？
+The model on strike ¦ Het model in staking ¦ El modelo en huelga ¦ ストライキ中のひな形
+Copy and paste ¦ Kopiëren en plakken ¦ Copiar y pegar ¦ コピー＆ペースト
+MATRIX ¦ MATRIX ¦ MATRIZ ¦ マトリクス
+Gains more POW when blocking ¦ Wint meer POW bij het blokken ¦ Gana más POW al bloquear ¦ ガードでPOWが多くたまる
+Be unique. Like everyone else. ¦ Wees uniek. Zoals iedereen. ¦ Sé único. Como todo el mundo. ¦ 個性的であれ。みんなと同じように。
+The gravedigger of good ideas ¦ De doodgraver van goede ideeën ¦ El sepulturero de las buenas ideas ¦ 名案の墓掘り人
+Cursed film ¦ Vervloekte film ¦ Película maldita ¦ 呪いのフィルム
+ECLIPSE ¦ ECLIPS ¦ ECLIPSE ¦ 日食
+Slow · hits hard and shoots faster ¦ Traag · slaat hard en schiet sneller ¦ Lento · pega fuerte y dispara más rápido ¦ 遅い · 一撃が重く、連射が速い
+The future will be in Comic Sans. ¦ De toekomst wordt in Comic Sans gezet. ¦ El futuro será en Comic Sans. ¦ 未来はComic Sansで書かれる。
+Pressure him from range and dodge his throw. ¦ Zet hem op afstand onder druk en ontwijk zijn worp. ¦ Presiónalo a distancia y esquiva su lanzamiento. ¦ 遠くから攻め、投げを回避しよう。
+Dodge when the pixel reappears. ¦ Ontwijk wanneer de pixel weer verschijnt. ¦ Esquiva cuando el píxel reaparezca. ¦ ピクセルが現れたら回避。
+Block three emails to fill your bar. ¦ Blok drie mails om je balk te vullen. ¦ Para tres correos para llenar tu barra. ¦ 三通のメールを防いでゲージをためよう。
+It copies your last move. Mix up your attacks. ¦ Hij kopieert je laatste slag. Wissel je aanvallen af. ¦ Copia tu último golpe. Varía tus ataques. ¦ 直前の技を真似してくる。攻撃を変えよう。
+Its film hits from afar. Jump! ¦ Zijn film raakt van ver. Spring! ¦ Su película golpea de lejos. ¡Salta! ¦ フィルムは遠くまで届く。ジャンプ！
+DELAY ¦ VERTRAGING ¦ RETRASO ¦ 遅延
+REVISIONS ¦ CORRECTIES ¦ RETOQUES ¦ 修正
+MIDNIGHT ¦ MIDDERNACHT ¦ MEDIANOCHE ¦ 真夜中
+Auto approach · Hold GUARD to block. ¦ Automatisch naderen · Hou BLOK ingedrukt om te blokken. ¦ Avance automático · Mantén GUARDIA para bloquear. ¦ 自動で接近 · ガード長押しで防御。
+At half health, the boss changes form. Jump! ¦ Op halve kracht verandert de baas van vorm. Spring! ¦ A media vida, el jefe cambia de forma. ¡Salta! ¦ 体力が半分になるとボスが変身する。ジャンプ！
+HIT TO CHARGE ¦ SLA OM TE LADEN ¦ GOLPEA PARA CARGAR ¦ 攻撃してためよう
+PUNCH IN MID-AIR! ¦ STOOT IN DE LUCHT! ¦ ¡PUÑO EN EL AIRE! ¦ 空中でパンチ！
+MISSED / IT'S BACK! ¦ GEMIST / HIJ IS TERUG! ¦ ¡FALLO / HA VUELTO! ¦ ミス / 復活した！
+SUPER READY ¦ SUPER KLAAR ¦ SÚPER LISTO ¦ スーパー準備完了
+SPECIAL / AWAKEN ¦ SPECIAAL / ONTWAAK ¦ ESPECIAL / DESPERTAR ¦ 必殺技 / 覚醒
+MIX UP YOUR MOVES ¦ WISSEL JE SLAGEN AF ¦ VARÍA TUS GOLPES ¦ 技を変えよう
+SUPER! ¦ SUPER! ¦ ¡SÚPER! ¦ スーパー！
+CHASE! ¦ ERACHTERAAN! ¦ ¡PERSECUCIÓN! ¦ 追撃！
+PERFECT DODGE ¦ PERFECT ONTWEKEN ¦ ESQUIVA PERFECTA ¦ 完璧な回避
+PERFECT BLOCK ¦ PERFECT GEBLOKT ¦ BLOQUEO PERFECTO ¦ 完璧なガード
+3 EMAILS BLOCKED / SUPER ¦ 3 MAILS GEBLOKT / SUPER ¦ 3 CORREOS PARADOS / SÚPER ¦ メール3通を防御 / スーパー
+COUNTER! ¦ TEGENAANVAL! ¦ ¡CONTRA! ¦ カウンター！
+PHASE 2 / STOLEN FRAMES ¦ FASE 2 / GESTOLEN BEELDEN ¦ FASE 2 / IMÁGENES ROBADAS ¦ フェーズ2 / 盗まれたコマ
+COUNTER / DODGE! ¦ TEGENAANVAL / ONTWIJK! ¦ ¡CONTRA / ESQUIVA! ¦ 反撃 / 回避！
+P1 WINS ¦ S1 WINT ¦ GANA J1 ¦ 1Pの勝ち
+P2 WINS ¦ S2 WINT ¦ GANA J2 ¦ 2Pの勝ち
+SABOTAGE! ¦ SABOTAGE! ¦ ¡SABOTAJE! ¦ 妨害成功！
+SHOT APPROVED ¦ SHOT GOEDGEKEURD ¦ PLANO APROBADO ¦ カット、OK
+ACTION! ¦ ACTIE! ¦ ¡ACCIÓN! ¦ アクション！
+SHOT  ¦ SHOT  ¦ PLANO  ¦ カット 
+EMAILS BLOCKED ¦ MAILS GEBLOKT ¦ CORREOS PARADOS ¦ 防いだメール
+CONTROL LOCKED ¦ KNOP GEBLOKKEERD ¦ MANDO BLOQUEADO ¦ 操作ロック中
+FPS ¦ FPS ¦ FPS ¦ FPS
+INPUTS ¦ INVOER ¦ ENTRADAS ¦ 入力
+AWAKEN ¦ ONTWAAK ¦ DESPERTAR ¦ 覚醒
+QUICK ¦ SNEL ¦ RÁPIDO ¦ クイック
+EMAILS  ¦ MAILS  ¦ CORREOS  ¦ メール 
+LOCKED  ¦ GEBLOKKEERD  ¦ BLOQUEADO  ¦ ロック 
+KICK! ¦ TRAP! ¦ ¡PATADA! ¦ キック！
+PUNCH! ¦ STOOT! ¦ ¡PUÑO! ¦ パンチ！
+KICK  /  K ¦ TRAP  /  K ¦ PATADA  /  K ¦ キック  /  K
+PUNCH  /  J ¦ STOOT  /  J ¦ PUÑO  /  J ¦ パンチ  /  J
+HIT INSIDE THE GOLD ZONE ¦ SLA IN DE GOUDEN ZONE ¦ GOLPEA EN LA ZONA DORADA ¦ 金色のゾーンで攻撃
+AWAKEN  /  8 S ¦ ONTWAAK  /  8 S ¦ DESPERTAR  /  8 S ¦ 覚醒  /  8秒
+TWO PLAYERS ON ONE SCREEN ¦ TWEE SPELERS OP ÉÉN SCHERM ¦ DOS JUGADORES EN UNA PANTALLA ¦ 一つの画面で二人対戦
+FINAL CUT! ¦ FINAL CUT! ¦ ¡FINAL CUT! ¦ FINAL CUT！
+THAT'S A WRAP ¦ DE FILM STAAT EROP ¦ CORTEN, ES BUENA ¦ 撮影終了
+J PUNCH   K KICK   L SPECIAL   SPACE DODGE ¦ J STOOT   K TRAP   L SPECIAAL   SPATIE ONTWIJK ¦ J PUÑO   K PATADA   L ESPECIAL   ESPACIO ESQUIVA ¦ J パンチ   K キック   L 必殺技   スペース 回避
+PUNCH  PUNCH  KICK ¦ STOOT  STOOT  TRAP ¦ PUÑO  PUÑO  PATADA ¦ パンチ  パンチ  キック
+COFFEE / +100 POW ¦ KOFFIE / +100 POW ¦ CAFÉ / +100 POW ¦ コーヒー / +100 POW
+MATCH CUT / +0.2 S ¦ MATCHCUT / +0,2 S ¦ RACCORD / +0,2 S ¦ マッチカット / +0.2秒
+REINDEER ¦ RENDIER ¦ RENO ¦ トナカイ
+, ¦ . ¦ . ¦ ,
+Who made this? Visit the Studio Visions website ¦ Wie heeft dit gemaakt? Bekijk de site van Studio Visions ¦ ¿Quién ha hecho esto? Visita el sitio de Studio Visions ¦ 誰が作ったの？ Studio Visionsのサイトを見る
+Who made this? ¦ Wie heeft dit gemaakt? ¦ ¿Quién ha hecho esto? ¦ 誰が作ったの？
+Press when the cursor reaches the gold zone. ¦ Druk als de cursor in de gouden zone komt. ¦ Pulsa cuando el cursor llegue a la zona dorada. ¦ カーソルが金色のゾーンに来たら押す。
+Best &nbsp; ¦ Record &nbsp; ¦ Récord &nbsp; ¦ 自己ベスト &nbsp;
+Sick of emails and delays? Hit back. ¦ Genoeg van mails en vertragingen? Sla terug. ¦ ¿Harto de correos y retrasos? Devuelve el golpe. ¦ メールと遅延にうんざり？殴り返そう。
+Beat  ¦ Versla  ¦ Supera a  ¦ 挑戦相手： 
+ at  ¦  met  ¦  con  ¦  · 
+HELP ¦ HULP ¦ AYUDA ¦ ヘルプ
+A PROJECT? ¦ EEN PROJECT? ¦ ¿UN PROYECTO? ¦ ご相談は？
+Turn your phone to play in landscape. ¦ Draai je telefoon om liggend te spelen. ¦ Gira el teléfono para jugar en horizontal. ¦ スマートフォンを横向きにして遊べます。
+Ruins your shot. ¦ Verpest je shot. ¦ Arruina tu plano. ¦ 画面を台無しにする。
+“Needed it yesterday.” ¦ “Het moest gisteren.” ¦ «Es para ayer.» ¦ 「昨日までに。」
+Refuses to open. ¦ Weigert te openen. ¦ Se niega a abrirse. ¦ 開こうとしない。
+Always the same. ¦ Altijd hetzelfde. ¦ Siempre igual. ¦ いつも同じ。
+Steals your frames. ¦ Steelt je beelden. ¦ Te roba los fotogramas. ¦ コマを盗む。
+FILE ¦ BESTAND ¦ ARCHIVO ¦ ファイル
+That’s you. ¦ Dat ben jij. ¦ Eres tú. ¦ これがあなた。
+THE FILM SHIPS AT MIDNIGHT ¦ DE FILM VERTREKT OM MIDDERNACHT ¦ LA PELÍCULA SALE A MEDIANOCHE ¦ 映画の納品は真夜中
+You’re an art director. You’re sick of emails. Sick of delays. Sick of “make the logo bigger, but smaller”. ¦ Je bent artdirector. Je bent de mails beu. De vertragingen beu. “Maak het logo groter, maar kleiner” beu. ¦ Eres director de arte. Estás harto de correos. Harto de retrasos. Harto del logo «más grande, pero más pequeño». ¦ あなたはアートディレクター。メールにうんざり。遅延にうんざり。「ロゴを大きく、でも小さく」にもうんざり。
+Five of them stand between you and delivery. Knock them out. ¦ Vijf van hen staan tussen jou en de oplevering. Sla ze knock-out. ¦ Son cinco entre tú y la entrega. Noquéalos. ¦ 納品までに立ちはだかるのは五人。全員ノックアウトしよう。
+SKIP ¦ OVERSLAAN ¦ SALTAR ¦ スキップ
+I’LL FIGHT ¦ IK VECHT ¦ A PELEAR ¦ 戦う
+Hold your phone with both hands. ¦ Hou je telefoon met twee handen vast. ¦ Sujeta el teléfono con las dos manos. ¦ スマートフォンを両手で持ってください。
+Hold to block, slide to move. ¦ Ingedrukt houden om te blokken, schuiven om te bewegen. ¦ Mantén para bloquear, desliza para moverte. ¦ 長押しでガード、スライドで移動。
+Each player has their own, on their side. ¦ Elke speler heeft zijn eigen knoppen, aan zijn kant. ¦ Cada jugador tiene los suyos, en su lado. ¦ それぞれ自分の側のボタンを使います。
+Your special move, when a bar is full. ¦ Je speciale slag, als een balk vol is. ¦ Tu golpe especial, cuando una barra está llena. ¦ ゲージが満タンのとき、必殺技。
+LEFT THUMB ¦ LINKERDUIM ¦ PULGAR IZQUIERDO ¦ 左の親指
+Slide to move. Step back to block. Slide up to jump. ¦ Schuif om te bewegen. Achteruit om te blokken. Omhoog om te springen. ¦ Desliza para moverte. Atrás para bloquear. Hacia arriba, saltas. ¦ スライドで移動。後ろでガード。上でジャンプ。
+Right thumb. Start with punch, punch, kick. ¦ Rechterduim. Begin met stoot, stoot, trap. ¦ Pulgar derecho. Empieza con puño, puño, patada. ¦ 右の親指。まずはパンチ、パンチ、キック。
+Your big hit, when a POW bar is full. ¦ Je grote klap, als een POW-balk vol is. ¦ Tu gran golpe, cuando una barra POW está llena. ¦ POWゲージが満タンのとき、大技。
+To slip through an attack. ¦ Om door een aanval heen te glippen. ¦ Para atravesar un ataque. ¦ 攻撃をすり抜ける。
+Try them: they light up. ¦ Probeer ze: ze lichten op. ¦ Pruébalas: se iluminan. ¦ 押してみてください。光ります。
+PLAYER 1 ¦ SPELER 1 ¦ JUGADOR 1 ¦ プレイヤー1
+PLAYER 2 ¦ SPELER 2 ¦ JUGADOR 2 ¦ プレイヤー2
+Move. Stepping back blocks. ¦ Bewegen. Achteruit blokt. ¦ Moverse. Retroceder bloquea. ¦ 移動。後退でガード。
+Jump ¦ Springen ¦ Saltar ¦ ジャンプ
+Punch, kick ¦ Stoot, trap ¦ Puño, patada ¦ パンチ、キック
+Special ¦ Speciaal ¦ Especial ¦ 必殺技
+SPACE ¦ SPATIE ¦ ESPACIO ¦ スペース
+Dodge ¦ Ontwijken ¦ Esquivar ¦ 回避
+RIGHT SHIFT ¦ RECHTER SHIFT ¦ MAYÚS DERECHA ¦ 右SHIFT
+MOVE ¦ BEWEGEN ¦ MOVERSE ¦ 移動
+Forward, back. Stepping back blocks hits. ¦ Vooruit, achteruit. Achteruit blokt de slagen. ¦ Adelante, atrás. Retroceder bloquea los golpes. ¦ 前進、後退。後退で攻撃をガード。
+HIT ¦ SLAAN ¦ GOLPEAR ¦ 攻撃
+Punch ¦ Stoot ¦ Puño ¦ パンチ
+Kick ¦ Trap ¦ Patada ¦ キック
+Special, when a POW bar is full ¦ Speciaal, als een POW-balk vol is ¦ Especial, cuando una barra POW está llena ¦ POWゲージが満タンのとき必殺技
+To start: J, J, K. ¦ Om te beginnen: J, J, K. ¦ Para empezar: J, J, K. ¦ まずは J、J、K。
+YOUR THUMBS ¦ JE DUIMEN ¦ TUS PULGARES ¦ 親指の使い方
+YOUR KEYS ¦ JE TOETSEN ¦ TUS TECLAS ¦ キー操作
+LET’S GO ¦ DAAR GAAN WE ¦ VAMOS ¦ 始めよう
+GOT IT ¦ BEGREPEN ¦ ENTENDIDO ¦ 了解
+PLAYER  ¦ SPELER  ¦ JUGADOR  ¦ プレイヤー
+PICK YOUR SIDE ¦ KIES JE KAMP ¦ ELIGE TU BANDO ¦ 陣営を選ぶ
+CREATION ¦ CREATIE ¦ CREACIÓN ¦ 創造
+Two players on one screen. ¦ Twee spelers op één scherm. ¦ Dos jugadores en una pantalla. ¦ 一つの画面で二人対戦。
+Sabotage the film before midnight. ¦ Saboteer de film voor middernacht. ¦ Sabotea la película antes de medianoche. ¦ 真夜中までに映画を妨害せよ。
+Save the Christmas film before midnight. ¦ Red de kerstfilm voor middernacht. ¦ Salva la película de Navidad antes de medianoche. ¦ 真夜中までにクリスマス映画を救え。
+PICK THE ARENA ¦ KIES DE ARENA ¦ ELIGE LA ARENA ¦ 舞台を選ぶ
+OPPONENT ¦ TEGENSTANDER ¦ RIVAL ¦ 対戦相手
+CONTINUE ¦ DOORGAAN ¦ CONTINUAR ¦ 続ける
+SABOTAGED ¦ GESABOTEERD ¦ SABOTEADO ¦ 妨害済み
+APPROVED ¦ GOEDGEKEURD ¦ APROBADO ¦ OK
+THE FUTURE · 2099 ¦ DE TOEKOMST · 2099 ¦ EL FUTURO · 2099 ¦ 未来 · 2099
+THE RACE TO MIDNIGHT ¦ DE RACE NAAR MIDDERNACHT ¦ LA CARRERA HASTA MEDIANOCHE ¦ 真夜中への競走
+This round &nbsp; ¦ Deze ronde &nbsp; ¦ Esta ronda &nbsp; ¦ このラウンド &nbsp;
+Five fights to bury the film. ¦ Vijf gevechten om de film te begraven. ¦ Cinco combates para enterrar la película. ¦ 五回戦って、映画を葬れ。
+Five fights to deliver the Christmas film. ¦ Vijf gevechten om de kerstfilm op te leveren. ¦ Cinco combates para entregar la película de Navidad. ¦ 五回戦って、クリスマス映画を納品せよ。
+Against  ¦ Tegen  ¦ Contra  ¦ 対戦相手：
+, widen the gold zone or gain a POW bar. ¦ : vergroot de gouden zone of win een POW-balk. ¦ , amplía la zona dorada o gana una barra POW. ¦ 。金色のゾーンを広げるか、POWゲージを一本もらおう。
+★ Win &nbsp; ★ ×3 combo or counter &nbsp; ★ 20 s left, first-try finish ¦ ★ Winst &nbsp; ★ Combo ×3 of tegenaanval &nbsp; ★ 20 s over, afgemaakt in één keer ¦ ★ Victoria &nbsp; ★ Combo ×3 o contra &nbsp; ★ 20 s restantes, remate a la primera ¦ ★ 勝利 &nbsp; ★ ×3コンボまたはカウンター &nbsp; ★ 残り20秒、一発で決着
+MATCH CUT · +0.2 S ¦ MATCHCUT · +0,2 S ¦ RACCORD · +0,2 S ¦ マッチカット · +0.2秒
+NORMAL MODE ¦ NORMALE MODUS ¦ MODO NORMAL ¦ ノーマルモード
+FUTURE 2099 ¦ TOEKOMST 2099 ¦ FUTURO 2099 ¦ 未来 2099
+FUTURE 2099 ·  ¦ TOEKOMST 2099 ·  ¦ FUTURO 2099 ·  ¦ 未来 2099 · 
+COFFEE · +100 POW ¦ KOFFIE · +100 POW ¦ CAFÉ · +100 POW ¦ コーヒー · +100 POW
+FIGHT ¦ VECHTEN ¦ LUCHAR ¦ 戦う
+PICK YOUR OPPONENT ¦ KIES JE TEGENSTANDER ¦ ELIGE A TU RIVAL ¦ 対戦相手を選ぶ
+THE SQUARE ¦ HET PLEIN ¦ LA PLAZA ¦ 広場
+THE BRIDGE ¦ DE BRUG ¦ EL PUENTE ¦ 橋
+THE WORKSHOP ¦ HET ATELIER ¦ EL TALLER ¦ 工房
+Automatic approach. Hold GUARD to step back, slide to move forward. ¦ Automatisch naderen. Hou BLOK ingedrukt om achteruit te gaan, schuif om vooruit te gaan. ¦ Avance automático. Mantén GUARDIA para retroceder, desliza para avanzar. ¦ 自動で接近。ガード長押しで後退、スライドで前進。
+Practise in a single fight. ¦ Oefen in één gevecht. ¦ Entrena en un solo combate. ¦ 一戦だけで練習。
+P ¦ S ¦ J ¦ P
+ WINS ·  ¦  WINT ·  ¦  GANA ·  ¦  の勝ち · 
+Duel wins on this device ¦ Gewonnen duels op dit toestel ¦ Duelos ganados en este dispositivo ¦ この端末での対戦成績
+CHANGE ¦ WIJZIGEN ¦ CAMBIAR ¦ 変更
+REMATCH ¦ REVANCHE ¦ REVANCHA ¦ 再戦
+THE RULES OF THE RING ¦ DE REGELS VAN DE RING ¦ LAS REGLAS DEL RING ¦ リングのルール
+Slide your left thumb. ¦ Schuif met je linkerduim. ¦ Desliza el pulgar izquierdo. ¦ 左の親指をスライド。
+Left and right arrows. ¦ Pijltjes links en rechts. ¦ Flechas izquierda y derecha. ¦ 左右の矢印キー。
+ Step back to block. Step back at the last moment to counter. Up to jump. ¦  Achteruit om te blokken. Op het laatste moment achteruit voor een tegenaanval. Omhoog om te springen. ¦  Atrás para bloquear. Atrás en el último instante para contraatacar. Arriba para saltar. ¦  後ろでガード。直前に後ろでカウンター。上でジャンプ。
+ATTACK ¦ AANVALLEN ¦ ATACAR ¦ 攻める
+Punch, punch, kick. Forward + kick launches. Follow up fast with a punch in mid-air. From range, dodge rushes the target. ¦ Stoot, stoot, trap. Vooruit + trap werpt omhoog. Volg snel op met een stoot in de lucht. Van ver schiet je met ontwijken naar het doel. ¦ Puño, puño, patada. Adelante + patada lanza al rival. Sigue rápido con puño en el aire. De lejos, esquivar te lanza hacia el objetivo. ¦ パンチ、パンチ、キック。前＋キックで打ち上げ、すぐに空中でパンチ。遠くからは、回避で一気に接近。
+One POW bar fires a special. At three bars,  ¦ Eén POW-balk geeft een speciale slag. Bij drie balken  ¦ Una barra POW lanza un especial. Con tres barras,  ¦ POWゲージ一本で必殺技。三本たまったら、
+tap AWAKEN ¦ tik je op ONTWAAK ¦ toca DESPERTAR ¦ 「覚醒」をタップ
+press L again ¦ druk je nog eens op L ¦ pulsa L otra vez ¦ もう一度Lを押す
+. You have 8 s to win back health by hitting, or to fire SUPER. ¦ . Je hebt 8 s om al slaand kracht terug te winnen of SUPER te gebruiken. ¦ . Tienes 8 s para recuperar vida golpeando o lanzar el SÚPER. ¦ 。8秒間、攻撃で体力を回復するか、スーパーを放てます。
+FINISH ¦ AFMAKEN ¦ REMATAR ¦ 決める
+In arcade, tap the move shown when the cursor is in the gold zone. A miss gives your rival 12% health back. Between shots, the match cut widens the gold zone and coffee gives you a POW bar. ¦ In arcade druk je de getoonde slag als de cursor in de gouden zone is. Mis je, dan krijgt je rivaal 12% kracht terug. Tussen twee shots vergroot de matchcut de gouden zone en geeft koffie je een POW-balk. ¦ En arcade, pulsa el golpe indicado cuando el cursor esté en la zona dorada. Si fallas, el rival recupera un 12 % de vida. Entre dos planos, el raccord amplía la zona dorada y el café da una barra POW. ¦ アーケードでは、カーソルが金色のゾーンにあるときに表示された技を押す。失敗すると相手の体力が12%回復。カットの合間に、マッチカットは金色のゾーンを広げ、コーヒーはPOWゲージを一本くれます。
+Two players, one horizontal screen. The approach is automatic. Hold GUARD, or slide on it to move. ¦ Twee spelers, één liggend scherm. Naderen gaat automatisch. Hou BLOK ingedrukt, of schuif erop om te bewegen. ¦ Dos jugadores, una pantalla horizontal. El avance es automático. Mantén GUARDIA o desliza encima para moverte. ¦ 二人で、横向きの画面一つ。接近は自動。ガードを長押し、またはその上をスライドして移動。
+KEYBOARD ¦ TOETSENBORD ¦ TECLADO ¦ キーボード
+P1 · WASD or ZQSD, J K L and Space. P2 · arrows, B N M and right Shift. P to pause. ¦ S1 · WASD of ZQSD, J K L en Spatie. S2 · pijltjes, B N M en rechter Shift. P is pauze. ¦ J1 · WASD o ZQSD, J K L y Espacio. J2 · flechas, B N M y Mayús derecha. P para la pausa. ¦ 1P · WASDまたはZQSD、J K L、スペース。2P · 矢印、B N M、右Shift。Pで一時停止。
+THE STORY ¦ HET VERHAAL ¦ LA HISTORIA ¦ ストーリー
+SOUND ¦ GELUID ¦ SONIDO ¦ 効果音
+MUSIC ¦ MUZIEK ¦ MÚSICA ¦ 音楽
+FRANÇAIS ¦ ENGLISH ¦ ENGLISH ¦ ENGLISH
+ONE MORE TAKE?  ¦ NOG EEN TAKE?  ¦ ¿OTRA TOMA?  ¦ もうワンテイク？ 
+Tries left ·  ¦ Pogingen over ·  ¦ Intentos restantes ·  ¦ 残り回数 · 
+SEE MY SCORE ¦ BEKIJK MIJN SCORE ¦ VER MI PUNTUACIÓN ¦ スコアを見る
+THE FILM IS SABOTAGED. ¦ DE FILM IS GESABOTEERD. ¦ LA PELÍCULA ESTÁ SABOTEADA. ¦ 映画は妨害された。
+THE FILM IS DELIVERED. ¦ DE FILM IS OPGELEVERD. ¦ LA PELÍCULA ESTÁ ENTREGADA. ¦ 映画、納品完了。
+GO HOME. YOUR MOM MADE PANCAKES. ¦ GA NAAR HUIS. JE MOEDER HEEFT PANNENKOEKEN GEBAKKEN. ¦ VETE A CASA. TU MADRE HA HECHO TORTITAS. ¦ 家に帰りなさい。お母さんがパンケーキを焼いたよ。
+You beat  ¦ Je versloeg  ¦ Has vencido a  ¦ 挑戦に勝利！相手：
+! ¦ ! ¦ . ¦ 
+Score to beat ·  ¦ Te kloppen score ·  ¦ Puntuación a batir ·  ¦ 目標スコア · 
+RANK  ¦ RANG  ¦ RANGO  ¦ ランク 
+Damage  ¦ Schade  ¦ Daño  ¦ ダメージ 
+Time  ¦ Tijd  ¦ Tiempo  ¦ タイム 
+ · FUTURE 2099 UNLOCKED ¦  · TOEKOMST 2099 BESCHIKBAAR ¦  · FUTURO 2099 DISPONIBLE ¦  · 未来2099 解放
+NEW BEST ¦ NIEUW RECORD ¦ NUEVO RÉCORD ¦ 自己ベスト更新
+Your name ¦ Je naam ¦ Tu apodo ¦ 名前
+Name ¦ Naam ¦ Apodo ¦ 名前
+CHALLENGE LINK ¦ UITDAGINGSLINK ¦ ENLACE DE RETO ¦ 挑戦リンク
+GOT A PROJECT? LET'S TALK ¦ EEN PROJECT? LATEN WE PRATEN ¦ ¿UN PROYECTO? HABLEMOS ¦ プロジェクトのご相談はこちら
+Create ¦ Maken ¦ Crear ¦ つくる
+Automate ¦ Automatiseren ¦ Automatizar ¦ 自動化する
+Be guided ¦ Begeleid worden ¦ Que me guíen ¦ 相談する
+CREATE WHAT? ¦ WAT MAKEN? ¦ ¿CREAR QUÉ? ¦ 何をつくりますか？
+A brand identity ¦ Een huisstijl ¦ Una identidad ¦ ブランドデザイン
+A website ¦ Een website ¦ Un sitio web ¦ ウェブサイト
+A film or images ¦ Een film of beelden ¦ Una película o imágenes ¦ 映像や画像
+Something else ¦ Iets anders ¦ Otra cosa ¦ そのほか
+AUTOMATE WHAT? ¦ WAT AUTOMATISEREN? ¦ ¿AUTOMATIZAR QUÉ? ¦ 何を自動化しますか？
+An AI agent ¦ Een AI-agent ¦ Un agente de IA ¦ AIエージェント
+Repetitive tasks ¦ Taken die terugkomen ¦ Tareas repetitivas ¦ 繰り返し作業
+My content ¦ Mijn content ¦ Mi contenido ¦ コンテンツ制作
+Not sure yet ¦ Weet ik nog niet ¦ Aún no lo sé ¦ まだわからない
+GUIDED HOW? ¦ HOE BEGELEIDEN? ¦ ¿GUIARTE CÓMO? ¦ どのように？
+Training ¦ Een opleiding ¦ Una formación ¦ 研修
+Ongoing support ¦ Vaste begeleiding ¦ Un acompañamiento ¦ 継続的な伴走
+Just an opinion ¦ Gewoon een mening ¦ Solo una opinión ¦ 意見だけ聞きたい
+Yesterday ¦ Gisteren ¦ Ayer ¦ すぐに
+This month ¦ Deze maand ¦ Este mes ¦ 今月中
+Someday ¦ Ooit ¦ Algún día ¦ いつか
+Hi Sam,\n\nI just played Steel Vision Fight.\nWhat I want:  ¦ Dag Sam,\n\nIk speelde net Steel Vision Fight.\nIk wil:  ¦ Hola Sam:\n\nAcabo de jugar a Steel Vision Fight.\nQuiero:  ¦ Samさん、こんにちは。\n\nSteel Vision Fightで遊びました。\n希望：
+AI ¦ AI ¦ IA ¦ AI
+\nWhen:  ¦ \nTegen wanneer:  ¦ \nPara cuándo:  ¦ \n時期：
+\n\nTalk soon ¦ \n\nTot binnenkort ¦ \n\nHasta pronto ¦ \n\nよろしくお願いします。
+MY SCORE ¦ MIJN SCORE ¦ MI PUNTUACIÓN ¦ 私のスコア
+WHAT DO YOU WANT? ¦ WAT WIL JE? ¦ ¿QUÉ QUIERES? ¦ 何をしたいですか？
+AND WHEN DO YOU NEED IT? ¦ EN TEGEN WANNEER? ¦ ¿Y PARA CUÁNDO? ¦ いつまでに？
+ of 3 ¦  van 3 ¦  de 3 ¦  / 3
+YOUR MESSAGE IS READY ¦ JE BERICHT IS KLAAR ¦ TU MENSAJE ESTÁ LISTO ¦ メッセージの準備ができました
+Send it to  ¦ Stuur het naar  ¦ Envíalo a  ¦ 送信先：
+A project, from Steel Vision Fight ¦ Een project, via Steel Vision Fight ¦ Un proyecto, desde Steel Vision Fight ¦ Steel Vision Fightからのご相談
+OPEN MY EMAIL ¦ OPEN MIJN MAIL ¦ ABRIR MI CORREO ¦ メールを開く
+Write to  ¦ Schrijf naar  ¦ Escribe a  ¦ 宛先：
+To:  ¦ Aan:  ¦ Para:  ¦ 宛先：
+Message copied ¦ Bericht gekopieerd ¦ Mensaje copiado ¦ コピーしました
+Challenge link to copy ¦ Uitdagingslink om te kopiëren ¦ Enlace de reto para copiar ¦ コピー用の挑戦リンク
+Beat my score! ¦ Klop mijn score! ¦ ¡Supera mi puntuación! ¦ 私のスコアを超えてみて！
+Challenge link copied ¦ Uitdagingslink gekopieerd ¦ Enlace de reto copiado ¦ 挑戦リンクをコピーしました
+Image unavailable. The challenge link still works. ¦ Beeld niet beschikbaar. De uitdagingslink werkt nog. ¦ Imagen no disponible. El enlace de reto sigue funcionando. ¦ 画像を作成できません。挑戦リンクは使えます。
+SAVE THE IMAGE ¦ BEWAAR HET BEELD ¦ GUARDAR LA IMAGEN ¦ 画像を保存
+Or press and hold the card to save it. ¦ Of hou je vinger op de kaart om ze te bewaren. ¦ O mantén el dedo sobre la tarjeta para guardarla. ¦ カードを長押しして保存することもできます。
+Studio Visions score card ¦ Scorekaart van Studio Visions ¦ Tarjeta de puntuación de Studio Visions ¦ Studio Visionsのスコアカード
+Beat my score!  ¦ Klop mijn score!  ¦ ¡Supera mi puntuación!  ¦ 私のスコアを超えてみて！ 
+Go home. Your mom made pancakes. A Christmas fighting game by Studio Visions. ¦ Ga naar huis. Je moeder heeft pannenkoeken gebakken. Een kerstvechtgame van Studio Visions. ¦ Vete a casa. Tu madre ha hecho tortitas. Un juego de lucha navideño de Studio Visions. ¦ 家に帰りなさい。お母さんがパンケーキを焼いたよ。Studio Visionsのクリスマス格闘ゲーム。

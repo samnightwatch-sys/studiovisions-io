@@ -37,7 +37,7 @@ main{min-height:100svh;display:flex;flex-direction:column;align-items:center;jus
 form,#pret{width:min(460px,100%)}
 fieldset{border:0;margin:0 0 clamp(14px,2.6svh,26px);padding:0}
 legend,.q{display:block;width:100%;padding:0;margin:0 0 10px;font-weight:700;font-size:17px;text-wrap:balance}
-.lg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--fil)}
+.lg{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--fil)}
 .lg label{position:relative;cursor:pointer}.lg label+label{border-left:1px solid var(--fil)}.lg input{position:absolute;opacity:0;width:1px;height:1px}
 .lg span{display:grid;place-items:center;min-height:46px;font-size:15px;transition:background-color .2s,color .2s}
 .lg input:checked+span{background:#fff;color:#000}.lg input:focus-visible+span{outline:1px solid #fff;outline-offset:4px}
@@ -52,7 +52,9 @@ legend,.q{display:block;width:100%;padding:0;margin:0 0 10px;font-weight:700;fon
 .liens{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:clamp(12px,2.4svh,26px)}
 .liens a{display:inline-flex;align-items:center;min-height:44px;color:var(--g);text-decoration:none}
 @media(hover:hover) and (pointer:fine){.b:hover{background:#fff;color:#000}.b.plein:hover{background:#000;color:#fff}.liens a:hover,#son:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}.lg label:hover input:not(:checked)+span{background:#1c1c1f}}
-@media(max-width:560px){.lg span{font-size:14px}.b{padding:0 14px;letter-spacing:.04em}.liens{gap:0 16px;letter-spacing:.04em}#place{width:clamp(110px,23svh,210px)}main{padding-top:54px}}
+html[lang=ja] body{font-family:Texte,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif;word-break:auto-phrase;line-break:strict}
+.lg [lang=ja]{font-family:Texte,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif}
+@media(max-width:560px){.lg{grid-template-columns:repeat(6,1fr)}.lg label{grid-column:span 2}.lg label:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--fil)}.lg label:nth-child(4){border-left:0}.lg span{font-size:14px;min-height:44px}.b{padding:0 14px;letter-spacing:.04em}.liens{gap:0 16px;letter-spacing:.04em}#place{width:clamp(110px,23svh,210px)}main{padding-top:54px}}
 @media(max-width:379px){.lg span{font-size:13px}.b{padding:0 9px;letter-spacing:0}.liens{gap:0 12px;letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -84,11 +86,12 @@ const T={
 fr:{n:'Français',c:'',passer:'Passer',langue:`Quelle langue tu parles${N}?`,mail:'Ton adresse mail',cherche:`Qu’est-ce que tu cherches${N}?`,phrase:'En une phrase',envoyer:ENVOI?'Envoyer et entrer':'Envoyer',sans:'Entrer sans message',pret1:'Merci. Ton mail est prêt.',pret2:'Appuie sur envoyer dans ta messagerie,\net il arrive chez nous.',entrer:'Entrer',copier:'Copier le message',copie:'Message copié',on:'Son activé',off:'Son',e1:'Cette adresse mail a l’air fausse.',e2:'Il me manque ta phrase.',e3:'L’envoi a échoué. Ton mail s’ouvre à la place.',objet:'Message depuis studiovisions.io',l1:'Ce que je cherche :',l2:'Mon mail :',l3:'Langue :'},
 nl:{n:'Nederlands',c:'nl/',passer:'Overslaan',langue:'Welke taal spreek je?',mail:'Je mailadres',cherche:'Wat zoek je?',phrase:'In één zin',envoyer:ENVOI?'Verstuur en ga binnen':'Versturen',sans:'Binnen zonder bericht',pret1:'Bedankt. Je mail staat klaar.',pret2:'Druk op verzenden in je mailprogramma,\nen hij komt bij ons aan.',entrer:'Binnen',copier:'Kopieer het bericht',copie:'Bericht gekopieerd',on:'Geluid aan',off:'Geluid',e1:'Dat mailadres lijkt niet te kloppen.',e2:'Ik mis je zin nog.',e3:'Versturen is mislukt. Je mail opent in de plaats.',objet:'Bericht via studiovisions.io',l1:'Wat ik zoek:',l2:'Mijn mail:',l3:'Taal:'},
 en:{n:'English',c:'en/',passer:'Skip',langue:'Which language do you speak?',mail:'Your email address',cherche:'What are you looking for?',phrase:'In one sentence',envoyer:ENVOI?'Send and enter':'Send',sans:'Enter without a message',pret1:'Thanks. Your email is ready.',pret2:'Press send in your mail app,\nand it reaches us.',entrer:'Enter',copier:'Copy the message',copie:'Message copied',on:'Sound on',off:'Sound',e1:'That email address looks wrong.',e2:'I’m missing your sentence.',e3:'Sending failed. Your email opens instead.',objet:'Message from studiovisions.io',l1:'What I’m looking for:',l2:'My email:',l3:'Language:'},
-es:{n:'Español',c:'es/',passer:'Saltar',langue:'¿Qué idioma hablas?',mail:'Tu correo',cherche:'¿Qué buscas?',phrase:'En una frase',envoyer:ENVOI?'Enviar y entrar':'Enviar',sans:'Entrar sin mensaje',pret1:'Gracias. Tu correo está listo.',pret2:'Pulsa enviar en tu aplicación de correo,\ny nos llega.',entrer:'Entrar',copier:'Copiar el mensaje',copie:'Mensaje copiado',on:'Sonido activado',off:'Sonido',e1:'Ese correo parece incorrecto.',e2:'Me falta tu frase.',e3:'El envío ha fallado. Se abre tu correo en su lugar.',objet:'Mensaje desde studiovisions.io',l1:'Lo que busco:',l2:'Mi correo:',l3:'Idioma:'}};
+es:{n:'Español',c:'es/',passer:'Saltar',langue:'¿Qué idioma hablas?',mail:'Tu correo',cherche:'¿Qué buscas?',phrase:'En una frase',envoyer:ENVOI?'Enviar y entrar':'Enviar',sans:'Entrar sin mensaje',pret1:'Gracias. Tu correo está listo.',pret2:'Pulsa enviar en tu aplicación de correo,\ny nos llega.',entrer:'Entrar',copier:'Copiar el mensaje',copie:'Mensaje copiado',on:'Sonido activado',off:'Sonido',e1:'Ese correo parece incorrecto.',e2:'Me falta tu frase.',e3:'El envío ha fallado. Se abre tu correo en su lugar.',objet:'Mensaje desde studiovisions.io',l1:'Lo que busco:',l2:'Mi correo:',l3:'Idioma:'},
+ja:{n:'日本語',c:'ja/',passer:'スキップ',langue:'どの言語で話しますか？',mail:'メールアドレス',cherche:'何をお探しですか？',phrase:'一言でどうぞ',envoyer:ENVOI?'送信して入る':'送信',sans:'メッセージなしで入る',pret1:'ありがとうございます。メールの準備ができました。',pret2:'メールアプリで送信を押すと、\n私たちに届きます。',entrer:'入る',copier:'本文をコピー',copie:'コピーしました',on:'音オン',off:'音',e1:'メールアドレスが正しくないようです。',e2:'一言がまだ入力されていません。',e3:'送信できませんでした。代わりにメールが開きます。',objet:'studiovisions.ioからのメッセージ',l1:'探しているもの：',l2:'メール：',l3:'言語：'}};
 const range=(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}};
 let L='en';try{const q=[new URLSearchParams(location.search).get('lang'),localStorage.getItem('sv_lang'),...(navigator.languages||[navigator.language])].map(x=>(x||'').slice(0,2).toLowerCase());L=q.find(x=>T[x])||'en'}catch{}
 $('lg').innerHTML=Object.keys(T).map(k=>`<label lang="${k}"><input type="radio" name="langue" value="${k}"${k===L?' checked':''}><span>${T[k].n}</span></label>`).join('');
-function langue(k,choix){L=k;const t=T[k];document.documentElement.lang=k;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});$('mot').placeholder=t.phrase;$('err').textContent='';
+function langue(k,choix){L=k;const t=T[k];document.documentElement.lang=k;document.querySelector('meta[name=description]').content={fr:'Studio Visions. On imagine des mondes, et on les construit.',nl:'Studio Visions. We verzinnen werelden, en we bouwen ze.',en:'Studio Visions. We imagine worlds, then we build them.',es:'Studio Visions. Imaginamos mundos, y los construimos.',ja:'Studio Visions。世界を思い描き、つくり上げる。'}[k];$('toc').setAttribute('aria-label',{fr:'L’Œil',nl:'Het Oog',en:'The Eye',es:'El Ojo',ja:'目'}[k]);document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});$('mot').placeholder=t.phrase;$('err').textContent='';
   document.querySelectorAll('[data-entrer]').forEach(a=>{a.href='projets/'+t.c+'#s-newtoys'});const s=$('son');s.dataset.on=t.on;s.dataset.off=t.off;s.textContent=s.getAttribute('aria-pressed')==='true'?t.on:t.off;
   if(choix)try{localStorage.setItem('sv_lang',k)}catch{}}
 langue(L);$('lg').addEventListener('change',e=>langue(e.target.value,true));
@@ -112,6 +115,6 @@ $('copie').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 document.querySelectorAll('[data-entrer]').forEach(a=>a.addEventListener('click',()=>{range('sv_mot',$('mot').value.trim());const m=$('mail').value.trim();if(/^\S+@\S+\.\S{2,}$/.test(m))range('sv_mail',m)}));
 }
 </script>
-<script type="module" src="projets/oeil.js?v=5"></script>
+<script type="module" src="projets/oeil.js?v=6"></script>
 </body>
 </html>

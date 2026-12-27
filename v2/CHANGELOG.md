@@ -1,5 +1,14 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v10.5.0 — 27.12.2026
+Une seule langue du début à la fin, et le japonais (demande de Sam).
+- La langue choisie à l'entrée tient sur toutes les pages : projets, cockpit (les sept pages du studio étaient restées en français), Night Watch Forces, Bastard Club, New Toys Robotics, Pretoria V, archives, jeu de Noël.
+- Cinq langues partout : français, néerlandais, anglais, espagnol, japonais.
+- Les traductions du cockpit sont dans v2/outils/langues.txt (une ligne par phrase), puis « python3 v2/outils/langues.py ». Celles du jeu : christmas-game/textes.txt et langues.py.
+- js/langue.js (à la racine) : la langue suit le visiteur d'une page à l'autre. La voix et les ordres parlés suivent aussi.
+- En japonais : polices de l'appareil, retours à la ligne entre les groupes de mots, petits mots du décor en anglais. Jeu : textes japonais et ñ dessinés pendant les combats.
+- Corrigé au passage : le bouton du son recouvrait « Contact », « Menu » et, au téléphone, les flèches des pages d'univers.
+
 ## v10.4.0 — 27.12.2026
 - Pretoria V : les sept images étirées sont remplacées par les plans choisis par Sam, repris dans les originaux 1080p. Une grande image derrière, sur trois vues à faire glisser ; puis, en descendant, sept plans plein écran qui se recouvrent, la phrase « 40 000 ans se sont écoulés. » et un rappel du teaser à la fin.
 - Dix boucles dans media/pretoria/ (ordinateur, téléphone, image d'attente). Seul le plan à l'écran joue ; le suivant se charge juste avant.

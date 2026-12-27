@@ -6,7 +6,7 @@
    ===================================================================== */
 (function () {
   "use strict";
-  const S = window.SV, FX = window.FX;
+  const S = window.SV, FX = window.FX, tr = S.tr;      /* tr("français") : la phrase dans la langue du visiteur (js/i18n.js) */
   const { Sfx, Terrain, Holo, Radar, decode, RM, store } = FX;
   const Voice = window.Voice;
   const $ = (s, r = document) => r.querySelector(s);
@@ -23,6 +23,13 @@
   /* ?embed=1 : le poste est affiché dans une page du site officiel (pas de séquence de démarrage) */
   const EMBED = /[?&]embed=1\b/.test(location.search);
   if (EMBED) document.documentElement.classList.add("embed");
+
+  /* les mots écrits dans la page elle-même */
+  if (S.lang !== "fr") {
+    $$("[aria-label]").forEach(e => e.setAttribute("aria-label", tr(e.getAttribute("aria-label"))));
+    $("#skip").textContent = tr($("#skip").textContent);
+    { const d = $('meta[name="description"]'); d.content = tr(d.content); }
+  }
 
   let current = null, booted = false, hqBuilt = false, curMission = null;
   let timers = [];
@@ -46,6 +53,7 @@
     document.body.dataset.screen = id;
     $("#skip").hidden = !(id === "boot" || id === "oath");
     $("#snd").hidden = id === "boot";
+    sndPlace();
     Terrain.set(TERRAIN[id]);
     if (id !== "hq") { closeDossier(true); closeTx(true); closeCmd(); closeWorld(true); }
     Sfx.hum(id === "hq");
@@ -306,7 +314,7 @@
     const X = t.data, lab = $("#enForm");
     window.Adn.mount($("#adn"), X, s => {
       lab.innerHTML = "<b>" + esc(s.kind === "helix" ? X.helix : X.galaxy) + "</b>" +
-        "<span>" + esc(s.n.toLocaleString("fr-BE") + " " + X.count) + "</span>" +
+        "<span>" + esc(s.n.toLocaleString(S.lang === "fr" ? "fr-BE" : S.lang === "nl" ? "nl-BE" : S.lang) + " " + X.count) + "</span>" +
         "<span>" + esc(X.morph + " " + Math.round(s.morph * 100) + " %") + "</span>" +
         "<span>" + esc(X.spin + " " + s.spin.toFixed(2).replace(".", ",") + " rad/s") + "</span>" +
         "<span>" + esc(X.fps + " " + s.fps) + "</span>" +
@@ -508,7 +516,7 @@
         '<a class="brand" href="#" aria-label="Studio Visions"><span class="bn">Studio Visions<sup>®</sup></span></a>' +
         '<span class="dk-call">' + esc(K.callsign) + "</span>" +
         '<div class="status"><i class="dot"></i><span id="stTxt">' + esc(H.status) + '</span><span class="jp" id="stJp">' + H.statusJp + "</span></div>" +
-        '<div class="clock"><span id="clk">--:--:--</span> <span class="dim">BRUXELLES</span></div>' +
+        '<div class="clock"><span id="clk">--:--:--</span> <span class="dim">' + tr("BRUXELLES") + '</span></div>' +
         menuBtn + eyeBtn() +
       "</header>" +
       '<section class="dk-wind" aria-label="' + esc(S.v2.worlds) + '">' +
@@ -534,23 +542,23 @@
         /* sans l'Œil : il ne reste que la bulle du copilote, en bas à droite */
         : '<div class="dk-eye off"><span class="co"><span class="co-line" id="coLine" aria-live="polite"></span><span class="co-heard" id="coHeard"></span></span></div>') +
       /* v10.3.0 : l'interface de Tactical OS autour des pages (missions à gauche, radar à droite, bandeau en bas) */
-      '<nav class="missions os" aria-label="' + esc(K.tabs) + '"><h2><span>MISSIONS</span><span>' + pad(S.missions.length) + "</span></h2>" +
+      '<nav class="missions os" aria-label="' + esc(K.tabs) + '"><h2><span>' + tr("MISSIONS") + '</span><span>' + pad(S.missions.length) + "</span></h2>" +
         '<ul class="mlist">' + S.missions.map((m, i) =>
           '<li><a class="mi" href="#' + m.id + '" data-i="' + i + '"><span class="n">' + m.n + '</span><span class="l">' + esc(m.label) + '</span><span class="s"><span>' + esc(m.sub) + '</span><span class="jp" aria-hidden="true">' + m.jp + "</span></span></a></li>").join("") + "</ul>" +
         '<button type="button" class="os-back"><span aria-hidden="true">‹</span>' + esc(K.back) + "<kbd>" + esc(S.os.keys[S.os.keys.length - 1][0]) + "</kbd></button></nav>" +
-      '<aside class="tele os" aria-hidden="true"><h2><span>RADAR</span><span>' + esc(S.os.ops) + " " + pad(S.operations.list.length) + "</span></h2>" +
+      '<aside class="tele os" aria-hidden="true"><h2><span>' + tr("RADAR") + '</span><span>' + esc(S.os.ops) + " " + pad(S.operations.list.length) + "</span></h2>" +
         '<div class="radar"><canvas id="radar"></canvas></div><ul class="tlist">' +
-          "<li><span>POSITION</span><b>50°11′N 05°34′E</b></li><li><span>BASE</span><b>LA ROCHE-EN-ARDENNE</b></li><li><span>" + esc(S.os.relay) + "</span><b>" + esc(S.os.bxl) + "</b></li>" +
-          '<li><span>MISSION</span><b id="tMis">--</b></li><li><span>' + esc(S.os.sound) + '</span><b id="tSnd"></b></li><li><span>VISION</span><b id="tMode"></b></li></ul>' +
-        "<div><h2><span>LIAISON</span><span>STABLE</span></h2>" + '<div class="sigbars" id="sigbars">' + "<i></i>".repeat(16) + "</div></div></aside>" +
+          "<li><span>" + tr("POSITION") + "</span><b>50°11′N 05°34′E</b></li><li><span>" + tr("BASE") + "</span><b>LA ROCHE-EN-ARDENNE</b></li><li><span>" + esc(S.os.relay) + "</span><b>" + esc(S.os.bxl) + "</b></li>" +
+          '<li><span>' + tr("MISSION") + '</span><b id="tMis">--</b></li><li><span>' + esc(S.os.sound) + '</span><b id="tSnd"></b></li><li><span>' + tr("VISION") + '</span><b id="tMode"></b></li></ul>' +
+        "<div><h2><span>" + tr("SIGNAL") + "</span><span>" + tr("STABLE") + "</span></h2>" + '<div class="sigbars" id="sigbars">' + "<i></i>".repeat(16) + "</div></div></aside>" +
       '<footer class="hud-bot os" aria-hidden="true"><div class="ticker"><span>' + esc(S.os.ticker.repeat(4)) + '</span></div><div class="keys">' + S.os.keys.map(k => "<span><kbd>" + esc(k[0]) + "</kbd>" + esc(k[1]) + "</span>").join("") + "</div></footer>" +
       /* en-tête du panneau : les sept pages du studio en onglets, plus précédent / suivant */
       '<main class="panel glass" id="panel" tabindex="-1" aria-label="' + esc(S.v2.site) + '" hidden><div class="gl-head">' +
-        '<button type="button" class="gl-step" data-step="-1" aria-label="Page précédente">‹</button>' +
+        '<button type="button" class="gl-step" data-step="-1" aria-label="' + tr("Page précédente") + '">‹</button>' +
         '<nav class="gl-tabs" aria-label="' + esc(K.tabs) + '">' + S.missions.map((m, i) =>
           '<a href="#' + m.id + '" data-i="' + i + '"><small>' + m.n + "</small>" + esc(m.label) + "</a>").join("") + "</nav>" +
-        '<button type="button" class="gl-step" data-step="1" aria-label="Page suivante">›</button>' +
-        '<button type="button" class="hud-btn" id="glClose"><span class="lg">' + esc(K.back) + ' <kbd>ÉCHAP</kbd></span><span class="sm">' + esc(K.close) + "</span></button></div>" +
+        '<button type="button" class="gl-step" data-step="1" aria-label="' + tr("Page suivante") + '">›</button>' +
+        '<button type="button" class="hud-btn" id="glClose"><span class="lg">' + esc(K.back) + ' <kbd>' + tr("ÉCHAP") + '</kbd></span><span class="sm">' + esc(K.close) + "</span></button></div>" +
         '<div class="scanbar" aria-hidden="true"></div><div class="pin" id="pin"></div></main>';
 
     $("#cmd").innerHTML =
@@ -677,7 +685,7 @@
     $("#tgBody").innerHTML =
       '<p class="tg-n"><b>' + pad(D.sel + 1) + " / " + pad(NW) + "</b><span>" + esc(m.tag) + "</span></p>" +
       '<a class="btn solid" data-engage href="#u-' + m.id + '">' + esc(S.deck.engage) + ' <kbd>↵</kbd></a>';
-    $("#dkPrompt").textContent = "CAP " + deg3(WPH[D.sel]) + " · " + m.label + " · " + S.deck.prompt;
+    $("#dkPrompt").textContent = tr("CAP") + " " + deg3(WPH[D.sel]) + " · " + m.label + " · " + S.deck.prompt;
     $("#volG").textContent = S.worlds[(D.sel + NW - 1) % NW].label; $("#volD").textContent = S.worlds[(D.sel + 1) % NW].label;
     D.veutEntrer = false;
     if (volOn()) { if (silent || D.open || D.world) window.Vol.sel = D.sel; else window.Vol.vers(D.sel); }
@@ -769,9 +777,14 @@
     b.title = on ? L.offTip : L.onTip;
     b.setAttribute("aria-label", on ? L.offTip : L.onTip);
     $(".lb", b).innerHTML = '<span class="v">' + esc(t[0]) + "</span>" + esc(t[1]);
+    sndPlace();
     paintVoice();
     if (current === "title") tPaint(false);
   }
+  /* la place réservée au bouton du son suit sa vraie largeur : le mot change avec la langue (v10.5.0) */
+  function sndPlace() { const w = $("#snd").offsetWidth; if (w) document.documentElement.style.setProperty("--sndw", (w + 12) + "px"); }
+  addEventListener("resize", sndPlace);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sndPlace);
   function paintVoice() {
     const on = Voice.on && Sfx.on, any = Voice.voices().length > 0;
     $$(".vox").forEach(b => { b.setAttribute("aria-pressed", on); $("b", b).textContent = on ? "ON" : "OFF"; b.hidden = !any; });
@@ -1208,7 +1221,7 @@
       const aa = ((a % 360) + 360) % 360;
       g.globalAlpha = Math.pow(k, .6);
       g.beginPath(); g.moveTo(x, ty); g.lineTo(x, ty + (aa % 10 === 0 ? 10 : 5)); g.stroke();
-      if (aa % 30 === 0) g.fillText(aa === 0 ? "N" : aa === 90 ? "E" : aa === 180 ? "S" : aa === 270 ? "O" : String(aa).padStart(3, "0"), x, ty + 22);
+      if (aa % 30 === 0) g.fillText(aa === 0 ? "N" : aa === 90 ? "E" : aa === 180 ? "S" : aa === 270 ? (S.lang === "fr" || S.lang === "es" ? "O" : "W") : String(aa).padStart(3, "0"), x, ty + 22);
     }
     g.globalAlpha = 1;
     WPH.forEach((w, i) => {
@@ -1264,12 +1277,12 @@
     : (curMission === "liaison" ? "" : '<a class="btn-oracle ' + (cls || "") + '" href="#liaison"><i></i>' + esc(S.v2.contact) + "</a>");
   const nextBlock = idx => {
     const n = S.missions[(idx + 1) % S.missions.length];
-    return '<nav class="next" aria-label="Suite"><a class="btn solid" href="#' + n.id + '">Page suivante — ' + n.n + " " + esc(n.label) + "</a>" + oracleA() + "</nav>";
+    return '<nav class="next" aria-label="' + tr("Suite") + '"><a class="btn solid" href="#' + n.id + '">' + tr("Page suivante") + " — " + n.n + " " + esc(n.label) + "</a>" + oracleA() + "</nav>";
   };
   const footer = () => {
     const L = S.liaison, F = S.footer;
     return '<footer class="pfoot">' + (F.sign ? '<p class="pf-sign">' + esc(F.sign) + "</p>" : "") + '<div><b class="sv-name">Studio Visions<sup>®</sup></b><p>' + esc(F.line) + "</p></div>" +
-      '<div><a href="mailto:' + L.email + '">' + L.email + '</a><br><a href="tel:' + L.phoneHref + '">' + L.phone + "</a><br>La Roche-en-Ardenne, Belgique</div>" +
+      '<div><a href="mailto:' + L.email + '">' + L.email + '</a><br><a href="tel:' + L.phoneHref + '">' + L.phone + "</a><br>" + tr("La Roche-en-Ardenne, Belgique") + "</div>" +
       '<p class="copy">' + esc(F.copy) + '</p><p class="copy sign">' + sig() + (homeA() ? " · " + homeA() : "") + "</p></footer>";
   };
 
@@ -1280,14 +1293,14 @@
       return head(m, b.title) +
         '<p class="lead">' + T(b.text) + "</p>" +
         '<blockquote class="quote"><p>' + T(b.quote) + "</p><cite>" + esc(b.sign) + "</cite></blockquote>" +
-        '<h2 class="h3">ÉTAT DES FORCES</h2>' +
+        '<h2 class="h3">' + tr("ÉTAT DES FORCES") + '</h2>' +
         '<div class="stats">' + b.stats.map(s =>
           '<div class="stat"><div class="v">' + esc(s.v) + (s.u ? "<small>" + esc(s.u) + "</small>" : "") + '</div><div class="l">' + esc(s.l) + '</div><div class="gauge"><i></i></div></div>').join("") + "</div>" +
         '<h2 class="h3">' + esc(a.code) + "</h2>" +
         '<article class="dossier-agent"><div class="ph"><img src="' + S.img + a.img + '" alt="' + esc(a.alt) + '" loading="lazy"></div>' +
-          '<div class="meta"><span class="code">DOSSIER 001 — ' + esc(a.code) + '</span><span class="nm">' + esc(a.name) + '</span><span class="rl">' + esc(a.role) + "</span><p>" + esc(a.text) + "</p>" +
-          "<dl><dt>BASE</dt><dd>La Roche-en-Ardenne</dd><dt>RELAIS</dt><dd>Bruxelles</dd><dt>UNITÉ</dt><dd>Studio Visions</dd><dt>CANAL</dt><dd>" + S.liaison.email + "</dd></dl></div></article>" +
-        '<h2 class="h3">UNITÉS DE L\'ÉCOSYSTÈME NIGHT WATCH FORCES</h2>' +
+          '<div class="meta"><span class="code">' + tr("DOSSIER") + ' 001 — ' + esc(a.code) + '</span><span class="nm">' + esc(a.name) + '</span><span class="rl">' + esc(a.role) + "</span><p>" + esc(a.text) + "</p>" +
+          "<dl><dt>" + tr("BASE") + "</dt><dd>La Roche-en-Ardenne</dd><dt>" + tr("RELAIS") + "</dt><dd>" + tr("Bruxelles") + "</dd><dt>" + tr("UNITÉ") + "</dt><dd>Studio Visions</dd><dt>" + tr("CANAL") + "</dt><dd>" + S.liaison.email + "</dd></dl></div></article>" +
+        '<h2 class="h3">' + tr("UNITÉS DE L'ÉCOSYSTÈME NIGHT WATCH FORCES") + '</h2>' +
         '<div class="units">' + b.units.map(u =>
           '<div class="unit brk"><div class="ins"><span>' + esc(u.n) + "</span></div><h4>" + esc(u.name) + "</h4><p>" + esc(u.l) + "</p></div>").join("") + "</div>" +
         '<h2 class="h3">' + esc(b.alliesLabel) + "</h2>" +
@@ -1297,15 +1310,15 @@
     arsenal(m) {
       const A = S.arsenal;
       return head(m, A.title, A.sub) +
-        '<div class="ars"><div class="slots" role="tablist" aria-label="Familles de services">' + A.families.map((f, i) =>
+        '<div class="ars"><div class="slots" role="tablist" aria-label="' + tr("Familles de services") + '">' + A.families.map((f, i) =>
           '<button type="button" class="slot" role="tab" id="slot' + i + '" data-i="' + i + '" aria-selected="' + (i === 0) + '" aria-controls="adetail" tabindex="' + (i === 0 ? 0 : -1) + '">' +
           '<span class="sn"><span>[' + f.n + ']</span><span class="lv" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
           '<span class="nm">' + esc(f.name) + '</span><span class="ln">' + esc(f.line) + "</span></button>").join("") + "</div>" +
         '<div class="adetail" id="adetail" role="tabpanel" aria-labelledby="slot0"></div></div>' +
-        '<h2 class="h3">NIVEAUX DE QUALITÉ — CHAQUE BRIQUE EN TROIS</h2>' +
+        '<h2 class="h3">' + tr("NIVEAUX DE QUALITÉ — CHAQUE BRIQUE EN TROIS") + '</h2>' +
         '<div class="levels">' + A.levels.map((l, i) =>
           '<div class="lvl"><div class="meter" aria-hidden="true">' + [0, 1, 2].map(j => '<i class="' + (j <= i ? "on" : "") + '"></i>').join("") + "</div>" +
-          "<small>NIVEAU " + l.n + "</small><b>" + esc(l.name) + "</b><p>" + esc(l.l) + "</p></div>").join("") + "</div>" +
+          "<small>" + tr("NIVEAU") + " " + l.n + "</small><b>" + esc(l.name) + "</b><p>" + esc(l.l) + "</p></div>").join("") + "</div>" +
         '<p class="lnote">' + esc(A.levelsNote) + "</p>";
     },
 
@@ -1317,7 +1330,7 @@
           '<img src="' + esc(pic(p.imgs ? p.imgs[0] : p.k)) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async">' +
           '<span class="ret brk" aria-hidden="true"></span>' +
           '<span class="top" aria-hidden="true"><span class="rec"><i></i>OP-' + pad(i + 1) + "</span><span>" + esc(p.year) + "</span></span>" +
-          '<span class="open" aria-hidden="true">OUVRIR LE DOSSIER</span>' +
+          '<span class="open" aria-hidden="true">' + tr("OUVRIR LE DOSSIER") + '</span>' +
           '<span class="bot"><b>' + esc(p.lab) + "</b><small>" + esc(p.role) + "</small></span></a>").join("") + "</div>" +
         "";
     },
@@ -1330,7 +1343,7 @@
             z.jobs.map((j, k) => { const a = (146 + 248 * (k + .5) / z.jobs.length) * Math.PI / 180, r = 1.02 + (k % 2) * .3;      /* tout autour, sauf sous le nom de la zone */
               return '<button type="button" class="job" tabindex="-1" data-j="' + i + "." + k + '" style="left:' + (z.x + Math.cos(a) * 9.6 * r).toFixed(2) + "%;top:" + (z.y + Math.sin(a) * 11.5 * r).toFixed(2) + '%"><i></i><span>' + esc(j[0]) + "</span></button>"; }).join("")).join("") + "</div>" +
           '<span class="coords tl">' + n + " " + esc(Z.count).toUpperCase() + '</span><span class="coords br">' + esc(Z.help) + "</span>" +
-          '<div class="mapz"><button type="button" data-m="+" aria-label="Zoomer">+</button><button type="button" data-m="-" aria-label="Dézoomer">−</button><button type="button" class="w" data-m="0">' + esc(Z.all) + "</button></div></div>" +
+          '<div class="mapz"><button type="button" data-m="+" aria-label="' + tr("Zoomer") + '">+</button><button type="button" data-m="-" aria-label="' + tr("Dézoomer") + '">−</button><button type="button" class="w" data-m="0">' + esc(Z.all) + "</button></div></div>" +
         '<aside class="mpan" id="mpan" aria-live="polite"></aside></div>';
     },
 
@@ -1338,7 +1351,7 @@
       const P = S.protocole;
       return head(m, P.title) +
         '<div class="steps" id="steps">' + P.steps.map(s =>
-          '<div class="step"><div class="ph">' + s.n + '</div><div class="node" aria-hidden="true"></div><b>' + esc(s.name) + "</b><p>" + esc(s.t) + "</p></div>").join("") + "</div>" +
+          '<div class="step"><div class="ph">' + tr("PHASE") + " " + s.n + '</div><div class="node" aria-hidden="true"></div><b>' + esc(s.name) + "</b><p>" + esc(s.t) + "</p></div>").join("") + "</div>" +
         '<h2 class="h3">' + esc(P.skillsLabel) + "</h2>" +
         '<div class="skl">' + P.skills.map((g, i) => '<section><small>' + pad(i + 1) + "</small><h3>" + esc(g[0]) + "</h3><ul>" + g[1].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></section>").join("") + "</div>" +
         '<h2 class="h3">' + esc(P.doneLabel) + "</h2>" +
@@ -1350,7 +1363,7 @@
       return head(m, R.title, R.sub) +
         R.articles.map((a, i) =>
           '<details class="intel"><summary><span class="ic">' + pad(i + 1) + " — <em>" + esc(a.cat) + "</em>" + (T(a.date) ? " — " + T(a.date) : "") + "</span>" +
-          '<span class="it">' + esc(a.title) + '</span><p class="ichap">' + esc(a.chapo) + '</p><span class="pm" aria-hidden="true"></span></summary>' +
+          '<span class="it">' + esc(a.title) + '</span><p class="ichap">' + esc(a.chapo) + '</p><span class="pm" data-o="' + tr("LIRE") + '" data-f="' + tr("FERMER") + '" aria-hidden="true"></span></summary>' +
           '<div class="ibody">' + a.body.map(p => "<p>" + T(p) + "</p>").join("") + "</div></details>").join("") +
         '<h2 class="h3">' + esc(R.faqLabel) + "</h2>" +
         '<h2 class="sec-title sm" data-decode>' + esc(R.faqTitle) + "</h2>" +
@@ -1366,7 +1379,7 @@
           : type === "select" ? '<select id="f_' + n + '" name="' + n + '"><option value="">—</option>' + F.budgets.map(b => "<option>" + esc(b) + "</option>").join("") + "</select>"
           : '<input id="f_' + n + '" name="' + n + '" type="' + type + '"' + (ac ? ' autocomplete="' + ac + '"' : "") + (req ? " required" : "") + ">") + "</div>";
       return head(m, L.title, L.sub) +
-        '<div class="lia"><form class="form" id="lform" novalidate><p class="ft"><span>CANAL SÉCURISÉ — FORMULAIRE</span><b id="fready">PRÊT</b></p>' +
+        '<div class="lia"><form class="form" id="lform" novalidate><p class="ft"><span>' + tr("CANAL SÉCURISÉ — FORMULAIRE") + '</span><b id="fready">' + tr("PRÊT") + '</b></p>' +
           '<div class="fgrid">' +
             fld("name", F.name, "text", "name", "", true) + fld("company", F.company, "text", "organization") +
             fld("email", F.email, "email", "email", "", true) + fld("phone", F.phone, "tel", "tel") +
@@ -1379,8 +1392,8 @@
         '<aside class="direct v10">' + L.lines.map((l, i) =>
             '<div class="ligne' + (l.img ? " im" : "") + '">' + (l.img ? '<div class="lvis" aria-hidden="true">' + l.img.map((x, k) => '<img src="' + S.media + x + '" alt="" style="animation-delay:-' + (k * 4) + 's">').join("") + "</div>" : "") +
             '<small>' + esc(l.label) + '</small><a class="num" href="tel:' + l.href + '">' + esc(l.phone) + '</a><canvas class="porteuse" data-k="' + i + '" aria-hidden="true"></canvas></div>').join("") +
-          '<div class="row"><small>EMAIL</small><a class="em" href="mailto:' + L.email + '">' + L.email + "</a></div>" +
-          '<div class="row"><small>BASE</small><p>' + esc(L.place) + "</p></div>" +
+          '<div class="row"><small>' + tr("EMAIL") + '</small><a class="em" href="mailto:' + L.email + '">' + L.email + "</a></div>" +
+          '<div class="row"><small>' + tr("BASE") + '</small><p>' + esc(L.place) + "</p></div>" +
           '<div class="row">' + oracleA("big") + "</div></aside></div>" +
         '<div class="final"><p>' + esc(L.final) + "</p>" + oracleA("big") + "</div>";
     }
@@ -1395,11 +1408,11 @@
         const f = S.arsenal.families[i], d = $("#adetail");
         d.setAttribute("aria-labelledby", "slot" + i);
         d.innerHTML =
-          '<div class="ad-top"><span>FAMILLE ' + f.n + "/6</span><span>EXEMPLES DE BRIQUES</span></div>" +
+          '<div class="ad-top"><span>' + tr("FAMILLE") + " " + f.n + "/6</span><span>" + tr("EXEMPLES DE BRIQUES") + "</span></div>" +
           "<h3>" + esc(f.name) + '</h3><p class="tag">' + esc(f.line) + '</p><p class="intro">' + esc(f.intro) + "</p>" +
-          "<h4>BRIQUES</h4><ul>" + f.items.map((x, j) => "<li><span>" + pad(j + 1) + "</span>" + esc(x) + "</li>").join("") + "</ul>" +
-          '<h4>POUR QUI</h4><div class="who">' + f.who.map(w => "<span>" + esc(w) + "</span>").join("") + "</div>" +
-          '<div class="acts">' + oracleA() + '<a class="btn" href="#operations">Voir les opérations</a></div>';
+          "<h4>" + tr("BRIQUES") + "</h4><ul>" + f.items.map((x, j) => "<li><span>" + pad(j + 1) + "</span>" + esc(x) + "</li>").join("") + "</ul>" +
+          '<h4>' + tr("POUR QUI") + '</h4><div class="who">' + f.who.map(w => "<span>" + esc(w) + "</span>").join("") + "</div>" +
+          '<div class="acts">' + oracleA() + '<a class="btn" href="#operations">' + tr("Voir les opérations") + '</a></div>';
         d.classList.remove("swap"); void d.offsetWidth; d.classList.add("swap");
       };
       slots.forEach((s, i) => {
@@ -1435,7 +1448,7 @@
       const zone = i => { const z = Z.zones[i]; zi = i; mark(i, -1);
         pan.innerHTML = '<button type="button" class="mback" data-m="0">‹ ' + esc(Z.all) + '</button><p class="mk">' + z.z + '</p><h3>' + esc(z.name) + '</h3><p class="mt0">' + esc(z.t) + '</p><ul class="mz">' + z.jobs.map((j, k) => '<li><button type="button" data-j="' + i + "." + k + '"><b>' + esc(j[0]) + '</b><em aria-hidden="true">+</em></button></li>').join("") + "</ul>"; pan.scrollTop = 0; };
       const job = (i, k) => { const z = Z.zones[i], j = z.jobs[k], n = z.jobs.length; zi = i; mark(i, k);
-        pan.innerHTML = '<button type="button" class="mback" data-z="' + i + '">‹ ' + esc(z.name) + '</button><p class="mk">' + z.z + pad(k + 1) + '</p><h3>' + esc(j[0]) + '</h3><p class="mt0">' + esc(j[1]) + '</p><div class="mact"><a class="btn solid" href="#liaison" data-talk="' + esc(j[0]) + '">' + esc(Z.talk) + '</a><button type="button" class="btn" data-j="' + i + "." + ((k + 1) % n) + '">' + esc("Suivante") + "</button></div>"; };
+        pan.innerHTML = '<button type="button" class="mback" data-z="' + i + '">‹ ' + esc(z.name) + '</button><p class="mk">' + z.z + pad(k + 1) + '</p><h3>' + esc(j[0]) + '</h3><p class="mt0">' + esc(j[1]) + '</p><div class="mact"><a class="btn solid" href="#liaison" data-talk="' + esc(j[0]) + '">' + esc(Z.talk) + '</a><button type="button" class="btn" data-j="' + i + "." + ((k + 1) % n) + '">' + esc(tr("Suivante")) + "</button></div>"; };
       const goZ = i => { Sfx.vary(["turn1", "turn2", "turn3"], .22); zone(i); const z = Z.zones[i]; fly(z.x, z.y, innerWidth < 760 ? 2.3 : 2.5); };
       const goJ = t => { const [i, k] = t.split(".").map(Number), b = $('.job[data-j="' + t + '"]', W); Sfx.cue("tone", { gain: .3 }); job(i, k); fly(parseFloat(b.style.left), parseFloat(b.style.top), 3); };
       const all = () => { Sfx.back(); overview(); V.k = 1; V.x = V.y = 0; put(true); };
@@ -1498,16 +1511,16 @@
         e.preventDefault();
         const d = Object.fromEntries(new FormData(form));
         if (!d.name.trim() || !d.what.trim() || !/^\S+@\S+\.\S+$/.test(d.email.trim())) { say(F.invalid, "err"); Sfx.back(); return; }
-        say(F.sending, "busy"); Sfx.select(); $("#fready").textContent = "ÉMISSION";
-        const brief = "CONTACT, STUDIOVISIONS.IO\n\nNom : " + d.name + "\nEntreprise : " + (d.company || "-") + "\nBudget : " + (d.budget || "-") + "\nDélai : " + (d.delay || "-") + "\n\nCe que je veux faire :\n" + d.what;
-        const payload = { from: d.email.trim(), phone: d.phone, note: [d.name, d.company].filter(Boolean).join(" — "), brief, subject: "Liaison site — " + d.name, total: "à chiffrer", page: location.href, hp: d.hp, session: { who: d.name, code: "" } };
+        say(F.sending, "busy"); Sfx.select(); $("#fready").textContent = tr("ÉMISSION");
+        const brief = "STUDIOVISIONS.IO\n\n" + F.name + " : " + d.name + "\n" + F.company + " : " + (d.company || "-") + "\n" + F.budget + " : " + (d.budget || "-") + "\n" + F.delay + " : " + (d.delay || "-") + "\n\n" + F.what + " :\n" + d.what;
+        const payload = { from: d.email.trim(), phone: d.phone, note: [d.name, d.company].filter(Boolean).join(" — "), brief, subject: "Studio Visions [" + S.lang.toUpperCase() + "] — " + d.name, total: "à chiffrer", page: location.href, hp: d.hp, session: { who: d.name, code: "" } };
         try {
           const r = await fetch("send.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
           const j = await r.json();
           if (!j.ok) throw new Error(j.msg);
-          say(F.ok); form.reset(); $("#fready").textContent = "REÇU"; Sfx.tx();
+          say(F.ok); form.reset(); $("#fready").textContent = tr("REÇU"); Sfx.tx();
         } catch (err) {
-          say(F.fallback, "err"); $("#fready").textContent = "REPLI";
+          say(F.fallback, "err"); $("#fready").textContent = tr("REPLI");
           location.href = "mailto:" + S.liaison.email + "?subject=" + encodeURIComponent(payload.subject) + "&body=" + encodeURIComponent(brief + "\n\n" + d.email + (d.phone ? " / " + d.phone : ""));
         }
       });
@@ -1616,7 +1629,7 @@
     /* une photo s'écrit "chemin.jpg", ou { src: "chemin.jpg", fit: "contain" } pour la montrer entière (affiche avec du texte) */
     const F = m.film, pt = innerWidth <= 860, fv = n => F.dir + n + (pt ? "-m.mp4" : ".mp4"), fp = n => F.dir + n + ".jpg", fc = n => ' style="object-position:50% ' + (F.cadre && F.cadre[n] != null ? F.cadre[n] : 50) + '%"';
     const slides = F ? F.hero.map(n => RM ? { i: fp(n), c: fc(n) } : { v: fv(n), p: fp(n), c: fc(n), lazy: true }) : (m.video && !RM ? [{ v: m.video, p: m.photo }] : []).concat(ph.map(p => typeof p === "string" ? { i: p } : { i: p.src, fit: p.fit }));
-    const top = '<header class="wl-top"><button type="button" class="hud-btn" id="wlBack">‹ ' + esc(S.v2.back) + " <kbd>ÉCHAP</kbd></button>" +
+    const top = '<header class="wl-top"><button type="button" class="hud-btn" id="wlBack">‹ <span class="lg">' + esc(S.v2.back) + '</span><span class="sm">' + esc(tr("RETOUR")) + "</span> <kbd>" + tr("ÉCHAP") + "</kbd></button>" +
         '<span class="wl-n">' + pad(i + 1) + " / " + pad(NW) + "</span>" +
         '<span class="wl-nav"><button type="button" class="gl-step" data-w="-1" aria-label="' + esc(S.v2.prev) + '">‹</button><button type="button" class="gl-step" data-w="1" aria-label="' + esc(S.v2.next) + '">›</button></span></header>';
     const dit = o => o[S.lang] || o.fr;
@@ -1645,7 +1658,6 @@
         '<p class="wl-inv">' + esc(m.invite) + "</p>" +
         '<div class="wl-acts">' + act + (S.eye.on ? '<a class="btn-oracle" data-oracle href="' + esc(eyeHref()) + '"><i></i>' + esc(S.v2.questions) + "</a>" : "") + "</div>" +
         (links ? '<p class="wl-links">' + links + "</p>" : "") +
-        (S.lang !== "fr" && m.go ? '<p class="wl-note">' + esc(S.v2.frOnly) + "</p>" : "") +
         (m.foot ? '<p class="wl-foot">' + esc(m.foot) + "</p>" : "") +
       "</div>" +
       (F ? '<button type="button" class="wl-bas" data-bas><span>' + esc(dit(F.bas)) + '</span><i aria-hidden="true"></i></button></section>' +
@@ -1777,15 +1789,15 @@
     const p = L[i], nx = L[(i + 1) % L.length], d = $("#dossier");
     dS = { p, n: 0, busy: false };
     d.innerHTML =
-      '<div class="dtop"><span>DOSSIER <b>OP-' + pad(i + 1) + "</b> / " + pad(L.length) + '</span><span class="hide-s">CLASSIFICATION : OUVERT</span><span class="sp"></span>' +
-        '<button class="btn" type="button" data-close>Retour <kbd>ÉCHAP</kbd></button></div>' +
+      '<div class="dtop"><span><i class="dw">' + tr("DOSSIER") + '</i> <b>OP-' + pad(i + 1) + "</b> / " + pad(L.length) + '</span><span class="hide-s">' + tr("CLASSIFICATION : OUVERT") + '</span><span class="sp"></span>' +
+        '<button class="btn" type="button" data-close>' + tr("Retour") + ' <kbd>' + tr("ÉCHAP") + '</kbd></button></div>' +
       '<div class="dstage"><div class="frame brk"><img id="dimg" alt=""></div>' +
-        '<div class="dnav"><button type="button" data-prev>PRÉCÉDENT</button><span id="dcount" aria-live="polite"></span><button type="button" data-next>SUIVANT</button></div></div>' +
-      '<div class="dinfo"><p class="code">OPÉRATION ' + pad(i + 1) + (p.year ? " — " + esc(p.year) : "") + "</p>" +
+        '<div class="dnav"><button type="button" data-prev>' + tr("PRÉCÉDENT") + '</button><span id="dcount" aria-live="polite"></span><button type="button" data-next>' + tr("SUIVANT") + '</button></div></div>' +
+      '<div class="dinfo"><p class="code">' + tr("OPÉRATION") + " " + pad(i + 1) + (p.year ? " — " + esc(p.year) : "") + "</p>" +
         '<h2 data-decode>' + esc(p.lab) + "</h2>" +
         '<div class="tags">' + [p.role, p.year].filter(Boolean).map(x => "<span>" + esc(x) + "</span>").join("") + "</div>" +
         (p.txt ? '<div class="sect"><p>' + T(p.txt) + "</p></div>" : "") +
-        '<div class="acts"><a class="btn solid" href="#op-' + nx.k + '">Opération suivante — ' + esc(nx.lab) + "</a>" + oracleA() + "</div></div>";
+        '<div class="acts"><a class="btn solid" href="#op-' + nx.k + '">' + tr("Opération suivante") + " — " + esc(nx.lab) + "</a>" + oracleA() + "</div></div>";
     d.hidden = false;
     d.classList.remove("in"); void d.offsetWidth; d.classList.add("in");
     setImg(0, true);
@@ -1795,7 +1807,7 @@
     $("[data-close]", d).focus({ preventScroll: true });
     decode($("h2", d));
     Radar.focus(k);
-    document.title = p.lab + " — Opérations — Studio Visions";
+    document.title = p.lab + " — " + tr("Opérations") + " — Studio Visions";
     D.going = false;
     if (!RM && D.warpT <= 0) D.warpT = .32;
     visPaint();
@@ -1838,10 +1850,10 @@
   function openTx() {
     const X = S.transmission, tx = $("#tx");
     tx.innerHTML =
-      '<div class="txl"><canvas aria-hidden="true"></canvas><small>' + X.jp + "<br>CANAL 07</small></div>" +
+      '<div class="txl"><canvas aria-hidden="true"></canvas><small>' + X.jp + "<br>" + tr("CANAL") + " 07</small></div>" +
       '<div class="txr"><p class="txh"><span class="blink">' + esc(X.head) + '</span><span class="jp">' + X.jp + "</span></p>" +
       '<p class="txf">' + esc(X.from) + '</p><p class="txt" id="txt"></p>' +
-      '<div class="txa"><button class="btn solid" type="button" data-txok>' + esc(X.ok) + " [ENTRÉE]</button></div></div>";
+      '<div class="txa"><button class="btn solid" type="button" data-txok>' + esc(X.ok) + " [" + tr("ENTRÉE") + "]</button></div></div>";
     tx.hidden = false; tx.classList.remove("in"); void tx.offsetWidth; tx.classList.add("in");
     Sfx.tx();
     const el = $("#txt"), full = X.text;
@@ -1978,7 +1990,7 @@
     if (current === "hq") Sfx.hum(true);
     const k = e.key;
     kpos = (k.toLowerCase() === KONAMI[kpos].toLowerCase()) ? kpos + 1 : (k === KONAMI[0] ? 1 : 0);
-    if (kpos === KONAMI.length) { kpos = 0; setVision(vision === "nv" ? "std" : "nv", true); toast("CODE ACCEPTÉ — VISION NOCTURNE"); return; }
+    if (kpos === KONAMI.length) { kpos = 0; setVision(vision === "nv" ? "std" : "nv", true); toast(tr("CODE ACCEPTÉ — VISION NOCTURNE")); return; }
     if (current === "oracle" && window.Oracle.key(e)) return;
     /* ⌘K ou Ctrl+K : le menu, depuis n'importe où dans le poste */
     if ((e.metaKey || e.ctrlKey) && (k === "k" || k === "K") && current === "hq") {

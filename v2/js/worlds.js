@@ -82,10 +82,10 @@
       film: {
         dir: "media/pretoria/",
         hero: ["approche", "monture", "gardien"],
-        phrase: { fr: "40 000 ans se sont écoulés.", en: "40,000 years have passed.", nl: "40.000 jaar zijn voorbijgegaan.", es: "Han pasado 40 000 años." },
+        phrase: { fr: "40 000 ans se sont écoulés.", en: "40,000 years have passed.", nl: "40.000 jaar zijn voorbijgegaan.", es: "Han pasado 40 000 años.", ja: "四万年が過ぎた。" },
         suite: ["vide", "regard", "plage", "hublot", "robot", "scarabee", "geant"],
         cadre: { approche: 4, monture: 30, gardien: 10, vide: 62, regard: 22, plage: 6, hublot: 30, robot: 28, scarabee: 66, geant: 48 },   /* écran très large : hauteur à garder, 0 = haut de l'image, 100 = bas */
-        bas: { fr: "Descendre", en: "Scroll down", nl: "Naar beneden", es: "Bajar" }
+        bas: { fr: "Descendre", en: "Scroll down", nl: "Naar beneden", es: "Bajar", ja: "下へ" }
       } },
     { id: "new-toys-robotics", code: "NTR", label: "NEW TOYS ROBOTICS", logo: "logos/ntr.webp", wide: true, say: "New Toys Robotics",
       tag: "Things that shouldn't exist yet",
@@ -127,12 +127,11 @@
     logoTodo: "LOGO À FOURNIR",
     transition: "TRANSITION", slot: "EMPLACEMENT VIDÉO", skip: "TOUCHE POUR PASSER",
     site: "Le site Studio Visions",
-    frOnly: "Cette partie du site est encore en français.",
     contact: "Contact", contactTip: "Écris-nous. On répond.",
     photos: "Photos", photoPrev: "Photo précédente", photoNext: "Photo suivante",
     lang: "Langue"
   };
-  S.langs = [["fr", "Français"], ["nl", "Nederlands"], ["en", "English"], ["es", "Español"]];
+  S.langs = [["fr", "Français"], ["nl", "Nederlands"], ["en", "English"], ["es", "Español"], ["ja", "日本語"]];
   S.title.game.contact = ["CONTACT", "Écris-nous. On répond."];
 
   /* ---- textes du poste revus pour les six univers (français) ---- */
@@ -199,7 +198,7 @@
         questions: "Questions", eyeTip: "A question? Ask the Eye.", back: "BACK TO COCKPIT",
         prev: "Previous world", next: "Next world", worlds: "Worlds",
         soon: "ONLINE SOON", soonTag: "soon", contact: "Contact", contactTip: "Write to us. We answer.", photos: "Photos", photoPrev: "Previous photo", photoNext: "Next photo", lang: "Language", photoTodo: "PHOTO TO COME", logoTodo: "LOGO TO COME",
-        skip: "TAP TO SKIP", site: "The Studio Visions site", frOnly: "This part of the site is still in French."
+        skip: "TAP TO SKIP", site: "The Studio Visions site"
       },
       worlds: [
         { tag: "The creative studio", title: "Create the future. Solve the present.", text: "[À VALIDER] Identity, design, sites, films, campaigns, automation. You come in with an idea, you leave with something that exists.", cta: "Enter the studio", say: "Studio Visions" },
@@ -248,7 +247,7 @@
         questions: "Vragen", eyeTip: "Een vraag? Vraag het aan het Oog.", back: "TERUG NAAR DE COCKPIT",
         prev: "Vorige wereld", next: "Volgende wereld", worlds: "Werelden",
         soon: "BINNENKORT ONLINE", soonTag: "binnenkort", contact: "Contact", contactTip: "Schrijf ons. We antwoorden.", photos: "Foto's", photoPrev: "Vorige foto", photoNext: "Volgende foto", lang: "Taal", photoTodo: "FOTO VOLGT", logoTodo: "LOGO VOLGT",
-        skip: "TIK OM OVER TE SLAAN", site: "De site van Studio Visions", frOnly: "Dit deel van de site is nog in het Frans."
+        skip: "TIK OM OVER TE SLAAN", site: "De site van Studio Visions"
       },
       worlds: [
         { tag: "De creatieve studio", title: "De toekomst maken. Het heden oplossen.", text: "[À VALIDER] Identiteit, design, sites, films, campagnes, automatisering. Je komt met een idee, je vertrekt met iets dat bestaat.", cta: "Stap de studio binnen", say: "Studio Visions" },
@@ -297,7 +296,7 @@
         questions: "Preguntas", eyeTip: "¿Una pregunta? Pregunta al Ojo.", back: "VOLVER A LA CABINA",
         prev: "Universo anterior", next: "Universo siguiente", worlds: "Universos",
         soon: "PRONTO EN LÍNEA", soonTag: "pronto", contact: "Contacto", contactTip: "Escríbenos. Respondemos.", photos: "Fotos", photoPrev: "Foto anterior", photoNext: "Foto siguiente", lang: "Idioma", photoTodo: "FOTO PENDIENTE", logoTodo: "LOGO PENDIENTE",
-        skip: "TOCA PARA SALTAR", site: "El sitio de Studio Visions", frOnly: "Esta parte del sitio sigue en francés."
+        skip: "TOCA PARA SALTAR", site: "El sitio de Studio Visions"
       },
       worlds: [
         { tag: "El estudio creativo", title: "Crear el futuro. Resolver el presente.", text: "[À VALIDER] Identidad, diseño, sitios, películas, campañas, automatización. Llegas con una idea, te vas con algo que existe.", cta: "Entrar en el estudio", say: "Studio Visions" },
@@ -306,6 +305,55 @@
         { tag: "NWF Originals · Abre pronto", links: [{ label: "¿Te interesa? Contacto" }], text: "[À VALIDER] Dentro de 40 000 años, somos reliquias. Nos hablan a nosotros, aquí, en el pasado. Hay cosas que no se entienden, y es a propósito.", cta: "Ver el teaser en YouTube", say: "Pretoria V" },
         { tag: "Things that shouldn't exist yet", text: "[À VALIDER] Interfaces de nueva generación para creativos. Y un compañero, de momento con acceso privado.", cta: "Ver las interfaces", say: "New Toys Robotics" },
         { tag: "Oficina de Archivos", text: "[À VALIDER] Blacktintin World es Sam. Años de creaciones guardadas en cajones. Los archivos se abren pronto.", invite: "Oficina de Archivos.", cta: "Abre pronto", say: "la Oficina de Archivos" }
+      ]
+    },
+    ja: {
+      title: {
+        kicker: "広告スタジオ · 印刷 · ウェブ · キャンペーン · AI",
+        line: "未来を創り、現在を解決する。",
+        game: {
+          label: "メインメニュー",
+          start: ["NEW GAME", "私たちの世界へ"],
+          cont: ["CONTINUE", "飛行を続ける"],
+          oracle: ["質問", "「目」に聞いてください。答えます。断ることもできます。"],
+          contact: ["お問い合わせ", "ご連絡ください。必ずお返事します。"],
+          site: ["PLAYER 1 ↗", "Sam Ahodikpeの個人サイトへ"],
+          oath: ["CINEMATIC", "Nightwatchの誓い"],
+          soundOn: "オン · 押すと消音", soundOff: "消音中 · 押すとオン",
+          hint: "↑ ↓ 選択 · ENTER 決定 · 何もない所をクリック：DNA ↔ 銀河",
+          hintTouch: "行をタップして入る · 何もない所をタップ：DNA ↔ 銀河"
+        }
+      },
+      gate: { quiet: "音なしで始める", hint: "音あり · ENTERまたはクリック", hintTouch: "音あり · タップで開始" },
+      sound: { off: ["を消す", "音"], on: ["を出す", "音"], offTip: "すべての音と副操縦士の声を消す", onTip: "音と副操縦士の声を出す", toastOff: "音声オフ", toastOn: "音声オン" },
+      hud: { status: "夜警中", oracle: "質問" },
+      deck: {
+        engage: "入る", back: "コックピットに戻る", talk: "話す", command: "メニュー", prompt: "ENTERで開く",
+        keys: "← → またはホイール：操縦 · ENTER：開く · /：メニュー · N：視界 · M：音",
+        hello: "コックピット、オンライン。前方に六つの世界。ロゴを狙って、中へ。",
+        toward: "目的地：", inFlight: "すでに飛行中です。ロゴを狙ってください。",
+        cmdPlaceholder: "どこへ行きますか？ 世界の名前、「質問」「お問い合わせ」など",
+        cmdHint: "↑ ↓ 選択 · ENTER 決定 · ESC 閉じる",
+        menu: { caps: "スタジオのページ", actions: "操作", back: "コックピットに戻る", soundOff: "音と声を消す", soundOn: "音を出す", vision: "視界", oath: "誓い", title: "最初の画面" },
+        coach: { keys: [["操縦", "← → またはホイール"], ["開く", "Enter"], ["メニュー", "/"]], touch: [["操縦", "スワイプ、または本体を傾ける"], ["加速", "指を押したまま"], ["開く", "ロゴをタップ"]], ok: "了解" },
+        vision: { label: "視界", modes: { std: "通常", nv: "暗視" }, toast: { std: "通常視界", nv: "暗視" }, current: "使用中" },
+        tilt: { cta: "傾けて操縦", on: "本体を傾けると曲がります", off: "傾き操縦オフ", denied: "モーションセンサーが使えません", menuOn: "本体を傾けて操縦する", menuOff: "傾き操縦をやめる" },
+        close: "閉じる",
+        meteor: { intro: "映像が接近中。クリックすると資料が開きます。", hint: "資料を開く", none: "今は近くに映像がありません。" }
+      },
+      v2: {
+        questions: "質問", eyeTip: "質問は「目」にどうぞ。", back: "コックピットに戻る",
+        prev: "前の世界", next: "次の世界", worlds: "世界",
+        soon: "近日公開", soonTag: "近日", contact: "お問い合わせ", contactTip: "ご連絡ください。必ずお返事します。", photos: "写真", photoPrev: "前の写真", photoNext: "次の写真", lang: "言語", photoTodo: "写真準備中", logoTodo: "ロゴ準備中",
+        skip: "タップでスキップ", site: "Studio Visionsのサイト"
+      },
+      worlds: [
+        { tag: "クリエイティブスタジオ", title: "未来を創る。現在を解決する。", text: "[À VALIDER] ブランド、デザイン、サイト、映像、キャンペーン、自動化。アイデアを持って来れば、形になったものを持って帰れます。", cta: "スタジオに入る", say: "Studio Visions" },
+        { tag: "研究と開発", text: "[À VALIDER] 研究所です。試し、探し、これから来るものを掘り下げます。使えると確かめたものが、Studio Visionsへ進みます。", cta: "夜警についてもっと知る", say: "Night Watch Forces" },
+        { tag: "ファッションと会員制クラブ", text: "[À VALIDER] 服のブランドであり、会員制クラブ。楽しむために、そして夜のために。", cta: "クラブに入る", say: "Bastard Club" },
+        { tag: "NWF Originals · 近日公開", links: [{ label: "興味がありますか？ お問い合わせ" }], text: "[À VALIDER] 四万年後、私たちは遺物です。彼らは過去にいる私たちに語りかけます。理解できないこともあります。それは、わざとです。", cta: "YouTubeでティザーを見る", say: "Pretoria V" },
+        { tag: "Things that shouldn't exist yet", text: "[À VALIDER] クリエイターのための次世代インターフェース。そして、今は限られた人だけが会える相棒。", cta: "インターフェースを見る", say: "New Toys Robotics" },
+        { tag: "記録保管局", text: "[À VALIDER] Blacktintin World、それはSamです。引き出しに眠っていた長年の作品たち。記録はまもなく公開されます。", invite: "記録保管局。", cta: "近日公開", say: "記録保管局" }
       ]
     }
   };
