@@ -18,7 +18,8 @@ Sans `--publish`, il prépare seulement le dossier `dist/`.
 Première fois sur un ordinateur : `npx wrangler login`, dans le navigateur.
 
 Ne sont jamais publiés : `favori/`, `woodup/`, `woodup-test/`, `dossier-video/` (maquettes de clients).
-`Christmas-game/` est remplacé par une redirection dans `_redirects`.
+L'ancienne adresse `/Christmas-game/` est gérée par une redirection dans `_redirects`. Son dossier a été retiré du dépôt
+le 29.12.2026 : sur un Mac, il se confondait avec `christmas-game/` et pouvait écraser le jeu.
 
 ## Revenir en arrière
 

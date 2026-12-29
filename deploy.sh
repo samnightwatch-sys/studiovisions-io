@@ -12,7 +12,7 @@ OUT="dist"
 PROJECT="studio-visions"
 REF="origin/main"
 # Maquettes de clients, fichiers propres à GitHub Pages, outils d'hébergement.
-EXCLUDE_RE='^(CNAME$|\.nojekyll$|\.gitignore$|deploy\.sh$|HEBERGEMENT\.md$|favori/|woodup/|woodup-test/|dossier-video/|Christmas-game/)'
+EXCLUDE_RE='^(CNAME$|\.nojekyll$|\.gitignore$|deploy\.sh$|HEBERGEMENT\.md$|README\.md$|favori/|woodup/|woodup-test/|dossier-video/|Christmas-game/)'
 
 git fetch --quiet origin main
 echo "Version : $(git log -1 --format='%h %s' "$REF")"
