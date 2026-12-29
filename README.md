@@ -33,6 +33,8 @@ Pour lire le code dans le navigateur, sans rien installer : https://github.dev/s
 | `/christmas-game/` | Steel Vision Fight, le jeu | `index.html` (français), `en/index.html` (anglais), `textes.txt` |
 | `/eye/` | Adresse courte vers l'accueil | `eye/index.html` |
 
+`js/garde.js`, à la racine, freine la copie des images sur toutes les pages : clic droit, glisser, appui long, impression, et un rideau noir dès Cmd + Maj (ou Windows + Maj). À charger dans toute nouvelle page. Il ne remplace pas la règle de base : ne jamais publier un original en haute définition.
+
 `js/langue.js`, à la racine, fait suivre la langue du visiteur sur Night Watch Forces, Bastard Club, New Toys Robotics, Pretoria V et les archives.
 
 **Dossiers à laisser** : `oeil/`, `oeil-v12/`, `cockpit-v8.html`, `css/`, `img/`, `media/` et le reste de `js/` servent aux anciennes versions. `new-toys-robotics-test/` est un essai. `favori/`, `woodup/`, `woodup-test/` et `dossier-video/` sont des maquettes, jamais mises en ligne.

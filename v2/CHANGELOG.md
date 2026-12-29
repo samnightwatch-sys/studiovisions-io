@@ -1,5 +1,8 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## Garde des images v1.0.0 — 29.12.2026
+- Tout le site : clic droit, glisser et appui long bloqués sur les images ; rideau noir quand on lance une capture (js/garde.js). Demande de Sam, d'après l'écran noir de Netflix.
+
 ## v10.6.0 — 29.12.2026
 - Au clic sur un logo, une transition vidéo (2,5 s) : les éclats s'assemblent, puis la page de l'univers s'ouvre. Un clic pendant la vidéo la passe.
 

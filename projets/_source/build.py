@@ -136,6 +136,7 @@ def page(d,base,site,ext,autre,og):
      caps=''.join(f'<a href="#s-{i}">{e(n)}</a>' for i,n in (('cockpit',d['ck']),('newtoys','New Toys Robotics'),('nwf','Night Watch Forces'),('bastard','Bastard Club'),('pretoria','Pretoria V'),('jeu','Steel Vision Fight'))),
      json=json.dumps(dict(lang=d['lang'],Q1=d['Q1'],Q2=d['Q2'],Q3=d['Q3'],M=d['M'],N=[d['N0'],d['ck'],'New Toys Robotics','Night Watch Forces','Bastard Club','Pretoria V','Steel Vision Fight']),ensure_ascii=False).replace('</','<\\/'),
      og=(f'<meta property="og:type" content="website"><meta property="og:title" content="{e(d["title"])}"><meta property="og:description" content="{e(d["ogd"])}"><meta property="og:url" content="https://studiovisions.io/projets/{dict((a,x) for a,_,_,x in LANGUES)[d["lang"]]}"><meta property="og:image" content="https://studiovisions.io/projets/images/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if og else ''))
+    v['garde']=f'<script src="{base}../js/garde.js?v=1"></script>\n' if og else ''
     t=open(H+'/gabarit.html',encoding='utf8').read()
     for k,x in v.items(): t=t.replace('{{'+k+'}}',x)
     assert '{{' not in t,t[t.index('{{'):][:40]
