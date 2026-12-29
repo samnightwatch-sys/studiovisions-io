@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- NWF LAB, LA PAGE FORMATION (v1.0.0, 29.12.2026).
+     Le pôle recherche et formation de Night Watch Forces, vendu sous Studio Visions.
+     Style repris de /night-watch-forces/ : noir, blanc cassé, un rouge braise ; Cormorant capitales + Courier.
+     Le film du fond est celui de /night-watch-forces/media/ (pas de copie).
+     Les demandes partent par mail vers A (plus bas). Pour un envoi direct sans le mail du visiteur : remplir ENVOI. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%23ff5a3c'/%3E%3C/svg%3E">
+<title>NWF Lab · Formation</title>
+<meta name="description" content="NWF Lab. On n'apprend pas un outil. On apprend à livrer une image de niveau agence.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="NWF Lab · Formation"><meta property="og:type" content="website"><meta property="og:url" content="https://studiovisions.io/lab/"><meta property="og:image" content="https://studiovisions.io/night-watch-forces/media/poster.jpg">
+<script src="../js/langue.js"></script>
+<script>document.documentElement.lang='fr'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un laboratoire fermé qui ouvre une promo. On parle au « nous ». IDEA: un dossier de protocole posé sur le film NWF.
+   COLOUR/TYPE: noir, blanc cassé, rouge braise ; Cormorant capitales très espacées pour les titres, Courier pour tout le reste.
+   LAYOUT: index de dossier à gauche, sections numérotées, repères de coins, grille de labo très discrète. */
+:root{color-scheme:dark;--ink:#f1f0ea;--dim:rgba(241,240,234,.58);--faint:rgba(241,240,234,.16);--line:rgba(241,240,234,.22);--ember:#ff5a3c;--serif:"Cormorant Garamond","Times New Roman",serif;--mono:"Courier Prime","Courier New",monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:40px}
+html,body{background:#000;color:var(--ink);font:400 15px/1.65 var(--mono);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+::selection{background:var(--ember);color:#000}
+:focus-visible{outline:1px solid var(--ember);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- HERO ---------- */
+#hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px 26px}
+#hero video,#hero img.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+#hero img.still{display:none}body.nofilm #hero img.still{display:block}body.nofilm #hero video{display:none}
+#hero .veil{position:absolute;inset:0;background:linear-gradient(#000 0,rgba(0,0,0,.25) 22%,rgba(0,0,0,.2) 55%,#000 100%),radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.55) 100%)}
+#hero .grid{position:absolute;inset:0;background-image:linear-gradient(var(--faint) 1px,transparent 1px),linear-gradient(90deg,var(--faint) 1px,transparent 1px);background-size:calc(100%/12) calc(100%/8);opacity:.28;mask-image:radial-gradient(ellipse at 50% 50%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 20%,transparent 75%)}
+#hero .scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,90,60,.55),transparent);top:0;animation:scan 9s linear infinite;opacity:.7}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(100svh)}}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim)}
+.top a:hover{color:var(--ink)}
+.top nav{display:flex;gap:22px}
+.mid{position:relative;z-index:2;text-align:center}
+.kicker{font-size:10px;letter-spacing:.6em;text-indent:.6em;text-transform:uppercase;color:var(--ember);margin-bottom:3.4vh}
+h1{font:600 clamp(40px,9vw,150px)/.92 var(--serif);letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;text-shadow:0 0 60px rgba(0,0,0,.7)}
+.lead{font:500 italic clamp(19px,2.1vw,32px)/1.3 var(--serif);max-width:760px;margin:3.6vh auto 0;color:var(--ink);text-shadow:0 2px 24px #000}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 18px;margin-top:4.4vh}
+.go{display:inline-block;font-size:11px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;padding:15px 26px;border:1px solid rgba(241,240,234,.4);background:rgba(0,0,0,.25);transition:background .3s,color .3s,border-color .3s}
+.go:hover{background:var(--ink);color:#000;border-color:var(--ink)}
+.go.hot{border-color:var(--ember);color:var(--ink)}.go.hot:hover{background:var(--ember);color:#000}
+.strip{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--line);padding-top:14px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.strip b{color:var(--ink);font-weight:400}
+.strip .live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember);margin-right:10px;vertical-align:1px;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+#reticle{position:fixed;z-index:3;pointer-events:none;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;opacity:0;transition:opacity .4s}
+#reticle::before,#reticle::after{content:"";position:absolute;background:var(--ember)}
+#reticle::before{left:21px;top:0;width:1px;height:44px}#reticle::after{top:21px;left:0;height:1px;width:44px}
+#reticle span{position:absolute;left:30px;top:30px;white-space:nowrap;font-size:9px;letter-spacing:.2em;color:var(--ember)}
+body.aim #reticle{opacity:.9}
+@media (hover:none){#reticle{display:none}}
+
+/* ---------- DOSSIER ---------- */
+.wrap{position:relative;display:grid;grid-template-columns:200px 1fr;gap:0 5vw;max-width:1320px;margin:0 auto;padding:0 24px}
+.wrap::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,var(--faint) 1px,transparent 1px);background-size:calc(100%/6) 100%;opacity:.35}
+#index{position:sticky;top:0;align-self:start;height:100vh;padding:56px 0;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+#index ol{list-style:none;display:flex;flex-direction:column;gap:14px}
+#index a{display:flex;gap:14px;color:var(--dim);transition:color .3s}
+#index a i{font-style:normal;color:var(--faint);transition:color .3s}
+#index a:hover,#index a.on{color:var(--ink)}#index a.on i{color:var(--ember)}
+#index .ref{color:var(--dim);line-height:2}
+main{position:relative;padding-bottom:10vh}
+section.s{position:relative;padding:15vh 0 6vh;border-bottom:1px solid var(--line)}
+.no{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--dim);margin-bottom:5vh}
+.no b{color:var(--ember);font-weight:400}
+.no::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font:600 clamp(28px,4.2vw,64px)/1.05 var(--serif);letter-spacing:.14em;text-transform:uppercase;max-width:15ch}
+h2 em{font-style:italic;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--dim)}
+.txt{max-width:62ch;margin-top:4vh;color:var(--dim)}
+.txt strong{color:var(--ink);font-weight:400}
+.corners{position:relative}
+.corners::before,.corners::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--ember);pointer-events:none}
+.corners::before{left:-1px;top:-1px;border-right:0;border-bottom:0}.corners::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+
+/* principes */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:7vh}
+.trio div{background:#000;padding:30px 26px 34px}
+.trio h3,.cards h3{font:600 20px/1.2 var(--serif);letter-spacing:.16em;text-transform:uppercase;margin:16px 0 10px}
+.trio p,.cards p{color:var(--dim);font-size:13.5px}
+.tag{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--ember)}
+
+/* soirées */
+.nights{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:7vh}
+.night{padding:34px 30px 30px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,90,60,.06),transparent 60%)}
+.night .date{display:flex;align-items:baseline;gap:18px;margin:18px 0 16px}
+.night .date b{font:600 clamp(54px,6vw,92px)/.9 var(--serif);letter-spacing:.02em}
+.night .date span{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);line-height:1.9}
+.night p{color:var(--dim)}
+.night .go{margin-top:26px}
+.note{margin-top:28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+
+/* protocole */
+.meta{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:4vh;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.meta b{color:var(--ink);font-weight:400}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);margin-top:7vh;border-top:1px solid var(--line)}
+.weeks div{padding:12px 0 0;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);border-left:1px solid var(--line);padding-left:12px}
+.weeks div:first-child{border-left:0;padding-left:0}
+.weeks b{display:block;color:var(--ink);font-weight:400;margin-bottom:4px}
+.mods{list-style:none;margin-top:3vh;counter-reset:m}
+.mods li{display:grid;grid-template-columns:90px 1fr 1fr;gap:20px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .4s}
+.mods li::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--ember);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.mods li:hover::before{width:100%}
+.mods li:hover{padding-left:12px}
+.mods .id{font-size:11px;letter-spacing:.3em;color:var(--ember)}
+.mods h3{font:600 clamp(18px,1.8vw,26px)/1.2 var(--serif);letter-spacing:.12em;text-transform:uppercase}
+.mods h3 small{display:block;margin-top:8px;font:400 13px/1.55 var(--mono);letter-spacing:0;text-transform:none;color:var(--dim)}
+.mods .out{font-size:12.5px;color:var(--dim)}
+.mods .out::before{content:"Livrable · ";color:var(--ink);letter-spacing:.2em;text-transform:uppercase;font-size:10px}
+.final{margin-top:5vh;padding:30px;border:1px solid var(--ember);display:grid;grid-template-columns:90px 1fr;gap:20px;align-items:baseline}
+.final .id{font-size:11px;letter-spacing:.3em;color:var(--ember)}
+.final p{font:500 clamp(19px,1.9vw,27px)/1.35 var(--serif)}
+
+/* pièces */
+.pieces{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:7vh}
+.pieces figure{position:relative;overflow:hidden;background:#0a0a0a;border:1px solid var(--line)}
+.pieces figure{aspect-ratio:16/10}.pieces figure:first-child{grid-row:1/3;aspect-ratio:auto;min-height:100%}
+.pieces img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1),filter 1s;filter:grayscale(.35) contrast(1.05)}
+.pieces figure:hover img{transform:scale(1.04);filter:none}
+.pieces figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.pieces figcaption b{color:var(--ink);font-weight:400;margin-right:10px}
+
+/* accès */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:7vh}
+.card{background:#000;padding:30px 24px 26px;display:flex;flex-direction:column}
+.card.main{background:linear-gradient(180deg,rgba(255,90,60,.12),#000 70%);outline:1px solid var(--ember);outline-offset:-1px;z-index:1}
+.card .price{font:600 clamp(36px,3.4vw,52px)/1 var(--serif);margin:22px 0 6px}
+.card .price small{font:400 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-left:6px}
+.card ul{list-style:none;margin:20px 0 26px;flex:1;font-size:12.5px;color:var(--dim)}
+.card li{padding:8px 0;border-top:1px solid var(--faint)}
+.card .go{text-align:center;padding:13px 10px;letter-spacing:.32em;text-indent:.32em;font-size:10px}
+
+/* formateur */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin-top:7vh;align-items:start}
+.who dl{border-top:1px solid var(--line)}
+.who dl div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+.who dt{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.oath{font:500 italic clamp(22px,2.4vw,36px)/1.3 var(--serif)}
+.oath span{display:block;margin-top:22px;font:400 10px var(--mono);font-style:normal;letter-spacing:.34em;text-transform:uppercase;color:var(--ember)}
+
+/* fiche */
+form{margin-top:7vh;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;max-width:920px}
+label{display:flex;flex-direction:column;gap:10px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
+label.full{grid-column:1/-1}
+input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0 12px;font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink);border-radius:0;transition:border-color .3s}
+select{appearance:none;-webkit-appearance:none;background:linear-gradient(45deg,transparent 50%,var(--dim) 50%) calc(100% - 10px) 55%/5px 5px no-repeat,linear-gradient(-45deg,transparent 50%,var(--dim) 50%) calc(100% - 5px) 55%/5px 5px no-repeat;cursor:pointer}
+select option{background:#000}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ember)}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:10px}
+.send p{font-size:11px;color:var(--dim);letter-spacing:.06em}
+#ok{grid-column:1/-1;padding:20px 22px;border:1px solid var(--ember);font-size:13px}
+#ok button{margin-left:6px;border-bottom:1px solid var(--ember);letter-spacing:.06em}
+
+footer{max-width:1320px;margin:0 auto;padding:7vh 24px 6vh;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim);line-height:2.2}
+footer a:hover{color:var(--ink)}
+footer .big{font:600 clamp(26px,3vw,40px)/1 var(--serif);letter-spacing:.3em;color:var(--ink);margin-bottom:12px}
+
+/* apparition */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s,transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1080px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  #index{display:none}
+  .trio,.nights,.who{grid-template-columns:1fr}
+  .mods li{grid-template-columns:56px 1fr;gap:6px 14px}.mods .out{grid-column:2}
+  .pieces{grid-template-columns:1fr}.pieces figure:first-child{grid-row:auto;aspect-ratio:16/10}
+  form{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  #hero{padding:16px 16px 18px}
+  .top nav{display:none}
+  h1{letter-spacing:.18em;text-indent:.18em}
+  .strip{font-size:9px;letter-spacing:.2em}
+  .cards{grid-template-columns:1fr}
+  .weeks{grid-template-columns:1fr 1fr;row-gap:14px}.weeks div:nth-child(3){border-left:0;padding-left:0}
+  .final{grid-template-columns:1fr}
+  .who dl div{grid-template-columns:1fr;gap:4px}
+  section.s{padding-top:11vh}
+}
+</style>
+</head>
+<body>
+
+<header id="hero">
+  <video src="../night-watch-forces/media/seuil.mp4" poster="../night-watch-forces/media/poster.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+  <img class="still" src="../night-watch-forces/media/poster.jpg" alt="" aria-hidden="true">
+  <div class="veil"></div><div class="grid"></div><div class="scan"></div>
+
+  <div class="top">
+    <a href="../night-watch-forces/">The Night Watch Forces</a>
+    <nav aria-label="Raccourcis"><a href="#soirees">Soirées</a><a href="#protocole">Protocole</a><a href="#acces">Accès</a><a href="#fiche">Fiche</a></nav>
+    <a href="../projets/">Studio Visions</a>
+  </div>
+
+  <div class="mid">
+    <p class="kicker">Pôle recherche et formation</p>
+    <h1>NWF Lab</h1>
+    <p class="lead">On n'apprend pas un outil. On apprend à livrer une image de niveau agence.</p>
+    <div class="cta">
+      <a class="go hot" href="#soirees">Réserver une Soirée Visions</a>
+      <a class="go" href="#protocole">Voir le protocole</a>
+    </div>
+  </div>
+
+  <div class="strip">
+    <span class="live">Promo <b>01</b> ouverte</span>
+    <span><b>8</b> places</span>
+    <span>Début <b>08.02.2027</b></span>
+    <span>En ligne · <b>Français</b></span>
+  </div>
+</header>
+<div id="reticle" aria-hidden="true"><span id="coord">X 0.00 · Y 0.00</span></div>
+
+<div class="wrap">
+  <aside id="index" aria-label="Index du dossier">
+    <ol>
+      <li><a href="#constat"><i>01</i>Constat</a></li>
+      <li><a href="#soirees"><i>02</i>Soirées Visions</a></li>
+      <li><a href="#protocole"><i>03</i>Protocole</a></li>
+      <li><a href="#pieces"><i>04</i>Pièces</a></li>
+      <li><a href="#acces"><i>05</i>Accès</a></li>
+      <li><a href="#lab"><i>06</i>Le Lab</a></li>
+      <li><a href="#fiche"><i>07</i>Fiche d'accès</a></li>
+    </ol>
+    <p class="ref">Dossier LAB-01<br>Formation<br>Further. Future. Now.</p>
+  </aside>
+
+  <main>
+    <!-- 01 -->
+    <section class="s" id="constat">
+      <p class="no rv"><b>01</b>Constat</p>
+      <h2 class="rv">Tout le monde génère. <em>Peu livrent.</em></h2>
+      <p class="txt rv">Les outils d'IA sortent une image en quelques secondes. Ce qui manque, c'est l'œil&#8239;: savoir quoi demander, quoi garder, quoi corriger, et livrer une pièce <strong>qu'un client paie</strong>. Au Lab, nous enseignons la direction artistique d'abord, l'outil ensuite.</p>
+      <div class="trio rv">
+        <div><p class="tag">Principe 01</p><h3>L'œil avant l'outil</h3><p>Brief, références, choix. Une image se décide avant de se générer.</p></div>
+        <div><p class="tag">Principe 02</p><h3>Une pièce par séance</h3><p>Chaque module se termine par un livrable que tu peux montrer ou vendre.</p></div>
+        <div><p class="tag">Principe 03</p><h3>Petit groupe</h3><p>Huit personnes au maximum. Chaque travail est regardé, chaque question a sa réponse.</p></div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="s" id="soirees">
+      <p class="no rv"><b>02</b>Soirées Visions</p>
+      <h2 class="rv">Deux soirées. <em>Gratuites, en direct.</em></h2>
+      <p class="txt rv">Avant de t'engager, regarde-nous travailler. Pas de slides&#8239;: une vraie création, du brief au visuel fini.</p>
+      <div class="nights">
+        <article class="night corners rv">
+          <p class="tag">Soirée 01 · Démonstration</p>
+          <div class="date"><b>26</b><span>Mardi<br>Janvier 2027 · 20 h</span></div>
+          <p>Nous créons une image de marque devant toi, de la première idée au visuel livré. Tu vois chaque décision et pourquoi elle est prise. Aucune vente ce soir-là.</p>
+          <a class="go hot" href="#fiche" data-choix="Soirées Visions">Réserver ma place</a>
+        </article>
+        <article class="night corners rv">
+          <p class="tag">Soirée 02 · Atelier</p>
+          <div class="date"><b>28</b><span>Jeudi<br>Janvier 2027 · 20 h</span></div>
+          <p>Tu refais l'exercice sur ton propre projet, guidé pas à pas. Dans le dernier quart d'heure, nous présentons les formules du Lab.</p>
+          <a class="go" href="#fiche" data-choix="Soirées Visions">Réserver ma place</a>
+        </article>
+      </div>
+      <p class="note rv">En ligne · 90 minutes chacune · le lien arrive par mail</p>
+    </section>
+
+    <!-- 03 -->
+    <section class="s" id="protocole">
+      <p class="no rv"><b>03</b>Protocole</p>
+      <h2 class="rv">Créatif augmenté. <em>Quatre semaines, huit modules.</em></h2>
+      <div class="meta rv"><span><b>16 h</b> en direct</span><span><b>8</b> participants maximum</span><span><b>8</b> livrables</span><span><b>1</b> projet final</span></div>
+      <div class="weeks rv">
+        <div><b>Semaine 1</b>Modules 01 · 02</div>
+        <div><b>Semaine 2</b>Modules 03 · 04</div>
+        <div><b>Semaine 3</b>Modules 05 · 06</div>
+        <div><b>Semaine 4</b>Modules 07 · 08</div>
+      </div>
+      <ol class="mods">
+        <li class="rv"><span class="id">M-01</span><h3>La direction artistique d'abord<small>Brief, références, moodboard&#8239;: décider avant de générer.</small></h3><p class="out">brief et moodboard d'un projet réel</p></li>
+        <li class="rv"><span class="id">M-02</span><h3>Midjourney niveau pro<small>Styles, références, cohérence d'une série, version maître.</small></h3><p class="out">une série de 10 visuels cohérents</p></li>
+        <li class="rv"><span class="id">M-03</span><h3>Le master prompt de marque<small>Écrire le système visuel d'une marque pour le réutiliser partout.</small></h3><p class="out">un master prompt réutilisable</p></li>
+        <li class="rv"><span class="id">M-04</span><h3>Personnages et créatures<small>La méthode Creature Shop&#8239;: argile grise, peau, matières, photo flash.</small></h3><p class="out">un personnage abouti</p></li>
+        <li class="rv"><span class="id">M-05</span><h3>Mockups photoréalistes<small>Logo sur produit, packaging, affiche, textile, sans crédits.</small></h3><p class="out">trois mockups présentables</p></li>
+        <li class="rv"><span class="id">M-06</span><h3>Du visuel à la vidéo<small>Animer un plan, monter, sortir en 16:9 et en 9:16.</small></h3><p class="out">un clip de 15 à 30 secondes</p></li>
+        <li class="rv"><span class="id">M-07</span><h3>Claude, assistant de studio<small>Textes, devis, briefs clients, second cerveau dans Notion.</small></h3><p class="out">un kit de prompts et un espace de travail</p></li>
+        <li class="rv"><span class="id">M-08</span><h3>Vendre son travail<small>Portfolio, prix, publication, premiers clients.</small></h3><p class="out">une offre écrite et trois posts prêts</p></li>
+      </ol>
+      <div class="final rv"><span class="id">FINAL</span><p>Une mini-campagne complète pour une vraie marque&#8239;: la tienne, ou celle d'un client.</p></div>
+    </section>
+
+    <!-- 04 -->
+    <section class="s" id="pieces">
+      <p class="no rv"><b>04</b>Pièces</p>
+      <h2 class="rv">Le niveau <em>que nous enseignons.</em></h2>
+      <p class="txt rv">Des pièces produites au studio. C'est la barre&#8239;: pas « bien pour de l'IA », bien tout court.</p>
+      <div class="pieces rv">
+        <figure><img src="../projets/images/pretoria.jpg" alt="Pretoria V, plan d'un univers de film" loading="lazy"><figcaption><b>Pretoria V</b>Univers de film</figcaption></figure>
+        <figure><img src="../projets/images/oeil.jpg" alt="L'Œil du Seuil, personnage en 3D" loading="lazy"><figcaption><b>L'Œil du Seuil</b>Personnage</figcaption></figure>
+        <figure><img src="../projets/images/cockpit.jpg" alt="Monogramme Studio Visions en métal" loading="lazy"><figcaption><b>Studio Visions</b>Monogramme</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="s" id="acces">
+      <p class="no rv"><b>05</b>Accès</p>
+      <h2 class="rv">Quatre portes. <em>Une seule exigence.</em></h2>
+      <div class="cards rv">
+        <article class="card">
+          <p class="tag">Entrée</p>
+          <h3>Soirées Visions</h3>
+          <p class="price">0&#8239;€</p>
+          <ul><li>2 soirées de 90 minutes</li><li>En ligne, en direct</li><li>Démonstration puis atelier</li></ul>
+          <a class="go" href="#fiche" data-choix="Soirées Visions">Réserver</a>
+        </article>
+        <article class="card">
+          <p class="tag">Atelier</p>
+          <h3>De l'idée au visuel fini</h3>
+          <p class="price">390&#8239;€<small>HTVA</small></p>
+          <ul><li>1 journée, 8 places</li><li>Direction artistique, Midjourney, mockups</li><li>Tu repars avec tes visuels</li></ul>
+          <a class="go" href="#fiche" data-choix="Atelier 1 jour">Demander</a>
+        </article>
+        <article class="card main">
+          <p class="tag">Promo 01</p>
+          <h3>Créatif augmenté</h3>
+          <p class="price">1&#8239;490&#8239;€<small>HTVA</small></p>
+          <ul><li>4 semaines, 8 modules, 16 h en direct</li><li>8 livrables et un projet final</li><li>8 places, début le 8 février 2027</li></ul>
+          <a class="go hot" href="#fiche" data-choix="Créatif augmenté">Demander l'accès</a>
+        </article>
+        <article class="card">
+          <p class="tag">Entreprises</p>
+          <h3>Image de marque IA</h3>
+          <p class="price">800&#8239;€<small>HTVA / jour</small></p>
+          <ul><li>Jusqu'à 8 personnes</li><li>Sur vos propres produits</li><li>Demi-journée dirigeant&#8239;: 450&#8239;€ HTVA</li></ul>
+          <a class="go" href="#fiche" data-choix="Intra-entreprise">Demander</a>
+        </article>
+      </div>
+      <p class="note rv">Prix hors TVA · abonnements aux outils (Midjourney, Higgsfield) à la charge des participants · coaching individuel après la formation&#8239;: 75&#8239;€ de l'heure</p>
+    </section>
+
+    <!-- 06 -->
+    <section class="s" id="lab">
+      <p class="no rv"><b>06</b>Le Lab</p>
+      <h2 class="rv">Qui <em>forme.</em></h2>
+      <div class="who">
+        <div class="rv">
+          <p class="txt" style="margin-top:0">Le NWF Lab est le pôle recherche et formation de The Night Watch Forces. Nous testons les outils de nouvelle génération avant tout le monde, et nous transmettons ce qui tient debout. Les sessions sont menées par <strong>Sam</strong>, directeur de création de Studio Visions.</p>
+          <dl style="margin-top:5vh">
+            <div><dt>Métier</dt><dd>Graphiste depuis plus de vingt ans</dd></div>
+            <div><dt>Image IA</dt><dd>Sur Midjourney depuis quatre ans</dd></div>
+            <div><dt>Outils</dt><dd>Suite Adobe, Framer, Claude, Higgsfield</dd></div>
+            <div><dt>Productions</dt><dd>Studio Visions, Pretoria V, New Toys Robotics, Bastard Club</dd></div>
+          </dl>
+        </div>
+        <p class="oath rv">« Nous protégeons la création, et ceux qui créent. Nous testons ce qui n'a jamais été testé. »<span>Serment de la Night Watch</span></p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="s" id="fiche" style="border-bottom:0">
+      <p class="no rv"><b>07</b>Fiche d'accès</p>
+      <h2 class="rv">On n'entre pas <em>par hasard.</em></h2>
+      <p class="txt rv">Remplis la fiche. Nous revenons vers toi avec le lien des soirées ou les détails de la formule choisie.</p>
+      <form id="form" class="rv" novalidate>
+        <label>Nom<input id="nom" name="nom" autocomplete="name" required></label>
+        <label>Mail<input id="mail" name="mail" type="email" autocomplete="email" required></label>
+        <label>Formule
+          <select id="choix" name="choix">
+            <option>Soirées Visions</option>
+            <option>Atelier 1 jour</option>
+            <option>Créatif augmenté</option>
+            <option>Intra-entreprise</option>
+            <option>Je ne sais pas encore</option>
+          </select>
+        </label>
+        <label>D'où tu viens<input id="ou" name="ou" placeholder="Ville, entreprise, ou les deux"></label>
+        <label class="full">Ce que tu crées aujourd'hui<textarea id="quoi" name="quoi" placeholder="Ton métier, tes outils, ce que tu veux savoir faire"></textarea></label>
+        <div class="send"><button class="go hot" type="submit">Envoyer la fiche</button><p id="err" hidden>Il manque ton nom ou un mail valide.</p></div>
+        <p id="ok" hidden>Ta fiche est prête dans ton logiciel de mail&#8239;: appuie sur envoyer. Rien ne s'ouvre&#8239;? <button type="button" id="copie">Copier la fiche</button> et envoie-la à <span id="adr"></span>.</p>
+      </form>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div><p class="big">NWF LAB</p>Recherche · Formation · Installation<br>Further. Future. Now.</div>
+  <div style="text-align:right"><a href="../night-watch-forces/">Produced by The Night Watch Forces</a><br><a href="../projets/">Studio Visions</a> · <a href="../new-toys-robotics/">New Toys Robotics</a> · <a href="../bastard-club/">Bastard Club</a></div>
+</footer>
+
+<script>
+(()=>{
+const ENVOI=''; // adresse du service qui livre les fiches. Vide : la fiche s'ouvre dans le mail du visiteur.
+const A='sam@studiovisions.io',$=i=>document.getElementById(i);
+
+/* film : s'il ne démarre pas, l'image fixe prend le relais */
+const v=document.querySelector('#hero video');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){document.body.classList.add('nofilm');v.pause()}
+else v.addEventListener('error',()=>document.body.classList.add('nofilm'));
+
+/* réticule sur le hero */
+const h=$('hero'),r=$('reticle'),c=$('coord');
+h.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;document.body.classList.add('aim');r.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const b=h.getBoundingClientRect();c.textContent=`X ${((e.clientX-b.left)/b.width).toFixed(2)} · Y ${((e.clientY-b.top)/b.height).toFixed(2)}`});
+h.addEventListener('pointerleave',()=>document.body.classList.remove('aim'));
+
+/* apparition au défilement */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+
+/* index du dossier */
+const liens=[...document.querySelectorAll('#index a')];
+const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)liens.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section.s').forEach(s=>so.observe(s));
+
+/* les boutons préremplissent la formule */
+document.querySelectorAll('[data-choix]').forEach(a=>a.addEventListener('click',()=>{$('choix').value=a.dataset.choix}));
+
+/* fiche */
+$('adr').textContent=A;
+const corps=()=>`Nom : ${$('nom').value.trim()}\nMail : ${$('mail').value.trim()}\nFormule : ${$('choix').value}\nD'où je viens : ${$('ou').value.trim()}\n\nCe que je crée aujourd'hui :\n${$('quoi').value.trim()}`;
+const objet=()=>`NWF Lab · ${$('choix').value} · ${$('nom').value.trim()}`;
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const ok=$('nom').value.trim()&&/^\S+@\S+\.\S{2,}$/.test($('mail').value.trim());
+  $('err').hidden=!!ok;if(!ok)return;
+  if(ENVOI){try{const q=await fetch(ENVOI,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({nom:$('nom').value,email:$('mail').value,formule:$('choix').value,origine:$('ou').value,message:$('quoi').value,_subject:objet()})});if(q.ok){$('ok').textContent='Fiche reçue. Nous revenons vers toi.';$('ok').hidden=false;return}}catch(x){}}
+  location.href=`mailto:${A}?subject=${encodeURIComponent(objet())}&body=${encodeURIComponent(corps())}`;
+  $('ok').hidden=false;
+});
+$('copie').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(`${A}\n${objet()}\n\n${corps()}`);$('copie').textContent='Copiée'}catch(x){}});
+})();
+</script>
+</body>
+</html>
