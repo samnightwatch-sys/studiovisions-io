@@ -102,7 +102,7 @@ Le script prend toujours la dernière version de `main` sur GitHub, jamais les f
 - « Studio Visions® » est le seul mot en très grand sur l'accueil et les projets.
 - The New Toys One n'est montré que sur invitation : ne pas ajouter d'image de la créature.
 - Pas de lien vers l'ancien site Framer.
-- La radio ne passe que les morceaux originaux du dossier `v2/perso/radio/`.
+- La radio ne passe que les morceaux originaux du dossier `v2/radio/` (et, plus tard, ceux que Sam ajoute dans `v2/perso/radio/`).
 
 ## Ce qui n'est pas encore branché
 
