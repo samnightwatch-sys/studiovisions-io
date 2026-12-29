@@ -1,5 +1,8 @@
 # Cockpit Studio Visions v2 (copie de test, /v2/)
 
+## v10.6.0 — 29.12.2026
+- Au clic sur un logo, une transition vidéo (2,5 s) : les éclats s'assemblent, puis la page de l'univers s'ouvre. Un clic pendant la vidéo la passe.
+
 ## v10.5.1 — 27.12.2026
 - Arsenal en japonais : les mots longs restent dans leur case.
 

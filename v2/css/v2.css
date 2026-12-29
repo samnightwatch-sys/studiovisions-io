@@ -206,7 +206,7 @@ body.paneled .dk-eye img{width:52px;height:52px}
 .tr-n{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#fff}
 .tr-s{font-size:10px;letter-spacing:.22em;color:var(--mute)}
 .trans.vid{background:#000}
-.trans.vid video{width:100%;height:100%;object-fit:cover}
+.trans.vid video{width:100%;height:100%;object-fit:contain}
 
 /* ---------- le blason en générique : il arrive de très près et recule dans les étoiles ---------- */
 #blason{position:fixed;inset:0;z-index:70;background:#000;cursor:pointer;transition:opacity .6s var(--ease)}

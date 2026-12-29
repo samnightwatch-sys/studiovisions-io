@@ -116,6 +116,12 @@
     T7: { name: "Bureau des Archives", dur: "4 s", src: null, srcTall: null }
   };
 
+  /* v10.6 : au clic sur un logo, ses éclats s'assemblent (media/transitions/<univers>.mp4) puis la page s'ouvre. */
+  S.worlds.forEach(w => {
+    w.tr = "U-" + w.id;
+    S.transitions[w.tr] = { name: w.label, dur: "2,5 s", src: "media/transitions/" + w.id + ".mp4?v=1", son: true };
+  });
+
   S.v2 = {
     questions: "Questions",
     eyeTip: "Une question ? Demande à l'Œil.",

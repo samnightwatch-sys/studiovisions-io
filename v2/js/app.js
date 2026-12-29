@@ -678,7 +678,14 @@
     D.hdg = WPH[D.sel];
   }
 
+  const vus = {};                                       /* vidéo du logo visé : chargée d'avance, une seule fois */
+  function prechargeTr(w) {
+    const t = w && S.transitions[w.tr];
+    if (RM || !t || !t.src || vus[t.src]) return;
+    vus[t.src] = 1; fetch(t.src).catch(() => {});
+  }
   function selectWp(i, silent) {
+    prechargeTr(S.worlds[(i + S.worlds.length) % S.worlds.length]);
     D.sel = ((i % NW) + NW) % NW;
     const m = S.worlds[D.sel];
     D.wps.forEach((b, j) => b.classList.toggle("sel", j === D.sel));
@@ -1769,8 +1776,12 @@
     el.hidden = false;
     if (src) {
       el.className = "trans vid";
-      el.innerHTML = '<video src="' + esc(src) + '" muted playsinline autoplay></video>';
+      el.innerHTML = '<video src="' + esc(src) + '" muted playsinline></video>';
       const v = $("video", el); v.onended = end; v.onerror = end;
+      v.muted = !(t.son && Sfx.on);                        /* le son suit le bouton du cockpit */
+      const joue = () => v.play().catch(() => { if (v.muted) end(); else { v.muted = true; joue(); } });
+      joue();
+      setTimeout(() => { if (trEnd === end && v.currentTime === 0) end(); }, 3000);   /* réseau trop lent : on entre sans la vidéo */
       trT = setTimeout(end, 14000);
     } else {
       el.className = "trans";
